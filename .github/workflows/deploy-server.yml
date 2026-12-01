@@ -361,7 +361,10 @@ jobs:
           # The served page must not publish the sync token. This is the
           # end-to-end version of the gate above: it reads what a visitor
           # actually gets, not what is in the repository.
-          if curl -s https://hao123456.cn/ | grep -Fq "getItem('syncToken') || '"; then
+          #
+          # The pattern requires a NON-EMPTY literal after the ||, so the
+          # empty-string default in the current code is not a false positive.
+          if curl -s https://hao123456.cn/ | grep -Eq "getItem\('syncToken'\)[[:space:]]*\|\|[[:space:]]*'[^']+"; then
             echo "FAIL / still serves a hardcoded sync token"
             FAILED=1
           else
