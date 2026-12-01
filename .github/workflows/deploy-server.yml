@@ -157,6 +157,24 @@ jobs:
               rm -f /tmp/tide.env
               stat -c "%n %a %U:%G" /etc/tide /etc/tide/tide.env'
 
+      # The installed file must hold exactly the values in tideenv. A stale
+      # or partially-written file leaves the site running on an old key --
+      # which is precisely how a rotated key stays alive on the server.
+      #
+      # Both sides are reduced to a SHA-256 digest of the whole file and only
+      # the digests are compared. No secret value is printed or transferred.
+      - name: Verify the installed secret file matches tideenv
+        run: |
+          local_sha=$(sha256sum "$RUNNER_TEMP/tide.env" | cut -d' ' -f1)
+          remote_sha=$(ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts \
+            "$VPS_USER@$VPS_HOST" 'sha256sum /etc/tide/tide.env | cut -d" " -f1' | tr -d '\r\n')
+          if [ -n "$remote_sha" ] && [ "$local_sha" = "$remote_sha" ]; then
+            echo "ok   /etc/tide/tide.env matches the tideenv secrets (digest compare)"
+          else
+            echo "::error::the installed secret file does not match the tideenv secrets"
+            exit 1
+          fi
+
       # The runtime code that reads the relocated file.
       #
       # The two directories are synced SEPARATELY and with a trailing slash
