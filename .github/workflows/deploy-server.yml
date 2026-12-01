@@ -358,6 +358,15 @@ jobs:
           # blog.hao123456.cn serves the same root and needs the same rules.
           blog=$(curl -s -o /dev/null -w '%{http_code}' https://blog.hao123456.cn/.env)
           [ "$blog" = "404" ] || { echo "FAIL blog.hao123456.cn/.env -> $blog (expected 404)"; FAILED=1; }
+          # The served page must not publish the sync token. This is the
+          # end-to-end version of the gate above: it reads what a visitor
+          # actually gets, not what is in the repository.
+          if curl -s https://hao123456.cn/ | grep -Fq "getItem('syncToken') || '"; then
+            echo "FAIL / still serves a hardcoded sync token"
+            FAILED=1
+          else
+            echo "ok   / does not serve a hardcoded sync token"
+          fi
           [ "$FAILED" = "0" ] || exit 1
 
       # certbot uses "authenticator = nginx" for every cert on this host, so
