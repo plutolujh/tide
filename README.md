@@ -20,23 +20,44 @@ A bilingual (English/Chinese) blog that automatically syncs Hacker News top stor
 
 ```
 tide/
-├── sync-hn.js          # HN 文章同步脚本（Node.js）
 ├── index.html           # 前端页面（纯静态）
-├── .env                 # 环境变量（API keys）
-└── README.md
+├── sync-all.js          # 文章同步脚本（Node.js，多来源）
+├── sync-server.js       # /api/sync 触发服务（Express，127.0.0.1:3001）
+├── lib/env.js           # 密钥加载器（process.env → /etc/tide/tide.env → ./.env）
+├── providers/           # AI provider（当前只有 MiniMax）
+├── sources.json         # 抓取源配置
+├── deploy/              # nginx vhost 与 systemd unit
+└── .github/workflows/   # CI：同步发布、服务端配置部署
 ```
+
+**不纳入版本控制的本地文件**（见 `.gitignore`）：`.env`、`.mcp.json`、
+`anthropicApi.md`、`PROJECT_SUMMARY.md`、`start.sh`、`start-server.sh`、
+`sync-hn.js`、`sync-hn.mjs`、`logs/`。其中 `start.sh` / `start-server.sh`
+只用于本地起服务，绝不能上传到 VPS —— 它们会抢占 80 端口，和 nginx 冲突。
 
 ---
 
 ## 环境配置
 
-`.env` 文件内容：
+密钥**不在仓库里**，也不在 web 根目录里。`lib/env.js` 按下面的顺序查找，
+前面的优先级更高：
+
+1. `process.env` —— systemd 的 `EnvironmentFile=`、CI 的环境变量
+2. `$TIDE_ENV_FILE` —— 显式指定路径
+3. `/etc/tide/tide.env` —— 生产环境（0640 root:www-data）
+4. `./.env` —— 本地开发
+
+内容：
 
 ```env
 SUPABASE_URL=https://你的项目.supabase.co
 SUPABASE_KEY=你的anon_key
-CLAUDE_API_KEY=你的MiniMax_API_key
+MINIMAX_API_KEY=你的MiniMax_API_key
+SYNC_TOKEN=你的同步触发口令
 ```
+
+> 生产环境的密钥文件放在 `/etc/tide/tide.env`，在 nginx 的 document root
+> 之外，web 服务器永远读不到它。
 
 ---
 
@@ -45,18 +66,22 @@ CLAUDE_API_KEY=你的MiniMax_API_key
 ### 同步文章（手动）
 
 ```bash
-# 默认抓5条
-node sync-hn.js
+# 默认抓 5 条，全部来源
+node sync-all.js
 
 # 指定数量
-node sync-hn.js 3
-node sync-hn.js 10
+node sync-all.js 3
+node sync-all.js 10
+
+# 只抓某一个来源
+node sync-all.js 5 --source=hn
+node sync-all.js 5 --source=tc
 
 # 定时循环（每小时自动运行）
-node sync-hn.js 5 --loop=1
+node sync-all.js 5 --loop=1
 
-# 每6小时运行一次
-node sync-hn.js 5 --loop=6
+# 每 6 小时运行一次
+node sync-all.js 5 --loop=6
 ```
 
 ### 本地预览前端
@@ -91,14 +116,19 @@ npx serve .
 
 ## 定时任务（Crontab）
 
+生产环境由 GitHub Actions（`.github/workflows/sync.yml`）每 3 小时跑一次，
+不再在 VPS 上留 crontab 副本。
+
+本地若需要定时：
+
 ```bash
 crontab -e
 
 # 每天早上8点运行
-0 8 * * * /usr/bin/node /path/to/sync-hn.js >> /tmp/sync-hn.log 2>&1
+0 8 * * * cd /path/to/tide && /usr/bin/node sync-all.js 5 >> /tmp/sync-all.log 2>&1
 
 # 每6小时运行一次
-0 */6 * * * /usr/bin/node /path/to/sync-hn.js >> /tmp/sync-hn.log 2>&1
+0 */6 * * * cd /path/to/tide && /usr/bin/node sync-all.js 5 >> /tmp/sync-all.log 2>&1
 ```
 
 ---

@@ -6,16 +6,20 @@
 
 import express from 'express';
 import { spawn } from 'child_process';
-import { readFileSync } from 'fs';
+import { loadEnv } from './lib/env.js';
 
 const app = express();
 const PORT = 3001;
 
-// Read auth token from .env
-const envContent = readFileSync('.env', 'utf8');
-const validToken = envContent.split('\n')
-  .find(l => l.startsWith('SYNC_TOKEN='))
-  ?.split('=')[1]?.trim() || 'default-token-change-me';
+// Read the auth token from the environment (see lib/env.js for the lookup
+// order). There is deliberately no fallback value: a service that starts
+// without a token would accept the well-known default from an old build.
+const env = loadEnv();
+const validToken = env.SYNC_TOKEN;
+if (!validToken) {
+  console.error('[fatal] SYNC_TOKEN is not set -- refusing to start.');
+  process.exit(1);
+}
 
 // CORS for frontend
 app.use((req, res, next) => {

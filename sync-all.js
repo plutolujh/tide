@@ -12,7 +12,8 @@
  */
 
 import { createProvider } from './providers/index.js';
-import { readFileSync, appendFileSync, existsSync, mkdirSync, writeFileSync } from 'fs';
+import { loadEnv } from './lib/env.js';
+import { appendFileSync, existsSync, mkdirSync, writeFileSync } from 'fs';
 import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
 const sourcesConfig = require('./sources.json');
@@ -63,15 +64,7 @@ function log(...args) {
   }
 }
 
-const env = {};
-readFileSync('.env', 'utf8').split('\n').forEach(line => {
-  const idx = line.indexOf('=');
-  if (idx > 0) {
-    const key = line.substring(0, idx).trim();
-    const val = line.substring(idx + 1).trim();
-    env[key] = val;
-  }
-});
+const env = loadEnv();
 const SUPABASE_URL = env.SUPABASE_URL;
 const SUPABASE_KEY = env.SUPABASE_KEY;
 

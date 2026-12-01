@@ -1,26 +1,9 @@
 // providers/minimax.js
 // MiniMax Provider 实现，封装现有 minimaxChat 逻辑
 
-import { readFileSync } from 'fs';
+import { loadEnv } from '../lib/env.js';
 const API_URL = 'https://api.minimaxi.com/anthropic/v1/messages';
 const MODEL = 'MiniMax-M2.7';
-
-function loadEnv() {
-  const env = {};
-  try {
-    readFileSync('.env', 'utf8').split('\n').forEach(line => {
-      const idx = line.indexOf('=');
-      if (idx > 0) {
-        const key = line.slice(0, idx).trim();
-        const val = line.slice(idx + 1).trim();
-        env[key] = val;
-      }
-    });
-  } catch {
-    // .env not found, continue with empty env
-  }
-  return env;
-}
 
 export class MinimaxProvider {
   async complete(prompt, systemPrompt = '') {
@@ -28,7 +11,7 @@ export class MinimaxProvider {
     const API_KEY = env.MINIMAX_API_KEY;
 
     if (!API_KEY) {
-      throw new Error('MINIMAX_API_KEY is not set in .env');
+      throw new Error('MINIMAX_API_KEY is not set (checked process.env, $TIDE_ENV_FILE, /etc/tide/tide.env, ./.env)');
     }
 
     try {

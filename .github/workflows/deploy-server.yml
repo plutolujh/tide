@@ -1,0 +1,355 @@
+name: Deploy Server Config
+
+# Installs the server-side configuration and the relocated secret file.
+#
+# Why this exists: the web root (/var/www/tide) is also the web server's
+# document root, so anything in it is world-readable over HTTP -- including
+# the .env that held SUPABASE_URL / SUPABASE_KEY / MINIMAX_API_KEY /
+# SYNC_TOKEN. The fix is two layers:
+#
+#   1. nginx denies dotfiles, .git, logs, node_modules and repo internals.
+#   2. The secret file moves OUT of the web root to /etc/tide/tide.env
+#      (0640 root:www-data). Layer 2 is the real one: with the file gone
+#      from the document root there is nothing for nginx to leak, even if a
+#      deny rule were ever dropped.
+#
+# This workflow also carries the source changes that the relocation
+# depends on (lib/env.js and the five .env readers), because the VPS has
+# no github -> vps code delivery of its own.
+#
+# It does NOT touch index.html or articles/ -- that is deploy-articles.yml's
+# job. Keep the two apart so they cannot race.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'lib/**'
+      - 'providers/**'
+      - 'sync-all.js'
+      - 'sync-server.js'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'sources.json'
+      - 'deploy/**'
+      - '.github/workflows/deploy-server.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: tide-deploy-server
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy nginx config and secret file to VPS
+    runs-on: ubuntu-latest
+    # tideenv holds the four secrets the site needs. Nothing new is added.
+    environment: tideenv
+    permissions:
+      contents: read
+
+    env:
+      VPS_HOST: ${{ vars.VPS_HOST }}
+      VPS_USER: ${{ vars.VPS_USER }}
+      VPS_DEPLOY_PATH: ${{ vars.VPS_DEPLOY_PATH }}
+      DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+      SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+      MINIMAX_API_KEY: ${{ secrets.MINIMAX_API_KEY }}
+      SYNC_TOKEN: ${{ secrets.SYNC_TOKEN }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Prepare SSH
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
+
+      # The secret file is assembled on the runner and copied over. It never
+      # appears in a command line, so it cannot leak through `ps` on the VPS.
+      - name: Assemble secret file
+        run: |
+          umask 077
+          {
+            printf 'SUPABASE_URL=%s\n' "$SUPABASE_URL"
+            printf 'SUPABASE_KEY=%s\n' "$SUPABASE_KEY"
+            printf 'MINIMAX_API_KEY=%s\n' "$MINIMAX_API_KEY"
+            printf 'SYNC_TOKEN=%s\n' "$SYNC_TOKEN"
+          } > "$RUNNER_TEMP/tide.env"
+          echo "assembled $RUNNER_TEMP/tide.env ($(wc -c < "$RUNNER_TEMP/tide.env") bytes)"
+
+      # Gate: the site's Sync button sends a hardcoded fallback token that
+      # lives in the public index.html. If tideenv's SYNC_TOKEN differs from
+      # it, deploying that token would make the server reject every Sync
+      # request -- and the button fails SILENTLY, because triggerSync() in
+      # index.html ignores the response status.
+      #
+      # The comparison is a SHA-256 equality boolean against a literal that
+      # is already public in this repo. No secret value and no digest of a
+      # secret is printed.
+      - name: Check env parity against the frontend
+        run: |
+          python3 - <<'PY'
+          import os, re, hashlib, sys
+
+          def h(s):
+              return hashlib.sha256(s.encode()).hexdigest()
+
+          src = open('index.html', encoding='utf-8').read()
+          m = re.search(r"localStorage\.getItem\('syncToken'\)\s*\|\|\s*'([^']+)'", src)
+          fallback = m.group(1) if m else None
+          print('frontend fallback present in index.html ?', fallback is not None)
+
+          tok = os.environ.get('SYNC_TOKEN', '')
+          same = fallback is not None and h(tok) == h(fallback)
+          print('tideenv SYNC_TOKEN matches the frontend fallback ?', same)
+
+          # Shape checks -- these reveal nothing about the values themselves.
+          print('tideenv SUPABASE_URL looks like a supabase url ?',
+                os.environ.get('SUPABASE_URL', '').startswith('https://'))
+          print('tideenv SUPABASE_KEY looks like a jwt ?',
+                os.environ.get('SUPABASE_KEY', '').count('.') == 2)
+          print('tideenv MINIMAX_API_KEY non-empty ?',
+                bool(os.environ.get('MINIMAX_API_KEY')))
+
+          if not same:
+              print('::error::tideenv SYNC_TOKEN does not match the fallback in index.html.')
+              print('::error::Deploying it would break the Sync button (silently).')
+              print('::error::Fix the tideenv secret or the fallback literal, then re-run.')
+              sys.exit(1)
+          PY
+
+      # Written BEFORE the systemd unit is swapped, because the new unit's
+      # EnvironmentFile= must already exist or the service will not start.
+      - name: Install secret file outside the web root
+        run: |
+          scp -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts \
+            "$RUNNER_TEMP/tide.env" "$VPS_USER@$VPS_HOST:/tmp/tide.env"
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts \
+            "$VPS_USER@$VPS_HOST" 'set -e
+              install -d -m 0750 -o root -g www-data /etc/tide
+              install -m 0640 -o root -g www-data /tmp/tide.env /etc/tide/tide.env
+              rm -f /tmp/tide.env
+              stat -c "%n %a %U:%G" /etc/tide /etc/tide/tide.env'
+
+      # The runtime code that reads the relocated file.
+      #
+      # The two directories are synced SEPARATELY and with a trailing slash
+      # on the source plus an explicit destination path. `rsync -a lib/ dst/`
+      # copies the CONTENTS of lib/ into dst/ -- flattening env.js to
+      # /var/www/tide/env.js and breaking `import './lib/env.js'` -- and
+      # `rsync -a providers/ dst/` would copy providers/index.js straight
+      # over the site's index.html. Syncing each directory into its own
+      # destination directory avoids both.
+      #
+      # package.json and sources.json are shipped because the server runs
+      # from the web root: package.json carries "type": "module" (every .js
+      # file uses ESM import) and sync-all.js requires ./sources.json.
+      - name: Deploy runtime source
+        run: |
+          RSYNC_RSH="ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts"
+          rsync -az --checksum --delete -e "$RSYNC_RSH" lib/ "$VPS_USER@$VPS_HOST:$VPS_DEPLOY_PATH/lib/"
+          rsync -az --checksum --delete -e "$RSYNC_RSH" providers/ "$VPS_USER@$VPS_HOST:$VPS_DEPLOY_PATH/providers/"
+          rsync -az --checksum -e "$RSYNC_RSH" \
+            package.json package-lock.json sources.json sync-all.js sync-server.js \
+            "$VPS_USER@$VPS_HOST:$VPS_DEPLOY_PATH/"
+
+      # node_modules only has to be rebuilt when the dependency set actually
+      # changes. npm is run against a copy so a failed install cannot leave
+      # the live node_modules half-updated: on failure the copy is discarded
+      # and the working one is left exactly as it was.
+      - name: Refresh node_modules if the lockfile changed
+        run: |
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts \
+            "$VPS_USER@$VPS_HOST" 'set -e
+              cd /var/www/tide
+              if [ ! -d node_modules ]; then
+                echo "node_modules missing -- installing"
+                changed=1
+              elif [ -f /var/www/tide/.lockfile.sha256 ] && \
+                   [ "$(sha256sum package-lock.json | cut -d" " -f1)" = "$(cat /var/www/tide/.lockfile.sha256)" ]; then
+                echo "lockfile unchanged -- keeping node_modules"
+                changed=0
+              else
+                echo "lockfile changed -- installing"
+                changed=1
+              fi
+              if [ "$changed" = "1" ]; then
+                rm -rf /tmp/tide_node_modules
+                cp -a node_modules /tmp/tide_node_modules 2>/dev/null || true
+                if npm ci --omit=dev --no-audit --no-fund; then
+                  rm -rf /tmp/tide_node_modules
+                  sha256sum package-lock.json | cut -d" " -f1 > /var/www/tide/.lockfile.sha256
+                  echo "node_modules updated"
+                else
+                  echo "::error::npm ci failed -- restoring the previous node_modules"
+                  rm -rf node_modules
+                  if [ -d /tmp/tide_node_modules ]; then
+                    mv /tmp/tide_node_modules node_modules
+                    echo "restored previous node_modules"
+                  fi
+                  exit 1
+                fi
+              fi'
+
+      # Files that are no longer tracked (git rm --cached) are still sitting
+      # in the server's checkout, because the checkout on the VPS was never
+      # re-synced from github. Remove them explicitly so the web root holds
+      # only what the server needs. Nothing here is referenced by the
+      # service, the cron job or nginx.
+      - name: Remove untracked local-only files from the web root
+        run: |
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts \
+            "$VPS_USER@$VPS_HOST" 'set -e
+              cd /var/www/tide
+              rm -f .mcp.json anthropicApi.md PROJECT_SUMMARY.md \
+                    start.sh start-server.sh sync-hn.js sync-hn.mjs \
+                    logs/sync-all-2026-05-05.log
+              echo "removed local-only files"
+              ls -A /var/www/tide | tr "\n" " "; echo'
+
+      - name: Install systemd unit
+        run: |
+          scp -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts \
+            deploy/systemd/blog-sync-server.service "$VPS_USER@$VPS_HOST:/tmp/blog-sync-server.service"
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts \
+            "$VPS_USER@$VPS_HOST" 'set -e
+              install -m 0644 /tmp/blog-sync-server.service /etc/systemd/system/blog-sync-server.service
+              rm -f /tmp/blog-sync-server.service
+              systemctl daemon-reload
+              systemctl restart blog-sync-server
+              systemctl is-active blog-sync-server'
+
+      # Only now that the service reads from /etc/tide/tide.env is the old
+      # copy removed from the document root.
+      - name: Remove secret file from web root
+        run: |
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts \
+            "$VPS_USER@$VPS_HOST" 'set -e
+              rm -f /var/www/tide/.env
+              if [ -e /var/www/tide/.env ]; then echo "::error::.env still present in web root"; exit 1; fi
+              echo "removed /var/www/tide/.env"'
+
+      # The web root is no longer a git checkout: the deployment direction is
+      # github -> VPS by rsync, and the VPS never pushes back. The leftover
+      # .git is a second copy of the leaked .env -- the secret is in the
+      # history of 13+ commits there, not just in 2 commits on GitHub.
+      #
+      # The archive is kept (root-only, outside the document root) so the
+      # handful of commits that never reached GitHub are not lost, and the
+      # archive is verified readable BEFORE .git is deleted.
+      - name: Archive and remove the vestigial git checkout
+        run: |
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts \
+            "$VPS_USER@$VPS_HOST" 'set -e
+              if [ -d /var/www/tide/.git ]; then
+                stamp=$(date -u +%Y%m%dT%H%M%SZ)
+                archive=/root/tide-webroot-git-$stamp.tar.gz
+                tar czf "$archive" -C /var/www/tide .git
+                chmod 600 "$archive"
+                tar tzf "$archive" > /dev/null
+                echo "archived $archive ($(wc -c < "$archive") bytes)"
+                rm -rf /var/www/tide/.git
+              fi
+              if [ -e /var/www/tide/.git ]; then echo "::error::.git still present in web root"; exit 1; fi
+              echo "removed /var/www/tide/.git"'
+
+      - name: Install nginx config
+        run: |
+          scp -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts \
+            deploy/nginx/hao123456.cn "$VPS_USER@$VPS_HOST:/tmp/hao123456.cn"
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts \
+            "$VPS_USER@$VPS_HOST" 'set -e
+              install -m 0644 /tmp/hao123456.cn /etc/nginx/sites-available/hao123456.cn
+              rm -f /tmp/hao123456.cn
+              rm -f /etc/nginx/sites-enabled/hao123456.cn
+              ln -s /etc/nginx/sites-available/hao123456.cn /etc/nginx/sites-enabled/hao123456.cn
+              nginx -t
+              systemctl reload nginx'
+
+      # A stale comment in the crontab described a manual, workflow_dispatch
+      # deploy that no longer matches how this site is deployed.
+      - name: Fix stale crontab comment
+        run: |
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts \
+            "$VPS_USER@$VPS_HOST" 'set -e
+              crontab -l > /tmp/cron.bak 2>/dev/null || true
+              if grep -q "已删除定时 git push" /tmp/cron.bak; then
+                sed -i "s|^# \[2026-12-01\].*|# [2026-12-01] 已删除定时 git push：部署方向固定为 github -> VPS，由 GitHub Actions deploy-server.yml 在 push 到 main 时自动触发。|" /tmp/cron.bak
+                crontab /tmp/cron.bak
+                echo "updated crontab comment"
+              else
+                echo "crontab comment already current"
+              fi
+              rm -f /tmp/cron.bak'
+
+      # Proof that the site still works and that the leaks are closed.
+      - name: Verify
+        run: |
+          set -e
+          check() {
+            local path="$1" expect="$2" got
+            got=$(curl -s -o /dev/null -w '%{http_code}' "https://hao123456.cn$path")
+            if [ "$got" = "$expect" ]; then
+              echo "ok   $path -> $got"
+            else
+              echo "FAIL $path -> $got (expected $expect)"
+              FAILED=1
+            fi
+          }
+          FAILED=0
+          # Public site must keep working.
+          check / 200
+          check /posts.json 200
+          # Everything that used to be readable must now be gone.
+          check /.env 404
+          check /.git/config 404
+          check /.git/HEAD 404
+          check /.mcp.json 404
+          check /logs/sync-all-2026-05-05.log 404
+          check /server.log 404
+          check /nohup.out 404
+          check /node_modules/express/package.json 404
+          check /package.json 404
+          check /package-lock.json 404
+          check /sources.json 404
+          check /anthropicApi.md 404
+          check /start.sh 404
+          check /start-server.sh 404
+          check /sync-hn.js 404
+          check /sync-hn.mjs 404
+          check /README.md 404
+          check /PROJECT_SUMMARY.md 404
+          check /docs/nginx-ssl-setup.md 404
+          # Runtime source that must live on disk but never be served.
+          check /lib/env.js 404
+          check /providers/index.js 404
+          check /sync-all.js 404
+          check /sync-server.js 404
+          # blog.hao123456.cn serves the same root and needs the same rules.
+          blog=$(curl -s -o /dev/null -w '%{http_code}' https://blog.hao123456.cn/.env)
+          [ "$blog" = "404" ] || { echo "FAIL blog.hao123456.cn/.env -> $blog (expected 404)"; FAILED=1; }
+          [ "$FAILED" = "0" ] || exit 1
+
+      # certbot uses "authenticator = nginx" for every cert on this host, so
+      # the ACME challenge path has to stay reachable. Probe it with a real
+      # file: a denied path answers 403/404, an allowed one answers 200.
+      - name: Verify certbot challenge path still reachable
+        run: |
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts \
+            "$VPS_USER@$VPS_HOST" 'mkdir -p /var/www/tide/.well-known/acme-challenge && echo probe > /var/www/tide/.well-known/acme-challenge/probe.txt'
+          code=$(curl -s -o /dev/null -w '%{http_code}' https://hao123456.cn/.well-known/acme-challenge/probe.txt)
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts \
+            "$VPS_USER@$VPS_HOST" 'rm -rf /var/www/tide/.well-known'
+          if [ "$code" = "200" ]; then
+            echo "ok   /.well-known/acme-challenge/ -> $code (certbot renewal will work)"
+          else
+            echo "FAIL /.well-known/acme-challenge/ -> $code (certbot renewal would break)"
+            exit 1
+          fi

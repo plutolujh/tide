@@ -20,9 +20,9 @@ jobs:
   publish:
     name: Sync & publish to VPS
     runs-on: ubuntu-latest
-    # tideenv holds the AI keys. The MiniMax key lives ONLY here --
-    # the copy on the VPS is revoked (401), so this workflow is the only
-    # place a real summary/translation can be produced.
+    # tideenv holds the AI keys. They are injected as environment
+    # variables below, and lib/env.js gives process.env priority over any
+    # file -- so no secret is ever written to disk in this workspace.
     environment: tideenv
 
     env:
@@ -45,16 +45,10 @@ jobs:
         with:
           node-version: '20'
 
-      # sync-all.js and the providers read .env from disk, not process.env
-      - name: Write .env
-        run: |
-          {
-            printf 'SUPABASE_URL=%s\n' "$SUPABASE_URL"
-            printf 'SUPABASE_KEY=%s\n' "$SUPABASE_KEY"
-            printf 'MINIMAX_API_KEY=%s\n' "$MINIMAX_API_KEY"
-            printf 'SYNC_TOKEN=%s\n' "$SYNC_TOKEN"
-          } > .env
-          echo "wrote .env ($(wc -c < .env) bytes)"
+      # No .env is written here. lib/env.js gives process.env priority over
+      # any file, and the four keys are already in the job's environment
+      # (see the env: block above). Writing a secret file into the workspace
+      # would only create another copy to leak.
 
       - name: Run sync
         run: node sync-all.js ${{ github.event.inputs.count || '5' }}
@@ -68,7 +62,8 @@ jobs:
           chmod 644 ~/.ssh/known_hosts
 
       # posts.json is the only generated artifact nginx serves.
-      # Source code stays authoritative on the VPS and is mirrored up via git.
+      # Source code is authoritative in GitHub and reaches the VPS through
+      # deploy-server.yml -- the VPS never pushes back.
       - name: Deploy posts.json to VPS
         run: |
           rsync -az --checksum \

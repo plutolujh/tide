@@ -6,3 +6,14 @@ nohup.out
 .DS_Store
 page-screenshot.png
 node_modules/
+
+# Local-only files: never shipped to the VPS and never committed.
+# The web root is the nginx document root -- anything tracked here would
+# be fetched by anyone who can reach the site.
+/.mcp.json
+/anthropicApi.md
+/PROJECT_SUMMARY.md
+/start.sh
+/start-server.sh
+/sync-hn.js
+/sync-hn.mjs

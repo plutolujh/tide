@@ -1,0 +1,148 @@
+# tide -- hao123456.cn and blog.hao123456.cn
+#
+# Managed by .github/workflows/deploy-server.yml. Do not edit on the VPS by
+# hand: the next deploy overwrites this file.
+#
+# The web root (/var/www/tide) also holds the node_modules directory, the
+# log directory and the runtime source. None of that is web content. The
+# deny rules below keep it off the internet.
+#
+# certbot uses "authenticator = nginx" for every cert on this host, so
+# /.well-known/acme-challenge/ must stay reachable -- the dotfile rule
+# excludes it explicitly.
+
+server {
+    server_name hao123456.cn;
+    root /var/www/tide;
+    index index.html;
+
+    location /api/sync {
+        proxy_pass http://localhost:3001;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+    }
+
+    # Dotfiles: .env, .git/, .github/, .mcp.json, .gitignore.
+    # /.well-known/ is excluded so certbot renewals keep working.
+    location ~ /\.(?!well-known) {
+        deny all;
+        return 404;
+    }
+
+    # Internal directories.
+    location ^~ /node_modules/ {
+        deny all;
+        return 404;
+    }
+    location ^~ /logs/ {
+        deny all;
+        return 404;
+    }
+    location ^~ /docs/ {
+        deny all;
+        return 404;
+    }
+    location ^~ /providers/ {
+        deny all;
+        return 404;
+    }
+    location ^~ /lib/ {
+        deny all;
+        return 404;
+    }
+    location ^~ /deploy/ {
+        deny all;
+        return 404;
+    }
+
+    # Logs and development artifacts.
+    location ~* \.(log|out)$ {
+        deny all;
+        return 404;
+    }
+    location ~ ^/(package(-lock)?\.json|sources\.json|anthropicApi\.md|start(-server)?\.sh|PROJECT_SUMMARY\.md|README\.md|page-screenshot\.png|sync-(all|server)\.js)$ {
+        deny all;
+        return 404;
+    }
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+    listen 443 ssl;
+    ssl_certificate /etc/letsencrypt/live/hao123456.cn/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/hao123456.cn/privkey.pem;
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+}
+
+server {
+    if ($host = hao123456.cn) {
+        return 301 https://$host$request_uri;
+    }
+    listen 80;
+    server_name hao123456.cn;
+    return 404;
+}
+
+server {
+    server_name blog.hao123456.cn;
+    root /var/www/tide;
+    index index.html;
+
+    location /api/sync {
+        proxy_pass http://localhost:3001;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+    }
+
+    # Same deny rules as the apex host: both serve the same web root.
+    location ~ /\.(?!well-known) {
+        deny all;
+        return 404;
+    }
+
+    location ^~ /node_modules/ {
+        deny all;
+        return 404;
+    }
+    location ^~ /logs/ {
+        deny all;
+        return 404;
+    }
+    location ^~ /docs/ {
+        deny all;
+        return 404;
+    }
+    location ^~ /providers/ {
+        deny all;
+        return 404;
+    }
+    location ^~ /lib/ {
+        deny all;
+        return 404;
+    }
+    location ^~ /deploy/ {
+        deny all;
+        return 404;
+    }
+
+    location ~* \.(log|out)$ {
+        deny all;
+        return 404;
+    }
+    location ~ ^/(package(-lock)?\.json|sources\.json|anthropicApi\.md|start(-server)?\.sh|PROJECT_SUMMARY\.md|README\.md|page-screenshot\.png|sync-(all|server)\.js)$ {
+        deny all;
+        return 404;
+    }
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+    listen 443 ssl;
+    ssl_certificate /etc/letsencrypt/live/hao123456.cn/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/hao123456.cn/privkey.pem;
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+}
