@@ -230,22 +230,60 @@
       }
     }
 
+    // Sync token.
+    //
+    // This used to fall back to a hardcoded literal, which published the
+    // token to anyone who read the page source -- the token guarded /api/sync
+    // was in the HTML of every visitor. There is no fallback any more: the
+    // owner enters the token once and it is kept in localStorage. The token
+    // itself lives only in the server's secret file, never in this repo.
+    const SYNC_TOKEN_KEY = 'syncToken';
+
+    function getSyncToken() {
+      let token = (localStorage.getItem('syncToken') || '').trim();
+      if (!token) {
+        token = (prompt('请输入同步口令（Sync token）') || '').trim();
+        if (!token) return null;
+        localStorage.setItem('syncToken', token);
+      }
+      return token;
+    }
+
+    function forgetSyncToken() {
+      localStorage.removeItem('syncToken');
+    }
+
     // Sync button handler
     async function triggerSync() {
       if (isSyncing) return;
+      const token = getSyncToken();
+      if (!token) return;
       isSyncing = true;
       renderPosts(false);
       try {
-        await fetch('/api/sync', {
+        const res = await fetch('/api/sync', {
           method: 'POST',
-          headers: { 'Authorization': 'Bearer ' + (localStorage.getItem('syncToken') || 'blog-sync-secret-2026') }
+          headers: { 'Authorization': 'Bearer ' + token }
         });
+        if (res.status === 401 || res.status === 403) {
+          // The stored token is wrong or has been rotated. Drop it so the
+          // next click asks again instead of failing the same way forever.
+          forgetSyncToken();
+          alert('同步口令不正确或已失效，请重新输入。');
+          return;
+        }
+        if (!res.ok) {
+          alert('同步失败：HTTP ' + res.status);
+          return;
+        }
         await reloadPosts();
       } catch (e) {
         console.error('Sync failed:', e);
+        alert('同步失败：' + e.message);
+      } finally {
+        isSyncing = false;
+        renderPosts(false);
       }
-      isSyncing = false;
-      renderPosts(false);
     }
 
     function applyTheme() {

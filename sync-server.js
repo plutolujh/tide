@@ -6,6 +6,7 @@
 
 import express from 'express';
 import { spawn } from 'child_process';
+import { createHash, timingSafeEqual } from 'crypto';
 import { loadEnv } from './lib/env.js';
 
 const app = express();
@@ -19,6 +20,17 @@ const validToken = env.SYNC_TOKEN;
 if (!validToken) {
   console.error('[fatal] SYNC_TOKEN is not set -- refusing to start.');
   process.exit(1);
+}
+
+// Compare digests, not the tokens themselves. A plain string comparison
+// leaks, through its running time, how many leading characters of the token
+// an attacker guessed correctly. Hashing first also makes the two operands
+// the same length, which timingSafeEqual requires.
+const validTokenDigest = createHash('sha256').update(validToken, 'utf8').digest();
+
+function tokenMatches(candidate) {
+  const digest = createHash('sha256').update(candidate, 'utf8').digest();
+  return timingSafeEqual(digest, validTokenDigest);
 }
 
 // CORS for frontend
@@ -40,7 +52,7 @@ function authenticate(req, res, next) {
     return res.status(401).json({ error: 'Missing auth token' });
   }
   const authToken = auth.slice(7);
-  if (authToken !== validToken) {
+  if (!tokenMatches(authToken)) {
     return res.status(403).json({ error: 'Invalid token' });
   }
   next();

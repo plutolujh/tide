@@ -17,13 +17,15 @@ name: Deploy Server Config
 # depends on (lib/env.js and the five .env readers), because the VPS has
 # no github -> vps code delivery of its own.
 #
-# It does NOT touch index.html or articles/ -- that is deploy-articles.yml's
-# job. Keep the two apart so they cannot race.
+# It ships index.html (the site shell) and the runtime source; it does NOT
+# touch articles/ -- that is deploy-articles.yml's job. Keep the two apart so
+# they cannot race over the same path.
 
 on:
   push:
     branches: [main]
     paths:
+      - 'index.html'
       - 'lib/**'
       - 'providers/**'
       - 'sync-all.js'
@@ -84,16 +86,17 @@ jobs:
           } > "$RUNNER_TEMP/tide.env"
           echo "assembled $RUNNER_TEMP/tide.env ($(wc -c < "$RUNNER_TEMP/tide.env") bytes)"
 
-      # Gate: the site's Sync button sends a hardcoded fallback token that
-      # lives in the public index.html. If tideenv's SYNC_TOKEN differs from
-      # it, deploying that token would make the server reject every Sync
-      # request -- and the button fails SILENTLY, because triggerSync() in
-      # index.html ignores the response status.
+      # Gate on the sync token.
       #
-      # The comparison is a SHA-256 equality boolean against a literal that
-      # is already public in this repo. No secret value and no digest of a
-      # secret is printed.
-      - name: Check env parity against the frontend
+      # The Sync button used to send a hardcoded fallback that lived in the
+      # public index.html, so the token guarding /api/sync was published to
+      # every visitor. index.html now reads the token from localStorage and
+      # asks for it when it is missing -- which makes it a real secret, and
+      # means a token that was ever published must never be used again.
+      #
+      # The value below was served in the public HTML. It is only ever
+      # compared, never printed, and never used as a token.
+      - name: Check the sync token is no longer published
         run: |
           python3 - <<'PY'
           import os, re, hashlib, sys
@@ -102,13 +105,35 @@ jobs:
               return hashlib.sha256(s.encode()).hexdigest()
 
           src = open('index.html', encoding='utf-8').read()
-          m = re.search(r"localStorage\.getItem\('syncToken'\)\s*\|\|\s*'([^']+)'", src)
-          fallback = m.group(1) if m else None
-          print('frontend fallback present in index.html ?', fallback is not None)
+
+          # A non-empty string literal right after the getItem() call is the
+          # hardcoded fallback this gate exists to keep out of the page.
+          m = re.search(r"localStorage\.getItem\(['\"]syncToken['\"]\)\s*\|\|\s*'([^']+)'", src)
+          print('index.html still hardcodes a sync token ?', m is not None)
+          if m is not None:
+              print('::error::index.html still contains a hardcoded sync token fallback.')
+              print('::error::That publishes the token to every visitor. Remove it and re-run.')
+              sys.exit(1)
+
+          reads = "getItem('syncToken')" in src or 'getItem("syncToken")' in src
+          print('index.html reads the sync token from localStorage ?', reads)
+          if not reads:
+              print('::error::index.html no longer reads a sync token at all -- the Sync button cannot work.')
+              sys.exit(1)
 
           tok = os.environ.get('SYNC_TOKEN', '')
-          same = fallback is not None and h(tok) == h(fallback)
-          print('tideenv SYNC_TOKEN matches the frontend fallback ?', same)
+          print('tideenv SYNC_TOKEN non-empty ?', bool(tok))
+          if not tok:
+              print('::error::tideenv SYNC_TOKEN is empty -- /api/sync would reject every request.')
+              sys.exit(1)
+
+          published = 'blog-sync-secret-2026'   # was served in the public HTML
+          print('tideenv SYNC_TOKEN is still the published value ?', h(tok) == h(published))
+          if h(tok) == h(published):
+              print('::error::tideenv SYNC_TOKEN is still the value that was published in the old index.html.')
+              print('::error::Rotate it: set a new random value as the SYNC_TOKEN secret in the')
+              print('::error::tideenv environment, then re-run this workflow.')
+              sys.exit(1)
 
           # Shape checks -- these reveal nothing about the values themselves.
           print('tideenv SUPABASE_URL looks like a supabase url ?',
@@ -117,12 +142,6 @@ jobs:
                 os.environ.get('SUPABASE_KEY', '').count('.') == 2)
           print('tideenv MINIMAX_API_KEY non-empty ?',
                 bool(os.environ.get('MINIMAX_API_KEY')))
-
-          if not same:
-              print('::error::tideenv SYNC_TOKEN does not match the fallback in index.html.')
-              print('::error::Deploying it would break the Sync button (silently).')
-              print('::error::Fix the tideenv secret or the fallback literal, then re-run.')
-              sys.exit(1)
           PY
 
       # Written BEFORE the systemd unit is swapped, because the new unit's
@@ -151,13 +170,17 @@ jobs:
       # package.json and sources.json are shipped because the server runs
       # from the web root: package.json carries "type": "module" (every .js
       # file uses ESM import) and sync-all.js requires ./sources.json.
+      #
+      # index.html is shipped here so this workflow is the single owner of
+      # the site shell. deploy-articles.yml owns articles/ only -- two
+      # workflows writing the same path would be a race with no winner.
       - name: Deploy runtime source
         run: |
           RSYNC_RSH="ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts"
           rsync -az --checksum --delete -e "$RSYNC_RSH" lib/ "$VPS_USER@$VPS_HOST:$VPS_DEPLOY_PATH/lib/"
           rsync -az --checksum --delete -e "$RSYNC_RSH" providers/ "$VPS_USER@$VPS_HOST:$VPS_DEPLOY_PATH/providers/"
           rsync -az --checksum -e "$RSYNC_RSH" \
-            package.json package-lock.json sources.json sync-all.js sync-server.js \
+            package.json package-lock.json sources.json sync-all.js sync-server.js index.html \
             "$VPS_USER@$VPS_HOST:$VPS_DEPLOY_PATH/"
 
       # node_modules only has to be rebuilt when the dependency set actually
