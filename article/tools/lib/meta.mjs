@@ -1,0 +1,119 @@
+// 从 /xbook 的产物（.md + .html）里推导发布一篇所需的全部元数据。
+//
+// html 参数传的是**裁剪后**的正文（见计划 Task 1 的 ruling）：阅读时长按裁剪后的
+// 正文算，摘要也从裁剪后的第一段真正的内容开始。
+
+import { parseFrontmatter } from "./frontmatter.mjs";
+import { stripTags, htmlToText, readingMinutes } from "./text.mjs";
+
+const BLOG = "https://blog.hao123456.cn";
+const SNOWFLAKE_EPOCH = 1288834974657n;
+
+// 源目录名就是推文 id。
+function tweetIdFromDir(sourceDir) {
+  return sourceDir.replace(/\/+$/, "").split("/").pop();
+}
+
+export function slugFromDir(sourceDir) {
+  const parts = sourceDir.replace(/\/+$/, "").split("/");
+  const id = parts[parts.length - 1];
+  const handle = parts[parts.length - 2] || "";
+  return `${handle.toLowerCase().replace(/_/g, "-")}-${id.slice(0, 8)}`;
+}
+
+// Twitter snowflake 的高位是毫秒时间戳。转成北京时间的墙上时钟。
+export function publishedFromTweetId(id) {
+  if (!/^\d+$/.test(String(id))) {
+    throw new Error(`不是合法的推文 id: ${id}`);
+  }
+  const ms = Number((BigInt(id) >> 22n) + SNOWFLAKE_EPOCH);
+  return new Date(ms + 8 * 3600 * 1000).toISOString().slice(0, 19) + "+08:00";
+}
+
+export function titleFromHtml(html) {
+  const m = html.match(/<h1 class="x-doc-title"[^>]*>([\s\S]*?)<\/h1>/);
+  return m ? stripTags(m[1]) : "";
+}
+
+export function titleFromMarkdown(md) {
+  const m = md.match(/^#\s+(.+)$/m);
+  return m ? m[1].trim() : null;
+}
+
+export function authorInfo(html, frontmatter) {
+  const m = stripTags(html).match(/原文作者：(.+?)\s*（@(\w+)）/);
+  if (m) {
+    return {
+      author: m[1].trim(),
+      authorUrl: `https://x.com/${m[2]}`,
+      translator: frontmatter.author || null,
+      translatorUrl: frontmatter.authorUrl || null,
+    };
+  }
+  return {
+    author: frontmatter.authorName || frontmatter.author || "",
+    authorUrl: frontmatter.authorUrl || null,
+    translator: null,
+    translatorUrl: null,
+  };
+}
+
+// 正文区（section.container）的内容。
+function containerOf(html) {
+  const i = html.indexOf('<section class="container"');
+  if (i === -1) return html;
+  return html.slice(i);
+}
+
+// 摘要：从正文区里第一个真正的段落开始 —— 跳过引用推文的 blockquote，
+// 跳过「原文作者：…」那一行。
+export function excerptFromHtml(html) {
+  const c = containerOf(html).replace(/<blockquote\b[\s\S]*?<\/blockquote>/g, "");
+  const ps = [...c.matchAll(/<p class="p"[^>]*>([\s\S]*?)<\/p>/g)];
+  for (const m of ps) {
+    const text = stripTags(m[1]);
+    if (!text) continue;
+    if (text.startsWith("原文作者：")) continue;
+    return cutAtSentence(text);
+  }
+  return "";
+}
+
+// 最多 120 字，尽量断在句末标点上。
+function cutAtSentence(text, max = 120) {
+  if (text.length <= max) return text;
+  const head = text.slice(0, max);
+  for (let i = head.length - 1; i >= 0; i--) {
+    if (/[。！？.!?]/.test(head[i])) return head.slice(0, i + 1);
+  }
+  return head;
+}
+
+export function coverFromHtml(html) {
+  const m = html.match(/<section class="x-cover"[\s\S]*?<img[^>]+src="([^"]+)"/);
+  return m ? m[1] : null;
+}
+
+export function deriveMeta({ sourceDir, md, html }) {
+  const { data } = parseFrontmatter(md);
+  const slug = slugFromDir(sourceDir);
+  const title = titleFromMarkdown(md) ?? titleFromHtml(html);
+  const { author, authorUrl, translator, translatorUrl } = authorInfo(html, data);
+
+  return {
+    slug,
+    title,
+    url: `${BLOG}/article/${slug}/`,
+    author,
+    authorUrl,
+    translator,
+    translatorUrl,
+    source: "X",
+    sourceUrl: data.url || null,
+    published: publishedFromTweetId(tweetIdFromDir(sourceDir)),
+    excerpt: excerptFromHtml(html),
+    readingMinutes: readingMinutes(htmlToText(containerOf(html))),
+    cover: coverFromHtml(html),
+    promo_cut: [],
+  };
+}

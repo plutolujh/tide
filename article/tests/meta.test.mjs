@@ -1,0 +1,78 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { slugFromDir, publishedFromTweetId, titleFromHtml, titleFromMarkdown, authorInfo, excerptFromHtml, coverFromHtml } from "../tools/lib/meta.mjs";
+
+const html = readFileSync(new URL("./fixtures/sample.html", import.meta.url), "utf8");
+const en = readFileSync(new URL("./fixtures/english.html", import.meta.url), "utf8");
+const md = readFileSync(new URL("./fixtures/sample.md", import.meta.url), "utf8");
+const fm = {
+  url: "https://x.com/ChrisHKAI/status/2128019785435000973",
+  author: "Chris (@ChrisHKAI)",
+  authorName: "Chris",
+  authorUsername: "ChrisHKAI",
+  authorUrl: "https://x.com/ChrisHKAI",
+  coverImage: "https://pbs.twimg.com/media/HYeJL11akAA5WUk.jpg",
+};
+
+test("builds the slug from the directory handle and the tweet id", () => {
+  assert.equal(slugFromDir("/Users/java/Documents/x-to-markdown/chrishkai/2128019785435000973"), "chrishkai-21280197");
+});
+
+test("lowercases the handle and turns underscores into hyphens", () => {
+  assert.equal(slugFromDir("/Users/java/Documents/x-to-markdown/mscIzzz/2127138717294883261"), "mscizzz-21271387");
+  assert.equal(slugFromDir("/Users/java/Documents/x-to-markdown/lotte_verheyden/2127786615129206801"), "lotte-verheyden-21277866");
+});
+
+test("turns the tweet id into a Beijing-time timestamp", () => {
+  assert.equal(publishedFromTweetId("2128019785435000973"), "2026-12-02T14:53:48+08:00");
+});
+
+test("rolls the date over when Beijing time crosses midnight", () => {
+  // UTC 2026-11-29T20:32Z 是北京时间 2026-11-30 的凌晨 —— 日期必须用北京的那个
+  assert.equal(publishedFromTweetId("2127138717294883261"), "2026-11-30T04:32:45+08:00");
+});
+
+test("reads the title from the doc-title heading", () => {
+  assert.equal(titleFromHtml(html), "如何变得自律到令人发指 － Dan Koe 中文翻译");
+});
+
+test("reads the title from the first markdown heading, and both sources agree", () => {
+  assert.equal(titleFromMarkdown(md), "如何变得自律到令人发指 － Dan Koe 中文翻译");
+  assert.equal(titleFromMarkdown(md), titleFromHtml(html));
+});
+
+test("returns null when the markdown has no heading", () => {
+  assert.equal(titleFromMarkdown("没有标题的一篇"), null);
+});
+
+test("credits the original author when the body names one", () => {
+  const a = authorInfo(html, fm);
+  assert.equal(a.author, "Dan Koe");
+  assert.equal(a.authorUrl, "https://x.com/thedankoe");
+  assert.equal(a.translator, "Chris (@ChrisHKAI)");
+  assert.equal(a.translatorUrl, "https://x.com/ChrisHKAI");
+});
+
+test("credits the posting account when the body names no original author", () => {
+  const a = authorInfo(en, { ...fm, authorName: "Hussain", authorUsername: "HussainIbarra", authorUrl: "https://x.com/HussainIbarra" });
+  assert.equal(a.author, "Hussain");
+  assert.equal(a.authorUrl, "https://x.com/HussainIbarra");
+  assert.equal(a.translator, null);
+});
+
+test("takes the excerpt from the first real paragraph, skipping the byline and the quote", () => {
+  const e = excerptFromHtml(html);
+  assert.ok(e.startsWith("你看看下面这一幕熟不熟悉。"), e);
+});
+
+test("cuts the excerpt at a sentence boundary within 120 characters", () => {
+  const e = excerptFromHtml(en);
+  assert.ok(e.length <= 120, e.length);
+  assert.ok(e.length > 20);
+});
+
+test("finds the cover image in the cover section", () => {
+  assert.equal(coverFromHtml(html), "imgs/img-0.jpg");
+  assert.equal(coverFromHtml(en), null);
+});
