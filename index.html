@@ -61,6 +61,10 @@
       opacity: 0.025;
       z-index: 9999;
     }
+
+.site-nav { margin-top: 18px; display: flex; gap: 20px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; }
+.site-nav a { color: var(--text-tertiary); transition: color var(--transition-fast); }
+.site-nav a:hover { color: var(--accent); }
     .site-header { margin-bottom: 80px; position: relative; }
     .site-meta { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-tertiary); margin-bottom: 24px; display: flex; align-items: center; gap: 16px; }
     .site-meta::after { content: ''; display: block; width: 40px; height: 1px; background: var(--border); }
@@ -118,7 +122,7 @@
     @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
     @media (max-width: 600px) { .container { padding: 60px 20px 80px; } .post-link { padding: 28px 0; } .post-link:hover { padding-left: 0; } .controls { flex-direction: column; gap: 12px; align-items: flex-start; } .post-url { display: block; text-align: center; } }
   </style>
-</head>
+<link rel="alternate" type="application/rss+xml" title="潮汐 · 文章" href="/article/feed.xml"></head>
 <body>
   <div class="container">
     <div id="app"><div class="loading">Loading...</div></div>
@@ -470,11 +474,11 @@
     function renderPosts(isLoadingMoreFlag) {
       if (displayedPosts.length === 0) {
         const fontSizeLabels = { normal: '正常', large: '大', xlarge: '特大' };
-        app.innerHTML = '<div class="site-header"><div class="site-meta">潮汐 Tides</div><h1 class="site-title">潮汐 <span>·</span> Tides</h1><p class="site-tagline">Stories &amp; Ideas · 故事与思想</p></div><div class="controls"><div class="toggles-row">' + groupToggleHtml(groupFilter, categories) + langToggleHtml(titleLang, 'setTitleLang') + '</div><div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="font-size-toggle" onclick="cycleFontSize()">' + (fontSizeLabels[fontSize] || '正常') + '</button><button class="theme-toggle" onclick="toggleTheme()">Light Mode</button><button class="theme-toggle" onclick="triggerSync()" ' + (isSyncing ? 'disabled' : '') + '>' + (isSyncing ? 'Syncing...' : 'Sync ↻') + '</button></div></div><div style="text-align:center;padding:80px 0;color:var(--text-tertiary);font-family:var(--font-mono);font-size:11px;">No posts yet</div>';
+        app.innerHTML = '<div class="site-header"><div class="site-meta">潮汐 Tides</div><h1 class="site-title">潮汐 <span>·</span> Tides</h1><p class="site-tagline">Stories &amp; Ideas · 故事与思想</p><nav class="site-nav"><a href="/article/">文章</a><a href="/article/feed.xml">RSS</a></nav></div><div class="controls"><div class="toggles-row">' + groupToggleHtml(groupFilter, categories) + langToggleHtml(titleLang, 'setTitleLang') + '</div><div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="font-size-toggle" onclick="cycleFontSize()">' + (fontSizeLabels[fontSize] || '正常') + '</button><button class="theme-toggle" onclick="toggleTheme()">Light Mode</button><button class="theme-toggle" onclick="triggerSync()" ' + (isSyncing ? 'disabled' : '') + '>' + (isSyncing ? 'Syncing...' : 'Sync ↻') + '</button></div></div><div style="text-align:center;padding:80px 0;color:var(--text-tertiary);font-family:var(--font-mono);font-size:11px;">No posts yet</div>';
         return;
       }
       const fontSizeLabels = { normal: '正常', large: '大', xlarge: '特大' };
-      app.innerHTML = '<div class="site-header"><div class="site-meta">潮汐 Tides</div><h1 class="site-title">潮汐 <span>·</span> Tides</h1><p class="site-tagline">Stories &amp; Ideas · 故事与思想</p></div><div class="controls"><div class="toggles-row">' + groupToggleHtml(groupFilter, categories) + langToggleHtml(titleLang, 'setTitleLang') + '</div><div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="font-size-toggle" onclick="cycleFontSize()">' + (fontSizeLabels[fontSize] || '正常') + '</button><button class="theme-toggle" onclick="toggleTheme()">Light Mode</button><button class="theme-toggle" onclick="triggerSync()" ' + (isSyncing ? 'disabled' : '') + '>' + (isSyncing ? 'Syncing...' : 'Sync ↻') + '</button></div></div><ul class="posts-list">' + displayedPosts.map((post, i) => '<li class="post-item" style="animation-delay:' + (i * 0.07) + 's"><div class="post-link" onclick="goTo(\'/post/' + post.id + '\')"><div class="post-item-title' + (readPostIds.includes(post.id) ? ' is-read' : '') + '">' + getDisplayTitle(post) + '</div><div class="post-item-meta">' + (post.categories ? '<span>' + escapeHtml(post.categories.title) + '</span>' : '') + (post.source ? '<span>' + escapeHtml(post.source.toUpperCase()) + '</span>' : '') + '<span class="dot"></span><span>' + formatDate(post.created_at) + '</span></div>' + (post.content_zh || post.content_en ? '<div class="post-item-excerpt">' + escapeHtml(getDisplayExcerpt(post).substring(0, 350)) + '</div>' : '') + '</div></li>').join('') + '</ul>' + (hasMore ? '<button class="more-btn' + (isLoadingMoreFlag ? ' loading' : '') + '" onclick="loadMore()" ' + (isLoadingMoreFlag ? 'disabled' : '') + '>' + (isLoadingMoreFlag ? 'Loading' : 'More') + '</button>' : '') + '</div>';
+      app.innerHTML = '<div class="site-header"><div class="site-meta">潮汐 Tides</div><h1 class="site-title">潮汐 <span>·</span> Tides</h1><p class="site-tagline">Stories &amp; Ideas · 故事与思想</p><nav class="site-nav"><a href="/article/">文章</a><a href="/article/feed.xml">RSS</a></nav></div><div class="controls"><div class="toggles-row">' + groupToggleHtml(groupFilter, categories) + langToggleHtml(titleLang, 'setTitleLang') + '</div><div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="font-size-toggle" onclick="cycleFontSize()">' + (fontSizeLabels[fontSize] || '正常') + '</button><button class="theme-toggle" onclick="toggleTheme()">Light Mode</button><button class="theme-toggle" onclick="triggerSync()" ' + (isSyncing ? 'disabled' : '') + '>' + (isSyncing ? 'Syncing...' : 'Sync ↻') + '</button></div></div><ul class="posts-list">' + displayedPosts.map((post, i) => '<li class="post-item" style="animation-delay:' + (i * 0.07) + 's"><div class="post-link" onclick="goTo(\'/post/' + post.id + '\')"><div class="post-item-title' + (readPostIds.includes(post.id) ? ' is-read' : '') + '">' + getDisplayTitle(post) + '</div><div class="post-item-meta">' + (post.categories ? '<span>' + escapeHtml(post.categories.title) + '</span>' : '') + (post.source ? '<span>' + escapeHtml(post.source.toUpperCase()) + '</span>' : '') + '<span class="dot"></span><span>' + formatDate(post.created_at) + '</span></div>' + (post.content_zh || post.content_en ? '<div class="post-item-excerpt">' + escapeHtml(getDisplayExcerpt(post).substring(0, 350)) + '</div>' : '') + '</div></li>').join('') + '</ul>' + (hasMore ? '<button class="more-btn' + (isLoadingMoreFlag ? ' loading' : '') + '" onclick="loadMore()" ' + (isLoadingMoreFlag ? 'disabled' : '') + '>' + (isLoadingMoreFlag ? 'Loading' : 'More') + '</button>' : '') + '</div>';
     }
 
     async function loadMore() {
@@ -557,7 +561,7 @@
           }
           renderPosts();
         } catch (err) {
-          app.innerHTML = '<div class="site-header"><div class="site-meta">潮汐 Tides</div><h1 class="site-title">潮汐 <span>·</span> Tides</h1><p class="site-tagline">Stories &amp; Ideas · 故事与思想</p></div><div class="controls">' + langToggleHtml(titleLang, 'setTitleLang') + '<button class="theme-toggle" onclick="toggleTheme()">Light Mode</button></div><div class="error-msg">Unable to load posts. Please refresh.</div>';
+          app.innerHTML = '<div class="site-header"><div class="site-meta">潮汐 Tides</div><h1 class="site-title">潮汐 <span>·</span> Tides</h1><p class="site-tagline">Stories &amp; Ideas · 故事与思想</p><nav class="site-nav"><a href="/article/">文章</a><a href="/article/feed.xml">RSS</a></nav></div><div class="controls">' + langToggleHtml(titleLang, 'setTitleLang') + '<button class="theme-toggle" onclick="toggleTheme()">Light Mode</button></div><div class="error-msg">Unable to load posts. Please refresh.</div>';
         }
       }
     }
