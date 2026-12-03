@@ -1,0 +1,140 @@
+// 把裁剪+换肤后的文章 HTML 组装成一个完整的页面：注入 SEO 元信息、顶部条、
+// 主题脚本和文末出处。
+
+import { escapeHtml } from "./text.mjs";
+
+// 与潮汐主站同一份字体。
+const FONTS = `<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" media="print" onload="this.media='all'">`;
+
+// 主题脚本必须内联在 <head> 里、正文渲染之前 —— 否则浅色模式会先闪一下深色。
+// 与主站用同一个 localStorage key，所以两个站的主题是联动的。
+const THEME_SCRIPT = `(function () {
+  var root = document.documentElement;
+  var theme = localStorage.getItem('theme') || 'dark';
+  root.setAttribute('data-theme', theme);
+  root.setAttribute('data-font-size', localStorage.getItem('fontSize') || 'normal');
+  function label(t) { return t === 'light' ? '☾ 深色' : '☀ 浅色'; }
+  window.tideToggleTheme = function () {
+    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    var btn = document.getElementById('tide-theme-btn');
+    if (btn) btn.textContent = label(next);
+    return next;
+  };
+  document.addEventListener('DOMContentLoaded', function () {
+    var btn = document.getElementById('tide-theme-btn');
+    if (btn) btn.textContent = label(root.getAttribute('data-theme'));
+  });
+})();`;
+
+function absoluteCover(meta) {
+  if (!meta.cover) return null;
+  if (/^https?:/i.test(meta.cover)) return meta.cover;
+  return meta.url.replace(/\/$/, "") + "/" + meta.cover.replace(/^\//, "");
+}
+
+function topbar() {
+  return `<nav class="tide-topbar">
+      <a href="/">← 潮汐 · Tides</a>
+      <a href="/article/">文章</a>
+      <span class="tide-topbar-spacer"></span>
+      <button class="tide-theme-btn" id="tide-theme-btn" type="button" onclick="tideToggleTheme()">☀ 浅色</button>
+    </nav>`;
+}
+
+function footer(meta) {
+  const bits = [];
+  if (meta.author) {
+    bits.push(
+      meta.authorUrl
+        ? `原文作者：<a href="${escapeHtml(meta.authorUrl)}" rel="noopener">${escapeHtml(meta.author)}</a>`
+        : `原文作者：${escapeHtml(meta.author)}`
+    );
+  }
+  if (meta.translator) {
+    bits.push(
+      meta.translatorUrl
+        ? `转译：<a href="${escapeHtml(meta.translatorUrl)}" rel="noopener">${escapeHtml(meta.translator)}</a>`
+        : `转译：${escapeHtml(meta.translator)}`
+    );
+  }
+  const date = (meta.published || "").slice(0, 10);
+  const right = [];
+  if (meta.sourceUrl) {
+    right.push(`<a href="${escapeHtml(meta.sourceUrl)}" rel="noopener">X 原帖</a>`);
+  }
+  if (date) right.push(escapeHtml(date));
+  if (meta.readingMinutes) right.push(`${meta.readingMinutes} 分钟`);
+
+  return `<footer class="tide-article-footer">
+      <p>${bits.join("　")}</p>
+      ${right.length ? `<p>${right.join("　")}</p>` : ""}
+    </footer>`;
+}
+
+export function renderArticlePage({ html, meta }) {
+  const title = escapeHtml(meta.title || "");
+  const excerpt = escapeHtml(meta.excerpt || "");
+  const url = escapeHtml(meta.url || "");
+  const cover = absoluteCover(meta);
+
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: meta.title,
+    description: meta.excerpt,
+    author: {
+      "@type": "Person",
+      name: meta.author || "",
+      ...(meta.authorUrl ? { url: meta.authorUrl } : {}),
+    },
+    datePublished: meta.published,
+    dateModified: meta.published,
+    mainEntityOfPage: meta.url,
+    publisher: { "@type": "Organization", name: "潮汐 · Tides" },
+    ...(cover ? { image: cover } : {}),
+  };
+  // < 在 JSON 里换成 <，免得标题里的内容提前关掉 script 标签。
+  const ldJson = JSON.stringify(ld).replace(/</g, "\\u003c");
+
+  const head = [
+    `<title>${title}</title>`,
+    `<meta name="description" content="${excerpt}">`,
+    `<meta name="author" content="${escapeHtml(meta.author || "")}">`,
+    `<link rel="canonical" href="${url}">`,
+    `<meta property="og:title" content="${title}">`,
+    `<meta property="og:description" content="${excerpt}">`,
+    `<meta property="og:type" content="article">`,
+    `<meta property="og:url" content="${url}">`,
+    cover ? `<meta property="og:image" content="${escapeHtml(cover)}">` : "",
+    `<meta name="twitter:card" content="summary_large_image">`,
+    `<link rel="stylesheet" href="/article/assets/tide-theme.css">`,
+    FONTS,
+    `<script type="application/ld+json">${ldJson}</script>`,
+    THEME_SCRIPT,
+  ]
+    .filter(Boolean)
+    .join("\n    ");
+
+  let out = html;
+
+  // 源文档自带 title / description / author —— 换成我们自己的，不能并存。
+  out = out
+    .replace(/<title>[\s\S]*?<\/title>\s*/i, "")
+    .replace(/<meta\s+name=["']description["'][^>]*>\s*/i, "")
+    .replace(/<meta\s+name=["']author["'][^>]*>\s*/i, "");
+
+  out = out.replace("</head>", () => `    ${head}\n  </head>`);
+
+  out = out.replace(/<body\b[^>]*>/, (m) => `${m}\n  ${topbar()}`);
+
+  out = out.replace("</body>", () => `  ${footer(meta)}\n  </body>`);
+
+  out = out.replace(/<html\b([^>]*)>/, (m, attrs) =>
+    /\blang=/.test(attrs) ? m : `<html lang="zh-CN"${attrs}>`
+  );
+
+  return out;
+}
