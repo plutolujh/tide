@@ -53,8 +53,12 @@ function urlsOf(value) {
     .filter(Boolean);
 }
 
+// data: 只有位图是安全的 —— SVG 能带脚本。
+const SAFE_DATA_IMAGE = /^data:image\/(png|jpe?g|gif|webp|bmp|avif|x-icon)[;,]/;
+
 export function isDangerousUrl(url) {
   const s = normalizeForScheme(url).toLowerCase();
+  if (SAFE_DATA_IMAGE.test(s)) return false;
   return /^(javascript|data|vbscript|file|blob):/.test(s);
 }
 

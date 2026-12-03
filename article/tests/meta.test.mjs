@@ -101,3 +101,18 @@ test("puts a space between two latin paragraphs", () => {
   const e = excerptFromHtml(many);
   assert.ok(e.includes("here. Second"), e);
 });
+
+test("refuses a source directory whose parent is not a plain handle", () => {
+  assert.throws(
+    () => slugFromDir("/tmp/not a handle/2128019785435000973"),
+    /handle|目录名/,
+    "账号名会变成目录名和 url，必须是干净的一串"
+  );
+});
+
+test("rolls the date over to Beijing time", () => {
+  // UTC 的 11 月 30 日 23:30 是北京时间的 12 月 1 日早上 7:30。
+  assert.equal(publishedFromTweetId("2127545710801846272"), "2026-12-01T07:30:00+08:00");
+  // UTC 的 12 月 1 日 16:59 是北京时间的 12 月 2 日零点。
+  assert.equal(publishedFromTweetId("2127809947759542272"), "2026-12-02T00:59:59+08:00");
+});

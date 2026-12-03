@@ -81,3 +81,11 @@ test("safeUrl drops everything that can execute", () => {
   assert.equal(safeUrl("//evil.example/"), "");
   assert.equal(safeUrl(""), "");
 });
+
+test("allows an inline raster image", () => {
+  assert.deepEqual(dangerousIn('<img src="data:image/png;base64,iVBORw0KGgo=" alt="">'), []);
+});
+
+test("does not allow an inline svg image", () => {
+  assert.ok(dangerousIn('<img src="data:image/svg+xml;base64,PHN2Zz4=" alt="">').length > 0);
+});

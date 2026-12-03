@@ -67,3 +67,15 @@ test("uses a heading level below the page title for each item", () => {
   const h = renderListPage([a]);
   assert.ok(h.includes('<h3 class="tide-item-title">'), "条目标题要用 h3");
 });
+
+test("computes the weekday from the Beijing date, not from the UTC moment", () => {
+  // 北京时间 12 月 1 日早上 —— UTC 还是 11 月 30 日，星期差一天。
+  const late = {
+    ...a,
+    slug: "late-21275457",
+    url: "https://blog.hao123456.cn/article/late-21275457/",
+    published: "2026-12-01T07:30:00+08:00",
+  };
+  const x = renderFeed([late]);
+  assert.ok(x.includes("<pubDate>Tue, 01 Dec 2026 07:30:00 +0800</pubDate>"), x.slice(0, 400));
+});

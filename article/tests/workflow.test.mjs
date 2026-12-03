@@ -32,3 +32,10 @@ test("has its own concurrency group so it cannot race the server deploy", () => 
 test("runs the tests before deploying", () => {
   assert.ok(yml.indexOf("node --test article/tests/*.test.mjs") < yml.indexOf("rsync"));
 });
+
+test("refuses to sync an empty article directory", () => {
+  assert.ok(
+    yml.includes("test -f article/index.html"),
+    "--delete 遇上空的 article/ 会把线上的文章区清掉"
+  );
+});

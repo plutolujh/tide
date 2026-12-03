@@ -73,6 +73,10 @@ jobs:
       # fixtures, not site content, and there is no reason to serve them.
       - name: Deploy the article section
         run: |
+          set -e
+          # --delete plus an empty article/ would wipe the live section.
+          # One line, and the section stays up.
+          test -f article/index.html
           RSYNC_RSH="ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts"
           ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts \
             "$VPS_USER@$VPS_HOST" "mkdir -p $VPS_DEPLOY_PATH/article"

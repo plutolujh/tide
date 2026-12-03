@@ -84,3 +84,18 @@ test("the article directory holds only the manifest and the pages", () => {
     );
   }
 });
+
+test("every page agrees with the manifest about its own metadata", () => {
+  for (const a of manifest.articles) {
+    const page = readFileSync(join(root, a.slug, "index.html"), "utf8");
+    assert.ok(
+      page.includes(`<link rel="canonical" href="${a.url}">`),
+      `${a.slug} 的 canonical 和清单对不上`
+    );
+    assert.ok(page.includes(`<meta property="og:title" content="${a.title}">`), a.slug);
+    assert.ok(
+      page.includes(`<meta name="description" content="${a.excerpt}">`),
+      `${a.slug} 的摘要和清单对不上`
+    );
+  }
+});

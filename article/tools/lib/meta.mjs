@@ -18,6 +18,10 @@ export function slugFromDir(sourceDir) {
   const parts = sourceDir.replace(/\/+$/, "").split("/");
   const id = parts[parts.length - 1];
   const handle = parts[parts.length - 2] || "";
+  // 账号名会变成目录名和 url —— 只能是干净的一串。
+  if (!/^[A-Za-z0-9_-]+$/.test(handle)) {
+    throw new Error(`账号目录名不合法：${handle} —— 只能是字母、数字、下划线和连字符。`);
+  }
   return `${handle.toLowerCase().replace(/_/g, "-")}-${id.slice(0, 8)}`;
 }
 
