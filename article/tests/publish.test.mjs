@@ -40,6 +40,17 @@ test("copies the images next to the article page", () => {
   assert.ok(existsSync(join(out, "chrishkai-21280197/imgs/img-0.jpg")));
 });
 
+test("copies only the images the article actually references", () => {
+  const out = tmpRepo();
+  const src = join(mkdtempSync(join(tmpdir(), "tide-")), "chrishkai", "2128019785435000973");
+  cpSync(fixture, src, { recursive: true });
+  writeFileSync(join(src, "imgs", "leftover.jpg"), "junk from an earlier run");
+  const r = publish(src, out);
+  assert.equal(r.status, 0, r.stderr);
+  assert.ok(existsSync(join(out, "chrishkai-21280197/imgs/img-0.jpg")));
+  assert.ok(!existsSync(join(out, "chrishkai-21280197/imgs/leftover.jpg")));
+});
+
 test("is idempotent", () => {
   const out = tmpRepo();
   publish(fixture, out);

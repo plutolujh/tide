@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>潮汐 · 文章</title>
+<meta name="description" content="潮汐「文章」区 —— X 上的好文，转成静态页面读。">
+<link rel="canonical" href="https://blog.hao123456.cn/article/">
+<link rel="alternate" type="application/rss+xml" title="潮汐 · 文章" href="/article/feed.xml">
+<link rel="stylesheet" href="/article/assets/tide-theme.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+<script>(function () {
+  var root = document.documentElement;
+  var theme = localStorage.getItem('theme') || 'dark';
+  root.setAttribute('data-theme', theme);
+  root.setAttribute('data-font-size', localStorage.getItem('fontSize') || 'normal');
+  function label(t) { return t === 'light' ? '☾ 深色' : '☀ 浅色'; }
+  window.tideToggleTheme = function () {
+    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    var btn = document.getElementById('tide-theme-btn');
+    if (btn) btn.textContent = label(next);
+    return next;
+  };
+  document.addEventListener('DOMContentLoaded', function () {
+    var btn = document.getElementById('tide-theme-btn');
+    if (btn) btn.textContent = label(root.getAttribute('data-theme'));
+  });
+})();</script>
+</head>
+<body>
+<main class="tide-list">
+  <header class="tide-list-head">
+    <p class="tide-list-kicker"><a href="/">← 潮汐 · Tides</a></p>
+    <h1 class="tide-list-title">文章</h1>
+    <p class="tide-list-sub">Stories &amp; Ideas · X 上的好文</p>
+    <p class="tide-list-tools">
+      <a href="/article/feed.xml">RSS</a>
+      <button class="tide-theme-btn" id="tide-theme-btn" type="button" onclick="tideToggleTheme()">☀ 浅色</button>
+    </p>
+  </header>
+  <ol class="tide-items">
+      <li class="tide-item">
+        <h2 class="tide-item-title"><a href="/article/chrishkai-21280197/">如何变得自律到令人发指 － Dan Koe 中文翻译</a></h2>
+        <p class="tide-item-meta"><a href="https://x.com/thedankoe" rel="noopener">Dan Koe</a> · <a href="https://x.com/ChrisHKAI" rel="noopener">Chris (@ChrisHKAI)</a> · 2026-12-02 · 15 分钟</p>
+        <p class="tide-item-excerpt">你看看下面这一幕熟不熟悉。</p>
+      </li>
+      <li class="tide-item">
+        <h2 class="tide-item-title"><a href="/article/lotte-verheyden-21277866/">How to evaluate an agent skill</a></h2>
+        <p class="tide-item-meta"><a href="https://x.com/lotte_verheyden" rel="noopener">Lotte</a> · 2026-12-01 · 6 分钟</p>
+        <p class="tide-item-excerpt">Agent skills are great, they enable you to give nuanced instructions to your agent.</p>
+      </li>
+      <li class="tide-item">
+        <h2 class="tide-item-title"><a href="/article/hussainibarra-21274282/">How smart people will succeed in the next 10 years (do this to stay relevant)</a></h2>
+        <p class="tide-item-meta"><a href="https://x.com/HussainIbarra" rel="noopener">Hussain Ibarra</a> · 2026-11-30 · 22 分钟</p>
+        <p class="tide-item-excerpt">Prediction: as AI takes over more jobs, more people will be pushed into entrepreneurship.</p>
+      </li>
+      <li class="tide-item">
+        <h2 class="tide-item-title"><a href="/article/mscizzz-21271387/">Learn Anything So Fast People Think You’re Cheating</a></h2>
+        <p class="tide-item-meta"><a href="https://x.com/mscIzzz" rel="noopener">msclz</a> · 2026-11-30 · 17 分钟</p>
+        <p class="tide-item-excerpt">You’ve spent more hours learning things you still can’t do than you’d ever admit out loud…</p>
+      </li>
+      <li class="tide-item">
+        <h2 class="tide-item-title"><a href="/article/trq212-20528098/">Using Claude Code: The Unreasonable Effectiveness of HTML</a></h2>
+        <p class="tide-item-meta"><a href="https://x.com/trq212" rel="noopener">Thariq</a> · 2026-05-09 · 12 分钟</p>
+        <p class="tide-item-excerpt">This is now also on the Claude Blog.</p>
+      </li>
+  </ol>
+</main>
+</body>
+</html>

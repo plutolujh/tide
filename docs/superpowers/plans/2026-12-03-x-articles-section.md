@@ -15,7 +15,7 @@
 每一条都是本计划的硬约束，隐含在每个任务里：
 
 - **工作目录**：`~/tide-xarticles`（worktree，分支 `feat/x-articles`，从 `github/main` = 90444b6 起）。所有路径相对于它。
-- **不新增 npm 依赖**。测试用 `node --test article/tests/`（Node 20+ 内置；本地 node 26，CI 的 ubuntu-latest 自带 node 20）。
+- **不新增 npm 依赖**。测试用 `node --test article/tests/*.test.mjs`（Node 20+ 内置；本地 node 26，CI 的 ubuntu-latest 自带 node 20）。
 - **不碰** `posts.json`、`sources.json`、`sync-all.js`、`sync-server.js`、`lib/`、`providers/`、`deploy/`。文章区是**旁挂**的。
 - **canonical 与绝对 URL 一律用 `https://blog.hao123456.cn/article/...`**。潮汐首页的导航链接用**相对路径** `/article/`（读者留在当前域，`localStorage` 同源，主题互通才成立）。
 - **日期一律 Asia/Shanghai（+08:00）**。`published` = X 推文发出时刻，由 snowflake 反解：`(id >> 22) + 1288834974657`（UTC 毫秒）。
@@ -159,7 +159,7 @@ test("htmlToText turns block markup into spaced text", () => {
 
 - [ ] **Step 2: 跑测试，确认失败**
 
-Run: `node --test article/tests/`
+Run: `node --test article/tests/*.test.mjs`
 Expected: FAIL，报 `Cannot find module '.../frontmatter.mjs'`（模块还不存在）
 
 - [ ] **Step 3: 实现 `frontmatter.mjs`**
@@ -184,7 +184,7 @@ export function parseFrontmatter(md) {
 
 - [ ] **Step 5: 跑测试，确认通过**
 
-Run: `node --test article/tests/`
+Run: `node --test article/tests/*.test.mjs`
 Expected: PASS，全部 9 个断言组通过
 
 - [ ] **Step 6: 提交**
@@ -312,7 +312,7 @@ test("finds the cover image in the cover section", () => {
 
 - [ ] **Step 2: 跑测试，确认失败**
 
-Run: `node --test article/tests/`
+Run: `node --test article/tests/*.test.mjs`
 Expected: FAIL，`Cannot find module '.../meta.mjs'`
 
 - [ ] **Step 3: 实现 `meta.mjs`**
@@ -330,7 +330,7 @@ Expected: FAIL，`Cannot find module '.../meta.mjs'`
 
 - [ ] **Step 4: 跑测试，确认通过**
 
-Run: `node --test article/tests/`
+Run: `node --test article/tests/*.test.mjs`
 Expected: PASS
 
 - [ ] **Step 5: 提交**
@@ -397,8 +397,8 @@ test("removes a promotional banner heading but keeps the section that follows", 
 
 test("removes paragraphs matching a manual promo marker", () => {
   const withPromo = html.replace(
-    "</section>",
-    "<p class=\"p\" style=\"color: #3f3f3f;\">最后顺带提一句，你现在可以在 Eden 上直接售卖数字产品了。</p></section>"
+    "<h2 class=\"h2\" data-heading=\"true\"",
+    "<p class=\"p\" style=\"color: #3f3f3f;\">最后顺带提一句，你现在可以在 Eden 上直接售卖数字产品了。</p><h2 class=\"h2\" data-heading=\"true\""
   );
   const r = trimArticleHtml(withPromo, { promoCut: ["Eden"] });
   assert.ok(!r.html.includes("Eden"));
@@ -418,7 +418,7 @@ test("leaves a document with no Thread section alone", () => {
 });
 
 test("does not break on a bare angle bracket in the body text", () => {
-  const odd = html.replace("<h2 class=\"h2\" data-heading=\"true\">Thread</h2>", "<p class=\"p\">当 A < B 时会发生什么</p><h2 class=\"h2\" data-heading=\"true\">Thread</h2>");
+  const odd = html.replace("<h2 class=\"h2\" data-heading=\"true\"", "<p class=\"p\">当 A < B 时会发生什么</p><h2 class=\"h2\" data-heading=\"true\">Thread</h2>");
   const r = trimArticleHtml(odd, {});
   assert.ok(r.html.includes("当 A < B 时会发生什么"));
   assert.ok(!r.html.includes("Thread"));
@@ -427,14 +427,15 @@ test("does not break on a bare angle bracket in the body text", () => {
 
 - [ ] **Step 2: 跑测试，确认失败**
 
-Run: `node --test article/tests/`
+Run: `node --test article/tests/*.test.mjs`
 Expected: FAIL，`Cannot find module '.../trim.mjs'`
 
 - [ ] **Step 3: 实现 `trim.mjs`**
 
 要点：
 
-- 标题正则：`/<h([1-6])\b([^>]*)>([\s\S]*?)<\/h\1>/g`，逐个取出：层级、属性、内层 HTML。标题文本 = `decodeEntities(stripTags(inner))`。
+- 标题正则：`/<h([1-6])\b([^>]*)>([\s\S]*?)<\/h\1>/g`，逐个取出：层级、属性、内层 HTML（**内层是第 3 组**）。
+- 段落正则：`/<p class="p"[^>]*>([\s\S]*?)<\/p>/g` —— **内层是第 1 组**；漏了这个组，`stripTags(m[1])` 会拿到 undefined，推销段一条也删不掉。标题文本 = `decodeEntities(stripTags(inner))`。
 - 「删 Thread 段」：找到文本等于 `Thread` 的标题的起始下标 `start`；内容区结束点 = `html.lastIndexOf("</section>", html.indexOf("</body>"))`；删除 `html.slice(start, contentEnd)`。
 - 「删横幅标题」：文本命中推销关键词的标题，删除该元素的**整段匹配**（从 `<h1` 到对应的 `</h1>`）。
 - 「删人工标注段落」：段落正则 `/<p\b[^>]*class="p"[^>]*>[\s\S]*?<\/p>/g`，文本含标记的整段删除。
@@ -442,7 +443,7 @@ Expected: FAIL，`Cannot find module '.../trim.mjs'`
 
 - [ ] **Step 4: 跑测试，确认通过**
 
-Run: `node --test article/tests/`
+Run: `node --test article/tests/*.test.mjs`
 Expected: PASS
 
 - [ ] **Step 5: 提交**
@@ -537,7 +538,7 @@ test("finds nothing unknown in a clean article", () => {
 
 - [ ] **Step 2: 跑测试，确认失败**
 
-Run: `node --test article/tests/`
+Run: `node --test article/tests/*.test.mjs`
 Expected: FAIL，`Cannot find module '.../reskin.mjs'`
 
 - [ ] **Step 3: 实现 `reskin.mjs`**
@@ -550,7 +551,7 @@ Expected: FAIL，`Cannot find module '.../reskin.mjs'`
 
 - [ ] **Step 4: 跑测试，确认通过**
 
-Run: `node --test article/tests/`
+Run: `node --test article/tests/*.test.mjs`
 Expected: PASS
 
 - [ ] **Step 5: 提交**
@@ -603,7 +604,7 @@ git commit -m "feat(article): reskin the generated html to the tide palette"
   --text-secondary: #5c5650;
   --text-tertiary: #9a9590;
   --accent: #9b6238;
-  --accent-dim: rgba(155, 98, 156, 0.1);
+  --accent-dim: rgba(155, 98, 56, 0.1);
   --border: #d4cdc2;
   --border-light: #e0d9cc;
   --code-ink: #a83a2c;
@@ -618,7 +619,10 @@ git commit -m "feat(article): reskin the generated html to the tide palette"
 **`renderArticlePage` 做的事**：
 
 1. 在 `</head>` 前插入：`<title>`、`<meta name="description">`、`<link rel="canonical" href="{meta.url}">`、`og:title` `og:description` `og:type=article` `og:url` `og:image`、`twitter:card=summary_large_image`、`<link rel="stylesheet" href="/article/assets/tide-theme.css">`、Google Fonts 链接（Cormorant Garamond + Courier Prime）、`application/ld+json` 的 Article。
-2. 在 `<body ...>` 标签之后插入顶部条 `<nav class="tide-topbar">…</nav>`。
+2. 在 `<body ...>` 标签之后插入顶部条 `<nav class="tide-topbar">…</nav>`（`← 潮汐 · Tides` / `文章` / 主题按钮）。
+2b. 在 `</body>` 之前插入文末出处 `<footer class="tide-article-footer">`：原文作者、转译者、X 原帖、日期、阅读时长。
+2c. **替换**源文档自带的 `<title>`、`<meta name="description">`、`<meta name="author">` —— /xbook 的产物本来就有这三个，叠加会让浏览器用错的那一个。
+2d. 给 `<html>` 补 `lang="zh-CN"`（源文档没有）。
 3. 在 `</head>` 前插入主题脚本（内联，**必须在正文渲染前执行**）：读 `localStorage.theme`（默认 `dark`）设置 `<html data-theme>`，读 `localStorage.fontSize` 设置 `<html data-font-size>`，定义全局 `tideToggleTheme()` 切换并写回**同一个 key**；按钮文案在 `DOMContentLoaded` 时按当前主题设置。
 4. 所有插入的文本都要 HTML 转义（标题、摘要、作者名都可能是用户内容）。
 
@@ -727,14 +731,14 @@ test("gives code blocks the tide monospace font", () => {
 
 - [ ] **Step 2: 跑测试，确认失败**
 
-Run: `node --test article/tests/`
+Run: `node --test article/tests/*.test.mjs`
 Expected: FAIL，`Cannot find module '.../render.mjs'` 和找不到 `tide-theme.css`
 
 - [ ] **Step 3: 实现 `render.mjs` 并写好 `tide-theme.css`**
 
 - [ ] **Step 4: 跑测试，确认通过**
 
-Run: `node --test article/tests/`
+Run: `node --test article/tests/*.test.mjs`
 Expected: PASS
 
 - [ ] **Step 5: 提交**
@@ -866,7 +870,7 @@ test("escapes a title that contains markup characters in the list and the feed",
 
 - [ ] **Step 2: 跑测试，确认失败**
 
-Run: `node --test article/tests/`
+Run: `node --test article/tests/*.test.mjs`
 Expected: FAIL，`Cannot find module '.../manifest.mjs'`
 
 - [ ] **Step 3: 实现 `manifest.mjs`、`list.mjs` 和 `templates/list.html`**
@@ -875,7 +879,7 @@ Expected: FAIL，`Cannot find module '.../manifest.mjs'`
 
 - [ ] **Step 4: 跑测试，确认通过**
 
-Run: `node --test article/tests/`
+Run: `node --test article/tests/*.test.mjs`
 Expected: PASS
 
 - [ ] **Step 5: 提交**
@@ -1015,14 +1019,14 @@ test("publishes an article that has no images directory", () => {
 
 - [ ] **Step 2: 跑测试，确认失败**
 
-Run: `node --test article/tests/`
+Run: `node --test article/tests/*.test.mjs`
 Expected: FAIL，`Cannot find module '.../publish.mjs'`
 
 - [ ] **Step 3: 实现 `publish.mjs`**
 
 - [ ] **Step 4: 跑测试，确认通过**
 
-Run: `node --test article/tests/`
+Run: `node --test article/tests/*.test.mjs`
 Expected: PASS
 
 - [ ] **Step 5: 提交**
@@ -1103,7 +1107,7 @@ test("still reads the theme from localStorage", () => {
 
 - [ ] **Step 2: 跑测试，确认失败**
 
-Run: `node --test article/tests/`
+Run: `node --test article/tests/*.test.mjs`
 Expected: FAIL，`assert.ok(html.includes('<nav class="site-nav">...'))` 不成立
 
 - [ ] **Step 3: 改 `index.html`**
@@ -1130,7 +1134,7 @@ console.log("patched");
 
 - [ ] **Step 4: 跑测试，确认通过**
 
-Run: `node --test article/tests/`
+Run: `node --test article/tests/*.test.mjs`
 Expected: PASS，全部 5 条通过
 
 **手动确认**（本地起个静态服务器看一眼）：
@@ -1203,7 +1207,7 @@ jobs:
           node-version: '20'
 
       - name: Run tests
-        run: node --test article/tests/
+        run: node --test article/tests/*.test.mjs
 
       - name: Prepare SSH
         run: |
@@ -1252,20 +1256,20 @@ test("has its own concurrency group so it cannot race the server deploy", () => 
 });
 
 test("runs the tests before deploying", () => {
-  assert.ok(yml.indexOf("node --test article/tests/") < yml.indexOf("rsync"));
+  assert.ok(yml.indexOf("node --test article/tests/*.test.mjs") < yml.indexOf("rsync"));
 });
 ```
 
 - [ ] **Step 2: 跑测试，确认失败**
 
-Run: `node --test article/tests/`
+Run: `node --test article/tests/*.test.mjs`
 Expected: FAIL，找不到 `deploy-article.yml`
 
 - [ ] **Step 3: 写工作流文件**
 
 - [ ] **Step 4: 跑测试，确认通过**
 
-Run: `node --test article/tests/`
+Run: `node --test article/tests/*.test.mjs`
 Expected: PASS
 
 - [ ] **Step 5: 提交**

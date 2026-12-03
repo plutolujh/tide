@@ -23,6 +23,16 @@ function rfc822(published) {
   return `${wd}, ${d} ${MONTHS[Number(mo) - 1]} ${y} ${hh}:${mm}:${ss} +0800`;
 }
 
+// 列表页的文章链接用相对路径 —— 读者在哪个域就留在哪个域（设计文档 §4.6 的原则）。
+// canonical / RSS / sitemap 仍然用绝对的 blog 子域地址。
+function itemPath(m) {
+  try {
+    return new URL(m.url).pathname;
+  } catch {
+    return m.url;
+  }
+}
+
 function itemHtml(m) {
   const bits = [];
   if (m.author) {
@@ -44,7 +54,7 @@ function itemHtml(m) {
   if (m.readingMinutes) bits.push(`${m.readingMinutes} 分钟`);
 
   return `      <li class="tide-item">
-        <h2 class="tide-item-title"><a href="${escapeHtml(m.url)}">${escapeHtml(m.title)}</a></h2>
+        <h2 class="tide-item-title"><a href="${escapeHtml(itemPath(m))}">${escapeHtml(m.title)}</a></h2>
         <p class="tide-item-meta">${bits.join(" · ")}</p>
         <p class="tide-item-excerpt">${escapeHtml(m.excerpt)}</p>
       </li>`;

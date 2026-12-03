@@ -9,7 +9,12 @@ test("lists every title in the static html", () => {
   const h = renderListPage([a, b]);
   assert.ok(h.includes("如何变得自律"));
   assert.ok(h.includes("旧文章"));
-  assert.ok(h.includes(a.url));
+});
+
+test("links each article by a relative path so the reader stays on their own domain", () => {
+  const h = renderListPage([a, b]);
+  assert.ok(h.includes('href="/article/chrishkai-21280197/"'), "列表页的文章链接要用相对路径");
+  assert.ok(!h.includes(`href="${a.url}"`));
 });
 
 test("lists newest first", () => {

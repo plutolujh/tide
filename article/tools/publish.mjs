@@ -15,9 +15,10 @@ import {
   readdirSync,
   rmSync,
   cpSync,
+  copyFileSync,
   statSync,
 } from "node:fs";
-import { join, resolve, extname } from "node:path";
+import { join, resolve, extname, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { slugFromDir, deriveMeta, bodyText } from "./lib/meta.mjs";
@@ -98,15 +99,15 @@ function publishOne(sourceDir) {
   // 本地图片必须真的在 —— 发布出去的页面不能有坏图。
   // 源目录根本没有 imgs/ 时跳过检查：那篇本来就没有图（见计划里 trq212 的约定）。
   const srcImgs = join(sourceDir, "imgs");
+  const localImgs = [
+    ...new Set(
+      [...skinned.html.matchAll(/src=["']([^"']+)["']/g)]
+        .map((m) => m[1])
+        .filter((s) => !/^(https?:|data:|\/|#)/.test(s))
+    ),
+  ];
   if (existsSync(srcImgs)) {
-    const local = [
-      ...new Set(
-        [...skinned.html.matchAll(/src=["']([^"']+)["']/g)]
-          .map((m) => m[1])
-          .filter((s) => !/^(https?:|data:|\/|#)/.test(s))
-      ),
-    ];
-    const missing = local.filter((rel) => !existsSync(join(sourceDir, rel)));
+    const missing = localImgs.filter((rel) => !existsSync(join(sourceDir, rel)));
     if (missing.length) {
       fail(
         `文章引用的图片在源目录里不存在：\n  ${missing.join("\n  ")}\n重跑 /xbook。`
@@ -124,9 +125,15 @@ function publishOne(sourceDir) {
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, "index.html"), page);
 
-  if (existsSync(srcImgs)) {
-    rmSync(join(dir, "imgs"), { recursive: true, force: true });
-    cpSync(srcImgs, join(dir, "imgs"), { recursive: true });
+  // 只拷正文真正引用的图。/xbook 的输出目录里会留下前几轮跑的孤儿文件
+  // （同一张图两个文件名之类），它们不该跟着上线。
+  rmSync(join(dir, "imgs"), { recursive: true, force: true });
+  for (const rel of localImgs) {
+    const from = join(sourceDir, rel);
+    if (!existsSync(from)) continue;
+    const to = join(dir, rel);
+    mkdirSync(dirname(to), { recursive: true });
+    copyFileSync(from, to);
   }
 
   const merged = mergeManifest(existing, meta);

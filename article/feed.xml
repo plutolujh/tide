@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>潮汐 · 文章</title>
+    <link>https://blog.hao123456.cn/article/</link>
+    <description>潮汐「文章」区 —— X 上的好文。</description>
+    <language>zh-CN</language>
+    <atom:link rel="self" href="https://blog.hao123456.cn/article/feed.xml" />
+      <item>
+        <title>如何变得自律到令人发指 － Dan Koe 中文翻译</title>
+        <link>https://blog.hao123456.cn/article/chrishkai-21280197/</link>
+        <guid isPermaLink="true">https://blog.hao123456.cn/article/chrishkai-21280197/</guid>
+        <description>你看看下面这一幕熟不熟悉。</description>
+        <pubDate>Wed, 02 Dec 2026 14:53:48 +0800</pubDate>
+      </item>
+      <item>
+        <title>How to evaluate an agent skill</title>
+        <link>https://blog.hao123456.cn/article/lotte-verheyden-21277866/</link>
+        <guid isPermaLink="true">https://blog.hao123456.cn/article/lotte-verheyden-21277866/</guid>
+        <description>Agent skills are great, they enable you to give nuanced instructions to your agent.</description>
+        <pubDate>Tue, 01 Dec 2026 23:27:16 +0800</pubDate>
+      </item>
+      <item>
+        <title>How smart people will succeed in the next 10 years (do this to stay relevant)</title>
+        <link>https://blog.hao123456.cn/article/hussainibarra-21274282/</link>
+        <guid isPermaLink="true">https://blog.hao123456.cn/article/hussainibarra-21274282/</guid>
+        <description>Prediction: as AI takes over more jobs, more people will be pushed into entrepreneurship.</description>
+        <pubDate>Mon, 30 Nov 2026 23:43:22 +0800</pubDate>
+      </item>
+      <item>
+        <title>Learn Anything So Fast People Think You’re Cheating</title>
+        <link>https://blog.hao123456.cn/article/mscizzz-21271387/</link>
+        <guid isPermaLink="true">https://blog.hao123456.cn/article/mscizzz-21271387/</guid>
+        <description>You’ve spent more hours learning things you still can’t do than you’d ever admit out loud…</description>
+        <pubDate>Mon, 30 Nov 2026 04:32:45 +0800</pubDate>
+      </item>
+      <item>
+        <title>Using Claude Code: The Unreasonable Effectiveness of HTML</title>
+        <link>https://blog.hao123456.cn/article/trq212-20528098/</link>
+        <guid isPermaLink="true">https://blog.hao123456.cn/article/trq212-20528098/</guid>
+        <description>This is now also on the Claude Blog.</description>
+        <pubDate>Sat, 09 May 2026 01:56:30 +0800</pubDate>
+      </item>
+  </channel>
+</rss>
