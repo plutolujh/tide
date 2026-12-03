@@ -71,26 +71,43 @@ export function bodyText(html) {
 }
 
 // 摘要：从正文区里第一个真正的段落开始 —— 跳过引用推文的 blockquote，
-// 跳过「原文作者：…」那一行。
+// 跳过「原文作者：…」那一行。一段不够长就接着接下一段，凑到约 120 字。
 export function excerptFromHtml(html) {
   const c = containerOf(html).replace(/<blockquote\b[\s\S]*?<\/blockquote>/g, "");
   const ps = [...c.matchAll(/<p class="p"[^>]*>([\s\S]*?)<\/p>/g)];
+  const parts = [];
   for (const m of ps) {
     const text = stripTags(m[1]);
     if (!text) continue;
     if (text.startsWith("原文作者：")) continue;
-    return cutAtSentence(text);
+    parts.push(text);
+    if (parts.join("").length >= 120) break;
   }
-  return "";
+  if (!parts.length) return "";
+  return cutAtSentence(joinParts(parts));
 }
 
-// 最多 120 字，尽量断在句末标点上。
+// 两段之间：拉丁文之间补一个空格，中文之间不补（中文的句号是全角的，
+// 一看结尾是不是 ASCII 标点就知道这段是不是拉丁文）。
+function joinParts(parts) {
+  let out = "";
+  for (const p of parts) {
+    if (out && /[A-Za-z0-9.!?;:,)\]]$/.test(out) && /^[A-Za-z0-9]/.test(p)) out += " ";
+    out += p;
+  }
+  return out;
+}
+
+// 最多 120 字，尽量断在句末标点上；没有句号就断在词中间（空格），
+// 别切出半个词来。
 function cutAtSentence(text, max = 120) {
   if (text.length <= max) return text;
   const head = text.slice(0, max);
   for (let i = head.length - 1; i >= 0; i--) {
     if (/[。！？.!?]/.test(head[i])) return head.slice(0, i + 1);
   }
+  const at = head.lastIndexOf(" ");
+  if (at > 0) return head.slice(0, at);
   return head;
 }
 

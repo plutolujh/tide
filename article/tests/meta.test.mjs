@@ -76,3 +76,28 @@ test("finds the cover image in the cover section", () => {
   assert.equal(coverFromHtml(html), "imgs/img-0.jpg");
   assert.equal(coverFromHtml(en), null);
 });
+
+test("joins short paragraphs so the excerpt is a useful length", () => {
+  const p = (t) => `<p class="p">${t}</p>`;
+  const para = "这是一段不长不短的中文段落，用来凑长度。";
+  const many = `<html><body><section class="container">${p(para)}${p(para)}${p(para)}${p(para)}${p(para)}${p(para)}</section></body></html>`;
+  const e = excerptFromHtml(many);
+  assert.ok(e.length >= 100, `摘要只有 ${e.length} 字：${e}`);
+  assert.ok(e.length <= 120, e.length);
+});
+
+test("does not cut a word in half when there is no sentence boundary", () => {
+  const p = (t) => `<p class="p">${t}</p>`;
+  const long = "wonderlands ".repeat(20);
+  const many = `<html><body><section class="container">${p(long)}${p(long)}</section></body></html>`;
+  const e = excerptFromHtml(many);
+  assert.ok(e.length <= 120, e.length);
+  assert.ok(e.endsWith("wonderlands"), `切在了半个词上：${e.slice(-16)}`);
+});
+
+test("puts a space between two latin paragraphs", () => {
+  const p = (t) => `<p class="p">${t}</p>`;
+  const many = `<html><body><section class="container">${p("First part ends here.")}${p("Second part starts here.")}</section></body></html>`;
+  const e = excerptFromHtml(many);
+  assert.ok(e.includes("here. Second"), e);
+});

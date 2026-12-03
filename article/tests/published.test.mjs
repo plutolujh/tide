@@ -1,0 +1,86 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, existsSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+import { dangerousIn } from "../tools/lib/sanitize.mjs";
+
+const root = new URL("../../article/", import.meta.url).pathname;
+const manifest = JSON.parse(readFileSync(join(root, "articles.json"), "utf8"));
+
+// 图片文件是不是完整的 —— PNG 以 IEND 收尾，JPEG 以 EOI 收尾。
+function isCompleteImage(path) {
+  const buf = readFileSync(path);
+  if (buf.length < 16) return false;
+  if (buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47) {
+    return buf
+      .subarray(buf.length - 8)
+      .equals(Buffer.from([0x49, 0x45, 0x4e, 0x44, 0xae, 0x42, 0x60, 0x82]));
+  }
+  if (buf[0] === 0xff && buf[1] === 0xd8) {
+    return buf[buf.length - 2] === 0xff && buf[buf.length - 1] === 0xd9;
+  }
+  return true;
+}
+
+test("every published article page exists", () => {
+  assert.ok(manifest.articles.length > 0);
+  for (const a of manifest.articles) {
+    assert.ok(existsSync(join(root, a.slug, "index.html")), `缺页面：${a.slug}`);
+  }
+});
+
+test("every image a published page shows is present and complete", () => {
+  for (const a of manifest.articles) {
+    const page = readFileSync(join(root, a.slug, "index.html"), "utf8");
+    const srcs = [...page.matchAll(/<img[^>]+src="([^"]+)"/g)].map((m) => m[1]);
+    for (const src of srcs) {
+      if (/^(https?:|data:|\/|#)/.test(src)) continue;
+      const p = join(root, a.slug, src);
+      assert.ok(existsSync(p), `${a.slug} 的 ${src} 不存在`);
+      assert.ok(isCompleteImage(p), `${a.slug} 的 ${src} 是不完整的文件`);
+    }
+  }
+});
+
+// 页面上我们自己的部分：顶栏（含主题按钮）和文末页脚。第三方内容在两者之间。
+function thirdPartyPart(page) {
+  const start = page.indexOf("</nav>");
+  const end = page.indexOf('<footer class="tide-article-footer">');
+  if (start === -1 || end === -1 || end < start) return page;
+  return page.slice(start + 6, end);
+}
+
+test("no published page contains anything that can execute", () => {
+  for (const a of manifest.articles) {
+    const page = readFileSync(join(root, a.slug, "index.html"), "utf8");
+    assert.deepEqual(dangerousIn(thirdPartyPart(page)), [], `${a.slug} 里有不能上线的内容`);
+  }
+});
+
+test("every paragraph marked as promo is gone from the published page", () => {
+  for (const a of manifest.articles) {
+    if (!a.promo_cut || !a.promo_cut.length) continue;
+    const page = readFileSync(join(root, a.slug, "index.html"), "utf8");
+    for (const mark of a.promo_cut) {
+      assert.ok(!page.includes(mark), `${a.slug} 里还有推销内容：${mark}`);
+    }
+  }
+});
+
+test("every article has a teaser of a useful length", () => {
+  for (const a of manifest.articles) {
+    assert.ok(a.excerpt.length >= 60, `${a.slug} 的摘要只有 ${a.excerpt.length} 字`);
+    assert.ok(a.excerpt.length <= 120, `${a.slug} 的摘要有 ${a.excerpt.length} 字`);
+  }
+});
+
+test("the article directory holds only the manifest and the pages", () => {
+  const entries = readdirSync(root);
+  for (const e of entries) {
+    assert.ok(
+      ["articles.json", "index.html", "feed.xml", "sitemap.xml", "assets", "tools", "tests"].includes(e) ||
+        manifest.articles.some((a) => a.slug === e),
+      `多出来的目录：${e}`
+    );
+  }
+});

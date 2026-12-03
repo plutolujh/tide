@@ -3,6 +3,7 @@
 
 import { readFileSync } from "node:fs";
 import { escapeHtml } from "./text.mjs";
+import { safeUrl } from "./sanitize.mjs";
 import { THEME_SCRIPT } from "./render.mjs";
 
 const BLOG = "https://blog.hao123456.cn";
@@ -35,17 +36,19 @@ function itemPath(m) {
 
 function itemHtml(m) {
   const bits = [];
+  const authorUrl = safeUrl(m.authorUrl);
+  const translatorUrl = safeUrl(m.translatorUrl);
   if (m.author) {
     bits.push(
-      m.authorUrl
-        ? `<a href="${escapeHtml(m.authorUrl)}" rel="noopener">${escapeHtml(m.author)}</a>`
+      authorUrl
+        ? `<a href="${escapeHtml(authorUrl)}" rel="noopener">${escapeHtml(m.author)}</a>`
         : escapeHtml(m.author)
     );
   }
   if (m.translator) {
     bits.push(
-      m.translatorUrl
-        ? `<a href="${escapeHtml(m.translatorUrl)}" rel="noopener">${escapeHtml(m.translator)}</a>`
+      translatorUrl
+        ? `<a href="${escapeHtml(translatorUrl)}" rel="noopener">${escapeHtml(m.translator)}</a>`
         : escapeHtml(m.translator)
     );
   }
@@ -54,7 +57,7 @@ function itemHtml(m) {
   if (m.readingMinutes) bits.push(`${m.readingMinutes} 分钟`);
 
   return `      <li class="tide-item">
-        <h2 class="tide-item-title"><a href="${escapeHtml(itemPath(m))}">${escapeHtml(m.title)}</a></h2>
+        <h3 class="tide-item-title"><a href="${escapeHtml(safeUrl(itemPath(m)))}">${escapeHtml(m.title)}</a></h3>
         <p class="tide-item-meta">${bits.join(" · ")}</p>
         <p class="tide-item-excerpt">${escapeHtml(m.excerpt)}</p>
       </li>`;

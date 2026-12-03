@@ -11,8 +11,24 @@ import { stripTags } from "./text.mjs";
 const HEADING = /<h([1-6])\b([^>]*)>([\s\S]*?)<\/h\1>/g;
 const PARA = /<p class="p"[^>]*>([\s\S]*?)<\/p>/g;
 
-// 链接横幅：只删标题本身，它后面的正文还要留。
-const PROMO_HEADING = /substack|subscribe|read it on|推广|promo/i;
+// 推销横幅：只删标题本身，它后面的正文还要留。
+//
+// 认的是「横幅」不是「提到推广的章节」：
+//   - 只看 H1/H2（设计文档 §6①）；
+//   - 标题文字里有推广词；
+//   - 而且它要么整个就是一个链接（/xbook 渲染出来的横幅就是这样：
+//     <h1><a href="https://substack.com/@x">READ IT ON SUBSTACK</a></h1>），
+//     要么文字一开头就是推广词。
+// 「Step 3) Shamelessly promote your work」这种真的章节标题要留下。
+const PROMO_WORDS = /substack|subscribe|read it on|推广|promo/i;
+const PROMO_STARTS = /^(read it on|subscribe|推广|promo)/i;
+const LINK_BANNER = /^\s*<a\b[^>]*>[\s\S]*<\/a>\s*$/i;
+
+function isPromoHeading(level, text, inner) {
+  if (level !== "1" && level !== "2") return false;
+  if (!PROMO_WORDS.test(text)) return false;
+  return LINK_BANNER.test(inner) || PROMO_STARTS.test(text);
+}
 
 export function trimArticleHtml(html, opts = {}) {
   const promoCut = opts.promoCut || [];
@@ -38,7 +54,7 @@ export function trimArticleHtml(html, opts = {}) {
   // ---- 规则 2：推销横幅标题 ----
   for (const m of html.matchAll(HEADING)) {
     const text = stripTags(m[3]).trim();
-    if (!PROMO_HEADING.test(text)) continue;
+    if (!isPromoHeading(m[1], text, m[3])) continue;
     cuts.push({ start: m.index, end: m.index + m[0].length, label: `标题「${text}」` });
     removed.push(`标题「${text}」`);
   }

@@ -21,3 +21,9 @@ test("scales the base font size for the large and xlarge settings", () => {
   assert.ok(css.includes('[data-font-size="large"]'));
   assert.ok(css.includes('[data-font-size="xlarge"]'));
 });
+
+test("lays the noise overlay over the page like the main site does", () => {
+  assert.ok(css.includes("body::before"), "文章区要和主站一样有噪声遮罩");
+  assert.ok(css.includes("feTurbulence"));
+  assert.ok(css.includes("opacity: 0.025"));
+});

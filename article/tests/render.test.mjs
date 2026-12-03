@@ -91,3 +91,29 @@ test("gives the document a language", () => {
   const h = renderArticlePage({ html: base, meta });
   assert.ok(h.includes('<html lang="zh-CN"'));
 });
+
+test("does not link an author or source url that can execute", () => {
+  const h = renderArticlePage({
+    html: base,
+    meta: { ...meta, authorUrl: "javascript:alert(1)", sourceUrl: "javascript:alert(1)" },
+  });
+  assert.ok(!h.includes("javascript:"), "危险的 url 不能出现在页面上");
+});
+
+test("does not put a dangerous url in the json-ld block", () => {
+  const h = renderArticlePage({
+    html: base,
+    meta: { ...meta, authorUrl: "javascript:alert(1)" },
+  });
+  const m = h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(m);
+  assert.ok(!m[1].includes("javascript:"));
+});
+
+test("names X as the source of the article", () => {
+  const h = renderArticlePage({ html: base, meta });
+  const m = h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  const ld = JSON.parse(m[1]);
+  assert.equal(ld.source.name, "X");
+  assert.equal(ld.source.url, meta.sourceUrl);
+});

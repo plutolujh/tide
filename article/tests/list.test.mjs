@@ -55,3 +55,15 @@ test("escapes a title that contains markup characters in the list and the feed",
     assert.ok(!out.includes("<c>"));
   }
 });
+
+test("does not link an author url that can execute", () => {
+  const h = renderListPage([
+    { ...a, authorUrl: "javascript:alert(1)", translatorUrl: "javascript:alert(1)" },
+  ]);
+  assert.ok(!h.includes("javascript:"), "危险的 url 不能出现在列表页上");
+});
+
+test("uses a heading level below the page title for each item", () => {
+  const h = renderListPage([a]);
+  assert.ok(h.includes('<h3 class="tide-item-title">'), "条目标题要用 h3");
+});

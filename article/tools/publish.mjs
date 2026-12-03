@@ -18,7 +18,7 @@ import {
   copyFileSync,
   statSync,
 } from "node:fs";
-import { join, resolve, extname, dirname } from "node:path";
+import { join, resolve, extname, dirname, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { slugFromDir, deriveMeta, bodyText } from "./lib/meta.mjs";
@@ -27,6 +27,7 @@ import { reskin } from "./lib/reskin.mjs";
 import { renderArticlePage } from "./lib/render.mjs";
 import { mergeManifest } from "./lib/manifest.mjs";
 import { renderListPage, renderFeed, renderSitemap } from "./lib/list.mjs";
+import { dangerousIn } from "./lib/sanitize.mjs";
 
 // 输出根：默认是仓库里的 article/。TIDE_ARTICLE_ROOT 只是给测试用的开关。
 const ROOT = process.env.TIDE_ARTICLE_ROOT
@@ -44,6 +45,28 @@ function findOne(dir, ext) {
   const files = readdirSync(dir).filter((f) => extname(f) === ext);
   if (files.length !== 1) return null;
   return join(dir, files[0]);
+}
+
+// child 是不是在 parent 里面（parent 自己也算）。
+function inside(parent, child) {
+  const p = resolve(parent);
+  const c = resolve(child);
+  return c === p || c.startsWith(p + sep);
+}
+
+// 图片文件是不是完整的 —— 下载到一半的 PNG 在浏览器里是裂图。
+// PNG 以 IEND 收尾，JPEG 以 EOI 收尾；认不出来的格式不拦。
+function isCompleteImage(path) {
+  const buf = readFileSync(path);
+  if (buf.length < 16) return false;
+  if (buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47) {
+    const iend = Buffer.from([0x49, 0x45, 0x4e, 0x44, 0xae, 0x42, 0x60, 0x82]);
+    return buf.subarray(buf.length - 8).equals(iend);
+  }
+  if (buf[0] === 0xff && buf[1] === 0xd8) {
+    return buf[buf.length - 2] === 0xff && buf[buf.length - 1] === 0xd9;
+  }
+  return true;
 }
 
 function readManifest() {
@@ -85,6 +108,16 @@ function publishOne(sourceDir) {
   const trimmed = trimArticleHtml(raw, { promoCut });
   const skinned = reskin(trimmed.html);
 
+  // 安全闸：正文是别人写的，页面和潮汐主站同源（同源的 localStorage 里有同步令牌），
+  // 所以能执行的东西一律不上线。检查必须在写任何文件之前。
+  const dangerous = dangerousIn(skinned.html);
+  if (dangerous.length) {
+    fail(
+      `正文里有不能上线的内容：\n  ${dangerous.join("\n  ")}\n` +
+        `这是第三方内容 —— 先看一遍来源，或者在 /xbook 那一步把它去掉。`
+    );
+  }
+
   // 远程图检查必须在写任何文件之前 —— 否则会留下半发布的文章。
   const remote = [
     ...new Set([...skinned.html.matchAll(/src=["'](https?:\/\/[^"']+)["']/g)].map((m) => m[1])),
@@ -113,6 +146,24 @@ function publishOne(sourceDir) {
         `文章引用的图片在源目录里不存在：\n  ${missing.join("\n  ")}\n重跑 /xbook。`
       );
     }
+    // 下载到一半的图片也会变成裂图 —— 一样不能上线。
+    const broken = localImgs.filter(
+      (rel) => existsSync(join(sourceDir, rel)) && !isCompleteImage(join(sourceDir, rel))
+    );
+    if (broken.length) {
+      fail(
+        `文章引用的图片不完整（下载到一半的？）：\n  ${broken.join("\n  ")}\n重跑 /xbook 让它重新下载。`
+      );
+    }
+  }
+
+  // 图片路径必须留在文章目录里。带 .. 的路径能把文件写到输出目录外面去 ——
+  // 那是文章目录之外的地方，甚至是仓库之外。检查在写任何文件之前做。
+  const dir = join(ROOT, slug);
+  for (const rel of localImgs) {
+    if (!inside(dir, join(dir, rel)) || !inside(sourceDir, join(sourceDir, rel))) {
+      fail(`文章引用的图片路径越界：${rel}\n只能引用 imgs/ 里的图。`);
+    }
   }
 
   const meta = deriveMeta({ sourceDir, md, html: skinned.html });
@@ -121,7 +172,6 @@ function publishOne(sourceDir) {
 
   const page = renderArticlePage({ html: skinned.html, meta });
 
-  const dir = join(ROOT, slug);
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, "index.html"), page);
 
@@ -129,9 +179,10 @@ function publishOne(sourceDir) {
   // （同一张图两个文件名之类），它们不该跟着上线。
   rmSync(join(dir, "imgs"), { recursive: true, force: true });
   for (const rel of localImgs) {
-    const from = join(sourceDir, rel);
+    const from = resolve(sourceDir, rel);
+    const to = resolve(dir, rel);
+    if (!inside(sourceDir, from) || !inside(dir, to)) continue;
     if (!existsSync(from)) continue;
-    const to = join(dir, rel);
     mkdirSync(dirname(to), { recursive: true });
     copyFileSync(from, to);
   }

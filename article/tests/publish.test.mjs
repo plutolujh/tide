@@ -108,3 +108,49 @@ test("publishes an article that has no images directory", () => {
   assert.ok(existsSync(join(out, "chrishkai-21280197/index.html")));
   assert.ok(!readFileSync(join(out, "chrishkai-21280197/index.html"), "utf8").includes("og:image"));
 });
+
+test("refuses to publish a body that can execute, and writes nothing", () => {
+  const out = tmpRepo();
+  const src = join(mkdtempSync(join(tmpdir(), "tide-")), "chrishkai", "2128019785435000973");
+  cpSync(fixture, src, { recursive: true });
+  const htmlPath = join(src, "dan-koe.html");
+  const html = readFileSync(htmlPath, "utf8").replace("</body>", "<script>alert(1)</script></body>");
+  writeFileSync(htmlPath, html);
+  const r = publish(src, out);
+  assert.notEqual(r.status, 0, "有脚本的正文不能发布");
+  assert.ok(r.stderr.includes("script"), r.stderr);
+  assert.ok(!existsSync(join(out, "chrishkai-21280197/index.html")), "不该留下半发布的文章");
+});
+
+test("refuses to copy an image from outside the article directory", () => {
+  const root = mkdtempSync(join(tmpdir(), "tide-"));
+  // 源目录比输出目录深一层 —— 这样同一个相对路径在源侧和输出侧落在不同的地方。
+  const src = join(root, "a", "b", "2128019785435000973");
+  cpSync(fixture, src, { recursive: true });
+  writeFileSync(join(root, "a", "escape.txt"), "SOURCE");
+  const htmlPath = join(src, "dan-koe.html");
+  const html = readFileSync(htmlPath, "utf8").replace("</body>", '<img src="../../escape.txt"></body>');
+  writeFileSync(htmlPath, html);
+  const out = join(root, "out");
+  const r = publish(src, out);
+  assert.notEqual(r.status, 0, "越界的图片路径不能发布");
+  assert.ok(r.stderr.includes("escape.txt"), r.stderr);
+  assert.ok(!existsSync(join(root, "escape.txt")), "不能写到输出目录外面");
+  assert.ok(!existsSync(join(out, "b-21280197/index.html")), "不该留下半发布的文章");
+});
+
+test("refuses to publish an image file that is truncated", () => {
+  const out = tmpRepo();
+  const src = join(mkdtempSync(join(tmpdir(), "tide-")), "chrishkai", "2128019785435000973");
+  cpSync(fixture, src, { recursive: true });
+  // 一个下载到一半的 PNG：有 PNG 的头，没有结尾。
+  const png = Buffer.concat([
+    Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+    Buffer.from("not really the rest of the file", "utf8"),
+  ]);
+  writeFileSync(join(src, "imgs", "img-0.jpg"), png);
+  const r = publish(src, out);
+  assert.notEqual(r.status, 0, "坏图不能上线");
+  assert.ok(r.stderr.includes("img-0.jpg"), r.stderr);
+  assert.ok(!existsSync(join(out, "chrishkai-21280197/index.html")), "不该留下半发布的文章");
+});

@@ -2,6 +2,7 @@
 // 主题脚本和文末出处。
 
 import { escapeHtml } from "./text.mjs";
+import { safeUrl } from "./sanitize.mjs";
 
 // 与潮汐主站同一份字体。
 const FONTS = `<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,8 +32,12 @@ export const THEME_SCRIPT = `<script>(function () {
 
 function absoluteCover(meta) {
   if (!meta.cover) return null;
-  if (/^https?:/i.test(meta.cover)) return meta.cover;
-  return meta.url.replace(/\/$/, "") + "/" + meta.cover.replace(/^\//, "");
+  const c = String(meta.cover);
+  if (/^https?:\/\//i.test(c)) return c;
+  // 相对路径只认「imgs/img-0.jpg」这种 —— 不能带 ..，也不能带协议。
+  const rel = c.replace(/^\/+/, "");
+  if (!/^[\w.\-/]+$/.test(rel) || rel.includes("..")) return null;
+  return meta.url.replace(/\/$/, "") + "/" + rel;
 }
 
 function topbar() {
@@ -46,24 +51,27 @@ function topbar() {
 
 function footer(meta) {
   const bits = [];
+  const authorUrl = safeUrl(meta.authorUrl);
+  const translatorUrl = safeUrl(meta.translatorUrl);
+  const sourceUrl = safeUrl(meta.sourceUrl);
   if (meta.author) {
     bits.push(
-      meta.authorUrl
-        ? `原文作者：<a href="${escapeHtml(meta.authorUrl)}" rel="noopener">${escapeHtml(meta.author)}</a>`
+      authorUrl
+        ? `原文作者：<a href="${escapeHtml(authorUrl)}" rel="noopener">${escapeHtml(meta.author)}</a>`
         : `原文作者：${escapeHtml(meta.author)}`
     );
   }
   if (meta.translator) {
     bits.push(
-      meta.translatorUrl
-        ? `转译：<a href="${escapeHtml(meta.translatorUrl)}" rel="noopener">${escapeHtml(meta.translator)}</a>`
+      translatorUrl
+        ? `转译：<a href="${escapeHtml(translatorUrl)}" rel="noopener">${escapeHtml(meta.translator)}</a>`
         : `转译：${escapeHtml(meta.translator)}`
     );
   }
   const date = (meta.published || "").slice(0, 10);
   const right = [];
-  if (meta.sourceUrl) {
-    right.push(`<a href="${escapeHtml(meta.sourceUrl)}" rel="noopener">X 原帖</a>`);
+  if (sourceUrl) {
+    right.push(`<a href="${escapeHtml(sourceUrl)}" rel="noopener">X 原帖</a>`);
   }
   if (date) right.push(escapeHtml(date));
   if (meta.readingMinutes) right.push(`${meta.readingMinutes} 分钟`);
@@ -88,8 +96,18 @@ export function renderArticlePage({ html, meta }) {
     author: {
       "@type": "Person",
       name: meta.author || "",
-      ...(meta.authorUrl ? { url: meta.authorUrl } : {}),
+      ...(safeUrl(meta.authorUrl) ? { url: safeUrl(meta.authorUrl) } : {}),
     },
+    // 转译平台：X（设计文档 §6②）。
+    ...(meta.source
+      ? {
+          source: {
+            "@type": "SocialMediaPosting",
+            name: meta.source,
+            url: safeUrl(meta.sourceUrl) || "https://x.com",
+          },
+        }
+      : {}),
     datePublished: meta.published,
     dateModified: meta.published,
     mainEntityOfPage: meta.url,
