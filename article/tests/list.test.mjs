@@ -38,6 +38,11 @@ test("lists every article url in the sitemap", () => {
   assert.ok(s.includes(`<loc>${b.url}</loc>`));
 });
 
+test("wraps the theme script in a script element so the browser runs it", () => {
+  const h = renderListPage([a]);
+  assert.ok(/<script>\s*\(function \(\)/.test(h), "主题脚本必须包在 <script> 元素里");
+});
+
 test("escapes a title that contains markup characters in the list and the feed", () => {
   const tricky = { ...a, title: "A & B <c> \"d\"" };
   for (const out of [renderListPage([tricky]), renderFeed([tricky])]) {

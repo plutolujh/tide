@@ -66,6 +66,12 @@ test("inlines the theme script inside the head so it runs before the body render
   assert.ok(h.indexOf("localStorage.getItem('theme')") < h.indexOf("</head>"));
 });
 
+test("wraps the theme script in a script element so the browser runs it", () => {
+  const h = renderArticlePage({ html: base, meta });
+  const m = h.match(/<script>\s*\(function \(\)[\s\S]*?\}\)\(\);\s*<\/script>/);
+  assert.ok(m, "主题脚本必须包在 <script> 元素里，否则浏览器会把它当正文文本显示");
+});
+
 test("escapes a title that contains markup characters", () => {
   const h = renderArticlePage({ html: base, meta: { ...meta, title: "A & B <c> \"d\"" } });
   assert.ok(!h.includes('<title>A & B <c> "d"</title>'));

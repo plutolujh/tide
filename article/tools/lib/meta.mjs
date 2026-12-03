@@ -65,6 +65,11 @@ function containerOf(html) {
   return html.slice(i);
 }
 
+// 正文的纯文本 —— 读时长和字数都按它算。
+export function bodyText(html) {
+  return htmlToText(containerOf(html));
+}
+
 // 摘要：从正文区里第一个真正的段落开始 —— 跳过引用推文的 blockquote，
 // 跳过「原文作者：…」那一行。
 export function excerptFromHtml(html) {
@@ -112,7 +117,7 @@ export function deriveMeta({ sourceDir, md, html }) {
     sourceUrl: data.url || null,
     published: publishedFromTweetId(tweetIdFromDir(sourceDir)),
     excerpt: excerptFromHtml(html),
-    readingMinutes: readingMinutes(htmlToText(containerOf(html))),
+    readingMinutes: readingMinutes(bodyText(html)),
     cover: coverFromHtml(html),
     promo_cut: [],
   };

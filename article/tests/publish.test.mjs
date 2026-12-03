@@ -1,0 +1,99 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, writeFileSync, existsSync, cpSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
+const repo = new URL("../../", import.meta.url).pathname;
+const script = join(repo, "article/tools/publish.mjs");
+const fixture = new URL("./fixtures/source/chrishkai/2128019785435000973", import.meta.url).pathname;
+
+// 一个空的临时输出根
+function tmpRepo() {
+  return mkdtempSync(join(tmpdir(), "tide-article-"));
+}
+
+// 跑一次 CLI，返回 spawnSync 的结果对象
+function publish(src, out) {
+  return spawnSync("node", [script, src], {
+    encoding: "utf8",
+    env: { ...process.env, TIDE_ARTICLE_ROOT: out },
+  });
+}
+
+test("writes the article page, the list page, the feed, the sitemap and the manifest", () => {
+  const out = tmpRepo();
+  const r = publish(fixture, out);
+  assert.equal(r.status, 0, r.stderr);
+  assert.ok(existsSync(join(out, "chrishkai-21280197/index.html")));
+  assert.ok(existsSync(join(out, "index.html")));
+  assert.ok(existsSync(join(out, "feed.xml")));
+  assert.ok(existsSync(join(out, "sitemap.xml")));
+  assert.ok(existsSync(join(out, "articles.json")));
+  assert.ok(r.stdout.includes("chrishkai-21280197"));
+});
+
+test("copies the images next to the article page", () => {
+  const out = tmpRepo();
+  publish(fixture, out);
+  assert.ok(existsSync(join(out, "chrishkai-21280197/imgs/img-0.jpg")));
+});
+
+test("is idempotent", () => {
+  const out = tmpRepo();
+  publish(fixture, out);
+  const first = readFileSync(join(out, "chrishkai-21280197/index.html"), "utf8");
+  publish(fixture, out);
+  assert.equal(readFileSync(join(out, "chrishkai-21280197/index.html"), "utf8"), first);
+});
+
+test("fails when the source has no html", () => {
+  const out = tmpRepo();
+  const empty = mkdtempSync(join(tmpdir(), "tide-"));
+  const r = publish(empty, out);
+  assert.notEqual(r.status, 0);
+  assert.ok(r.stderr.includes("xbook"));
+});
+
+test("fails when the article still references a remote image", () => {
+  const out = tmpRepo();
+  const src = join(mkdtempSync(join(tmpdir(), "tide-")), "chrishkai", "2128019785435000973");
+  cpSync(fixture, src, { recursive: true });
+  const htmlPath = join(src, "dan-koe.html");
+  const html = readFileSync(htmlPath, "utf8").replace("imgs/img-0.jpg", "https://pbs.twimg.com/media/X.jpg");
+  writeFileSync(htmlPath, html);
+  const r = publish(src, out);
+  assert.notEqual(r.status, 0);
+  assert.ok(r.stderr.includes("pbs.twimg.com"));
+});
+
+test("fails when the source directory is not named after a tweet id", () => {
+  const out = tmpRepo();
+  const src = mkdtempSync(join(tmpdir(), "tide-"));
+  cpSync(fixture, src, { recursive: true });
+  const r = publish(src, out);
+  assert.notEqual(r.status, 0);
+  assert.ok(r.stderr.includes("推文 id"), r.stderr);
+});
+
+test("fails when a local image the article references is missing", () => {
+  const out = tmpRepo();
+  const src = join(mkdtempSync(join(tmpdir(), "tide-")), "chrishkai", "2128019785435000973");
+  cpSync(fixture, src, { recursive: true });
+  rmSync(join(src, "imgs", "img-1.jpg"), { force: true });
+  const r = publish(src, out);
+  assert.notEqual(r.status, 0);
+  assert.ok(r.stderr.includes("img-1.jpg"), r.stderr);
+});
+
+test("publishes an article that has no images directory", () => {
+  const out = tmpRepo();
+  const src = join(mkdtempSync(join(tmpdir(), "tide-")), "chrishkai", "2128019785435000973");
+  cpSync(fixture, src, { recursive: true });
+  rmSync(join(src, "imgs"), { recursive: true, force: true });
+  const r = publish(src, out);
+  assert.equal(r.status, 0, r.stderr);
+  assert.ok(existsSync(join(out, "chrishkai-21280197/index.html")));
+  assert.ok(!readFileSync(join(out, "chrishkai-21280197/index.html"), "utf8").includes("og:image"));
+});
