@@ -18,7 +18,7 @@ name: Deploy Server Config
 # no github -> vps code delivery of its own.
 #
 # It ships index.html (the site shell) and the runtime source; it does NOT
-# touch articles/ -- that is deploy-articles.yml's job. Keep the two apart so
+# touch article/ -- that is deploy-article.yml's job. Keep the two apart so
 # they cannot race over the same path.
 
 on:
@@ -190,7 +190,7 @@ jobs:
       # file uses ESM import) and sync-all.js requires ./sources.json.
       #
       # index.html is shipped here so this workflow is the single owner of
-      # the site shell. deploy-articles.yml owns articles/ only -- two
+      # the site shell. deploy-article.yml owns article/ only -- two
       # workflows writing the same path would be a race with no winner.
       - name: Deploy runtime source
         run: |
