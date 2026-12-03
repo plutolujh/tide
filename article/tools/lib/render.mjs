@@ -9,7 +9,7 @@ const FONTS = `<link rel="preconnect" href="https://fonts.gstatic.com" crossorig
 
 // 主题脚本必须内联在 <head> 里、正文渲染之前 —— 否则浅色模式会先闪一下深色。
 // 与主站用同一个 localStorage key，所以两个站的主题是联动的。
-const THEME_SCRIPT = `(function () {
+export const THEME_SCRIPT = `(function () {
   var root = document.documentElement;
   var theme = localStorage.getItem('theme') || 'dark';
   root.setAttribute('data-theme', theme);

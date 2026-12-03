@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<link rel="canonical" href="https://blog.hao123456.cn/article/">
+<link rel="alternate" type="application/rss+xml" title="潮汐 · 文章" href="/article/feed.xml">
+<link rel="stylesheet" href="/article/assets/tide-theme.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+{{THEME_SCRIPT}}
+</head>
+<body>
+<main class="tide-list">
+  <header class="tide-list-head">
+    <p class="tide-list-kicker"><a href="/">← 潮汐 · Tides</a></p>
+    <h1 class="tide-list-title">文章</h1>
+    <p class="tide-list-sub">Stories &amp; Ideas · X 上的好文</p>
+    <p class="tide-list-tools">
+      <a href="/article/feed.xml">RSS</a>
+      <button class="tide-theme-btn" id="tide-theme-btn" type="button" onclick="tideToggleTheme()">☀ 浅色</button>
+    </p>
+  </header>
+  <ol class="tide-items">
+{{ITEMS}}
+  </ol>
+</main>
+</body>
+</html>

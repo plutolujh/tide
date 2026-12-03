@@ -1,0 +1,47 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { renderListPage, renderFeed, renderSitemap } from "../tools/lib/list.mjs";
+
+const a = { slug: "chrishkai-21280197", title: "如何变得自律", url: "https://blog.hao123456.cn/article/chrishkai-21280197/", published: "2026-12-02T14:53:48+08:00", excerpt: "你看看下面这一幕熟不熟悉。", readingMinutes: 7, cover: "imgs/img-0.jpg", author: "Dan Koe", authorUrl: "https://x.com/thedankoe", translator: "Chris (@ChrisHKAI)", translatorUrl: "https://x.com/ChrisHKAI", source: "X", sourceUrl: "u", promo_cut: [] };
+const b = { ...a, slug: "old-11111111", title: "旧文章", url: "https://blog.hao123456.cn/article/old-11111111/", published: "2026-05-08T17:56:00+08:00" };
+
+test("lists every title in the static html", () => {
+  const h = renderListPage([a, b]);
+  assert.ok(h.includes("如何变得自律"));
+  assert.ok(h.includes("旧文章"));
+  assert.ok(h.includes(a.url));
+});
+
+test("lists newest first", () => {
+  const h = renderListPage([a, b]);
+  assert.ok(h.indexOf("如何变得自律") < h.indexOf("旧文章"));
+});
+
+test("shows the author, the translator, the date and the reading time", () => {
+  const h = renderListPage([a]);
+  assert.ok(h.includes("Dan Koe"));
+  assert.ok(h.includes("Chris (@ChrisHKAI)"));
+  assert.ok(h.includes("2026-12-02"));
+  assert.ok(h.includes("7 分钟"));
+});
+
+test("writes an rss item per article with a +0800 pubDate", () => {
+  const x = renderFeed([a]);
+  assert.ok(x.includes("<pubDate>Wed, 02 Dec 2026 14:53:48 +0800</pubDate>"));
+  assert.ok(x.includes(a.url));
+  assert.ok(x.includes('<atom:link rel="self" href="https://blog.hao123456.cn/article/feed.xml"'));
+});
+
+test("lists every article url in the sitemap", () => {
+  const s = renderSitemap([a, b]);
+  assert.ok(s.includes(`<loc>${a.url}</loc>`));
+  assert.ok(s.includes(`<loc>${b.url}</loc>`));
+});
+
+test("escapes a title that contains markup characters in the list and the feed", () => {
+  const tricky = { ...a, title: "A & B <c> \"d\"" };
+  for (const out of [renderListPage([tricky]), renderFeed([tricky])]) {
+    assert.ok(out.includes("A &amp; B &lt;c&gt; &quot;d&quot;"), out.slice(0, 300));
+    assert.ok(!out.includes("<c>"));
+  }
+});
