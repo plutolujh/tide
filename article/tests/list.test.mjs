@@ -262,6 +262,13 @@ test("narrow screens keep the block items and hide the group titles", () => {
   assert.ok(h.includes('<a href="thedankoe-1/"'), "条目结构本身保留，窄屏照常显示");
 });
 
+test("the theme css braces balance, so no rule gets swallowed", () => {
+  const css = readFileSync(new URL("../assets/tide-theme.css", import.meta.url), "utf8");
+  // 一次编辑把 .tide-list-title 的开括号留下了，两栏规则整段被吞 ——
+  // 布局退化成文章页的 220px 侧栏形制。括号配平是最便宜的哨兵。
+  assert.equal((css.match(/{/g) || []).length, (css.match(/}/g) || []).length, "花括号必须配平");
+});
+
 test("the wide-screen left column is the article page's nav tree, header block always gone", () => {
   const h = renderListPage([a1]);
   assert.ok(
