@@ -65,6 +65,14 @@ test("links the shared theme stylesheet with a cache-busting version", () => {
   );
 });
 
+test("the page declares no-cache so browsers never serve a stale copy", () => {
+  const h = renderArticlePage({ html: base, meta });
+  assert.ok(
+    /<meta http-equiv="Cache-Control" content="no-cache">/.test(h),
+    "静态页要声明 no-cache —— 本地静态服务器不发缓存头，Chrome 会启发式缓存旧 HTML"
+  );
+});
+
 test("inlines the theme script inside the head so it runs before the body renders", () => {
   const h = renderArticlePage({ html: base, meta });
   assert.ok(h.indexOf("localStorage.getItem('theme')") < h.indexOf("</head>"));

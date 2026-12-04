@@ -269,6 +269,14 @@ test("the wide-screen left column is the article page's nav tree, header block a
   );
 });
 
+test("the page declares no-cache so browsers never serve a stale copy", () => {
+  const h = renderListPage([a1]);
+  assert.ok(
+    /<meta http-equiv="Cache-Control" content="no-cache">/.test(h),
+    "静态页要声明 no-cache —— 本地静态服务器不发缓存头，Chrome 会启发式缓存旧 HTML"
+  );
+});
+
 test("the pane view absolutizes relative image urls against the article's own url", () => {
   const h = renderListPage([a1]);
   // 封面是相对路径 imgs/…；注入到 /article/ 文档里会解析错 —— 必须按
