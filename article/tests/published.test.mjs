@@ -98,15 +98,15 @@ test("every published page carries a sidebar whose TOC links land on anchors", (
     for (const href of hrefs) {
       assert.ok(page.includes(`id="${href.slice(1)}"`), `${a.slug} 的目录条目 ${href} 没有落点`);
     }
-    // chip 只链「其他作者」的组 —— 自己的组不链。
+    // 侧栏导航直接链到其他作者的文章（旧的作者 chip 已随侧栏重设计去掉）。
     const own = handlesOf(a);
     for (const b of manifest.articles) {
       if (b.slug === a.slug) continue;
       const other = handlesOf(b);
       if (!other || other === own) continue;
       assert.ok(
-        page.includes(`/article/#group-${other}`),
-        `${a.slug} 应链到 ${other} 的作者组`
+        page.includes(`href="../${b.slug}/"`),
+        `${a.slug} 的侧栏应链到 ${other} 的文章 ${b.slug}`
       );
     }
   }

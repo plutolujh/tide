@@ -180,12 +180,19 @@ function renderEntry(entry, allArticles) {
   const { slug, meta, anchored, toc, localImgs, sourceDir } = entry;
   const dir = join(ROOT, slug);
 
-  // 「其他文章」chip：清单里其余文章按作者分组，每组一个 chip 链到列表页分组锚。
-  const others = groupByAuthor(
-    allArticles.filter((a) => a.slug !== slug)
-  ).map((g) => ({ handle: g.handle, name: g.name, url: g.url }));
+  // 左栏导航（GitHub Docs 形制）：全部文章按作者分组，当前文章也在列表里。
+  // 组内链接用相对路径 ../<slug>/ —— 与列表页 itemPath 的原则一致，读者留在当前域。
+  const navGroups = groupByAuthor(allArticles)
+    .map((g) => ({
+      handle: g.handle,
+      name: g.name,
+      items: g.items
+        .filter((m) => m.slug && /^[\w-]+$/.test(m.slug))
+        .map((m) => ({ slug: m.slug, title: m.title, href: `../${m.slug}/` })),
+    }))
+    .filter((g) => g.items.length);
 
-  const page = renderArticlePage({ html: anchored, meta, toc, others });
+  const page = renderArticlePage({ html: anchored, meta, toc, groups: navGroups });
 
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, "index.html"), page);

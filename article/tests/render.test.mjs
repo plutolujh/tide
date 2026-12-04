@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { renderArticlePage } from "../tools/lib/render.mjs";
 
 const meta = {
@@ -124,16 +125,34 @@ const withHeadings = `<!doctype html><html><head></head><body><section class="co
   <h2 class="h2">第二章</h2>
 </section></body></html>`;
 
-test("renders the sidebar toc with escaped text and correct hrefs", () => {
-  const h = renderArticlePage({ html: withHeadings, meta, toc: [
-    { text: "第一章", level: 1, id: "m-1", href: "#m-1" },
-    { text: "第二章", level: 2, id: "m-2", href: "#m-2" },
-  ], others: [{ handle: "thedankoe", name: "Dan Koe", url: "https://x.com/thedankoe" }] });
-  assert.ok(h.includes('<aside class="tide-sidebar">'));
+test("renders the article list grouped by author in the left sidebar, current article highlighted", () => {
+  const h = renderArticlePage({
+    html: withHeadings,
+    meta,
+    toc: [
+      { text: "第一章", level: 1, id: "m-1", href: "#m-1" },
+      { text: "第二章", level: 2, id: "m-2", href: "#m-2" },
+    ],
+    groups: [{
+      handle: "thedankoe",
+      name: "Dan Koe",
+      items: [
+        { slug: "other-1", title: "另一篇文章", href: "other-1/" },
+        { slug: meta.slug, title: meta.title, href: "chrishkai-21280197/" },
+      ],
+    }],
+  });
+  assert.ok(h.includes('<aside class="tide-sidebar">'), "左栏仍在");
+  assert.ok(h.includes('<nav class="tide-sidebar-nav"'), "左栏是文章导航");
+  assert.ok(h.includes("Dan Koe"), "分组作者名");
+  assert.ok(h.includes('href="other-1/"'), "其余文章链到相对路径");
+  assert.ok(h.includes(meta.title), "当前文章也在列表里");
+  const current = h.match(/<a href="chrishkai-21280197\/" aria-current="true">/);
+  assert.ok(current, "当前文章带 aria-current");
+  assert.ok(!h.includes("#group-thedankoe"), "旧的作者 chip 不再出现");
+  assert.ok(h.includes('<nav class="toc tide-article-toc" id="tide-article-toc"'), "大纲仍在右侧浮动面板");
   assert.ok(h.includes('href="#m-1"'));
   assert.ok(h.includes("第一章"));
-  assert.ok(h.includes('href="/article/#group-thedankoe"'));
-  assert.ok(h.includes("Dan Koe"));
 });
 
 test("renders the collapsed details copy above the body when a toc exists", () => {
@@ -143,15 +162,59 @@ test("renders the collapsed details copy above the body when a toc exists", () =
 });
 
 test("omits the toc block when the article has no section headings", () => {
-  const h = renderArticlePage({ html: base, meta, others: [] });
+  const h = renderArticlePage({ html: base, meta, groups: [] });
   assert.ok(h.includes('<aside class="tide-sidebar">'), "左栏仍在");
   assert.ok(!h.includes('class="toc"'), "但没有目录");
 });
 
-test("escapes author names in the sidebar chips", () => {
-  const h = renderArticlePage({ html: base, meta, others: [{ handle: "a_b", name: "<b>x</b>", url: "#" }] });
+test("escapes article titles in the sidebar list", () => {
+  const h = renderArticlePage({
+    html: base,
+    meta,
+    groups: [{ handle: "a_b", name: "A B", items: [{ slug: "x", title: "<b>x</b>", href: "x/" }] }],
+  });
   assert.ok(h.includes("&lt;b&gt;x&lt;/b&gt;"));
   assert.ok(!h.includes("<b>x</b>"));
+});
+
+test("the on-this-page panel floats on the far right of the article page", () => {
+  const css = readFileSync(new URL("../assets/tide-theme.css", import.meta.url), "utf8");
+  assert.ok(
+    /\.tide-article-toc\s*\{[^}]*position:\s*fixed/.test(css),
+    "大纲面板固定在页面右侧"
+  );
+  const h = renderArticlePage({ html: withHeadings, meta, toc: [
+    { text: "第一章", level: 1, id: "m-1", href: "#m-1" },
+  ] });
+  assert.ok(h.includes('id="tide-article-toc"'));
+  assert.ok(h.includes("tide-article-toc"));
+});
+
+test("the article page frees its body from the source document's 720px squeeze", () => {
+  const squeezed = "<!doctype html><html><head></head><body style=\"padding: 24px; max-width: 720px; margin: 0 auto;\"><section class=\"container\"><p>正文</p></section></body></html>";
+  const h = renderArticlePage({ html: squeezed, meta, groups: [] });
+  assert.ok(!/<body[^>]*max-width:\s*720px/.test(h), "源文档的 max-width 不能再夹住整页布局");
+  assert.ok(!/max-width:\s*720px/.test(h), "页面里不许留着 720px 上限");
+});
+
+test("the article content column gets the full width of the grid", () => {
+  const css = readFileSync(new URL("../assets/tide-theme.css", import.meta.url), "utf8");
+  assert.ok(
+    /\.tide-layout\s*\{[^}]*grid-template-columns:\s*220px\s+minmax\(0,\s*1fr\)/.test(css),
+    "文章页两栏：左导航 220px + 正文自适应"
+  );
+});
+
+test("the article page is wide enough that the content column reads well", () => {
+  const css = readFileSync(new URL("../assets/tide-theme.css", import.meta.url), "utf8");
+  const m = css.match(/\.tide-layout\s*\{[^}]*?max-width:\s*(\d+)px/);
+  assert.ok(m, "文章页布局要有宽度上限");
+  const max = Number(m[1]);
+  // 220 导航 + 48 间距 + 48 内边距 + 264 大纲预留 —— 正文列至少要有 800px 才读得舒服。
+  assert.ok(
+    max - 220 - 48 - 48 - 264 >= 800,
+    `布局上限 ${max}px 太窄：正文列只有 ${max - 220 - 48 - 48 - 264}px`
+  );
 });
 
 test("the scrollspy marks the visible tofu copy as well as the collapsed one", () => {

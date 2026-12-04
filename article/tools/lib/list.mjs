@@ -10,6 +10,156 @@ const BLOG = "https://blog.hao123456.cn";
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
+// 首页双栏：左栏点一篇文章，右栏就地取回该文章页的正文和大纲。
+// 只拦宽屏（≥1100px，与文章页侧栏同一断点）；窄屏点击仍是普通链接，行为不变。
+// fetch 只取同目录下的文章页（itemPath 是相对路径），正文里若再被注入脚本也不会执行
+// —— 与单篇文章页同一道 dangerousIn 闸保证过。
+const PANE_SCRIPT = `<script>(function () {
+  function tideListPane() {
+    var pane = document.getElementById('tide-pane');
+    var list = document.querySelector('.tide-list');
+    if (!pane || !list) return;
+    if (!window.matchMedia || !window.matchMedia('(min-width: 1100px)').matches) return;
+    var links = function () { return Array.prototype.slice.call(list.querySelectorAll('.tide-item-title a')); };
+    var clear = function () { while (pane.firstChild) pane.removeChild(pane.firstChild); };
+    var placeholder = function () {
+      var p = document.createElement('p');
+      p.className = 'tide-pane-placeholder';
+      p.textContent = '← 在左边选一篇文章';
+      return p;
+    };
+    var setActive = function (el) {
+      links().forEach(function (a) {
+        if (a === el) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    };
+    // 大纲从取回文章的 h1–h3 生成；这些标题在发布时已有锚点（injectAnchors），
+    // id 保留在右栏文档里，# 链接可直接跳转。
+    function tideListPaneOutline(article) {
+      var heads = article.querySelectorAll('h1,h2,h3');
+      if (!heads.length) return null;
+      var nav = document.createElement('nav');
+      nav.className = 'toc pane-toc';
+      Array.prototype.forEach.call(heads, function (h) {
+        if (h.classList.contains('x-doc-title')) return; // 文档大标题不当大纲条目
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent;
+        a.setAttribute('data-toc', h.tagName[1]);
+        nav.appendChild(a);
+      });
+      return nav;
+    }
+    var spy = function () {
+      // 大纲面板在 #tide-pane-toc 宿主里（页面级浮动），不在 pane 内 —— 查文档全体。
+      var tocLinks = Array.prototype.slice.call(document.querySelectorAll('#tide-pane-toc .pane-toc a[href^="#"]'));
+      if (!tocLinks.length || !('IntersectionObserver' in window)) return;
+      var map = {};
+      tocLinks.forEach(function (a) {
+        var k = a.getAttribute('href').slice(1);
+        (map[k] = map[k] || []).push(a);
+      });
+      var obs = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          var group = map[entries[i].target.id];
+          if (!group || !entries[i].isIntersecting) continue;
+          tocLinks.forEach(function (p) { p.removeAttribute('aria-current'); });
+          group.forEach(function (a) { a.setAttribute('aria-current', 'true'); });
+        }
+      }, { rootMargin: '-30% 0px -60% 0px' });
+      tocLinks.forEach(function (a) {
+        var el = document.getElementById(a.getAttribute('href').slice(1));
+        if (el) obs.observe(el);
+      });
+    };
+    var show = function (html, titleText) {
+      clear();
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      var source = doc.body.querySelector('.container') || doc.body;
+      var toc = tideListPaneOutline(source);
+      var tocHost = document.getElementById('tide-pane-toc');
+      // 宿主在 pane 外面，切文章时 clear() 清不到它 —— 自己清，防止大纲叠加。
+      if (tocHost) while (tocHost.firstChild) tocHost.removeChild(tocHost.firstChild);
+      if (toc && tocHost) tocHost.appendChild(toc);
+      // 大纲区固定，正文包进 .tide-pane-body 自己滚 —— 两者互不遮挡。
+      var body = document.createElement('div');
+      body.className = 'tide-pane-body';
+      var title = document.createElement('h2');
+      title.className = 'pane-title';
+      title.textContent = titleText || source.querySelector('title')?.textContent || '';
+      body.appendChild(title);
+      while (source.firstChild) body.appendChild(source.firstChild);
+      pane.appendChild(body);
+      spy();
+    };
+    var load = function (el) {
+      var url = el.getAttribute('href');
+      fetch(url).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.text();
+      }).then(function (html) {
+        show(html, el.textContent);
+        history.replaceState(null, '', url);
+      }).catch(function () {
+        clear();
+        pane.appendChild(placeholder());
+        var p = document.createElement('p');
+        p.textContent = '这篇文章没能加载出来。';
+        pane.appendChild(p);
+      });
+    };
+    list.addEventListener('click', function (ev) {
+      var a = ev.target.closest ? ev.target.closest('.tide-item-title a') : null;
+      if (!a) return;
+      ev.preventDefault();
+      setActive(a);
+      load(a);
+    });
+  }
+  document.addEventListener('DOMContentLoaded', tideListPane);
+})();</script>`;
+
+// 首页两栏的分隔条：拖动改左栏宽度（--tide-col-left，钳制在 240px ~ 容器 70%
+// 之间），单击整栏折叠/翻回（.collapsed，正文独占全宽）。同样只服务宽屏。
+const DIVIDER_SCRIPT = `<script>(function () {
+  function tideListDivider() {
+    var divider = document.getElementById('tide-divider');
+    var layout = document.querySelector('.tide-layout.two-column');
+    if (!divider || !layout) return;
+    if (!window.matchMedia || !window.matchMedia('(min-width: 1100px)').matches) return;
+    var MIN = 240, MAX_RATIO = 0.7, dragging = false, moved = false, startX = 0;
+    var clamp = function (px) {
+      var max = Math.round(layout.clientWidth * MAX_RATIO);
+      return Math.max(MIN, Math.min(max, px));
+    };
+    function onMove(ev) {
+      if (!dragging) return;
+      if (Math.abs(ev.clientX - startX) > 5) moved = true;
+      if (moved && !layout.classList.contains('collapsed')) {
+        var rect = layout.getBoundingClientRect();
+        layout.style.setProperty('--tide-col-left', clamp(ev.clientX - rect.left) + 'px');
+      }
+    }
+    function onUp() {
+      dragging = false;
+      document.body.style.cursor = '';
+      document.removeEventListener('mousemove', onMove);
+      document.removeEventListener('mouseup', onUp);
+      // 没拖动过就是点击：左栏整栏折叠/翻回，正文独占全宽。
+      if (!moved) layout.classList.toggle('collapsed');
+    }
+    divider.addEventListener('mousedown', function (ev) {
+      ev.preventDefault();
+      dragging = true; moved = false; startX = ev.clientX;
+      document.body.style.cursor = 'col-resize';
+      document.addEventListener('mousemove', onMove);
+      document.addEventListener('mouseup', onUp);
+    });
+  }
+  document.addEventListener('DOMContentLoaded', tideListDivider);
+})();</script>`;
+
 function newestFirst(x, y) {
   if (x.published === y.published) return 0;
   return x.published < y.published ? 1 : -1;
@@ -65,8 +215,10 @@ function itemHtml(m) {
 
 function groupHtml(g) {
   const items = g.items.map(itemHtml).join("\n");
-  return `  <section class="tide-author-group">
-    <h2 id="group-${escapeHtml(g.handle)}">@${escapeHtml(g.handle)} · ${escapeHtml(g.name)}</h2>
+  // 分组标题：宽屏是侧栏导航的作者标题行（与文章页侧栏同款），窄屏 display:none。
+  // section 与 id 保留 —— 文章页 chips 仍链 /article/#group-<handle>。
+  return `  <section class="tide-author-group" id="group-${escapeHtml(g.handle)}">
+    <p class="tide-sidebar-group-title">${escapeHtml(g.name)}</p>
     <ol class="tide-items">
 ${items}
     </ol>
@@ -105,7 +257,9 @@ export function renderListPage(articles) {
     .replace("{{TITLE}}", () => "潮汐 · 文章")
     .replace("{{DESCRIPTION}}", () => "潮汐「文章」区 —— X 上的好文，转成静态页面读。")
     .replace("{{ITEMS}}", () => items)
-    .replace("{{THEME_SCRIPT}}", () => THEME_SCRIPT);
+    .replace("{{THEME_SCRIPT}}", () => THEME_SCRIPT)
+    .replace("{{PANE_SCRIPT}}", () => PANE_SCRIPT)
+    .replace("{{DIVIDER_SCRIPT}}", () => DIVIDER_SCRIPT);
 }
 
 export function renderFeed(articles) {

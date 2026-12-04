@@ -210,6 +210,244 @@ pre code { background: none; padding: 0; }
   margin-top: 0.8em;
 }
 
+/* 首页双栏：左栏文章列表（sticky），右栏选中文章的详情 + 大纲。 */
+@media (min-width: 1100px) {
+  .tide-layout.two-column {
+    grid-template-columns: var(--tide-col-left, 360px) minmax(0, 1fr);
+    gap: 56px;
+    position: relative;
+  }
+
+  /* 两栏之间的分隔条：默认隐形，鼠标压上去才显形；左栏可整栏折叠，
+     折叠后分隔条停在左缘，单击翻回。 */
+  .tide-divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--tide-col-left, 360px);
+    width: 12px;
+    transform: translateX(-50%);
+    cursor: col-resize;
+    z-index: 5;
+  }
+
+  .tide-divider::after {
+    content: '';
+    position: absolute;
+    top: 24px;
+    bottom: 24px;
+    left: 50%;
+    width: 1px;
+    background: var(--border-light);
+    opacity: 0;
+    transition: background var(--transition-fast), width var(--transition-fast),
+      opacity var(--transition-fast);
+  }
+
+  .tide-divider:hover::after,
+  .tide-divider:active::after {
+    background: var(--accent);
+    width: 2px;
+    opacity: 1;
+  }
+
+  .tide-layout.two-column.collapsed {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tide-layout.two-column.collapsed .tide-list {
+    display: none;
+  }
+
+  .tide-layout.two-column.collapsed .tide-divider {
+    left: 0;
+  }
+
+  /* 大纲浮动面板：独立于两栏布局，钉在页面最右，背景卡片自己滚。
+     还没点开文章时是空 nav，藏起来不露边框。 */
+  .tide-pane-toc {
+    position: fixed;
+    right: 24px;
+    top: 88px;
+    width: 232px;
+    max-height: calc(100vh - 140px);
+    overflow-y: auto;
+    padding: 14px 10px;
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    z-index: 6;
+  }
+
+  .tide-pane-toc:empty {
+    display: none;
+  }
+
+  .tide-layout.two-column .tide-list {
+    max-width: none;
+    padding: 48px 0 80px;
+    position: sticky;
+    top: 24px;
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+  }
+
+  .tide-layout.two-column .tide-pane {
+    border-left: 1px solid var(--border);
+    /* 正文留出右侧浮动大纲的宽度 —— 文字永远不会被浮动面板压住。 */
+    padding: 24px 264px 48px 48px;
+    position: sticky;
+    top: 24px;
+    height: calc(100vh - 48px);
+    overflow-y: auto;
+  }
+
+  .tide-pane-body {
+    min-width: 0;
+  }
+
+  /* 右栏初始说明页 —— 取 Claude Code 文档 overview 的形状：kicker + 大标题 + 两段说明。 */
+  .tide-pane-welcome {
+    max-width: 640px;
+  }
+
+  .tide-pane-kicker {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    margin-bottom: 0.8em;
+  }
+
+  .tide-pane-title {
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 1.25;
+    margin: 0 0 1.2em;
+  }
+
+  .tide-pane-lead {
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin-bottom: 1.6em;
+  }
+
+  .tide-pane-hint {
+    border-top: 1px solid var(--border);
+    color: var(--text-tertiary);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    line-height: 1.7;
+    padding-top: 1.2em;
+  }
+
+  .pane-title {
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 1.25;
+    margin: 0 0 1.2em;
+  }
+
+  .tide-pane-placeholder {
+    color: var(--text-tertiary);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    padding-top: 48px;
+  }
+
+  .tide-item-title a[aria-current="true"] {
+    color: var(--accent);
+  }
+
+  /* 左栏条目改为文章页侧栏导航的紧凑形制：组标题行 + 14px 链接 + 左边框高亮；
+     元数据与摘要收起 —— 右栏已就地取回全文。 */
+  .tide-layout.two-column .tide-item {
+    border-top: none;
+    padding: 0;
+  }
+
+  .tide-layout.two-column .tide-items {
+    margin-top: 0;
+  }
+
+  .tide-layout.two-column .tide-item-title {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.4;
+    margin: 0;
+    padding: 4px 8px 4px 10px;
+    border-radius: 4px;
+  }
+
+  .tide-layout.two-column .tide-item-title a {
+    color: var(--text-secondary);
+    border-left: 2px solid transparent;
+    text-decoration: none;
+    transition: color var(--transition-fast), background var(--transition-fast),
+      border-color var(--transition-fast);
+  }
+
+  .tide-layout.two-column .tide-item-title a:hover {
+    color: var(--accent);
+    background: var(--accent-dim);
+  }
+
+  .tide-layout.two-column .tide-item-title a[aria-current="true"] {
+    color: var(--accent);
+    border-left-color: var(--accent);
+    font-weight: 500;
+  }
+
+  .tide-layout.two-column .tide-item-meta {
+    display: none;
+  }
+
+  .tide-layout.two-column .tide-item-excerpt {
+    display: none;
+  }
+
+  /* 作者分组标题行 —— 同文章页侧栏导航的组标题形制 */
+  .tide-sidebar-group-title {
+    display: block;
+    margin: 0;
+    color: var(--text-tertiary);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 14px 0 6px;
+  }
+
+  /* 宽屏左栏与文章页侧栏同款：表头块（kicker + 「文章」大标题 + 工具行）无条件褪去，
+     左栏始终是纯导航树 —— 组标题 + 14px 文章链，当前文章高亮。窄屏保留整块列表形制。 */
+  .tide-layout.two-column .tide-list-head {
+    display: none;
+  }
+}
+
+@media (max-width: 1099px) {
+  /* 窄屏右栏收起 —— 列表页本来就是单列滚动，点击直接跳文章页。 */
+  .tide-pane {
+    display: none;
+  }
+
+  /* 窄屏仍是整块条目：组标题行收起 */
+  .tide-sidebar-group-title {
+    display: none;
+  }
+
+  .two-column .tide-list {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+}
+
 /* 文章页左栏：宽屏是 sticky 侧栏，窄屏折叠成正文上方的 <details> 块。
    aside 与 details 是 render.mjs 里的一对兄弟 —— 窄屏 aside 藏起来，details 露出来。 */
 details.toc-collapse {
@@ -223,13 +461,36 @@ details.toc-collapse {
     gap: 48px;
     align-items: start;
     margin: 0 auto;
-    max-width: 1120px;
+    /* 220 导航 + 48 间距 + 48 内边距 + 264 大纲预留之后，正文列仍有近千 px ——
+       早先的 1120px 把正文压到 540px，读起来太挤。 */
+    max-width: 1560px;
     padding: 0 24px;
   }
 
   .tide-sidebar {
     position: sticky;
     top: 24px;
+  }
+
+  /* 「On this page」浮动面板 —— GitHub Docs 形制，与首页 .tide-pane-toc 同款视觉，
+     position: fixed 脱离网格流，正文列留出右侧空间互不遮挡。 */
+  .tide-article-toc {
+    position: fixed;
+    right: 24px;
+    top: 88px;
+    width: 232px;
+    max-height: calc(100vh - 140px);
+    overflow-y: auto;
+    padding: 14px 10px;
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    z-index: 6;
+  }
+
+  /* 正文列让出右侧浮动大纲的宽度 —— 文字永远不会被压住（同首页 264px 的手法）。 */
+  .tide-article-body {
+    padding-right: 264px;
   }
 
   .toc {
@@ -268,30 +529,48 @@ details.toc-collapse {
     padding-left: 26px;
   }
 
-  .others {
+  /* 左栏文章导航：作者分组标题 + 组内文章链接（当前文章高亮）。 */
+  .tide-sidebar-nav {
     display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 2.4em;
-    padding-top: 1.2em;
-    border-top: 1px solid var(--border);
+    flex-direction: column;
+    gap: 2px;
   }
 
-  .others a {
-    color: var(--text-secondary);
+  .tide-sidebar-group-title {
+    color: var(--text-tertiary);
     font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    text-decoration: none;
-    border: 1px solid var(--border-light);
-    border-radius: 999px;
-    padding: 4px 12px;
-    transition: color var(--transition-fast), border-color var(--transition-fast);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 14px 0 6px;
   }
 
-  .others a:hover {
+  .tide-sidebar-group-title:first-child {
+    padding-top: 0;
+  }
+
+  .tide-sidebar-nav a {
+    color: var(--text-secondary);
+    font-family: var(--font-display);
+    font-size: 14px;
+    line-height: 1.4;
+    text-decoration: none;
+    padding: 4px 8px;
+    border-radius: 4px;
+    border-left: 2px solid transparent;
+    transition: color var(--transition-fast), background var(--transition-fast),
+      border-color var(--transition-fast);
+  }
+
+  .tide-sidebar-nav a:hover {
     color: var(--accent);
-    border-color: var(--accent);
+    background: var(--accent-dim);
+  }
+
+  .tide-sidebar-nav a[aria-current="true"] {
+    color: var(--accent);
+    border-left-color: var(--accent);
+    font-weight: 500;
   }
 }
 
