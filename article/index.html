@@ -201,11 +201,14 @@
     };
     var load = function (el) {
       var url = el.getAttribute('href');
+      // href 是相对路径（itemPath 的原则）；new URL 的基数必须是绝对地址，
+      // 否则补全直接抛错 —— 封面能不能出来就成了 replaceState 与图片请求的竞态。
+      var absUrl = new URL(url, location.href).href;
       fetch(url).then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.text();
       }).then(function (html) {
-        show(html, el.textContent, url);
+        show(html, el.textContent, absUrl);
         history.replaceState(null, '', url);
       }).catch(function () {
         clear();

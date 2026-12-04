@@ -281,6 +281,11 @@ test("the pane view absolutizes relative image urls against the article's own ur
   const h = renderListPage([a1]);
   // 封面是相对路径 imgs/…；注入到 /article/ 文档里会解析错 —— 必须按
   // 文章自己的 URL 补全，否则 pane 视图没有封面、刷新（直开文章页）才有。
+  // 列表项 href 是相对路径，直接当 new URL 的基数会抛错 —— 必须先补成绝对地址。
+  assert.ok(
+    /new URL\(url, location\.href\)/.test(h),
+    "load 里要先把相对 href 补成绝对地址再传给 show"
+  );
   assert.ok(
     /new URL\(src, articleUrl\)/.test(h),
     "脚本里要出现按文章 URL 补全相对 src 的调用"
