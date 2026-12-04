@@ -63,9 +63,43 @@ function itemHtml(m) {
       </li>`;
 }
 
+function groupHtml(g) {
+  const items = g.items.map(itemHtml).join("\n");
+  return `  <section class="tide-author-group">
+    <h2 id="group-${escapeHtml(g.handle)}">@${escapeHtml(g.handle)} · ${escapeHtml(g.name)}</h2>
+    <ol class="tide-items">
+${items}
+    </ol>
+  </section>`;
+}
+
+// 按作者 handle 分组（chip 链 /article/#group-<handle>）；authorUrl 缺失或不是
+// x.com 形状（safeUrl 会拦掉的危险 url）→ 条目不进组。组按 handle 字母序，组内 newestFirst。
+export function groupByAuthor(articles) {
+  const groups = new Map();
+  for (const m of articles) {
+    if (!m || !m.authorUrl) continue;
+    const match = String(m.authorUrl).match(/^https?:\/\/(www\.)?x\.com\/([^\/?#]+)/i);
+    if (!match) continue;
+    const handle = match[2].toLowerCase();
+    if (!groups.has(handle)) {
+      groups.set(handle, {
+        handle,
+        name: m.author || handle,
+        url: safeUrl(m.authorUrl) || "",
+        items: [],
+      });
+    }
+    groups.get(handle).items.push(m);
+  }
+  return [...groups.values()]
+    .map((g) => ({ ...g, items: g.items.sort(newestFirst) }))
+    .sort((x, y) => (x.handle < y.handle ? -1 : x.handle > y.handle ? 1 : 0));
+}
+
 export function renderListPage(articles) {
   const template = readFileSync(new URL("../templates/list.html", import.meta.url), "utf8");
-  const items = [...articles].sort(newestFirst).map(itemHtml).join("\n");
+  const items = groupByAuthor(articles).map(groupHtml).join("\n");
 
   return template
     .replace("{{TITLE}}", () => "潮汐 · 文章")

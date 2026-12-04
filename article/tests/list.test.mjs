@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { renderListPage, renderFeed, renderSitemap } from "../tools/lib/list.mjs";
+import { renderListPage, renderFeed, renderSitemap, groupByAuthor } from "../tools/lib/list.mjs";
 
 const a = { slug: "chrishkai-21280197", title: "如何变得自律", url: "https://blog.hao123456.cn/article/chrishkai-21280197/", published: "2026-12-02T14:53:48+08:00", excerpt: "你看看下面这一幕熟不熟悉。", readingMinutes: 7, cover: "imgs/img-0.jpg", author: "Dan Koe", authorUrl: "https://x.com/thedankoe", translator: "Chris (@ChrisHKAI)", translatorUrl: "https://x.com/ChrisHKAI", source: "X", sourceUrl: "u", promo_cut: [] };
 const b = { ...a, slug: "old-11111111", title: "旧文章", url: "https://blog.hao123456.cn/article/old-11111111/", published: "2026-05-08T17:56:00+08:00" };
@@ -78,4 +78,21 @@ test("computes the weekday from the Beijing date, not from the UTC moment", () =
   };
   const x = renderFeed([late]);
   assert.ok(x.includes("<pubDate>Tue, 01 Dec 2026 07:30:00 +0800</pubDate>"), x.slice(0, 400));
+});
+
+const a1 = { slug: "thedankoe-1", author: "Dan Koe", authorUrl: "https://x.com/thedankoe", title: "T1", url: "/article/thedankoe-1/", published: "2026-01-01T00:00:00+08:00", excerpt: "e", readingMinutes: 5 };
+const a2 = { slug: "thedankoe-2", author: "Dan Koe", authorUrl: "https://x.com/thedankoe", title: "T2", url: "/article/thedankoe-2/", published: "2026-02-01T00:00:00+08:00", excerpt: "e", readingMinutes: 5 };
+const a3 = { slug: "nolist-3", author: "Someone", authorUrl: null, title: "T3", url: "/article/nolist-3/", published: "2026-03-01T00:00:00+08:00", excerpt: "e", readingMinutes: 5 };
+
+test("groupByAuthor groups by handle and drops articles without authorUrl", () => {
+  const g = groupByAuthor([a1, a2, a3]);
+  assert.equal(g.length, 1);
+  assert.equal(g[0].handle, "thedankoe");
+  assert.equal(g[0].name, "Dan Koe");
+  assert.equal(g[0].items.length, 2);
+});
+
+test("renderListPage emits group anchors the sidebar chips link to", () => {
+  const h = renderListPage([a1, a2, a3]);
+  assert.ok(h.includes('<h2 id="group-thedankoe">'));
 });
