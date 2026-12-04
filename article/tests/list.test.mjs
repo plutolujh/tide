@@ -277,6 +277,20 @@ test("the page declares no-cache so browsers never serve a stale copy", () => {
   );
 });
 
+test("the pane view carries the article page's top bar", () => {
+  const h = renderListPage([a]);
+  // 文章页顶栏（tide-topbar）在 body 顶层、布局之前 —— 只搬 .container 会
+  // 丢顶栏，pane 视图看起来不像文章页。点开时要把它一起搬进右栏。
+  assert.ok(
+    /doc\.body\.querySelector\('\.tide-topbar'\)/.test(h),
+    "脚本里要出现取回顶栏的调用"
+  );
+  assert.ok(
+    /tide-topbar/.test(h),
+    "顶栏类名要被搬进右栏"
+  );
+});
+
 test("the pane view keeps the article cover, which sits outside .container", () => {
   const h = renderListPage([a]);
   // 封面区块（x-cover）在 .container 之前 —— 只搬 container 会永远丢封面。

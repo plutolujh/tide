@@ -200,6 +200,9 @@
       var cover = doc.body.querySelector('.x-cover');
       if (cover) body.appendChild(document.importNode(cover, true));
       while (source.firstChild) body.appendChild(source.firstChild);
+      // 顶栏在文章页 body 顶层 —— 一并搬进右栏，与刷新直开的表现一致。
+      var topbar = doc.body.querySelector('.tide-topbar');
+      if (topbar) pane.appendChild(document.importNode(topbar, true));
       pane.appendChild(body);
       spy();
     };
