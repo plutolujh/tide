@@ -30,6 +30,32 @@ export const THEME_SCRIPT = `<script>(function () {
   });
 })();</script>`;
 
+// 滚动高亮：IntersectionObserver 观察参与目录的标题，进视口的标题对应的
+// .toc 链接加 aria-current。与 THEME_SCRIPT 同款内联手法；无 JS 时目录仍是纯链接列表。
+export const TOCOLLAPSE_SCRIPT = `<script>(function () {
+  function init() {
+    var links = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+    if (!links.length || !('IntersectionObserver' in window)) return;
+    var map = {};
+    links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+    var obs = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        var a = map[entries[i].target.id];
+        if (!a || !entries[i].isIntersecting) continue;
+        document.querySelectorAll('.toc a[aria-current]').forEach(function (p) {
+          p.removeAttribute('aria-current');
+        });
+        a.setAttribute('aria-current', 'true');
+      }
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    links.forEach(function (a) {
+      var el = document.getElementById(a.getAttribute('href').slice(1));
+      if (el) obs.observe(el);
+    });
+  }
+  document.addEventListener('DOMContentLoaded', init);
+})();</script>`;
+
 function absoluteCover(meta) {
   if (!meta.cover) return null;
   const c = String(meta.cover);
@@ -47,6 +73,30 @@ function topbar() {
       <span class="tide-topbar-spacer"></span>
       <button class="tide-theme-btn" id="tide-theme-btn" type="button" onclick="tideToggleTheme()">☀ 浅色</button>
     </nav>`;
+}
+
+function tocLinks(toc) {
+  return toc
+    .map((i) => `      <a href="${i.href}" data-toc="${i.level}">${escapeHtml(i.text)}</a>`)
+    .join("\n");
+}
+
+function sidebar({ toc = null, others = [] } = {}) {
+  const nav = toc && toc.length
+    ? `<nav class="toc">\n${tocLinks(toc)}\n    </nav>`
+    : "";
+  const othersHtml = others.length
+    ? `<nav class="others">\n${others
+        .map((o) => `      <a href="/article/#group-${escapeHtml(o.handle)}">${escapeHtml(o.name)}</a>`)
+        .join("\n")}\n    </nav>`
+    : "";
+  const aside = `<aside class="tide-sidebar">\n${nav}\n${othersHtml}\n    </aside>`;
+  // details 是 aside 的兄弟（不在 aside 内）：窄屏 aside 被 display:none，
+  // details 要在窄屏可见，所以两份目录分别放。
+  const details = nav
+    ? `<details class="toc-collapse">\n      <summary>本文目录</summary>\n${tocLinks(toc)}\n    </details>`
+    : "";
+  return { aside, details };
 }
 
 function footer(meta) {
@@ -82,7 +132,7 @@ function footer(meta) {
     </footer>`;
 }
 
-export function renderArticlePage({ html, meta }) {
+export function renderArticlePage({ html, meta, toc = null, others = [] }) {
   const title = escapeHtml(meta.title || "");
   const excerpt = escapeHtml(meta.excerpt || "");
   const url = escapeHtml(meta.url || "");
@@ -132,6 +182,7 @@ export function renderArticlePage({ html, meta }) {
     FONTS,
     `<script type="application/ld+json">${ldJson}</script>`,
     THEME_SCRIPT,
+    TOCOLLAPSE_SCRIPT,
   ]
     .filter(Boolean)
     .join("\n    ");
@@ -146,9 +197,11 @@ export function renderArticlePage({ html, meta }) {
 
   out = out.replace("</head>", () => `    ${head}\n  </head>`);
 
-  out = out.replace(/<body\b[^>]*>/, (m) => `${m}\n  ${topbar()}`);
+  const { aside, details } = sidebar({ toc, others });
 
-  out = out.replace("</body>", () => `  ${footer(meta)}\n  </body>`);
+  out = out.replace(/<body\b[^>]*>/, (m) => `${m}\n  ${topbar()}\n  <div class="tide-layout">${aside}${details}`);
+
+  out = out.replace("</body>", () => `  </div>\n  ${footer(meta)}\n  </body>`);
 
   out = out.replace(/<html\b([^>]*)>/, (m, attrs) =>
     /\blang=/.test(attrs) ? m : `<html lang="zh-CN"${attrs}>`

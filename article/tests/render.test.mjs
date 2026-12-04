@@ -117,3 +117,39 @@ test("names X as the source of the article", () => {
   assert.equal(ld.source.name, "X");
   assert.equal(ld.source.url, meta.sourceUrl);
 });
+
+const withHeadings = `<!doctype html><html><head></head><body><section class="container" id="output">
+  <h1 class="x-doc-title">文档标题</h1>
+  <h1 class="h1" data-heading="true">第一章</h1>
+  <h2 class="h2">第二章</h2>
+</section></body></html>`;
+
+test("renders the sidebar toc with escaped text and correct hrefs", () => {
+  const h = renderArticlePage({ html: withHeadings, meta, toc: [
+    { text: "第一章", level: 1, id: "m-1", href: "#m-1" },
+    { text: "第二章", level: 2, id: "m-2", href: "#m-2" },
+  ], others: [{ handle: "thedankoe", name: "Dan Koe", url: "https://x.com/thedankoe" }] });
+  assert.ok(h.includes('<aside class="tide-sidebar">'));
+  assert.ok(h.includes('href="#m-1"'));
+  assert.ok(h.includes("第一章"));
+  assert.ok(h.includes('href="/article/#group-thedankoe"'));
+  assert.ok(h.includes("Dan Koe"));
+});
+
+test("renders the collapsed details copy above the body when a toc exists", () => {
+  const h = renderArticlePage({ html: withHeadings, meta, toc: [{ text: "第一章", level: 1, id: "m-1", href: "#m-1" }] });
+  assert.ok(h.includes('<details class="toc-collapse"'));
+  assert.ok(h.indexOf('<details class="toc-collapse"') < h.indexOf('class="container"'));
+});
+
+test("omits the toc block when the article has no section headings", () => {
+  const h = renderArticlePage({ html: base, meta, others: [] });
+  assert.ok(h.includes('<aside class="tide-sidebar">'), "左栏仍在");
+  assert.ok(!h.includes('class="toc"'), "但没有目录");
+});
+
+test("escapes author names in the sidebar chips", () => {
+  const h = renderArticlePage({ html: base, meta, others: [{ handle: "a_b", name: "<b>x</b>", url: "#" }] });
+  assert.ok(h.includes("&lt;b&gt;x&lt;/b&gt;"));
+  assert.ok(!h.includes("<b>x</b>"));
+});
