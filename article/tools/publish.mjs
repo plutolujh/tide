@@ -25,8 +25,9 @@ import { slugFromDir, deriveMeta, bodyText } from "./lib/meta.mjs";
 import { trimArticleHtml } from "./lib/trim.mjs";
 import { reskin } from "./lib/reskin.mjs";
 import { renderArticlePage } from "./lib/render.mjs";
+import { injectAnchors } from "./lib/toc.mjs";
 import { mergeManifest } from "./lib/manifest.mjs";
-import { renderListPage, renderFeed, renderSitemap } from "./lib/list.mjs";
+import { renderListPage, renderFeed, renderSitemap, groupByAuthor } from "./lib/list.mjs";
 import { dangerousIn } from "./lib/sanitize.mjs";
 
 // 输出根：默认是仓库里的 article/。TIDE_ARTICLE_ROOT 只是给测试用的开关。
@@ -107,10 +108,12 @@ function publishOne(sourceDir) {
 
   const trimmed = trimArticleHtml(raw, { promoCut });
   const skinned = reskin(trimmed.html);
+  // 标题在发布这一刻打上锚点（本产物即源码：页面上不再有依赖 JS 的目录）。
+  const { html: anchored, toc } = injectAnchors(skinned.html, slug);
 
   // 安全闸：正文是别人写的，页面和潮汐主站同源（同源的 localStorage 里有同步令牌），
   // 所以能执行的东西一律不上线。检查必须在写任何文件之前。
-  const dangerous = dangerousIn(skinned.html);
+  const dangerous = dangerousIn(anchored);
   if (dangerous.length) {
     fail(
       `正文里有不能上线的内容：\n  ${dangerous.join("\n  ")}\n` +
@@ -170,7 +173,12 @@ function publishOne(sourceDir) {
   // 封面文件不在（源目录没有 imgs/）就不能给 og:image —— 否则是个 404。
   if (meta.cover && !existsSync(join(sourceDir, meta.cover))) meta.cover = null;
 
-  const page = renderArticlePage({ html: skinned.html, meta });
+  // 「其他文章」chip：清单里其余文章按作者分组，每组一个 chip 链到列表页分组锚。
+  const others = groupByAuthor(
+    (existing?.articles || []).filter((a) => a.slug !== slug)
+  ).map((g) => ({ handle: g.handle, name: g.name, url: g.url }));
+
+  const page = renderArticlePage({ html: anchored, meta, toc, others });
 
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, "index.html"), page);

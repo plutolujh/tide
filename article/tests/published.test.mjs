@@ -85,6 +85,49 @@ test("the article directory holds only the manifest and the pages", () => {
   }
 });
 
+test("every published page carries a sidebar whose TOC links land on anchors", () => {
+  const handlesOf = (a) => {
+    const m = String(a.authorUrl || "").match(/\/x\.com\/([^\/?#]+)/i);
+    return m ? m[1].toLowerCase() : null;
+  };
+  for (const a of manifest.articles) {
+    const page = readFileSync(join(root, a.slug, "index.html"), "utf8");
+    assert.ok(page.includes('<aside class="tide-sidebar">'), `${a.slug} 缺侧栏`);
+    // 没有标题的文章（标题全在 trim 裁掉的 Thread 段里）合法地没有目录条目。
+    const hrefs = [...page.matchAll(/<a href="(#[^"]+)" data-toc="\d">/g)].map((m) => m[1]);
+    for (const href of hrefs) {
+      assert.ok(page.includes(`id="${href.slice(1)}"`), `${a.slug} 的目录条目 ${href} 没有落点`);
+    }
+    // chip 只链「其他作者」的组 —— 自己的组不链。
+    const own = handlesOf(a);
+    for (const b of manifest.articles) {
+      if (b.slug === a.slug) continue;
+      const other = handlesOf(b);
+      if (!other || other === own) continue;
+      assert.ok(
+        page.includes(`/article/#group-${other}`),
+        `${a.slug} 应链到 ${other} 的作者组`
+      );
+    }
+  }
+});
+
+test("the list page has a group anchor for every author", () => {
+  const list = readFileSync(join(root, "index.html"), "utf8");
+  const handles = [
+    ...new Set(
+      manifest.articles
+        .map((a) => String(a.authorUrl || "").match(/\/x\.com\/([^\/?#]+)/i))
+        .filter(Boolean)
+        .map((m) => m[1].toLowerCase())
+    ),
+  ];
+  assert.ok(handles.length >= 2, "应有多个作者组");
+  for (const handle of handles) {
+    assert.ok(list.includes(`id="group-${handle}"`), `列表页缺作者组锚点：${handle}`);
+  }
+});
+
 test("every page agrees with the manifest about its own metadata", () => {
   for (const a of manifest.articles) {
     const page = readFileSync(join(root, a.slug, "index.html"), "utf8");

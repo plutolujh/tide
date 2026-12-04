@@ -139,6 +139,28 @@ test("refuses to copy an image from outside the article directory", () => {
   assert.ok(!existsSync(join(out, "b-21280197/index.html")), "不该留下半发布的文章");
 });
 
+test("gives every heading a publish-time anchor and renders the sidebar", () => {
+  const out = tmpRepo();
+  // chrishkai 原稿的标题都住在 trim 会整节裁掉的 Thread 段里 —— 在副本里补两个
+  // 标题，验证「有标题就有发布时锚点，正文左边有侧栏」。
+  const src = join(mkdtempSync(join(tmpdir(), "tide-")), "chrishkai", "2128019785435000973");
+  cpSync(fixture, src, { recursive: true });
+  const htmlPath = join(src, "dan-koe.html");
+  const original = readFileSync(htmlPath, "utf8");
+  const patched = original.replace(
+    '<section class="container"',
+    '<section class="container"><h2 class="h2">深度阅读</h2><h3 class="h3">要点</h3>'
+  );
+  assert.ok(patched !== original, "fixture 里找不到 section.container");
+  writeFileSync(htmlPath, patched);
+  const r = publish(src, out);
+  assert.equal(r.status, 0, r.stderr);
+  const page = readFileSync(join(out, "chrishkai-21280197/index.html"), "utf8");
+  assert.ok(page.includes('id="chrishkai-21280197-1"'), "标题要有发布时锚点，目录才有落点");
+  assert.ok(page.includes("<h3"), "补的 h3 标题要在");
+  assert.ok(page.includes('<aside class="tide-sidebar">'), "正文左边要有侧栏");
+});
+
 test("refuses to publish an image file that is truncated", () => {
   const out = tmpRepo();
   const src = join(mkdtempSync(join(tmpdir(), "tide-")), "chrishkai", "2128019785435000973");
