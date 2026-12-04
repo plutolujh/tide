@@ -16,6 +16,9 @@ const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
 // —— 与单篇文章页同一道 dangerousIn 闸保证过。
 const PANE_SCRIPT = `<script>(function () {
   function tideListPane() {
+    // 记住列表页的真实地址（replaceState 会改 location.href）——后续点击
+    // 的相对链接按它解析，不再受已打开文章 URL 污染。
+    var pageUrl = location.href.split('#')[0];
     var pane = document.getElementById('tide-pane');
     var list = document.querySelector('.tide-sidebar');
     if (!pane || !list) return;
@@ -107,23 +110,22 @@ const PANE_SCRIPT = `<script>(function () {
       var cover = doc.body.querySelector('.x-cover');
       if (cover) body.appendChild(document.importNode(cover, true));
       while (source.firstChild) body.appendChild(source.firstChild);
-      // 顶栏在文章页 body 顶层 —— 一并搬进右栏，与刷新直开的表现一致。
-      var topbar = doc.body.querySelector('.tide-topbar');
-      if (topbar) pane.appendChild(document.importNode(topbar, true));
+      // 页面级顶栏已在 <body> 顶部（与文章页同款），右栏不再重复搬 ——
+      // 之前搬了一份，顶栏在页面上出现两遍。
       pane.appendChild(body);
       spy();
     };
     var load = function (el) {
       var url = el.getAttribute('href');
-      // href 是相对路径（itemPath 的原则）；new URL 的基数必须是绝对地址，
-      // 否则补全直接抛错 —— 封面能不能出来就成了 replaceState 与图片请求的竞态。
-      var absUrl = new URL(url, location.href).href;
-      fetch(url).then(function (r) {
+      // 用脚本启动时的页面 URL 做基数：replaceState 会把文档 URL 改成已打开
+      // 的文章，后续点击的相对链接就解析错（/article/A/B/ → 404「没能加载」）。
+      var absUrl = new URL(url, pageUrl).href;
+      fetch(absUrl).then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.text();
       }).then(function (html) {
         show(html, el.textContent, absUrl);
-        history.replaceState(null, '', url);
+        history.replaceState(null, '', absUrl);
       }).catch(function () {
         clear();
         pane.appendChild(placeholder());

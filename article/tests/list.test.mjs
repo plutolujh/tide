@@ -300,17 +300,12 @@ test("the list page carries the article-style top bar", () => {
   assert.ok(h.includes('/article/feed.xml'), "RSS 留在顶栏");
 });
 
-test("the pane view carries the article page's top bar", () => {
+test("the pane view does not duplicate the page-level top bar", () => {
   const h = renderListPage([a]);
-  // 文章页顶栏（tide-topbar）在 body 顶层、布局之前 —— 只搬 .container 会
-  // 丢顶栏，pane 视图看起来不像文章页。点开时要把它一起搬进右栏。
+  // 页面级顶栏在 body 顶部（与文章页同款）；右栏再搬一份就会出现两遍。
   assert.ok(
-    /doc\.body\.querySelector\('\.tide-topbar'\)/.test(h),
-    "脚本里要出现取回顶栏的调用"
-  );
-  assert.ok(
-    /tide-topbar/.test(h),
-    "顶栏类名要被搬进右栏"
+    !/doc\.body\.querySelector\('\.tide-topbar'\)/.test(h),
+    "脚本不再把顶栏搬进右栏"
   );
 });
 
@@ -328,14 +323,32 @@ test("the pane view keeps the article cover, which sits outside .container", () 
   );
 });
 
+test("the pane script resolves links against the list page's own url, not the mutated one", () => {
+  const h = renderListPage([a1]);
+  // replaceState 把文档 URL 改成已打开的文章；之后点击的相对链接若按
+  // location.href 解析会变成 /article/A/B/ → 404「没能加载」。基数要在启动时记住。
+  assert.ok(
+    /var pageUrl = location\.href\.split\('#'\)\[0\]/.test(h),
+    "脚本启动时捕获列表页地址做基数"
+  );
+  assert.ok(
+    /new URL\(url, pageUrl\)/.test(h),
+    "点击的链接按记住的基数补全"
+  );
+  assert.ok(
+    /fetch\(absUrl\)/.test(h),
+    "fetch 走补全后的绝对地址"
+  );
+});
+
 test("the pane view absolutizes relative image urls against the article's own url", () => {
   const h = renderListPage([a1]);
   // 封面是相对路径 imgs/…；注入到 /article/ 文档里会解析错 —— 必须按
   // 文章自己的 URL 补全，否则 pane 视图没有封面、刷新（直开文章页）才有。
   // 列表项 href 是相对路径，直接当 new URL 的基数会抛错 —— 必须先补成绝对地址。
   assert.ok(
-    /new URL\(url, location\.href\)/.test(h),
-    "load 里要先把相对 href 补成绝对地址再传给 show"
+    /new URL\(url, pageUrl\)/.test(h),
+    "load 里要先把相对 href 补成绝对地址（按记住的页面基数）再传给 show"
   );
   assert.ok(
     /new URL\(src, articleUrl\)/.test(h),
