@@ -57,9 +57,12 @@ test("adds the top bar with the section link and the theme toggle", () => {
   assert.ok(h.includes("tideToggleTheme"));
 });
 
-test("links the shared theme stylesheet", () => {
+test("links the shared theme stylesheet with a cache-busting version", () => {
   const h = renderArticlePage({ html: base, meta });
-  assert.ok(h.includes('<link rel="stylesheet" href="/article/assets/tide-theme.css">'));
+  assert.ok(
+    h.includes('href="/article/assets/tide-theme.css?'),
+    "CSS 引用要带版本参数 —— Cloudflare 对静态资源的缓存会压住新版形制"
+  );
 });
 
 test("inlines the theme script inside the head so it runs before the body renders", () => {

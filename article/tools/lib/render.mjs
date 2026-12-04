@@ -197,7 +197,7 @@ export function renderArticlePage({ html, meta, toc = null, groups = [] }) {
     `<meta property="og:url" content="${url}">`,
     cover ? `<meta property="og:image" content="${escapeHtml(cover)}">` : "",
     `<meta name="twitter:card" content="summary_large_image">`,
-    `<link rel="stylesheet" href="/article/assets/tide-theme.css">`,
+    `<link rel="stylesheet" href="/article/assets/tide-theme.css?v=20261204">`,
     FONTS,
     `<script type="application/ld+json">${ldJson}</script>`,
     THEME_SCRIPT,
