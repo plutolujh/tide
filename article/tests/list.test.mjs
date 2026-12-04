@@ -6,6 +6,17 @@ import { renderListPage, renderFeed, renderSitemap, groupByAuthor } from "../too
 const a = { slug: "chrishkai-21280197", title: "如何变得自律", url: "https://blog.hao123456.cn/article/chrishkai-21280197/", published: "2026-12-02T14:53:48+08:00", excerpt: "你看看下面这一幕熟不熟悉。", readingMinutes: 7, cover: "imgs/img-0.jpg", author: "Dan Koe", authorUrl: "https://x.com/thedankoe", translator: "Chris (@ChrisHKAI)", translatorUrl: "https://x.com/ChrisHKAI", source: "X", sourceUrl: "u", promo_cut: [] };
 const b = { ...a, slug: "old-11111111", title: "旧文章", url: "https://blog.hao123456.cn/article/old-11111111/", published: "2026-05-08T17:56:00+08:00" };
 
+test("the left column is the article page's sidebar nav, same markup", () => {
+  const h = renderListPage([a1, a2, a3]);
+  // 与文章页侧栏同款 markup：aside.tide-sidebar > nav.tide-sidebar-nav，
+  // 组标题 + 文章链接（当前文章高亮由脚本加 aria-current）。
+  assert.ok(h.includes('<aside class="tide-sidebar">'), "左栏是文章页侧栏的 aside");
+  assert.ok(h.includes('<nav class="tide-sidebar-nav"'), "左栏导航是 tide-sidebar-nav");
+  assert.ok(h.includes('<p class="tide-sidebar-group-title">Dan Koe</p>'), "组标题同文章页");
+  assert.ok(!/href="\/article\/thedankoe-1\/"/.test(h), "不出现旧的条目式绝对链接");
+  assert.ok(h.includes('href="thedankoe-1/"'), "文章链接是 nav 的直链（aria-current 由脚本运行时加）");
+});
+
 test("lists every title in the static html", () => {
   const h = renderListPage([a, b]);
   assert.ok(h.includes("如何变得自律"));
@@ -14,7 +25,7 @@ test("lists every title in the static html", () => {
 
 test("links each article by a relative path so the reader stays on their own domain", () => {
   const h = renderListPage([a, b]);
-  assert.ok(h.includes('href="/article/chrishkai-21280197/"'), "列表页的文章链接要用相对路径");
+  assert.ok(h.includes('href="chrishkai-21280197/"'), "列表页的文章链接用相对路径");
   assert.ok(!h.includes(`href="${a.url}"`));
 });
 
@@ -23,12 +34,10 @@ test("lists newest first", () => {
   assert.ok(h.indexOf("如何变得自律") < h.indexOf("旧文章"));
 });
 
-test("shows the author, the translator, the date and the reading time", () => {
+test("the nav carries the author group titles", () => {
   const h = renderListPage([a]);
-  assert.ok(h.includes("Dan Koe"));
-  assert.ok(h.includes("Chris (@ChrisHKAI)"));
-  assert.ok(h.includes("2026-12-02"));
-  assert.ok(h.includes("7 分钟"));
+  assert.ok(h.includes('<p class="tide-sidebar-group-title">Dan Koe</p>'), "作者分组标题");
+  assert.ok(h.includes("Dan Koe"), "作者名在左栏");
 });
 
 test("writes an rss item per article with a +0800 pubDate", () => {
@@ -64,9 +73,10 @@ test("does not link an author url that can execute", () => {
   assert.ok(!h.includes("javascript:"), "危险的 url 不能出现在列表页上");
 });
 
-test("uses a heading level below the page title for each item", () => {
-  const h = renderListPage([a]);
-  assert.ok(h.includes('<h3 class="tide-item-title">'), "条目标题要用 h3");
+test("each article link sits directly under the group title, no heading wrapper", () => {
+  const h = renderListPage([a1]);
+  assert.ok(h.includes('<a href="thedankoe-1/"'), "文章链接是 nav 的直子节点");
+  assert.ok(!h.includes("tide-item-title"), "旧的条目标题结构不再出现");
 });
 
 test("computes the weekday from the Beijing date, not from the UTC moment", () => {
@@ -93,15 +103,18 @@ test("groupByAuthor groups by handle and drops articles without authorUrl", () =
   assert.equal(g[0].items.length, 2);
 });
 
-test("renderListPage emits group anchors the sidebar chips link to", () => {
+test("group titles and article links sit in one flat nav, groups in handle order", () => {
   const h = renderListPage([a1, a2, a3]);
-  assert.ok(h.includes('<section class="tide-author-group" id="group-thedankoe">'));
+  assert.ok(!h.includes("tide-author-group"), "旧的分组 section 不再出现（扁平导航）");
+  assert.ok(h.includes("Dan Koe"), "作者组标题在导航里");
+  assert.ok(h.indexOf("Dan Koe") < h.indexOf("thedankoe-1"), "先组标题后链接");
 });
 
 test("the list page is a two-pane layout: list on the left, detail pane on the right", () => {
   const h = renderListPage([a1, a2]);
   assert.ok(h.includes('<div class="tide-layout two-column">'), "外层两列布局");
-  assert.ok(h.includes('<aside class="tide-list">'), "左栏放列表");
+  assert.ok(h.includes('<aside class="tide-sidebar">'), "左栏是侧栏");
+  assert.ok(h.includes('<nav class="tide-sidebar-nav"'), "左栏是文章页同款导航");
   assert.ok(h.includes('<section class="tide-pane"'), "右栏放详情，初始为空");
   assert.ok(h.includes('id="tide-pane"'));
 });
@@ -163,7 +176,7 @@ test("collapsing the layout drops the grid to a single column and keeps the divi
     "折叠后单列，正文占满"
   );
   assert.ok(
-    /\.tide-layout\.two-column\.collapsed \.tide-list\s*\{[^}]*display:\s*none/.test(css),
+    /\.tide-layout\.two-column\.collapsed \.tide-sidebar\s*\{[^}]*display:\s*none/.test(css),
     "折叠后左栏隐藏"
   );
   assert.ok(
@@ -216,23 +229,16 @@ test("list item titles still escape markup characters after the pane upgrade", (
   assert.ok(!h.includes("<c>"));
 });
 
-test("the list column switches to the article sidebar-nav look on wide screens", () => {
+test("the list column shares the article sidebar-nav's look via shared css", () => {
   const css = readFileSync(new URL("../assets/tide-theme.css", import.meta.url), "utf8");
+  // 形制单一来源：文章页侧栏的 .tide-sidebar-nav a 规则同时服务列表页左栏。
   assert.ok(
-    /\.tide-layout\.two-column \.tide-item-title a\s*\{[^}]*border-left:\s*2px solid transparent/.test(css),
-    "宽屏条目链接要有侧栏导航的左边框形制"
+    /\.tide-sidebar-nav a\s*\{[^}]*border-left:\s*2px solid transparent/.test(css),
+    "链接形制：文章页侧栏同款左边框"
   );
   assert.ok(
-    /\.tide-layout\.two-column \.tide-item-title a\[aria-current="true"\]\s*\{[^}]*font-weight:\s*500/.test(css),
+    /\.tide-sidebar-nav a\[aria-current="true"\]\s*\{[^}]*font-weight:\s*500/.test(css),
     "当前选中文章要高亮（同文章页侧栏）"
-  );
-  assert.ok(
-    /\.tide-layout\.two-column \.tide-item-meta[\s\S]*?display:\s*none/.test(css),
-    "宽屏收起元数据行 —— 右栏已有全文"
-  );
-  assert.ok(
-    /\.tide-layout\.two-column \.tide-item-excerpt\s*\{[^}]*display:\s*none/.test(css),
-    "宽屏收起摘要 —— 同文章页侧栏的紧凑形制"
   );
 });
 
@@ -253,7 +259,7 @@ test("narrow screens keep the block items and hide the group titles", () => {
     "窄屏不显示分组标题，仍是一整块条目"
   );
   const h = renderListPage([a1, a2]);
-  assert.ok(h.includes('<h3 class="tide-item-title">'), "条目结构本身保留，窄屏照常显示");
+  assert.ok(h.includes('<a href="thedankoe-1/"'), "条目结构本身保留，窄屏照常显示");
 });
 
 test("the wide-screen left column is the article page's nav tree, header block always gone", () => {

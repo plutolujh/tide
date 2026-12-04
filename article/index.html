@@ -40,64 +40,24 @@
       <button class="tide-theme-btn" id="tide-theme-btn" type="button" onclick="tideToggleTheme()">☀ 浅色</button>
     </nav>
 <div class="tide-layout two-column">
-<aside class="tide-list">
+<aside class="tide-sidebar">
   <header class="tide-list-head">
     <p class="tide-list-kicker"><a href="/">← 潮汐 · Tides</a></p>
     <h1 class="tide-list-title">文章</h1>
     <p class="tide-list-sub">Stories &amp; Ideas · X 上的好文</p>
   </header>
-  <div class="tide-items">
-  <section class="tide-author-group" id="group-hussainibarra">
+  <nav class="tide-sidebar-nav" aria-label="文章索引">
     <p class="tide-sidebar-group-title">Hussain Ibarra</p>
-    <ol class="tide-items">
-      <li class="tide-item">
-        <h3 class="tide-item-title"><a href="/article/hussainibarra-21274282/">How smart people will succeed in the next 10 years (do this to stay relevant)</a></h3>
-        <p class="tide-item-meta"><a href="https://x.com/HussainIbarra" rel="noopener">Hussain Ibarra</a> · 2026-11-30 · 22 分钟</p>
-        <p class="tide-item-excerpt">Prediction: as AI takes over more jobs, more people will be pushed into entrepreneurship.</p>
-      </li>
-    </ol>
-  </section>
-  <section class="tide-author-group" id="group-lotte_verheyden">
+      <a href="hussainibarra-21274282/" rel="noopener">How smart people will succeed in the next 10 years (do this to stay relevant)</a>
     <p class="tide-sidebar-group-title">Lotte</p>
-    <ol class="tide-items">
-      <li class="tide-item">
-        <h3 class="tide-item-title"><a href="/article/lotte-verheyden-21277866/">How to evaluate an agent skill</a></h3>
-        <p class="tide-item-meta"><a href="https://x.com/lotte_verheyden" rel="noopener">Lotte</a> · 2026-12-01 · 6 分钟</p>
-        <p class="tide-item-excerpt">Agent skills are great, they enable you to give nuanced instructions to your agent.</p>
-      </li>
-    </ol>
-  </section>
-  <section class="tide-author-group" id="group-mscizzz">
+      <a href="lotte-verheyden-21277866/" rel="noopener">How to evaluate an agent skill</a>
     <p class="tide-sidebar-group-title">msclz</p>
-    <ol class="tide-items">
-      <li class="tide-item">
-        <h3 class="tide-item-title"><a href="/article/mscizzz-21271387/">Learn Anything So Fast People Think You’re Cheating</a></h3>
-        <p class="tide-item-meta"><a href="https://x.com/mscIzzz" rel="noopener">msclz</a> · 2026-11-30 · 17 分钟</p>
-        <p class="tide-item-excerpt">You’ve spent more hours learning things you still can’t do than you’d ever admit out loud…video All those YouTube</p>
-      </li>
-    </ol>
-  </section>
-  <section class="tide-author-group" id="group-thedankoe">
+      <a href="mscizzz-21271387/" rel="noopener">Learn Anything So Fast People Think You’re Cheating</a>
     <p class="tide-sidebar-group-title">Dan Koe</p>
-    <ol class="tide-items">
-      <li class="tide-item">
-        <h3 class="tide-item-title"><a href="/article/chrishkai-21280197/">如何变得自律到令人发指 － Dan Koe 中文翻译</a></h3>
-        <p class="tide-item-meta"><a href="https://x.com/thedankoe" rel="noopener">Dan Koe</a> · <a href="https://x.com/ChrisHKAI" rel="noopener">Chris (@ChrisHKAI)</a> · 2026-12-02 · 15 分钟</p>
-        <p class="tide-item-excerpt">你看看下面这一幕熟不熟悉。你特别想改变自己的人生。想得要命那种。你早就受够眼下的处境了。受够了镜子里走样的身材，受够了脑子整天跟自己作对、疯狂内耗，受够了每个月盯着账单发愁交不起钱，也害怕照这个势头混下去，自己这辈子最后只能孤独终老。</p>
-      </li>
-    </ol>
-  </section>
-  <section class="tide-author-group" id="group-trq212">
+      <a href="chrishkai-21280197/" rel="noopener">如何变得自律到令人发指 － Dan Koe 中文翻译</a>
     <p class="tide-sidebar-group-title">Thariq</p>
-    <ol class="tide-items">
-      <li class="tide-item">
-        <h3 class="tide-item-title"><a href="/article/trq212-20528098/">Using Claude Code: The Unreasonable Effectiveness of HTML</a></h3>
-        <p class="tide-item-meta"><a href="https://x.com/trq212" rel="noopener">Thariq</a> · 2026-05-09 · 12 分钟</p>
-        <p class="tide-item-excerpt">This is now also on the Claude Blog. Markdown has become the dominant file format used by agents to communicate with us.</p>
-      </li>
-    </ol>
-  </section>
-  </div>
+      <a href="trq212-20528098/" rel="noopener">Using Claude Code: The Unreasonable Effectiveness of HTML</a>
+  </nav>
 </aside>
 <div class="tide-divider" id="tide-divider" role="separator" aria-label="拖动调整左右栏比例"></div>
 <section class="tide-pane" id="tide-pane" aria-live="polite">
@@ -113,10 +73,10 @@
 <script>(function () {
   function tideListPane() {
     var pane = document.getElementById('tide-pane');
-    var list = document.querySelector('.tide-list');
+    var list = document.querySelector('.tide-sidebar');
     if (!pane || !list) return;
     if (!window.matchMedia || !window.matchMedia('(min-width: 1100px)').matches) return;
-    var links = function () { return Array.prototype.slice.call(list.querySelectorAll('.tide-item-title a')); };
+    var links = function () { return Array.prototype.slice.call(list.querySelectorAll('.tide-sidebar-nav a')); };
     var clear = function () { while (pane.firstChild) pane.removeChild(pane.firstChild); };
     var placeholder = function () {
       var p = document.createElement('p');
@@ -229,7 +189,7 @@
       });
     };
     list.addEventListener('click', function (ev) {
-      var a = ev.target.closest ? ev.target.closest('.tide-item-title a') : null;
+      var a = ev.target.closest ? ev.target.closest('.tide-sidebar-nav a') : null;
       if (!a) return;
       ev.preventDefault();
       setActive(a);

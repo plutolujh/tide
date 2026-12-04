@@ -22,15 +22,15 @@
       <button class="tide-theme-btn" id="tide-theme-btn" type="button" onclick="tideToggleTheme()">☀ 浅色</button>
     </nav>
 <div class="tide-layout two-column">
-<aside class="tide-list">
+<aside class="tide-sidebar">
   <header class="tide-list-head">
     <p class="tide-list-kicker"><a href="/">← 潮汐 · Tides</a></p>
     <h1 class="tide-list-title">文章</h1>
     <p class="tide-list-sub">Stories &amp; Ideas · X 上的好文</p>
   </header>
-  <div class="tide-items">
+  <nav class="tide-sidebar-nav" aria-label="文章索引">
 {{ITEMS}}
-  </div>
+  </nav>
 </aside>
 <div class="tide-divider" id="tide-divider" role="separator" aria-label="拖动调整左右栏比例"></div>
 <section class="tide-pane" id="tide-pane" aria-live="polite">

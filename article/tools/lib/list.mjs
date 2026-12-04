@@ -17,10 +17,10 @@ const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
 const PANE_SCRIPT = `<script>(function () {
   function tideListPane() {
     var pane = document.getElementById('tide-pane');
-    var list = document.querySelector('.tide-list');
+    var list = document.querySelector('.tide-sidebar');
     if (!pane || !list) return;
     if (!window.matchMedia || !window.matchMedia('(min-width: 1100px)').matches) return;
-    var links = function () { return Array.prototype.slice.call(list.querySelectorAll('.tide-item-title a')); };
+    var links = function () { return Array.prototype.slice.call(list.querySelectorAll('.tide-sidebar-nav a')); };
     var clear = function () { while (pane.firstChild) pane.removeChild(pane.firstChild); };
     var placeholder = function () {
       var p = document.createElement('p');
@@ -133,7 +133,7 @@ const PANE_SCRIPT = `<script>(function () {
       });
     };
     list.addEventListener('click', function (ev) {
-      var a = ev.target.closest ? ev.target.closest('.tide-item-title a') : null;
+      var a = ev.target.closest ? ev.target.closest('.tide-sidebar-nav a') : null;
       if (!a) return;
       ev.preventDefault();
       setActive(a);
@@ -207,45 +207,17 @@ function itemPath(m) {
   }
 }
 
-function itemHtml(m) {
-  const bits = [];
-  const authorUrl = safeUrl(m.authorUrl);
-  const translatorUrl = safeUrl(m.translatorUrl);
-  if (m.author) {
-    bits.push(
-      authorUrl
-        ? `<a href="${escapeHtml(authorUrl)}" rel="noopener">${escapeHtml(m.author)}</a>`
-        : escapeHtml(m.author)
-    );
-  }
-  if (m.translator) {
-    bits.push(
-      translatorUrl
-        ? `<a href="${escapeHtml(translatorUrl)}" rel="noopener">${escapeHtml(m.translator)}</a>`
-        : escapeHtml(m.translator)
-    );
-  }
-  const date = (m.published || "").slice(0, 10);
-  if (date) bits.push(escapeHtml(date));
-  if (m.readingMinutes) bits.push(`${m.readingMinutes} 分钟`);
-
-  return `      <li class="tide-item">
-        <h3 class="tide-item-title"><a href="${escapeHtml(safeUrl(itemPath(m)))}">${escapeHtml(m.title)}</a></h3>
-        <p class="tide-item-meta">${bits.join(" · ")}</p>
-        <p class="tide-item-excerpt">${escapeHtml(m.excerpt)}</p>
-      </li>`;
+// 与文章页侧栏同款 markup：链接直接是 nav 的子节点，href 用相对路径
+// （/article/ 基准下的 <slug>/），读者在哪个域就留在哪个域。
+function linkHtml(m) {
+  const href = m.slug ? `${m.slug}/` : itemPath(m).replace(/^\/article\//, "");
+  return `      <a href="${escapeHtml(safeUrl(href))}" rel="noopener">${escapeHtml(m.title)}</a>`;
 }
 
 function groupHtml(g) {
-  const items = g.items.map(itemHtml).join("\n");
-  // 分组标题：宽屏是侧栏导航的作者标题行（与文章页侧栏同款），窄屏 display:none。
-  // section 与 id 保留 —— 文章页 chips 仍链 /article/#group-<handle>。
-  return `  <section class="tide-author-group" id="group-${escapeHtml(g.handle)}">
-    <p class="tide-sidebar-group-title">${escapeHtml(g.name)}</p>
-    <ol class="tide-items">
-${items}
-    </ol>
-  </section>`;
+  const rows = g.items.map(linkHtml).join("\n");
+  return `    <p class="tide-sidebar-group-title">${escapeHtml(g.name)}</p>
+${rows}`;
 }
 
 // 按作者 handle 分组（chip 链 /article/#group-<handle>）；authorUrl 缺失或不是
