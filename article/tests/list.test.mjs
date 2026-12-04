@@ -268,3 +268,17 @@ test("the wide-screen left column is the article page's nav tree, header block a
     "宽屏左栏表头块无条件隐藏 —— 与文章页侧栏同款纯导航树"
   );
 });
+
+test("the pane view absolutizes relative image urls against the article's own url", () => {
+  const h = renderListPage([a1]);
+  // 封面是相对路径 imgs/…；注入到 /article/ 文档里会解析错 —— 必须按
+  // 文章自己的 URL 补全，否则 pane 视图没有封面、刷新（直开文章页）才有。
+  assert.ok(
+    /new URL\(src, articleUrl\)/.test(h),
+    "脚本里要出现按文章 URL 补全相对 src 的调用"
+  );
+  assert.ok(
+    /img\.setAttribute\('src'/.test(h),
+    "补全后的地址要写回 img 的 src"
+  );
+});

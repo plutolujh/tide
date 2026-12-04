@@ -73,10 +73,23 @@ const PANE_SCRIPT = `<script>(function () {
         if (el) obs.observe(el);
       });
     };
-    var show = function (html, titleText) {
+    // 正文里的相对路径（封面 imgs/…）是按文章页 URL 写的；注入到列表页文档
+    // （URL 是 /article/）会解析到错误的地址 —— 404 就是封面不见的原因。
+    // 注入前按文章自己的 URL 补全，与刷新直开文章页的表现一致。
+    var absolutize = function (source, articleUrl) {
+      Array.prototype.forEach.call(source.querySelectorAll('img[src]'), function (img) {
+        var src = img.getAttribute('src');
+        if (!src || /^[a-z]+:/i.test(src) || src[0] === '#' || src[0] === '/') return;
+        try {
+          img.setAttribute('src', new URL(src, articleUrl).href);
+        } catch (e) {}
+      });
+    };
+    var show = function (html, titleText, articleUrl) {
       clear();
       var doc = new DOMParser().parseFromString(html, 'text/html');
       var source = doc.body.querySelector('.container') || doc.body;
+      absolutize(source, articleUrl);
       var toc = tideListPaneOutline(source);
       var tocHost = document.getElementById('tide-pane-toc');
       // 宿主在 pane 外面，切文章时 clear() 清不到它 —— 自己清，防止大纲叠加。
@@ -99,7 +112,7 @@ const PANE_SCRIPT = `<script>(function () {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.text();
       }).then(function (html) {
-        show(html, el.textContent);
+        show(html, el.textContent, url);
         history.replaceState(null, '', url);
       }).catch(function () {
         clear();
