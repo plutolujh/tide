@@ -181,8 +181,10 @@
     var show = function (html, titleText, articleUrl) {
       clear();
       var doc = new DOMParser().parseFromString(html, 'text/html');
+      // 封面区块（x-cover）在 .container 之外 —— 只搬 container 会永远丢封面。
+      // 一并搬进右栏，跨文档节点用 importNode；absolutize 覆盖正文全部 img。
       var source = doc.body.querySelector('.container') || doc.body;
-      absolutize(source, articleUrl);
+      absolutize(doc.body, articleUrl);
       var toc = tideListPaneOutline(source);
       var tocHost = document.getElementById('tide-pane-toc');
       // 宿主在 pane 外面，切文章时 clear() 清不到它 —— 自己清，防止大纲叠加。
@@ -195,6 +197,8 @@
       title.className = 'pane-title';
       title.textContent = titleText || source.querySelector('title')?.textContent || '';
       body.appendChild(title);
+      var cover = doc.body.querySelector('.x-cover');
+      if (cover) body.appendChild(document.importNode(cover, true));
       while (source.firstChild) body.appendChild(source.firstChild);
       pane.appendChild(body);
       spy();

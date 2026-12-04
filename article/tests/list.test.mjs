@@ -277,6 +277,20 @@ test("the page declares no-cache so browsers never serve a stale copy", () => {
   );
 });
 
+test("the pane view keeps the article cover, which sits outside .container", () => {
+  const h = renderListPage([a]);
+  // 封面区块（x-cover）在 .container 之前 —— 只搬 container 会永远丢封面。
+  // 脚本要把封面一起搬进右栏，跨文档节点用 importNode。
+  assert.ok(
+    /doc\.body\.querySelector\('\.x-cover'\)/.test(h),
+    "脚本里要出现取回封面区块的调用"
+  );
+  assert.ok(
+    /importNode/.test(h),
+    "跨文档搬节点要用 importNode"
+  );
+});
+
 test("the pane view absolutizes relative image urls against the article's own url", () => {
   const h = renderListPage([a1]);
   // 封面是相对路径 imgs/…；注入到 /article/ 文档里会解析错 —— 必须按
