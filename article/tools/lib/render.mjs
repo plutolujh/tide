@@ -32,20 +32,25 @@ export const THEME_SCRIPT = `<script>(function () {
 
 // 滚动高亮：IntersectionObserver 观察参与目录的标题，进视口的标题对应的
 // .toc 链接加 aria-current。与 THEME_SCRIPT 同款内联手法；无 JS 时目录仍是纯链接列表。
+// 一份目录两份 DOM（宽屏 sticky aside、窄屏折叠 details）—— 同 href 的链接
+// 两边都要标，只标最后查到的那份会让宽屏可视那份永远不亮。
 export const TOCOLLAPSE_SCRIPT = `<script>(function () {
   function init() {
     var links = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'));
     if (!links.length || !('IntersectionObserver' in window)) return;
     var map = {};
-    links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+    links.forEach(function (a) {
+      var k = a.getAttribute('href').slice(1);
+      (map[k] = map[k] || []).push(a);
+    });
     var obs = new IntersectionObserver(function (entries) {
       for (var i = 0; i < entries.length; i++) {
-        var a = map[entries[i].target.id];
-        if (!a || !entries[i].isIntersecting) continue;
+        var group = map[entries[i].target.id];
+        if (!group || !entries[i].isIntersecting) continue;
         document.querySelectorAll('.toc a[aria-current]').forEach(function (p) {
           p.removeAttribute('aria-current');
         });
-        a.setAttribute('aria-current', 'true');
+        group.forEach(function (a) { a.setAttribute('aria-current', 'true'); });
       }
     }, { rootMargin: '-30% 0px -60% 0px' });
     links.forEach(function (a) {

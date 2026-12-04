@@ -34,3 +34,19 @@ test("injectAnchors writes ids into headings and returns the matched toc", () =>
   assert.equal(toc[0].href, "#somebody-12345678-1");
   assert.equal(toc[1].href, "#old-1");
 });
+
+test("injectAnchors and buildToc agree on every heading they pick (one predicate, two views)", () => {
+  const { toc } = injectAnchors(PAGE, "somebody-12345678");
+  assert.deepEqual(toc, buildToc(PAGE, "somebody-12345678"));
+});
+
+test("a literal h2 inside a pre block does not become a TOC entry", () => {
+  const page = `<!doctype html><html><head></head><body><section class="container" id="output">
+  <h2 class="h2">真标题</h2>
+  <pre><code><h2>示例里的假标题</h2></code></pre>
+</section></body></html>`;
+  assert.deepEqual(buildToc(page, "s-1").map((t) => t.text), ["真标题"]);
+  const { toc } = injectAnchors(page, "s-1");
+  assert.deepEqual(toc.map((t) => t.text), ["真标题"]);
+  assert.ok(!injectAnchors(page, "s-1").html.includes(`id="s-1-1">示例`), "假标题不该拿到锚点");
+});

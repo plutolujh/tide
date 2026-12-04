@@ -153,3 +153,59 @@ test("escapes author names in the sidebar chips", () => {
   assert.ok(h.includes("&lt;b&gt;x&lt;/b&gt;"));
   assert.ok(!h.includes("<b>x</b>"));
 });
+
+test("the scrollspy marks the visible tofu copy as well as the collapsed one", () => {
+  const h = renderArticlePage({
+    html: withHeadings,
+    meta,
+    toc: [
+      { text: "第一章", level: 1, id: "m-1", href: "#m-1" },
+      { text: "第二章", level: 2, id: "m-2", href: "#m-2" },
+    ],
+  });
+  const m = h.match(/<script>\s*\(function \(\) \{\s*function init\(\)[\s\S]*?<\/script>/);
+  assert.ok(m, "缺滚动高亮脚本");
+  const script = m[0].replace(/^<script>/, "").replace(/<\/script>$/, "");
+
+  // 假 DOM：两份 .toc（宽屏 aside 一份、窄屏 details 一份），各两条链接
+  function linkEl(href) {
+    return {
+      attrs: { href },
+      getAttribute(k) { return this.attrs[k]; },
+      setAttribute(k, v) { this.attrs[k] = v; },
+      removeAttribute(k) { delete this.attrs[k]; },
+    };
+  }
+  const allLinks = [linkEl("#m-1"), linkEl("#m-2"), linkEl("#m-1"), linkEl("#m-2")];
+  const headings = [{ id: "m-1" }, { id: "m-2" }];
+  let observerCb;
+  const fakeDoc = {
+    querySelectorAll: (sel) => {
+      const norm = sel.replace(/['"]/g, ""); // 引号风格无关紧要
+      if (norm === ".toc a[href^=#]") return allLinks;
+      if (norm.includes("aria-current")) return allLinks.filter((l) => "aria-current" in l.attrs);
+      return [];
+    },
+    getElementById: (id) => headings.find((e) => e.id === id),
+    addEventListener: (_ev, fn) => fn(),
+  };
+  const realWindow = globalThis.window;
+  const realDoc = globalThis.document;
+  const RealIO = globalThis.IntersectionObserver;
+  const fakeIO = class { constructor(cb) { observerCb = cb; } observe() {} };
+  globalThis.window = { IntersectionObserver: fakeIO };
+  globalThis.IntersectionObserver = fakeIO;
+  globalThis.document = fakeDoc;
+  try {
+    new Function(script)();
+    observerCb([{ target: headings[0], isIntersecting: true }]);
+    // 宽屏aside那份可见的那条链接必须拿到 aria-current，而不是只有 details 里的最后一份
+    const marked = allLinks.filter((l) => l.attrs["aria-current"] === "true");
+    assert.equal(marked.length, 2, "两份目录里同 href 的链接都要标上");
+    assert.ok(marked[0].attrs["aria-current"] === "true" && marked[1].attrs["aria-current"] === "true");
+  } finally {
+    globalThis.window = realWindow;
+    globalThis.IntersectionObserver = RealIO;
+    globalThis.document = realDoc;
+  }
+});

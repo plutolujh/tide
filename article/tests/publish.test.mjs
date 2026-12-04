@@ -176,3 +176,27 @@ test("refuses to publish an image file that is truncated", () => {
   assert.ok(r.stderr.includes("img-0.jpg"), r.stderr);
   assert.ok(!existsSync(join(out, "chrishkai-21280197/index.html")), "不该留下半发布的文章");
 });
+
+test("a cold --all run gives every article the other authors' chips", () => {
+  const out = tmpRepo();
+  const srcRoot = mkdtempSync(join(tmpdir(), "tide-src-"));
+  // 两篇不同作者的文章放进同一个源根，走 --all 冷跑一遍。
+  const a = join(srcRoot, "chrishkai", "2128019785435000973");
+  cpSync(fixture, a, { recursive: true });
+  const b = join(srcRoot, "secondauthor", "888888888888888888");
+  cpSync(fixture, b, { recursive: true });
+  const bHtml = join(b, "dan-koe.html");
+  writeFileSync(
+    bHtml,
+    readFileSync(bHtml, "utf8").replace(/原文作者：Dan Koe（@thedankoe）/g, "原文作者：第二作者（@secondauthor）")
+  );
+  const r = spawnSync("node", [script, "--all", srcRoot], {
+    encoding: "utf8",
+    env: { ...process.env, TIDE_ARTICLE_ROOT: out },
+  });
+  assert.equal(r.status, 0, r.stderr);
+  const pageA = readFileSync(join(out, "chrishkai-21280197/index.html"), "utf8");
+  const pageB = readFileSync(join(out, "secondauthor-88888888/index.html"), "utf8");
+  assert.ok(pageA.includes("/article/#group-secondauthor"), "先发布的这篇也要带后来那篇的作者 chip");
+  assert.ok(pageB.includes("/article/#group-thedankoe"), "后发布的那篇要带先那篇的作者 chip");
+});

@@ -80,7 +80,8 @@ function readManifest() {
   }
 }
 
-function publishOne(sourceDir) {
+// Pass 1：把一篇源目录推导成「可发布」的全部事实（校验都在这步，未写任何文件）。
+function prepare(sourceDir) {
   const htmlPath = findOne(sourceDir, ".html");
   if (!htmlPath) {
     fail(`这个目录里没有 HTML —— 先跑 /xbook 生成 HTML 再发布：${sourceDir}`);
@@ -95,15 +96,13 @@ function publishOne(sourceDir) {
   if (!/^\d+$/.test(id)) {
     fail(`源目录名必须是推文 id（数字），现在是「${id}」—— /xbook 的输出目录是 <handle>/<推文id>/。`);
   }
+  const slug = slugFromDir(sourceDir);
 
   const md = readFileSync(mdPath, "utf8");
   const raw = readFileSync(htmlPath, "utf8");
 
-  const slug = slugFromDir(sourceDir);
-
   // 上一版的人工标注（promo_cut）要沿用 —— 重新发布不能把推销段放回来。
-  const existing = readManifest();
-  const prev = existing?.articles?.find((a) => a.slug === slug);
+  const prev = readManifest()?.articles?.find((a) => a.slug === slug);
   const promoCut = prev?.promo_cut || [];
 
   const trimmed = trimArticleHtml(raw, { promoCut });
@@ -173,9 +172,17 @@ function publishOne(sourceDir) {
   // 封面文件不在（源目录没有 imgs/）就不能给 og:image —— 否则是个 404。
   if (meta.cover && !existsSync(join(sourceDir, meta.cover))) meta.cover = null;
 
+  return { sourceDir, slug, meta, anchored, toc, trimmed, skinned, localImgs };
+}
+
+// Pass 2：一篇文章渲染成页面并落盘。图片只拷正文真正引用的。
+function renderEntry(entry, allArticles) {
+  const { slug, meta, anchored, toc, localImgs, sourceDir } = entry;
+  const dir = join(ROOT, slug);
+
   // 「其他文章」chip：清单里其余文章按作者分组，每组一个 chip 链到列表页分组锚。
   const others = groupByAuthor(
-    (existing?.articles || []).filter((a) => a.slug !== slug)
+    allArticles.filter((a) => a.slug !== slug)
   ).map((g) => ({ handle: g.handle, name: g.name, url: g.url }));
 
   const page = renderArticlePage({ html: anchored, meta, toc, others });
@@ -194,31 +201,48 @@ function publishOne(sourceDir) {
     mkdirSync(dirname(to), { recursive: true });
     copyFileSync(from, to);
   }
+}
 
-  const merged = mergeManifest(existing, meta);
+// 列表页、feed、sitemap、清单 —— 一份清单所有派生产物一起写。
+function writeCollections(articles) {
   mkdirSync(ROOT, { recursive: true });
-  writeFileSync(join(ROOT, "articles.json"), JSON.stringify(merged, null, 2) + "\n");
-  writeFileSync(join(ROOT, "index.html"), renderListPage(merged.articles));
-  writeFileSync(join(ROOT, "feed.xml"), renderFeed(merged.articles));
-  writeFileSync(join(ROOT, "sitemap.xml"), renderSitemap(merged.articles));
+  writeFileSync(join(ROOT, "articles.json"), JSON.stringify({ articles }, null, 2) + "\n");
+  writeFileSync(join(ROOT, "index.html"), renderListPage(articles));
+  writeFileSync(join(ROOT, "feed.xml"), renderFeed(articles));
+  writeFileSync(join(ROOT, "sitemap.xml"), renderSitemap(articles));
+}
 
-  const chars = bodyText(skinned.html).length;
+function logEntry(entry) {
+  const { slug, meta, trimmed, skinned } = entry;
   console.log(`✓ ${slug}`);
-  console.log(`  页面   ${join(dir, "index.html")}`);
+  console.log(`  页面   ${join(ROOT, slug, "index.html")}`);
   console.log(`  标题   ${meta.title}`);
   console.log(`  作者   ${meta.author}${meta.translator ? `（转译 ${meta.translator}）` : ""}`);
-  console.log(`  发布   ${meta.published}　${meta.readingMinutes} 分钟　${chars} 字`);
+  console.log(`  发布   ${meta.published}　${meta.readingMinutes} 分钟　${bodyText(skinned.html).length} 字`);
   console.log(`  删掉   ${trimmed.removed.length ? trimmed.removed.join("、") : "（无）"}`);
   if (skinned.unknown.length) {
     console.warn(`  ⚠ 未识别的颜色字面量：${skinned.unknown.join("、")}`);
   }
-  return meta;
+}
+
+function publishOne(sourceDir) {
+  const entry = prepare(sourceDir);
+  // 单篇发布：对着已上线的清单渲染 —— 重新发布一篇时，chip 反映的是当前全集。
+  const existing = readManifest();
+  const articles = existing
+    ? mergeManifest(existing, entry.meta).articles
+    : [entry.meta];
+  renderEntry(entry, articles);
+  writeCollections(articles);
+  logEntry(entry);
+  return entry.meta;
 }
 
 // root 下的 <handle>/<id>/ 目录，只要里面有 .html 就发布一篇。
 function publishAll(rootDir) {
   const root = resolve(rootDir || "~/Documents/x-to-markdown".replace("~", process.env.HOME));
-  let n = 0;
+  // Pass 1 先把每篇都校验完：任一篇不合格就整体不动手，--all 不会留下半发布状态。
+  const entries = [];
   for (const handle of readdirSync(root)) {
     const hp = join(root, handle);
     if (!statSync(hp).isDirectory()) continue;
@@ -226,12 +250,17 @@ function publishAll(rootDir) {
       const d = join(hp, id);
       if (!statSync(d).isDirectory()) continue;
       if (!findOne(d, ".html")) continue;
-      publishOne(d);
-      n++;
+      entries.push(prepare(d));
     }
   }
-  if (!n) fail(`没有找到可发布的文章：${root}`);
-  console.log(`\n共发布 ${n} 篇。`);
+  if (!entries.length) fail(`没有找到可发布的文章：${root}`);
+  // Pass 2 清单齐了再渲染：冷启动 --all 时先发布的篇也能看见后写的作者。
+  let manifest = { articles: [] };
+  for (const e of entries) manifest = mergeManifest(manifest, e.meta);
+  for (const e of entries) renderEntry(e, manifest.articles);
+  writeCollections(manifest.articles);
+  for (const e of entries) logEntry(e);
+  console.log(`\n共发布 ${entries.length} 篇。`);
 }
 
 const args = process.argv.slice(2);

@@ -3,6 +3,7 @@
 // 目录只认 section.container 里的 h1–h3：
 //   - 文档大标题（h1.x-doc-title）跳过；
 //   - 同文字标题去重（只留第一个）；
+//   - 落在 pre/code 块里的「标题」是示例文字，不算标题；
 //   - 已有 id 且唯一则沿用，否则按 <slug>-<n> 分配，冲突重试到唯一。
 
 import { stripTags } from "./text.mjs";
@@ -44,26 +45,55 @@ function assignId(attrs, counts, slug, lastUsed, taken) {
   return { id, lastUsed: k };
 }
 
-export function buildToc(html, slug) {
-  const slice = containerOf(html);
-  const counts = idCounts(html);
-  const taken = new Set(counts.keys());
-  const toc = [];
-  const seen = new Set();
-  let n = 0;
+// 落在 pre/code 里的字面标题是示例文字，不参与目录。
+function insideCode(slice, index) {
+  for (const m of slice.matchAll(/<(pre|code)\b[^>]*>[\s\S]*?<\/\1>/gi)) {
+    if (index >= m.index && index < m.index + m[0].length) return true;
+  }
+  return false;
+}
+
+// 一次扫描抽出容器内的标题事实（位置、层级、属性、内文）。
+function collectHeadings(slice) {
+  const heads = [];
   for (const m of slice.matchAll(HEADING)) {
-    const level = Number(m[1]);
-    if (level < 1 || level > 3) continue;
-    if (/x-doc-title/.test(m[2])) continue;
-    const text = stripTags(m[3]).trim();
+    if (insideCode(slice, m.index)) continue;
+    heads.push({ m, level: Number(m[1]), attrs: m[2], inner: m[3] });
+  }
+  return heads;
+}
+
+// 挑选谓词的家：层级、文档大标题、文字去重、id 分配 —— buildToc 与 injectAnchors
+// 共用这一份，免得两份拷贝各自漂移。返回命中的标题（含正则匹配 m，用于改写原文）。
+function pickHeadings(slice, fullHtml, slug) {
+  const counts = idCounts(fullHtml);
+  const taken = new Set(counts.keys());
+  const seen = new Set();
+  const picked = [];
+  let n = 0;
+  for (const h of collectHeadings(slice)) {
+    if (h.level < 1 || h.level > 3) continue;
+    if (/x-doc-title/.test(h.attrs)) continue;
+    const text = stripTags(h.inner).trim();
     if (!text || seen.has(text)) continue;
     seen.add(text);
-    const { id, lastUsed: next } = assignId(m[2], counts, slug, n, taken);
+    const { id, lastUsed: next } = assignId(h.attrs, counts, slug, n, taken);
     n = next;
     taken.add(id);
-    toc.push({ text, level, id, href: `#${id}` });
+    picked.push({ ...h, text, id });
   }
-  return toc.length ? toc : null;
+  return picked;
+}
+
+function toTocEntry(p) {
+  return { text: p.text, level: p.level, id: p.id, href: `#${p.id}` };
+}
+
+export function buildToc(html, slug) {
+  const slice = containerOf(html);
+  if (!slice) return null;
+  const picked = pickHeadings(slice, html, slug);
+  return picked.length ? picked.map(toTocEntry) : null;
 }
 
 // 在容器里的标题标签上写 id，返回改后的 html 与命中的 toc。
@@ -72,29 +102,15 @@ export function injectAnchors(html, slug) {
   const end = html.lastIndexOf("</section>", html.indexOf("</body>"));
   if (start === -1 || end <= start) return { html, toc: null };
   const slice = html.slice(start, end);
-  const toc = [];
-  const seen = new Set();
-  const counts = idCounts(html);
-  const taken = new Set(counts.keys());
-  let n = 0;
+  const picked = pickHeadings(slice, html, slug);
+  if (!picked.length) return { html, toc: null };
   let out = "";
   let last = 0;
-  for (const m of slice.matchAll(HEADING)) {
-    const level = Number(m[1]);
-    if (level < 1 || level > 3) continue;
-    if (/x-doc-title/.test(m[2])) continue;
-    const text = stripTags(m[3]).trim();
-    if (!text || seen.has(text)) continue;
-    seen.add(text);
-    const { id, lastUsed: next } = assignId(m[2], counts, slug, n, taken);
-    n = next;
-    taken.add(id);
-    toc.push({ text, level, id, href: `#${id}` });
-    const attrs = m[2].replace(/\s*id="[^"]*"/, "");
-    out += slice.slice(last, m.index) + `<h${m[1]}${attrs} id="${id}">${m[3]}</h${m[1]}>`;
-    last = m.index + m[0].length;
+  for (const p of picked) {
+    const attrs = p.attrs.replace(/\s*id="[^"]*"/, "");
+    out += slice.slice(last, p.m.index) + `<h${p.m[1]}${attrs} id="${p.id}">${p.inner}</h${p.m[1]}>`;
+    last = p.m.index + p.m[0].length;
   }
   out += slice.slice(last);
-  const html2 = html.slice(0, start) + out + html.slice(end);
-  return { html: html2, toc: toc.length ? toc : null };
+  return { html: html.slice(0, start) + out + html.slice(end), toc: picked.map(toTocEntry) };
 }

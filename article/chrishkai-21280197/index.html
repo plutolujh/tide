@@ -41,15 +41,18 @@
     var links = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'));
     if (!links.length || !('IntersectionObserver' in window)) return;
     var map = {};
-    links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+    links.forEach(function (a) {
+      var k = a.getAttribute('href').slice(1);
+      (map[k] = map[k] || []).push(a);
+    });
     var obs = new IntersectionObserver(function (entries) {
       for (var i = 0; i < entries.length; i++) {
-        var a = map[entries[i].target.id];
-        if (!a || !entries[i].isIntersecting) continue;
+        var group = map[entries[i].target.id];
+        if (!group || !entries[i].isIntersecting) continue;
         document.querySelectorAll('.toc a[aria-current]').forEach(function (p) {
           p.removeAttribute('aria-current');
         });
-        a.setAttribute('aria-current', 'true');
+        group.forEach(function (a) { a.setAttribute('aria-current', 'true'); });
       }
     }, { rootMargin: '-30% 0px -60% 0px' });
     links.forEach(function (a) {
