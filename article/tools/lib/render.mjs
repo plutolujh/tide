@@ -86,22 +86,36 @@ function tocLinks(toc) {
     .join("\n");
 }
 
-function sidebar({ toc = null, others = [] } = {}) {
-  const nav = toc && toc.length
-    ? `<nav class="toc">\n${tocLinks(toc)}\n    </nav>`
-    : "";
-  const othersHtml = others.length
-    ? `<nav class="others">\n${others
-        .map((o) => `      <a href="/article/#group-${escapeHtml(o.handle)}">${escapeHtml(o.name)}</a>`)
+// 左栏导航：全部文章按作者分组（GitHub Docs 的左侧导航树形制），当前文章也在
+// 列表里并标 aria-current；列表用相对路径链接（itemPath 风格），读者留在当前域。
+function sidebar({ toc = null, groups = [], current = null } = {}) {
+  const navHtml = groups.length
+    ? `<nav class="tide-sidebar-nav" aria-label="文章索引">\n${groups
+        .map(
+          (g) =>
+            `      <p class="tide-sidebar-group-title">${escapeHtml(g.name)}</p>\n${g.items
+              .map(
+                (it) =>
+                  `      <a href="${escapeHtml(safeUrl(it.href))}"${
+                    current != null && it.slug === current ? ' aria-current="true"' : ""
+                  }>${escapeHtml(it.title)}</a>`
+              )
+              .join("\n")}`
+        )
         .join("\n")}\n    </nav>`
     : "";
-  const aside = `<aside class="tide-sidebar">\n${nav}\n${othersHtml}\n    </aside>`;
+  // 左栏是文章导航树（GitHub Docs 形制）；目录搬到右侧浮动的「On this page」面板。
+  const aside = `<aside class="tide-sidebar">\n${navHtml}\n    </aside>`;
   // details 是 aside 的兄弟（不在 aside 内）：窄屏 aside 被 display:none，
   // details 要在窄屏可见，所以两份目录分别放。
-  const details = nav
+  const details = toc && toc.length
     ? `<details class="toc-collapse">\n      <summary>本文目录</summary>\n${tocLinks(toc)}\n    </details>`
     : "";
-  return { aside, details };
+  // 右侧浮动大纲 —— 与首页 .tide-pane-toc 同款视觉，position: fixed 脱离网格流。
+  const onPage = toc && toc.length
+    ? `<nav class="toc tide-article-toc" id="tide-article-toc" aria-label="On this page">\n${tocLinks(toc)}\n    </nav>`
+    : "";
+  return { aside, details, onPage };
 }
 
 function footer(meta) {
@@ -137,7 +151,7 @@ function footer(meta) {
     </footer>`;
 }
 
-export function renderArticlePage({ html, meta, toc = null, others = [] }) {
+export function renderArticlePage({ html, meta, toc = null, groups = [] }) {
   const title = escapeHtml(meta.title || "");
   const excerpt = escapeHtml(meta.excerpt || "");
   const url = escapeHtml(meta.url || "");
@@ -202,11 +216,25 @@ export function renderArticlePage({ html, meta, toc = null, others = [] }) {
 
   out = out.replace("</head>", () => `    ${head}\n  </head>`);
 
-  const { aside, details } = sidebar({ toc, others });
+  const { aside, details, onPage } = sidebar({ toc, groups, current: meta.slug });
 
-  out = out.replace(/<body\b[^>]*>/, (m) => `${m}\n  ${topbar()}\n  <div class="tide-layout">${aside}${details}`);
+  // 源文档的 body 自带 max-width: 720px 内联样式 —— 会夹住整个网格，正文列只剩
+  // 356px。剥掉宽度类声明（留字体/行高），让 .tide-layout 的 1120px 生效。
+  out = out.replace(/<body\b([^>]*)>/, (m, attrs) => {
+    const cleaned = attrs.replace(/\s*style="([^"]*)"/, (s, style) => {
+      const kept = style
+        .replace(/max-width:\s*[^;]+;?/g, "")
+        .replace(/(^|;)\s*padding:\s*[^;]+;?/g, "$1")
+        .replace(/(^|;)\s*margin:\s*[^;]+;?/g, "$1")
+        .replace(/;;/g, ";")
+        .replace(/^;\s*/, "")
+        .trim();
+      return kept ? ` style="${kept}"` : "";
+    });
+    return `<body${cleaned}>\n  ${topbar()}\n  <div class="tide-layout">${aside}${details}\n    <main class="tide-article-body">`;
+  });
 
-  out = out.replace("</body>", () => `  </div>\n  ${footer(meta)}\n  </body>`);
+  out = out.replace("</body>", () => `    </main>\n  </div>\n  ${onPage}\n  ${footer(meta)}\n</body>`);
 
   out = out.replace(/<html\b([^>]*)>/, (m, attrs) =>
     /\blang=/.test(attrs) ? m : `<html lang="zh-CN"${attrs}>`

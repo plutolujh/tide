@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { renderListPage, renderFeed, renderSitemap, groupByAuthor } from "../tools/lib/list.mjs";
 
 const a = { slug: "chrishkai-21280197", title: "如何变得自律", url: "https://blog.hao123456.cn/article/chrishkai-21280197/", published: "2026-12-02T14:53:48+08:00", excerpt: "你看看下面这一幕熟不熟悉。", readingMinutes: 7, cover: "imgs/img-0.jpg", author: "Dan Koe", authorUrl: "https://x.com/thedankoe", translator: "Chris (@ChrisHKAI)", translatorUrl: "https://x.com/ChrisHKAI", source: "X", sourceUrl: "u", promo_cut: [] };
@@ -94,5 +95,176 @@ test("groupByAuthor groups by handle and drops articles without authorUrl", () =
 
 test("renderListPage emits group anchors the sidebar chips link to", () => {
   const h = renderListPage([a1, a2, a3]);
-  assert.ok(h.includes('<h2 id="group-thedankoe">'));
+  assert.ok(h.includes('<section class="tide-author-group" id="group-thedankoe">'));
+});
+
+test("the list page is a two-pane layout: list on the left, detail pane on the right", () => {
+  const h = renderListPage([a1, a2]);
+  assert.ok(h.includes('<div class="tide-layout two-column">'), "外层两列布局");
+  assert.ok(h.includes('<aside class="tide-list">'), "左栏放列表");
+  assert.ok(h.includes('<section class="tide-pane"'), "右栏放详情，初始为空");
+  assert.ok(h.includes('id="tide-pane"'));
+});
+
+test("the pane opens with a welcome page explaining the section", () => {
+  const h = renderListPage([a1, a2]);
+  assert.ok(h.includes('class="tide-pane-welcome"'), "右栏初始要有一张说明页");
+  assert.ok(h.includes("把 X 上的好文"), "说明页说出这个区是什么");
+  assert.ok(h.includes("在左边选一篇文章"), "说明页要告诉读者怎么开始");
+});
+
+test("the welcome page is styled with the section's own typography", () => {
+  const css = readFileSync(new URL("../assets/tide-theme.css", import.meta.url), "utf8");
+  assert.ok(/\.tide-pane-lead\s*\{[^}]*line-height:\s*1\.8/.test(css), "说明页正文要有舒展的行距");
+  assert.ok(/\.tide-pane-hint\s*\{[^}]*border-top:\s*1px solid/.test(css), "操作提示用分隔线收在底部");
+});
+
+test("the list page drops the author group heading rows", () => {
+  const h = renderListPage([a1, a2, a3]);
+  assert.ok(!h.includes("<h2>@"), "分组标题行不再出现");
+  assert.ok(!h.includes("@thedankoe"), "首页不再显示 @handle 行");
+});
+
+test("a draggable divider sits between the two panes and the script wires it up", () => {
+  const h = renderListPage([a1]);
+  assert.ok(h.includes('<div class="tide-divider" id="tide-divider"'), "两栏之间要有分隔条");
+  assert.ok(h.includes("tideListDivider"), "分隔条要可拖动");
+  assert.ok(h.includes("tide-col-left"), "拖动结果要落回左栏宽度");
+});
+
+test("the divider can drag over a wide range, not a narrow one", () => {
+  const h = renderListPage([a1]);
+  assert.ok(/MIN = 240/.test(h), "左栏至少要能拖到 240px");
+  assert.ok(/MAX_RATIO = 0\.7/.test(h), "左栏最多要能拖到容器的 70%");
+});
+
+test("the divider line stays hidden until the pointer rests on it", () => {
+  const css = readFileSync(new URL("../assets/tide-theme.css", import.meta.url), "utf8");
+  assert.ok(
+    /\.tide-divider::after\s*\{[^}]*opacity:\s*0/.test(css),
+    "分隔线默认不显示"
+  );
+  assert.ok(
+    /\.tide-divider:hover::after[\s\S]*?\{[^}]*opacity:\s*1/.test(css),
+    "鼠标放上去才显示"
+  );
+});
+
+test("clicking the divider collapses the left column and clicking again restores it", () => {
+  const h = renderListPage([a1]);
+  assert.ok(h.includes("layout.classList.toggle('collapsed')"), "点击分隔条切换折叠态");
+  assert.ok(/Math\.abs\([^)]*startX[^)]*\)\s*>\s*\d+/.test(h), "要区分点击和拖动（移动超过阈值才算拖）");
+});
+
+test("collapsing the layout drops the grid to a single column and keeps the divider as the handle", () => {
+  const css = readFileSync(new URL("../assets/tide-theme.css", import.meta.url), "utf8");
+  assert.ok(
+    /\.tide-layout\.two-column\.collapsed\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/.test(css),
+    "折叠后单列，正文占满"
+  );
+  assert.ok(
+    /\.tide-layout\.two-column\.collapsed \.tide-list\s*\{[^}]*display:\s*none/.test(css),
+    "折叠后左栏隐藏"
+  );
+  assert.ok(
+    /\.tide-layout\.two-column\.collapsed \.tide-divider\s*\{[^}]*left:\s*0/.test(css),
+    "分隔条停在左缘作为翻回手柄"
+  );
+});
+
+test("the pane script only takes over clicks on wide screens, narrow screens keep plain links", () => {
+  const h = renderListPage([a1]);
+  assert.ok(h.includes('tideListPane'), "点列表项要就地打开详情");
+  assert.ok(h.includes('min-width: 1100px'), "窄屏不劫持，点击仍是普通导航");
+});
+
+test("the pane detail shows the article content outline built from its headings", () => {
+  const h = renderListPage([a1]);
+  assert.ok(h.includes('pane-toc'), "右栏详情要带内容大纲");
+  assert.ok(h.includes('tideListPaneOutline'), "大纲要在点开文章后生成");
+});
+
+test("the pane splits into a fixed outline region and its own scrolling body", () => {
+  const css = readFileSync(new URL("../assets/tide-theme.css", import.meta.url), "utf8");
+  assert.ok(
+    /\.tide-layout\.two-column \.tide-pane\s*\{[^}]*overflow-y:\s*auto/.test(css),
+    "右栏正文区自己滚动"
+  );
+  const h = renderListPage([a1]);
+  assert.ok(h.includes("tide-pane-body"), "脚本把正文包进 .tide-pane-body");
+});
+
+test("the outline floats as its own panel on the far right of the page", () => {
+  const css = readFileSync(new URL("../assets/tide-theme.css", import.meta.url), "utf8");
+  assert.ok(
+    /\.tide-pane-toc\s*\{[^}]*position:\s*fixed/.test(css),
+    "大纲浮动在页面右侧，独立于正文"
+  );
+  assert.ok(
+    !/\.pane-toc\s*\{[^}]*position:\s*sticky/.test(css),
+    "大纲不再粘在正文上"
+  );
+  const h = renderListPage([a1]);
+  assert.ok(h.includes('id="tide-pane-toc"'), "模板里要有大纲浮动面板的位置");
+  assert.ok(h.includes("tide-pane-toc"), "脚本把大纲装进浮动面板");
+});
+
+test("list item titles still escape markup characters after the pane upgrade", () => {
+  const tricky = { ...a1, title: "A & B <c> \"d\"" };
+  const h = renderListPage([tricky]);
+  assert.ok(h.includes("A &amp; B &lt;c&gt;"));
+  assert.ok(!h.includes("<c>"));
+});
+
+test("the list column switches to the article sidebar-nav look on wide screens", () => {
+  const css = readFileSync(new URL("../assets/tide-theme.css", import.meta.url), "utf8");
+  assert.ok(
+    /\.tide-layout\.two-column \.tide-item-title a\s*\{[^}]*border-left:\s*2px solid transparent/.test(css),
+    "宽屏条目链接要有侧栏导航的左边框形制"
+  );
+  assert.ok(
+    /\.tide-layout\.two-column \.tide-item-title a\[aria-current="true"\]\s*\{[^}]*font-weight:\s*500/.test(css),
+    "当前选中文章要高亮（同文章页侧栏）"
+  );
+  assert.ok(
+    /\.tide-layout\.two-column \.tide-item-meta[\s\S]*?display:\s*none/.test(css),
+    "宽屏收起元数据行 —— 右栏已有全文"
+  );
+  assert.ok(
+    /\.tide-layout\.two-column \.tide-item-excerpt\s*\{[^}]*display:\s*none/.test(css),
+    "宽屏收起摘要 —— 同文章页侧栏的紧凑形制"
+  );
+});
+
+test("the sidebar-nav look needs author group titles, shown on wide screens", () => {
+  const h = renderListPage([a1, a2]);
+  assert.ok(h.includes('<p class="tide-sidebar-group-title">Dan Koe</p>'), "按作者分组标题");
+  const css = readFileSync(new URL("../assets/tide-theme.css", import.meta.url), "utf8");
+  assert.ok(
+    /@media \(min-width: 1100px\)[\s\S]*?\.tide-sidebar-group-title\s*\{[^}]*display:\s*block/.test(css),
+    "宽屏分组标题可见"
+  );
+});
+
+test("narrow screens keep the block items and hide the group titles", () => {
+  const css = readFileSync(new URL("../assets/tide-theme.css", import.meta.url), "utf8");
+  assert.ok(
+    /@media \(max-width: 1099px\)[\s\S]*?\.tide-sidebar-group-title\s*\{[^}]*display:\s*none/.test(css),
+    "窄屏不显示分组标题，仍是一整块条目"
+  );
+  const h = renderListPage([a1, a2]);
+  assert.ok(h.includes('<h3 class="tide-item-title">'), "条目结构本身保留，窄屏照常显示");
+});
+
+test("the wide-screen left column is the article page's nav tree, header block always gone", () => {
+  const h = renderListPage([a1]);
+  assert.ok(
+    !/classList\.(add|remove)\('tide-list-open'\)/.test(h),
+    "宽屏左栏始终同款导航树，不需要 pane 打开态类"
+  );
+  const css = readFileSync(new URL("../assets/tide-theme.css", import.meta.url), "utf8");
+  assert.ok(
+    /@media \(min-width: 1100px\)[\s\S]*?\.tide-layout\.two-column \.tide-list-head\s*\{[^}]*display:\s*none/.test(css),
+    "宽屏左栏表头块无条件隐藏 —— 与文章页侧栏同款纯导航树"
+  );
 });

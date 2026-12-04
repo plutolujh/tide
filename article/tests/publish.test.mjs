@@ -177,7 +177,7 @@ test("refuses to publish an image file that is truncated", () => {
   assert.ok(!existsSync(join(out, "chrishkai-21280197/index.html")), "不该留下半发布的文章");
 });
 
-test("a cold --all run gives every article the other authors' chips", () => {
+test("a cold --all run gives every article the full grouped nav, current one highlighted", () => {
   const out = tmpRepo();
   const srcRoot = mkdtempSync(join(tmpdir(), "tide-src-"));
   // 两篇不同作者的文章放进同一个源根，走 --all 冷跑一遍。
@@ -197,6 +197,9 @@ test("a cold --all run gives every article the other authors' chips", () => {
   assert.equal(r.status, 0, r.stderr);
   const pageA = readFileSync(join(out, "chrishkai-21280197/index.html"), "utf8");
   const pageB = readFileSync(join(out, "secondauthor-88888888/index.html"), "utf8");
-  assert.ok(pageA.includes("/article/#group-secondauthor"), "先发布的这篇也要带后来那篇的作者 chip");
-  assert.ok(pageB.includes("/article/#group-thedankoe"), "后发布的那篇要带先那篇的作者 chip");
+  assert.ok(pageA.includes('<nav class="tide-sidebar-nav"'), "先发布的这篇也要有左栏导航");
+  assert.ok(pageA.includes('href="../secondauthor-88888888/"'), "左栏要链到另一作者的文章");
+  assert.ok(pageA.includes('href="../chrishkai-21280197/" aria-current="true"'), "当前文章高亮");
+  assert.ok(pageB.includes('href="../chrishkai-21280197/"'), "后发布的那篇要链到先那篇");
+  assert.ok(pageB.includes('href="../secondauthor-88888888/" aria-current="true"'), "当前文章高亮");
 });

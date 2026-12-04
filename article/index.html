@@ -31,19 +31,20 @@
 })();</script>
 </head>
 <body>
-<main class="tide-list">
+<div class="tide-layout two-column">
+<aside class="tide-list">
   <header class="tide-list-head">
     <p class="tide-list-kicker"><a href="/">← 潮汐 · Tides</a></p>
     <h1 class="tide-list-title">文章</h1>
     <p class="tide-list-sub">Stories &amp; Ideas · X 上的好文</p>
-    <p class="tide-list-tools">
-      <a href="/article/feed.xml">RSS</a>
-      <button class="tide-theme-btn" id="tide-theme-btn" type="button" onclick="tideToggleTheme()">☀ 浅色</button>
-    </p>
   </header>
+  <p class="tide-list-tools">
+    <a href="/article/feed.xml">RSS</a>
+    <button class="tide-theme-btn" id="tide-theme-btn" type="button" onclick="tideToggleTheme()">☀ 浅色</button>
+  </p>
   <div class="tide-items">
-  <section class="tide-author-group">
-    <h2 id="group-hussainibarra">@hussainibarra · Hussain Ibarra</h2>
+  <section class="tide-author-group" id="group-hussainibarra">
+    <p class="tide-sidebar-group-title">Hussain Ibarra</p>
     <ol class="tide-items">
       <li class="tide-item">
         <h3 class="tide-item-title"><a href="/article/hussainibarra-21274282/">How smart people will succeed in the next 10 years (do this to stay relevant)</a></h3>
@@ -52,8 +53,8 @@
       </li>
     </ol>
   </section>
-  <section class="tide-author-group">
-    <h2 id="group-lotte_verheyden">@lotte_verheyden · Lotte</h2>
+  <section class="tide-author-group" id="group-lotte_verheyden">
+    <p class="tide-sidebar-group-title">Lotte</p>
     <ol class="tide-items">
       <li class="tide-item">
         <h3 class="tide-item-title"><a href="/article/lotte-verheyden-21277866/">How to evaluate an agent skill</a></h3>
@@ -62,8 +63,8 @@
       </li>
     </ol>
   </section>
-  <section class="tide-author-group">
-    <h2 id="group-mscizzz">@mscizzz · msclz</h2>
+  <section class="tide-author-group" id="group-mscizzz">
+    <p class="tide-sidebar-group-title">msclz</p>
     <ol class="tide-items">
       <li class="tide-item">
         <h3 class="tide-item-title"><a href="/article/mscizzz-21271387/">Learn Anything So Fast People Think You’re Cheating</a></h3>
@@ -72,18 +73,18 @@
       </li>
     </ol>
   </section>
-  <section class="tide-author-group">
-    <h2 id="group-thedankoe">@thedankoe · Dan Koe</h2>
+  <section class="tide-author-group" id="group-thedankoe">
+    <p class="tide-sidebar-group-title">Dan Koe</p>
     <ol class="tide-items">
       <li class="tide-item">
         <h3 class="tide-item-title"><a href="/article/chrishkai-21280197/">如何变得自律到令人发指 － Dan Koe 中文翻译</a></h3>
-        <p class="tide-item-meta"><a href="https://x.com/thedankoe" rel="noopener">Dan Koe</a> · <a href="https://x.com/ChrisHKAI" rel="noopener">Chris (@ChrisHKAI)</a> · 2026-12-02 · 14 分钟</p>
+        <p class="tide-item-meta"><a href="https://x.com/thedankoe" rel="noopener">Dan Koe</a> · <a href="https://x.com/ChrisHKAI" rel="noopener">Chris (@ChrisHKAI)</a> · 2026-12-02 · 15 分钟</p>
         <p class="tide-item-excerpt">你看看下面这一幕熟不熟悉。你特别想改变自己的人生。想得要命那种。你早就受够眼下的处境了。受够了镜子里走样的身材，受够了脑子整天跟自己作对、疯狂内耗，受够了每个月盯着账单发愁交不起钱，也害怕照这个势头混下去，自己这辈子最后只能孤独终老。</p>
       </li>
     </ol>
   </section>
-  <section class="tide-author-group">
-    <h2 id="group-trq212">@trq212 · Thariq</h2>
+  <section class="tide-author-group" id="group-trq212">
+    <p class="tide-sidebar-group-title">Thariq</p>
     <ol class="tide-items">
       <li class="tide-item">
         <h3 class="tide-item-title"><a href="/article/trq212-20528098/">Using Claude Code: The Unreasonable Effectiveness of HTML</a></h3>
@@ -93,6 +94,159 @@
     </ol>
   </section>
   </div>
-</main>
+</aside>
+<div class="tide-divider" id="tide-divider" role="separator" aria-label="拖动调整左右栏比例"></div>
+<section class="tide-pane" id="tide-pane" aria-live="polite">
+  <div class="tide-pane-welcome">
+    <p class="tide-pane-kicker">潮汐 · 文章</p>
+    <h2 class="tide-pane-title">把 X 上的好文，变成能安静读完的地方。</h2>
+    <p class="tide-pane-lead">这里收录从 X 上抓来的长文：原文去掉了广告和推销尾巴，配上自动目录和按作者分组的索引，静态生成，没有追踪脚本。</p>
+    <p class="tide-pane-hint">在左边选一篇文章，这里就地打开全文；阅读时右侧会出现这篇的大纲。窄屏上直接点击跳转。</p>
+  </div>
+</section>
+</div>
+<nav class="toc tide-pane-toc" id="tide-pane-toc" aria-label="当前文章大纲"></nav>
+<script>(function () {
+  function tideListPane() {
+    var pane = document.getElementById('tide-pane');
+    var list = document.querySelector('.tide-list');
+    if (!pane || !list) return;
+    if (!window.matchMedia || !window.matchMedia('(min-width: 1100px)').matches) return;
+    var links = function () { return Array.prototype.slice.call(list.querySelectorAll('.tide-item-title a')); };
+    var clear = function () { while (pane.firstChild) pane.removeChild(pane.firstChild); };
+    var placeholder = function () {
+      var p = document.createElement('p');
+      p.className = 'tide-pane-placeholder';
+      p.textContent = '← 在左边选一篇文章';
+      return p;
+    };
+    var setActive = function (el) {
+      links().forEach(function (a) {
+        if (a === el) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    };
+    // 大纲从取回文章的 h1–h3 生成；这些标题在发布时已有锚点（injectAnchors），
+    // id 保留在右栏文档里，# 链接可直接跳转。
+    function tideListPaneOutline(article) {
+      var heads = article.querySelectorAll('h1,h2,h3');
+      if (!heads.length) return null;
+      var nav = document.createElement('nav');
+      nav.className = 'toc pane-toc';
+      Array.prototype.forEach.call(heads, function (h) {
+        if (h.classList.contains('x-doc-title')) return; // 文档大标题不当大纲条目
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent;
+        a.setAttribute('data-toc', h.tagName[1]);
+        nav.appendChild(a);
+      });
+      return nav;
+    }
+    var spy = function () {
+      // 大纲面板在 #tide-pane-toc 宿主里（页面级浮动），不在 pane 内 —— 查文档全体。
+      var tocLinks = Array.prototype.slice.call(document.querySelectorAll('#tide-pane-toc .pane-toc a[href^="#"]'));
+      if (!tocLinks.length || !('IntersectionObserver' in window)) return;
+      var map = {};
+      tocLinks.forEach(function (a) {
+        var k = a.getAttribute('href').slice(1);
+        (map[k] = map[k] || []).push(a);
+      });
+      var obs = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          var group = map[entries[i].target.id];
+          if (!group || !entries[i].isIntersecting) continue;
+          tocLinks.forEach(function (p) { p.removeAttribute('aria-current'); });
+          group.forEach(function (a) { a.setAttribute('aria-current', 'true'); });
+        }
+      }, { rootMargin: '-30% 0px -60% 0px' });
+      tocLinks.forEach(function (a) {
+        var el = document.getElementById(a.getAttribute('href').slice(1));
+        if (el) obs.observe(el);
+      });
+    };
+    var show = function (html, titleText) {
+      clear();
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      var source = doc.body.querySelector('.container') || doc.body;
+      var toc = tideListPaneOutline(source);
+      var tocHost = document.getElementById('tide-pane-toc');
+      // 宿主在 pane 外面，切文章时 clear() 清不到它 —— 自己清，防止大纲叠加。
+      if (tocHost) while (tocHost.firstChild) tocHost.removeChild(tocHost.firstChild);
+      if (toc && tocHost) tocHost.appendChild(toc);
+      // 大纲区固定，正文包进 .tide-pane-body 自己滚 —— 两者互不遮挡。
+      var body = document.createElement('div');
+      body.className = 'tide-pane-body';
+      var title = document.createElement('h2');
+      title.className = 'pane-title';
+      title.textContent = titleText || source.querySelector('title')?.textContent || '';
+      body.appendChild(title);
+      while (source.firstChild) body.appendChild(source.firstChild);
+      pane.appendChild(body);
+      spy();
+    };
+    var load = function (el) {
+      var url = el.getAttribute('href');
+      fetch(url).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.text();
+      }).then(function (html) {
+        show(html, el.textContent);
+        history.replaceState(null, '', url);
+      }).catch(function () {
+        clear();
+        pane.appendChild(placeholder());
+        var p = document.createElement('p');
+        p.textContent = '这篇文章没能加载出来。';
+        pane.appendChild(p);
+      });
+    };
+    list.addEventListener('click', function (ev) {
+      var a = ev.target.closest ? ev.target.closest('.tide-item-title a') : null;
+      if (!a) return;
+      ev.preventDefault();
+      setActive(a);
+      load(a);
+    });
+  }
+  document.addEventListener('DOMContentLoaded', tideListPane);
+})();</script>
+<script>(function () {
+  function tideListDivider() {
+    var divider = document.getElementById('tide-divider');
+    var layout = document.querySelector('.tide-layout.two-column');
+    if (!divider || !layout) return;
+    if (!window.matchMedia || !window.matchMedia('(min-width: 1100px)').matches) return;
+    var MIN = 240, MAX_RATIO = 0.7, dragging = false, moved = false, startX = 0;
+    var clamp = function (px) {
+      var max = Math.round(layout.clientWidth * MAX_RATIO);
+      return Math.max(MIN, Math.min(max, px));
+    };
+    function onMove(ev) {
+      if (!dragging) return;
+      if (Math.abs(ev.clientX - startX) > 5) moved = true;
+      if (moved && !layout.classList.contains('collapsed')) {
+        var rect = layout.getBoundingClientRect();
+        layout.style.setProperty('--tide-col-left', clamp(ev.clientX - rect.left) + 'px');
+      }
+    }
+    function onUp() {
+      dragging = false;
+      document.body.style.cursor = '';
+      document.removeEventListener('mousemove', onMove);
+      document.removeEventListener('mouseup', onUp);
+      // 没拖动过就是点击：左栏整栏折叠/翻回，正文独占全宽。
+      if (!moved) layout.classList.toggle('collapsed');
+    }
+    divider.addEventListener('mousedown', function (ev) {
+      ev.preventDefault();
+      dragging = true; moved = false; startX = ev.clientX;
+      document.body.style.cursor = 'col-resize';
+      document.addEventListener('mousemove', onMove);
+      document.addEventListener('mouseup', onUp);
+    });
+  }
+  document.addEventListener('DOMContentLoaded', tideListDivider);
+})();</script>
 </body>
 </html>
