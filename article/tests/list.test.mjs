@@ -277,6 +277,16 @@ test("the page declares no-cache so browsers never serve a stale copy", () => {
   );
 });
 
+test("the list page carries the article-style top bar", () => {
+  const h = renderListPage([a]);
+  // 列表页与文章页同款页面级顶栏（回首页 / 文章区 / RSS / 主题切换），
+  // 宽度无关 —— 之前只隐掉了表头块，切换按钮一并丢了。
+  assert.ok(h.includes('<nav class="tide-topbar">'), "列表页要有顶栏");
+  assert.ok(h.includes('<a href="/">← 潮汐 · Tides</a>'), "顶栏带回首页链接");
+  assert.ok(h.includes('tideToggleTheme'), "顶栏带主题切换");
+  assert.ok(h.includes('/article/feed.xml'), "RSS 留在顶栏");
+});
+
 test("the pane view carries the article page's top bar", () => {
   const h = renderListPage([a]);
   // 文章页顶栏（tide-topbar）在 body 顶层、布局之前 —— 只搬 .container 会

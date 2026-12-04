@@ -14,6 +14,13 @@
 {{THEME_SCRIPT}}
 </head>
 <body>
+<nav class="tide-topbar">
+      <a href="/">← 潮汐 · Tides</a>
+      <a href="/article/">文章</a>
+      <a href="/article/feed.xml">RSS</a>
+      <span class="tide-topbar-spacer"></span>
+      <button class="tide-theme-btn" id="tide-theme-btn" type="button" onclick="tideToggleTheme()">☀ 浅色</button>
+    </nav>
 <div class="tide-layout two-column">
 <aside class="tide-list">
   <header class="tide-list-head">
@@ -21,10 +28,6 @@
     <h1 class="tide-list-title">文章</h1>
     <p class="tide-list-sub">Stories &amp; Ideas · X 上的好文</p>
   </header>
-  <p class="tide-list-tools">
-    <a href="/article/feed.xml">RSS</a>
-    <button class="tide-theme-btn" id="tide-theme-btn" type="button" onclick="tideToggleTheme()">☀ 浅色</button>
-  </p>
   <div class="tide-items">
 {{ITEMS}}
   </div>
