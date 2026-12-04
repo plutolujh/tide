@@ -112,7 +112,7 @@ test("every published page carries a sidebar whose TOC links land on anchors", (
   }
 });
 
-test("the list page has a group anchor for every author", () => {
+test("the list page's nav carries a group title for every author", () => {
   const list = readFileSync(join(root, "index.html"), "utf8");
   const handles = [
     ...new Set(
@@ -123,8 +123,11 @@ test("the list page has a group anchor for every author", () => {
     ),
   ];
   assert.ok(handles.length >= 2, "应有多个作者组");
-  for (const handle of handles) {
-    assert.ok(list.includes(`id="group-${handle}"`), `列表页缺作者组锚点：${handle}`);
+  for (const a of manifest.articles) {
+    assert.ok(
+      list.includes(`<p class="tide-sidebar-group-title">${a.author || a.slug}</p>`),
+      `列表页缺作者组标题：${a.author || a.slug}`
+    );
   }
 });
 
