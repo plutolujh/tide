@@ -65,6 +65,22 @@
       "promo_cut": []
     },
     {
+      "slug": "addyosmani-21254922",
+      "title": "A practical guide to shipping with Claude Code",
+      "url": "https://blog.hao123456.cn/article/addyosmani-21254922/",
+      "author": "Addy Osmani",
+      "authorUrl": "https://x.com/addyosmani",
+      "translator": null,
+      "translatorUrl": null,
+      "source": "X",
+      "sourceUrl": "https://x.com/addyosmani/status/2125492213903978917",
+      "published": "2026-11-25T15:30:08+08:00",
+      "excerpt": "We just launched Claude Ship which can review your pull requests, work on fixes and approve the ones your team's policy",
+      "readingMinutes": 20,
+      "cover": "imgs/img-0.jpg",
+      "promo_cut": []
+    },
+    {
       "slug": "addyosmani-21146049",
       "title": "How the Claude Code team does code review",
       "url": "https://blog.hao123456.cn/article/addyosmani-21146049/",

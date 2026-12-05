@@ -140,7 +140,10 @@ test("every page agrees with the manifest about its own metadata", () => {
     );
     assert.ok(page.includes(`<meta property="og:title" content="${a.title}">`), a.slug);
     assert.ok(
-      page.includes(`<meta name="description" content="${a.excerpt}">`),
+      // 页面会把 excerpt 里的 ' 转成 &#39; —— 比较前先转义。
+      page.includes(
+        `<meta name="description" content="${a.excerpt.replace(/'/g, "&#39;")}">`
+      ),
       `${a.slug} 的摘要和清单对不上`
     );
   }
