@@ -300,6 +300,16 @@ test("the list page carries the article-style top bar", () => {
   assert.ok(h.includes('/article/feed.xml'), "RSS 留在顶栏");
 });
 
+test("the pane title is bold, matching the article page's doc title weight", () => {
+  const css = readFileSync(new URL("../assets/tide-theme.css", import.meta.url), "utf8");
+  // 文章页正文标题 x-doc-title 是 800；右栏 pane-title 之前是 400 细体 ——
+  // 从左栏点开文章，标题看起来没加粗。加到 700 与文章页观感一致。
+  assert.ok(
+    /\.pane-title\s*\{[^}]*font-weight:\s*700/.test(css),
+    "右栏文章标题要加粗"
+  );
+});
+
 test("the pane view does not duplicate the page-level top bar", () => {
   const h = renderListPage([a]);
   // 页面级顶栏在 body 顶部（与文章页同款）；右栏再搬一份就会出现两遍。
