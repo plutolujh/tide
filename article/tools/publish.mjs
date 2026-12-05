@@ -7,6 +7,7 @@
 // 幂等：同一篇再跑一次，结果完全相同。
 // 密钥：这个工具不需要任何密钥，也不在服务器上跑 —— 逻辑全在这里，服务器只存文件。
 
+import { createHash } from "node:crypto";
 import {
   readFileSync,
   writeFileSync,
@@ -195,7 +196,7 @@ function renderEntry(entry, allArticles) {
   const page = renderArticlePage({ html: anchored, meta, toc, groups: navGroups });
 
   mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, "index.html"), page);
+  writeFileSync(join(dir, "index.html"), withCssVersion(page));
 
   // 只拷正文真正引用的图。/xbook 的输出目录里会留下前几轮跑的孤儿文件
   // （同一张图两个文件名之类），它们不该跟着上线。
@@ -211,10 +212,25 @@ function renderEntry(entry, allArticles) {
 }
 
 // 列表页、feed、sitemap、清单 —— 一份清单所有派生产物一起写。
+// CSS 引用带内容哈希：CSS 一变引用自动变，浏览器/Cloudflare 立刻拿到新版，
+// 发布流水线不用再手动 bump 版本号。
+function cssVersion() {
+  const p = join(ROOT, "assets", "tide-theme.css");
+  // 沙箱测试的 ROOT 里没有 CSS（只有页面产物）——缺文件时不改写，留引用原样。
+  if (!existsSync(p)) return null;
+  const css = readFileSync(p);
+  return createHash("md5").update(css).digest("hex").slice(0, 8);
+}
+
+function withCssVersion(html) {
+  const v = cssVersion();
+  return v ? html.replace(/tide-theme\.css\?v=[A-Za-z0-9]+/, `tide-theme.css?v=${v}`) : html;
+}
+
 function writeCollections(articles) {
   mkdirSync(ROOT, { recursive: true });
   writeFileSync(join(ROOT, "articles.json"), JSON.stringify({ articles }, null, 2) + "\n");
-  writeFileSync(join(ROOT, "index.html"), renderListPage(articles));
+  writeFileSync(join(ROOT, "index.html"), withCssVersion(renderListPage(articles)));
   writeFileSync(join(ROOT, "feed.xml"), renderFeed(articles));
   writeFileSync(join(ROOT, "sitemap.xml"), renderSitemap(articles));
 }

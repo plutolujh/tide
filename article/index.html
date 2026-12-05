@@ -8,7 +8,7 @@
 <meta name="description" content="潮汐「文章」区 —— X 上的好文，转成静态页面读。">
 <link rel="canonical" href="https://blog.hao123456.cn/article/">
 <link rel="alternate" type="application/rss+xml" title="潮汐 · 文章" href="/article/feed.xml">
-<link rel="stylesheet" href="/article/assets/tide-theme.css?v=20261204f">
+<link rel="stylesheet" href="/article/assets/tide-theme.css?v=4576df8f">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" media="print" onload="this.media='all'">
 <script>(function () {
@@ -161,10 +161,17 @@
       // 大纲区固定，正文包进 .tide-pane-body 自己滚 —— 两者互不遮挡。
       var body = document.createElement('div');
       body.className = 'tide-pane-body';
-      var title = document.createElement('h2');
-      title.className = 'pane-title';
-      title.textContent = titleText || source.querySelector('title')?.textContent || '';
-      body.appendChild(title);
+      // 标题直接用文章页自己的 <h1 class="x-doc-title"> 节点（34px/800，
+      // 内联样式自带）—— 点开和刷新后标题元素完全一致。原文没有它才回落到 h2。
+      var docTitle = source.querySelector('.x-doc-title');
+      if (docTitle) {
+        body.appendChild(document.importNode(docTitle, true));
+      } else {
+        var title = document.createElement('h2');
+        title.className = 'pane-title';
+        title.textContent = titleText || source.querySelector('title')?.textContent || '';
+        body.appendChild(title);
+      }
       var cover = doc.body.querySelector('.x-cover');
       if (cover) body.appendChild(document.importNode(cover, true));
       while (source.firstChild) body.appendChild(source.firstChild);

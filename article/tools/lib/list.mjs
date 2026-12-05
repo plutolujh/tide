@@ -103,10 +103,17 @@ const PANE_SCRIPT = `<script>(function () {
       // 大纲区固定，正文包进 .tide-pane-body 自己滚 —— 两者互不遮挡。
       var body = document.createElement('div');
       body.className = 'tide-pane-body';
-      var title = document.createElement('h2');
-      title.className = 'pane-title';
-      title.textContent = titleText || source.querySelector('title')?.textContent || '';
-      body.appendChild(title);
+      // 标题直接用文章页自己的 <h1 class="x-doc-title"> 节点（34px/800，
+      // 内联样式自带）—— 点开和刷新后标题元素完全一致。原文没有它才回落到 h2。
+      var docTitle = source.querySelector('.x-doc-title');
+      if (docTitle) {
+        body.appendChild(document.importNode(docTitle, true));
+      } else {
+        var title = document.createElement('h2');
+        title.className = 'pane-title';
+        title.textContent = titleText || source.querySelector('title')?.textContent || '';
+        body.appendChild(title);
+      }
       var cover = doc.body.querySelector('.x-cover');
       if (cover) body.appendChild(document.importNode(cover, true));
       while (source.firstChild) body.appendChild(source.firstChild);

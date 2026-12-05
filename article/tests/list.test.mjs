@@ -300,6 +300,21 @@ test("the list page carries the article-style top bar", () => {
   assert.ok(h.includes('/article/feed.xml'), "RSS 留在顶栏");
 });
 
+test("the pane carries the article page's own title node", () => {
+  const h = renderListPage([a]);
+  // 文章页标题是 <h1 class="x-doc-title">（34px/800，内联样式自带）——
+  // 右栏不能自造 <h2 class="pane-title">，要把原文的标题节点搬过来，
+  // 这样点开和刷新的标题元素完全一致。
+  assert.ok(
+    /querySelector\('\.x-doc-title'\)/.test(h),
+    "脚本里要取回文章的 x-doc-title 节点"
+  );
+  assert.ok(
+    /importNode\(docTitle/.test(h),
+    "标题节点要原样搬进右栏"
+  );
+});
+
 test("the pane title matches the article page's doc title (34px, weight 800)", () => {
   const css = readFileSync(new URL("../assets/tide-theme.css", import.meta.url), "utf8");
   // 刷新直开的文章标题是 <h1 class="x-doc-title"> 34px / 800；
