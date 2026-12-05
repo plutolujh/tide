@@ -300,14 +300,14 @@ test("the list page carries the article-style top bar", () => {
   assert.ok(h.includes('/article/feed.xml'), "RSS 留在顶栏");
 });
 
-test("the pane title is bold, matching the article page's doc title weight", () => {
+test("the pane title matches the article page's doc title (34px, weight 800)", () => {
   const css = readFileSync(new URL("../assets/tide-theme.css", import.meta.url), "utf8");
-  // 文章页正文标题 x-doc-title 是 800；右栏 pane-title 之前是 400 细体 ——
-  // 从左栏点开文章，标题看起来没加粗。加到 700 与文章页观感一致。
-  assert.ok(
-    /\.pane-title\s*\{[^}]*font-weight:\s*700/.test(css),
-    "右栏文章标题要加粗"
-  );
+  // 刷新直开的文章标题是 <h1 class="x-doc-title"> 34px / 800；
+  // 右栏 pane-title 之前是 32px / 400 —— 两边标题看起来不一样。
+  const m = css.match(/\.pane-title\s*\{([^}]*)\}/);
+  assert.ok(m, "缺 .pane-title 规则");
+  assert.ok(/font-size:\s*34px/.test(m[1]), "字号与文章页一致（34px）");
+  assert.ok(/font-weight:\s*800/.test(m[1]), "字重与文章页一致（800）");
 });
 
 test("the pane view does not duplicate the page-level top bar", () => {
