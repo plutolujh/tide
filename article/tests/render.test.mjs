@@ -22,6 +22,25 @@ const meta = {
 
 const base = "<!doctype html><html><head><title>x</title></head><body><div id=\"output\"><p>正文</p></div></body></html>";
 
+test("credits the original author as 原文作者 only when the article is a translation", () => {
+  const translated = renderArticlePage({ html: base, meta });
+  assert.ok(
+    translated.includes("原文作者："),
+    "译文里作者是原作者，署名的人另有其人 —— 该说「原文作者」"
+  );
+
+  // 原版文章里作者本人就是原作者。说「原文作者：X」等于说他��转述别人。
+  const original = renderArticlePage({
+    html: base,
+    meta: { ...meta, translator: null, translatorUrl: null },
+  });
+  assert.ok(
+    !original.includes("原文作者："),
+    "原版文章不该说「原文作者」"
+  );
+  assert.ok(original.includes("作者："), "原版文章该说「作者」");
+});
+
 test("sets the canonical url to the blog subdomain", () => {
   const h = renderArticlePage({ html: base, meta });
   assert.ok(h.includes('<link rel="canonical" href="https://blog.hao123456.cn/article/chrishkai-21280197/">'));

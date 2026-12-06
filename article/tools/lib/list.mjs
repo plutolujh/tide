@@ -251,8 +251,67 @@ export function groupByAuthor(articles) {
     groups.get(handle).items.push(m);
   }
   return [...groups.values()]
-    .map((g) => ({ ...g, items: g.items.sort(newestFirst) }))
+    .map((g) => ({ ...g, name: groupName(g), items: g.items.sort(newestFirst) }))
     .sort((x, y) => (x.handle < y.handle ? -1 : x.handle > y.handle ? 1 : 0));
+}
+
+// 同一个 handle 的文章，作者名可能一种写法（Dan Koe）、另一种写法（DAN KOE）——
+// 那是 X 账号的显示名，不是两个人。组标题只留一个：取出现最多的写法，
+// 次数相同时取较短的（正常写法优先于全大写）。
+function groupName(group) {
+  const counts = new Map();
+  for (const m of group.items) {
+    const name = (m.author || "").trim();
+    if (!name) continue;
+    counts.set(name, (counts.get(name) || 0) + 1);
+  }
+  if (!counts.size) return group.name;
+  let best = null;
+  let bestCount = 0;
+  for (const [name, n] of counts) {
+    if (n > bestCount || (n === bestCount && best && name.length < best.length)) {
+      best = name;
+      bestCount = n;
+    }
+  }
+  return best;
+}
+
+// handleFromUrl：x.com 形状的作者链接里的账号名（小写）。不是就返回 null。
+export function handleFromUrl(url) {
+  const m = String(url || "").match(/^https?:\/\/(www\.)?x\.com\/([^\/?#]+)/i);
+  return m ? m[2].toLowerCase() : null;
+}
+
+// 把清单里同一个 handle 的作者名统一成一个。清单、列表页、文章页署名都用它 ——
+// 三处不一致的话，同一个人会在三个地方长成三个名字。
+export function unifyAuthorNames(articles) {
+  const counts = new Map();
+  for (const a of articles) {
+    const handle = handleFromUrl(a.authorUrl);
+    if (!handle) continue;
+    if (!counts.has(handle)) counts.set(handle, new Map());
+    const name = (a.author || "").trim();
+    if (name) counts.get(handle).set(name, (counts.get(handle).get(name) || 0) + 1);
+  }
+  const canonical = new Map();
+  for (const [handle, names] of counts) {
+    let best = null;
+    let bestCount = 0;
+    for (const [name, n] of names) {
+      if (n > bestCount || (n === bestCount && best && name.length < best.length)) {
+        best = name;
+        bestCount = n;
+      }
+    }
+    if (best) canonical.set(handle, best);
+  }
+  return articles.map((a) => {
+    const handle = handleFromUrl(a.authorUrl);
+    if (!handle) return a;
+    const name = canonical.get(handle);
+    return name && a.author !== name ? { ...a, author: name } : a;
+  });
 }
 
 export function renderListPage(articles) {

@@ -28,7 +28,7 @@ import { reskin } from "./lib/reskin.mjs";
 import { renderArticlePage } from "./lib/render.mjs";
 import { injectAnchors } from "./lib/toc.mjs";
 import { mergeManifest } from "./lib/manifest.mjs";
-import { renderListPage, renderFeed, renderSitemap, groupByAuthor } from "./lib/list.mjs";
+import { renderListPage, renderFeed, renderSitemap, groupByAuthor, unifyAuthorNames } from "./lib/list.mjs";
 import { dangerousIn } from "./lib/sanitize.mjs";
 
 // 输出根：默认是仓库里的 article/。TIDE_ARTICLE_ROOT 只是给测试用的开关。
@@ -252,13 +252,23 @@ function publishOne(sourceDir) {
   const entry = prepare(sourceDir);
   // 单篇发布：对着已上线的清单渲染 —— 重新发布一篇时，chip 反映的是当前全集。
   const existing = readManifest();
-  const articles = existing
+  const merged = existing
     ? mergeManifest(existing, entry.meta).articles
     : [entry.meta];
+  const articles = unifyAuthorNames(merged);
+  // 页面署名用的是 entry.meta —— 清单里归一化过的名字也得落到它身上，
+  // 否则列表页写「Dan Koe」、文章页写「DAN KOE」，同一个人的两个名字。
+  syncAuthorNames(entry, articles);
   renderEntry(entry, articles);
   writeCollections(articles);
   logEntry(entry);
   return entry.meta;
+}
+
+// 把清单里统一过的作者名回写到待渲染的这一篇。
+function syncAuthorNames(entry, articles) {
+  const self = articles.find((a) => a.slug === entry.slug);
+  if (self && self.author) entry.meta.author = self.author;
 }
 
 // root 下的 <handle>/<id>/ 目录，只要里面有 .html 就发布一篇。
@@ -280,8 +290,12 @@ function publishAll(rootDir) {
   // Pass 2 清单齐了再渲染：冷启动 --all 时先发布的篇也能看见后写的作者。
   let manifest = { articles: [] };
   for (const e of entries) manifest = mergeManifest(manifest, e.meta);
-  for (const e of entries) renderEntry(e, manifest.articles);
-  writeCollections(manifest.articles);
+  const articles = unifyAuthorNames(manifest.articles);
+  for (const e of entries) {
+    syncAuthorNames(e, articles);
+    renderEntry(e, articles);
+  }
+  writeCollections(articles);
   for (const e of entries) logEntry(e);
   console.log(`\n共发布 ${entries.length} 篇。`);
 }

@@ -124,10 +124,13 @@ function footer(meta) {
   const translatorUrl = safeUrl(meta.translatorUrl);
   const sourceUrl = safeUrl(meta.sourceUrl);
   if (meta.author) {
+    // 「原文作者」只在译文里说得通 —— 译文里作者是原作者，署名的人另有其人。
+    // 原版文章里说「原文作者：X」是把作者说成在转述别人，他本人就是原作者。
+    const label = meta.translator ? "原文作者" : "作者";
     bits.push(
       authorUrl
-        ? `原文作者：<a href="${escapeHtml(authorUrl)}" rel="noopener">${escapeHtml(meta.author)}</a>`
-        : `原文作者：${escapeHtml(meta.author)}`
+        ? `${label}：<a href="${escapeHtml(authorUrl)}" rel="noopener">${escapeHtml(meta.author)}</a>`
+        : `${label}：${escapeHtml(meta.author)}`
     );
   }
   if (meta.translator) {

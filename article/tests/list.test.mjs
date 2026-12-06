@@ -103,6 +103,17 @@ test("groupByAuthor groups by handle and drops articles without authorUrl", () =
   assert.equal(g[0].items.length, 2);
 });
 
+test("one handle gets one group title, whatever case the author name is written in", () => {
+  // 同一个 handle 的文章，作者名可能一种写法（Dan Koe）、另一种写法（DAN KOE）——
+  // 那是 X 账号的显示名，不是两个人。组标题要统一，不能一个组挂两个名字，
+  // 也不能取决于哪篇文章排在前面。
+  const shouty = { ...a1, slug: "thedankoe-0", author: "DAN KOE", authorUrl: "https://x.com/thedankoe", published: "2025-12-01T00:00:00+08:00" };
+  const g = groupByAuthor([shouty, a1, a2]);
+  assert.equal(g.length, 1, "同一个 handle 只应该有一组");
+  assert.equal(g[0].items.length, 3);
+  assert.equal(g[0].name, "Dan Koe", `组标题要统一，实际是「${g[0].name}」`);
+});
+
 test("group titles and article links sit in one flat nav, groups in handle order", () => {
   const h = renderListPage([a1, a2, a3]);
   assert.ok(!h.includes("tide-author-group"), "旧的分组 section 不再出现（扁平导航）");
