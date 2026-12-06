@@ -87,3 +87,30 @@ test("keeps a deep heading that mentions a promo word", () => {
   const r = trimArticleHtml(withDeep, {});
   assert.ok(r.html.includes("READ IT ON SUBSTACK"), "规则只管 H1/H2");
 });
+
+test("removes the decorative mac-sign svg the code renderer adds", () => {
+  // /xbook 的代码块会带上三个彩色圆点的终端图标（内联 SVG）。它是我们自己的
+  // 渲染器加的装饰，不是作者内容 —— 裁掉它，而不是给安全闸开 SVG 的口子。
+  const macSign = html.replace(
+    "<section class=\"container\"",
+    "<section class=\"container\"><span class=\"mac-sign\" style=\"display: flex; padding: 10px 14px 0;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"45px\" height=\"13px\" viewBox=\"0 0 450 130\"><ellipse cx=\"50\" cy=\"65\" rx=\"50\" ry=\"52\" fill=\"rgb(237,108,96)\"/><ellipse cx=\"225\" cy=\"65\" rx=\"50\" ry=\"52\" fill=\"rgb(247,193,81)\"/><ellipse cx=\"400\" cy=\"65\" rx=\"50\" ry=\"52\" fill=\"rgb(100,200,86)\"/></svg></span>"
+  );
+  const r = trimArticleHtml(macSign, {});
+  assert.ok(!r.html.includes("<svg"), "装饰性 SVG 要被裁掉");
+  assert.ok(!r.html.includes("<ellipse"), "SVG 里的图元也要一起裁掉");
+  assert.ok(!r.html.includes("mac-sign"), "包着它的 span 也不该留");
+  assert.ok(r.html.includes("你看看下面这一幕熟不熟悉。"), "正文不受影响");
+  assert.ok(r.removed.some((x) => x.includes("SVG")), "要报告裁掉了什么");
+});
+
+test("removes every mac-sign svg, not just the first", () => {
+  const two = html.replace(
+    "<section class=\"container\"",
+    "<section class=\"container\"><span class=\"mac-sign\"><svg><ellipse cx=\"1\" cy=\"1\" rx=\"1\" ry=\"1\"/></svg></span>"
+  ).replace(
+    "<h2 class=\"h2\" data-heading=\"true\"",
+    "<span class=\"mac-sign\"><svg><ellipse cx=\"2\" cy=\"2\" rx=\"1\" ry=\"1\"/></svg></span><h2 class=\"h2\" data-heading=\"true\""
+  );
+  const r = trimArticleHtml(two, {});
+  assert.ok(!r.html.includes("<svg"), "每个代码块的图标都要裁掉");
+});

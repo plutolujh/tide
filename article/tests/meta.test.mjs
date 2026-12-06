@@ -102,6 +102,26 @@ test("puts a space between two latin paragraphs", () => {
   assert.ok(e.includes("here. Second"), e);
 });
 
+test("does not run two chinese paragraphs together", () => {
+  // 中文段落末尾没有标点，直接拼起来会粘成「……哑巴英语阶段刷推特……」，
+  // 读起来是一句病句。中文之间要有分隔。
+  const p = (t) => `<p class="p">${t}</p>`;
+  const many = `<html><body><section class="container">${p("两个多月前，我的英语还停留在典型的哑巴英语阶段")}${p("刷推特、读文章能看懂，真要张嘴说话就磕磕绊绊。")}</section></body></html>`;
+  const e = excerptFromHtml(many);
+  assert.ok(!/阶段刷/.test(e), `两段粘在一起了：${e}`);
+});
+
+test("keeps a chinese excerpt long enough to be a teaser", () => {
+  // 摘要要 60 字以上才算一段能读的引子。中文句子短，容易在 40 多字就断掉，
+  // 那时要继续往后取段，而不是就此收工。
+  const p = (t) => `<p class="p">${t}</p>`;
+  const para = "两个多月前，我的英语还停留在典型的哑巴英语阶段。";
+  const many = `<html><body><section class="container">${p(para)}${p(para)}${p(para)}${p(para)}${p(para)}${p(para)}</section></body></html>`;
+  const e = excerptFromHtml(many);
+  assert.ok(e.length >= 60, `摘要只有 ${e.length} 字：${e}`);
+  assert.ok(e.length <= 120, e.length);
+});
+
 test("refuses a source directory whose parent is not a plain handle", () => {
   assert.throws(
     () => slugFromDir("/tmp/not a handle/2128019785435000973"),

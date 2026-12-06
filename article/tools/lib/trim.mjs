@@ -2,14 +2,18 @@
 //   1. 「Thread」整节 —— 推文原文的编号堆
 //   2. 推销横幅标题（SUBSTACK / 推广 之类的链接横幅）
 //   3. 人工标注的推销段（promo_cut）
+//   4. 代码块的装饰性 SVG（mac-sign 终端图标）
 //
-// 三条规则各自算出要删的区间，最后合并再一次性删 —— 否则先删一段会让后面规则的
+// 四条规则各自算出要删的区间，最后合并再一次性删 —— 否则先删一段会让后面规则的
 // 偏移全部失效。
 
 import { stripTags } from "./text.mjs";
 
 const HEADING = /<h([1-6])\b([^>]*)>([\s\S]*?)<\/h\1>/g;
 const PARA = /<p class="p"[^>]*>([\s\S]*?)<\/p>/g;
+
+// 代码块的终端图标：<span class="mac-sign"> … <svg>…</svg> … </span>
+const MAC_SIGN = /<span class="mac-sign"[^>]*>[\s\S]*?<\/span>/g;
 
 // 推销横幅：只删标题本身，它后面的正文还要留。
 //
@@ -68,6 +72,17 @@ export function trimArticleHtml(html, opts = {}) {
       cuts.push({ start: m.index, end: m.index + m[0].length, label: `含「${hit}」的段落` });
       removed.push(`含「${hit}」的段落`);
     }
+  }
+
+  // ---- 规则 4：代码块的装饰性 SVG ----
+  //
+  // /xbook 的代码块会带一个三个彩色圆点的终端图标（<span class="mac-sign"> 里
+  // 内联一段 SVG）。它是我们自己的渲染器加的装饰，不是作者内容。
+  //
+  // 这里裁掉它，而不是给安全闸开 SVG 的口子 —— SVG 能带脚本，闸门保持严格。
+  for (const m of html.matchAll(MAC_SIGN)) {
+    cuts.push({ start: m.index, end: m.index + m[0].length, label: "代码块装饰 SVG" });
+    removed.push("代码块装饰 SVG");
   }
 
   // 合并区间，从后往前删 —— 后面的偏移不受影响。

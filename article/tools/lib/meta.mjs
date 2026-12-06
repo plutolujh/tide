@@ -85,18 +85,31 @@ export function excerptFromHtml(html) {
     if (!text) continue;
     if (text.startsWith("原文作者：")) continue;
     parts.push(text);
-    if (parts.join("").length >= 120) break;
+    const joined = joinParts(parts);
+    // 取够长度就收工（cutAtSentence 会在句末断开）。
+    if (joined.length >= TARGET_EXCERPT) break;
+    // 段都用完了就到此为止 —— 短也只能这么短。
+    if (parts.length >= ps.length) break;
   }
   if (!parts.length) return "";
   return cutAtSentence(joinParts(parts));
 }
 
-// 两段之间：拉丁文之间补一个空格，中文之间不补（中文的句号是全角的，
-// 一看结尾是不是 ASCII 标点就知道这段是不是拉丁文）。
+// 摘要的目标长度。中文的句子比英文短，一段常常只有二十几个字 —— 只取一段
+// 会得到一句太短的引子，所以要连着取几段。
+const TARGET_EXCERPT = 100;
+
+// 两段之间：拉丁文之间补一个空格，中文之间补一个句号。
+// 中文段落末尾常常没有标点（原文如此），直接拼起来会粘成
+// 「……哑巴英语阶段刷推特、读文章能看懂」这样的病句。
 function joinParts(parts) {
   let out = "";
   for (const p of parts) {
-    if (out && /[A-Za-z0-9.!?;:,)\]]$/.test(out) && /^[A-Za-z0-9]/.test(p)) out += " ";
+    if (out) {
+      if (/[A-Za-z0-9.!?;:,)\]]$/.test(out) && /^[A-Za-z0-9]/.test(p)) out += " ";
+      else if (/[。！？；：]$/.test(out)) out += "";
+      else out += "。";
+    }
     out += p;
   }
   return out;
