@@ -252,14 +252,39 @@ test("the sidebar-nav look needs author group titles, shown on wide screens", ()
   );
 });
 
-test("narrow screens keep the block items and hide the group titles", () => {
+test("narrow screens keep the block items and show the group titles", () => {
   const css = readFileSync(new URL("../assets/tide-theme.css", import.meta.url), "utf8");
+  // 窄屏是一份竖排的阅读目录：作者分组是这层信息的主要线索，标题保留。
   assert.ok(
-    /@media \(max-width: 1099px\)[\s\S]*?\.tide-sidebar-group-title\s*\{[^}]*display:\s*none/.test(css),
-    "窄屏不显示分组标题，仍是一整块条目"
+    /@media \(max-width: 1099px\)[\s\S]*?\.tide-sidebar-group-title\s*\{[^}]*font-size:\s*11px/.test(css),
+    "窄屏保留作者分组标题"
+  );
+  assert.ok(
+    !/@media \(max-width: 1099px\)[\s\S]*?\.tide-sidebar-group-title\s*\{[^}]*display:\s*none/.test(css),
+    "窄屏不再把分组标题藏起来"
   );
   const h = renderListPage([a1, a2]);
   assert.ok(h.includes('<a href="thedankoe-1/"'), "条目结构本身保留，窄屏照常显示");
+});
+
+test("narrow screens stack the article links one per row", () => {
+  const css = readFileSync(new URL("../assets/tide-theme.css", import.meta.url), "utf8");
+  // 宽屏的 .tide-sidebar-nav 规则都在 min-width:1100px 里，窄屏不生效 ——
+  // 链接退回默认 display:inline，于是 11 篇文章横向挤成几行，读起来像乱码。
+  const narrow = css.slice(css.indexOf("@media (max-width: 1099px)", css.indexOf("@media (max-width: 1099px)") + 10));
+  assert.ok(
+    /@media \(max-width: 1099px\)[\s\S]*?\.tide-sidebar-nav\s*\{[^}]*display:\s*flex[^}]*flex-direction:\s*column/.test(css),
+    "窄屏的目录要竖排（flex column），不能横着挤"
+  );
+  assert.ok(
+    /@media \(max-width: 1099px\)[\s\S]*?\.tide-sidebar-nav a\s*\{[^}]*display:\s*block/.test(css),
+    "窄屏的目录项要独占一行"
+  );
+  assert.ok(
+    /@media \(max-width: 1099px\)[\s\S]*?\.tide-sidebar-nav a\s*\{[^}]*font-size:\s*1[5-9]px/.test(css),
+    "窄屏正文要放大到 15px 以上（桌面侧栏是 14px 的导航字号）"
+  );
+  assert.ok(narrow.length > 0, "窄屏样式块存在");
 });
 
 test("narrow screens keep the list page's left column visible", () => {

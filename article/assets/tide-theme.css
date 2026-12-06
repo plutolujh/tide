@@ -345,9 +345,46 @@ pre code { background: none; padding: 0; }
     display: none;
   }
 
-  /* 窄屏：左栏回到整列表形制（表头 + 链接，组标题收起） */
+  /* 窄屏：左栏是一份竖排的阅读目录 —— 一条一行，字号放大到正文级。
+     宽屏那套 .tide-sidebar-nav 规则都在 min-width:1100px 里，窄屏不生效，
+     链接会退回默认 display:inline，11 篇文章横向挤成几行，读起来像乱码。 */
+  .tide-sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .tide-sidebar-nav a {
+    display: block;
+    color: var(--text-secondary);
+    font-family: var(--font-display);
+    font-size: 17px;
+    line-height: 1.45;
+    text-decoration: none;
+    padding: 12px 12px;
+    border-radius: 4px;
+    border-left: 2px solid transparent;
+    transition: color var(--transition-fast), background var(--transition-fast),
+      border-color var(--transition-fast);
+  }
+
+  .tide-sidebar-nav a:hover {
+    color: var(--accent);
+    background: var(--accent-dim);
+  }
+
+  /* 作者分组标题：窄屏是主要的信息层级，保留（宽屏才是纯导航树）。 */
   .tide-sidebar-group-title {
-    display: none;
+    color: var(--text-tertiary);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 22px 0 8px;
+  }
+
+  .tide-sidebar-group-title:first-child {
+    padding-top: 0;
   }
 
   .two-column .tide-sidebar {
