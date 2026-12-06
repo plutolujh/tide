@@ -1,6 +1,22 @@
 {
   "articles": [
     {
+      "slug": "gregisenberg-21285468",
+      "title": "How to get dangerously good with AI agents (Claude, Grok Bot, Gemini etc)",
+      "url": "https://blog.hao123456.cn/article/gregisenberg-21285468/",
+      "author": "GREG ISENBERG",
+      "authorUrl": "https://x.com/gregisenberg",
+      "translator": null,
+      "translatorUrl": null,
+      "source": "X",
+      "sourceUrl": "https://x.com/gregisenberg/status/2128546860163879229",
+      "published": "2026-12-04T01:48:12+08:00",
+      "excerpt": "The defacto guide for using AI agents and getting more out of 'em.",
+      "readingMinutes": 31,
+      "cover": "imgs/img-0.jpg",
+      "promo_cut": []
+    },
+    {
       "slug": "chrishkai-21280197",
       "title": "如何变得自律到令人发指 － Dan Koe 中文翻译",
       "url": "https://blog.hao123456.cn/article/chrishkai-21280197/",
