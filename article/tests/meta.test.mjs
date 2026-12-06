@@ -61,6 +61,15 @@ test("credits the posting account when the body names no original author", () =>
   assert.equal(a.translator, null);
 });
 
+test("credits the original author when the body writes 「作者：」 instead of 「原文作者：」", () => {
+  // 译文有两种署名写法。只认「原文作者：」的话，另一篇译文的作者会被错标成译者。
+  const translated = html.replace("原文作者：", "作者：");
+  const a = authorInfo(translated, fm);
+  assert.equal(a.author, "Dan Koe");
+  assert.equal(a.authorUrl, "https://x.com/thedankoe");
+  assert.equal(a.translator, "Chris (@ChrisHKAI)");
+});
+
 test("takes the excerpt from the first real paragraph, skipping the byline and the quote", () => {
   const e = excerptFromHtml(html);
   assert.ok(e.startsWith("你看看下面这一幕熟不熟悉。"), e);

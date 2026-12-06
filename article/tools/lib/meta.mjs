@@ -45,7 +45,9 @@ export function titleFromMarkdown(md) {
 }
 
 export function authorInfo(html, frontmatter) {
-  const m = stripTags(html).match(/原文作者：(.+?)\s*（@(\w+)）/);
+  // 译文有两种署名写法：「原文作者：X（@handle）」和「作者：X（@handle）」。
+  // 两种都要认 —— 否则译文的作者会被错标成译者。
+  const m = stripTags(html).match(/(?:原文作者|作者)：(.+?)\s*（@(\w+)）/);
   if (m) {
     return {
       author: m[1].trim(),
