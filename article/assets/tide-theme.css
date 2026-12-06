@@ -484,7 +484,9 @@ details.toc-collapse {
 }
 
 @media (max-width: 1099px) {
-  aside.tide-sidebar {
+  /* 只藏文章页的桌面侧栏（窄屏用 <details> 代替）。
+     列表页的 aside 就是全部文章链接 —— 一起藏掉的话手机上文章区是空的。 */
+  .tide-layout:not(.two-column) aside.tide-sidebar {
     display: none;
   }
 

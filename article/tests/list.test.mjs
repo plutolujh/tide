@@ -262,6 +262,20 @@ test("narrow screens keep the block items and hide the group titles", () => {
   assert.ok(h.includes('<a href="thedankoe-1/"'), "条目结构本身保留，窄屏照常显示");
 });
 
+test("narrow screens keep the list page's left column visible", () => {
+  const css = readFileSync(new URL("../assets/tide-theme.css", import.meta.url), "utf8");
+  // 窄屏隐藏桌面侧栏的规则本意只针对文章页（那里有 <details> 代替）。
+  // 列表页的 aside 就是全部文章链接 —— 一起藏掉，手机上文章区是空的。
+  assert.ok(
+    /\.tide-layout:not\(\.two-column\) aside\.tide-sidebar\s*\{[^}]*display:\s*none/.test(css),
+    "隐藏桌面侧栏的规则要限定在文章页（.tide-layout:not(.two-column)）"
+  );
+  assert.ok(
+    !/@media \(max-width: 1099px\)\s*\{\s*aside\.tide-sidebar\s*\{/.test(css),
+    "不能有无差别隐藏所有 aside 的窄屏规则"
+  );
+});
+
 test("the theme css braces balance, so no rule gets swallowed", () => {
   const css = readFileSync(new URL("../assets/tide-theme.css", import.meta.url), "utf8");
   // 一次编辑把 .tide-list-title 的开括号留下了，两栏规则整段被吞 ——
