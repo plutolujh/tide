@@ -14,7 +14,7 @@
     <meta property="og:image" content="https://blog.hao123456.cn/article/addyosmani-21280263/imgs/img-0.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <meta http-equiv="Cache-Control" content="no-cache">
-    <link rel="stylesheet" href="/article/assets/tide-theme.css?v=11c56b0c">
+    <link rel="stylesheet" href="/article/assets/tide-theme.css?v=bf076cbc">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" media="print" onload="this.media='all'">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Your Ambition is your Agent's Bottleneck.","description":"The 10-100x more ambitious version of your goals may be more achievable with today's models than you think.","author":{"@type":"Person","name":"Addy Osmani","url":"https://x.com/addyosmani"},"source":{"@type":"SocialMediaPosting","name":"X","url":"https://x.com/addyosmani/status/2128026328871952420"},"datePublished":"2026-12-02T15:19:48+08:00","dateModified":"2026-12-02T15:19:48+08:00","mainEntityOfPage":"https://blog.hao123456.cn/article/addyosmani-21280263/","publisher":{"@type":"Organization","name":"潮汐 · Tides"},"image":"https://blog.hao123456.cn/article/addyosmani-21280263/imgs/img-0.jpg"}</script>
@@ -39,6 +39,10 @@
 })();</script>
     <script>(function () {
   function init() {
+    if (window.tideTocObserver) {
+      window.tideTocObserver.disconnect();
+      window.tideTocObserver = null;
+    }
     var links = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'));
     if (!links.length || !('IntersectionObserver' in window)) return;
     var map = {};
@@ -46,7 +50,7 @@
       var k = a.getAttribute('href').slice(1);
       (map[k] = map[k] || []).push(a);
     });
-    var obs = new IntersectionObserver(function (entries) {
+    window.tideTocObserver = new IntersectionObserver(function (entries) {
       for (var i = 0; i < entries.length; i++) {
         var group = map[entries[i].target.id];
         if (!group || !entries[i].isIntersecting) continue;
@@ -58,20 +62,22 @@
     }, { rootMargin: '-30% 0px -60% 0px' });
     links.forEach(function (a) {
       var el = document.getElementById(a.getAttribute('href').slice(1));
-      if (el) obs.observe(el);
+      if (el) window.tideTocObserver.observe(el);
     });
   }
+  window.tideTocSpy = init;
   document.addEventListener('DOMContentLoaded', init);
 })();</script>
   </head>
-<body style="background: var(--bg-primary); font-family: Charter, 'Bitstream Charter', 'Songti SC', 'Source Han Serif SC', Georgia, serif; font-size: 17px; line-height: 1.85; text-align: left;">
+<body style="background: var(--bg-primary); font-family: Charter, 'Bitstream Charter', 'Songti SC', 'Source Han Serif SC', Georgia, serif; font-size: 17px; text-align: left;" class="tide-article-page">
   <nav class="tide-topbar">
       <a href="/">← 潮汐 · Tides</a>
       <a href="/article/">文章</a>
+      <a href="/article/feed.xml">RSS</a>
       <span class="tide-topbar-spacer"></span>
       <button class="tide-theme-btn" id="tide-theme-btn" type="button" onclick="tideToggleTheme()">☀ 浅色</button>
     </nav>
-  <div class="tide-layout"><aside class="tide-sidebar">
+  <div class="tide-layout two-column"><aside class="tide-sidebar">
 <nav class="tide-sidebar-nav" aria-label="文章索引">
       <p class="tide-sidebar-group-title">Addy Osmani</p>
       <a href="../addyosmani-21280263/" aria-current="true">Your Ambition is your Agent&#39;s Bottleneck.</a>
@@ -99,8 +105,12 @@
       <p class="tide-sidebar-group-title">Thariq</p>
       <a href="../trq212-20528098/">Using Claude Code: The Unreasonable Effectiveness of HTML</a>
     </nav>
-    </aside><details class="toc-collapse">
+    </aside>
+    <div class="tide-divider" id="tide-divider" role="separator" aria-label="拖动调整左右栏比例"></div>
+    <section class="tide-pane" id="tide-pane" aria-live="polite">
+      <div class="tide-pane-body"><details class="toc-collapse">
       <summary>本文目录</summary>
+      <nav class="toc">
       <a href="#addyosmani-21280263-1" data-toc="2">The engine and the motor</a>
       <a href="#addyosmani-21280263-2" data-toc="2">You&#39;re usually the limiting factor</a>
       <a href="#addyosmani-21280263-3" data-toc="2">Slop also scales</a>
@@ -114,8 +124,8 @@
       <a href="#addyosmani-21280263-11" data-toc="2">Earning each zero</a>
       <a href="#addyosmani-21280263-12" data-toc="2">Keep an impossible list</a>
       <a href="#addyosmani-21280263-13" data-toc="2">Move the machines</a>
+      </nav>
     </details>
-    <main class="tide-article-body">
   <div id="output">
 <h1 class="x-doc-title" style="font-size: 34px; font-weight: 800; line-height: 1.25; margin: 0 0 0.8em; text-align: left;font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;">Your Ambition is your Agent's Bottleneck.</h1>
 <p class="x-byline" style="margin: 0 0 1.4em; font-size: 14px; color: var(--text-tertiary); line-height: 1.7;"><a href="https://x.com/addyosmani" style="color: var(--text-primary); text-decoration: none; font-weight: 600;">Addy Osmani @addyosmani</a> &nbsp;·&nbsp; <a href="https://x.com/addyosmani/status/2128026328871952420" style="color: var(--text-tertiary); text-decoration: none;">https://x.com/addyosmani/status/2128026328871952420</a></p>
@@ -130,9 +140,14 @@
     
   </section>
   </div>
-    </main>
+      <footer class="tide-article-footer">
+      <p>作者：<a href="https://x.com/addyosmani" rel="noopener">Addy Osmani</a></p>
+      <p><a href="https://x.com/addyosmani/status/2128026328871952420" rel="noopener">X 原帖</a>　2026-12-02　20 分钟</p>
+    </footer>
+      </div>
+    </section>
   </div>
-  <nav class="toc tide-article-toc" id="tide-article-toc" aria-label="On this page">
+  <nav class="toc tide-pane-toc" id="tide-pane-toc" aria-label="On this page">
       <a href="#addyosmani-21280263-1" data-toc="2">The engine and the motor</a>
       <a href="#addyosmani-21280263-2" data-toc="2">You&#39;re usually the limiting factor</a>
       <a href="#addyosmani-21280263-3" data-toc="2">Slop also scales</a>
@@ -147,9 +162,133 @@
       <a href="#addyosmani-21280263-12" data-toc="2">Keep an impossible list</a>
       <a href="#addyosmani-21280263-13" data-toc="2">Move the machines</a>
     </nav>
-  <footer class="tide-article-footer">
-      <p>作者：<a href="https://x.com/addyosmani" rel="noopener">Addy Osmani</a></p>
-      <p><a href="https://x.com/addyosmani/status/2128026328871952420" rel="noopener">X 原帖</a>　2026-12-02　20 分钟</p>
-    </footer>
+  <script>(function () {
+  function tideListPane() {
+    // 记住本页的真实地址（replaceState 会改 location.href）——后续点击的
+    // 相对链接按它解析，不再受已打开文章 URL 污染。
+    var pageUrl = location.href.split('#')[0];
+    var pane = document.getElementById('tide-pane');
+    var list = document.querySelector('.tide-sidebar');
+    if (!pane || !list) return;
+    // 目录高亮：两个页面共用一份实现。
+    if (window.tideTocSpy) window.tideTocSpy();
+    // 只在宽屏就地取回正文；窄屏点击仍是普通导航。
+    if (!window.matchMedia || !window.matchMedia('(min-width: 1100px)').matches) return;
+    var links = function () { return Array.prototype.slice.call(list.querySelectorAll('.tide-sidebar-nav a')); };
+    var clear = function () { while (pane.firstChild) pane.removeChild(pane.firstChild); };
+    var placeholder = function () {
+      var p = document.createElement('p');
+      p.className = 'tide-pane-placeholder';
+      p.textContent = '← 在左边选一篇文章';
+      return p;
+    };
+    var setActive = function (el) {
+      links().forEach(function (a) {
+        if (a === el) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    };
+    // 正文里的相对路径（封面 imgs/…）是按文章页 URL 写的；注入到另一个文档里
+    // 会解析到错误的地址 —— 404 就是封面不见的原因。注入前按文章自己的 URL
+    // 补全，与刷新直开文章页的表现一致。
+    var absolutize = function (source, articleUrl) {
+      Array.prototype.forEach.call(source.querySelectorAll('img[src]'), function (img) {
+        var src = img.getAttribute('src');
+        if (!src || /^[a-z]+:/i.test(src) || src[0] === '#' || src[0] === '/') return;
+        try {
+          img.setAttribute('src', new URL(src, articleUrl).href);
+        } catch (e) {}
+      });
+    };
+    // 文章页与列表页是同一套框架：文章页的 #tide-pane 里装的就是全文（连页脚
+    // 一起），这里整段搬过去 —— 点开看到的就是刷新后看到的，一个像素都不差。
+    // 跨文档搬节点用 importNode。
+    var show = function (doc, articleUrl) {
+      clear();
+      absolutize(doc.body, articleUrl);
+      var src = doc.getElementById('tide-pane');
+      if (src) {
+        Array.prototype.slice.call(src.childNodes).forEach(function (n) {
+          pane.appendChild(document.importNode(n, true));
+        });
+      }
+      // 大纲面板在 pane 外面，切文章时 clear() 清不到它 —— 自己清，防止叠加。
+      var tocHost = document.getElementById('tide-pane-toc');
+      if (tocHost) while (tocHost.firstChild) tocHost.removeChild(tocHost.firstChild);
+      var srcToc = doc.getElementById('tide-pane-toc');
+      if (srcToc && tocHost) {
+        Array.prototype.slice.call(srcToc.childNodes).forEach(function (n) {
+          tocHost.appendChild(document.importNode(n, true));
+        });
+      }
+      if (window.tideTocSpy) window.tideTocSpy();
+    };
+    var load = function (el) {
+      var url = el.getAttribute('href');
+      // 用脚本启动时的页面 URL 做基数：replaceState 会把文档 URL 改成已打开
+      // 的文章，后续点击的相对链接就解析错（/article/A/B/ → 404「没能加载」）。
+      var absUrl = new URL(url, pageUrl).href;
+      fetch(absUrl).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.text();
+      }).then(function (html) {
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        show(doc, absUrl);
+        history.replaceState(null, '', absUrl);
+      }).catch(function () {
+        clear();
+        pane.appendChild(placeholder());
+        var p = document.createElement('p');
+        p.textContent = '这篇文章没能加载出来。';
+        pane.appendChild(p);
+      });
+    };
+    list.addEventListener('click', function (ev) {
+      var a = ev.target.closest ? ev.target.closest('.tide-sidebar-nav a') : null;
+      if (!a) return;
+      ev.preventDefault();
+      setActive(a);
+      load(a);
+    });
+  }
+  document.addEventListener('DOMContentLoaded', tideListPane);
+})();</script>
+  <script>(function () {
+  function tideListDivider() {
+    var divider = document.getElementById('tide-divider');
+    var layout = document.querySelector('.tide-layout.two-column');
+    if (!divider || !layout) return;
+    if (!window.matchMedia || !window.matchMedia('(min-width: 1100px)').matches) return;
+    var MIN = 240, MAX_RATIO = 0.7, dragging = false, moved = false, startX = 0;
+    var clamp = function (px) {
+      var max = Math.round(layout.clientWidth * MAX_RATIO);
+      return Math.max(MIN, Math.min(max, px));
+    };
+    function onMove(ev) {
+      if (!dragging) return;
+      if (Math.abs(ev.clientX - startX) > 5) moved = true;
+      if (moved && !layout.classList.contains('collapsed')) {
+        var rect = layout.getBoundingClientRect();
+        layout.style.setProperty('--tide-col-left', clamp(ev.clientX - rect.left) + 'px');
+      }
+    }
+    function onUp() {
+      dragging = false;
+      document.body.style.cursor = '';
+      document.removeEventListener('mousemove', onMove);
+      document.removeEventListener('mouseup', onUp);
+      // 没拖动过就是点击：左栏整栏折叠/翻回，正文独占全宽。
+      if (!moved) layout.classList.toggle('collapsed');
+    }
+    divider.addEventListener('mousedown', function (ev) {
+      ev.preventDefault();
+      dragging = true; moved = false; startX = ev.clientX;
+      document.body.style.cursor = 'col-resize';
+      document.addEventListener('mousemove', onMove);
+      document.addEventListener('mouseup', onUp);
+    });
+  }
+  document.addEventListener('DOMContentLoaded', tideListDivider);
+})();</script>
 </body>
 </html>

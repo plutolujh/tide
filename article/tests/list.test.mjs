@@ -202,10 +202,14 @@ test("the pane script only takes over clicks on wide screens, narrow screens kee
   assert.ok(h.includes('min-width: 1100px'), "窄屏不劫持，点击仍是普通导航");
 });
 
-test("the pane detail shows the article content outline built from its headings", () => {
+test("the pane detail shows the article's own outline", () => {
   const h = renderListPage([a1]);
   assert.ok(h.includes('pane-toc'), "右栏详情要带内容大纲");
-  assert.ok(h.includes('tideListPaneOutline'), "大纲要在点开文章后生成");
+  assert.ok(h.includes('id="tide-pane-toc"'), "模板里要有大纲浮动面板的位置");
+  assert.ok(
+    /doc\.getElementById\('tide-pane-toc'\)/.test(h),
+    "大纲搬的是文章页自己的那份 —— 点开与刷新一模一样"
+  );
 });
 
 test("the pane splits into a fixed outline region and its own scrolling body", () => {
@@ -215,7 +219,8 @@ test("the pane splits into a fixed outline region and its own scrolling body", (
     "右栏正文区自己滚动"
   );
   const h = renderListPage([a1]);
-  assert.ok(h.includes("tide-pane-body"), "脚本把正文包进 .tide-pane-body");
+  assert.ok(h.includes('<section class="tide-pane" id="tide-pane"'), "右栏就位");
+  assert.ok(h.includes('id="tide-pane-toc"'), "大纲是独立于右栏的固定面板");
 });
 
 test("the outline floats as its own panel on the far right of the page", () => {
@@ -303,13 +308,46 @@ test("narrow screens keep the list page's left column visible", () => {
   // 窄屏隐藏桌面侧栏的规则本意只针对文章页（那里有 <details> 代替）。
   // 列表页的 aside 就是全部文章链接 —— 一起藏掉，手机上文章区是空的。
   assert.ok(
-    /\.tide-layout:not\(\.two-column\) aside\.tide-sidebar\s*\{[^}]*display:\s*none/.test(css),
-    "隐藏桌面侧栏的规则要限定在文章页（.tide-layout:not(.two-column)）"
+    /\.tide-article-page aside\.tide-sidebar\s*\{[^}]*display:\s*none/.test(css),
+    "隐藏桌面侧栏的规则要限定在文章页（.tide-article-page）"
   );
   assert.ok(
     !/@media \(max-width: 1099px\)\s*\{\s*aside\.tide-sidebar\s*\{/.test(css),
     "不能有无差别隐藏所有 aside 的窄屏规则"
   );
+  assert.ok(
+    /\.tide-list-page \.tide-pane\s*\{[^}]*display:\s*none/.test(css),
+    "窄屏收起的是列表页的右栏 —— 文章页的右栏是正文，要留着"
+  );
+});
+
+test("the list page's body is marked as the list kind", () => {
+  const h = renderListPage([a1]);
+  assert.ok(/<body[^>]*class="[^"]*tide-list-page/.test(h), "窄屏靠 body 上的类区分两种页面");
+});
+
+// 点开一篇文章看到的，必须和刷新后（直开文章页）看到的一模一样。
+// 做法只有一个：文章页把全文装在 #tide-pane 里，列表页把那段原样搬过来。
+test("the pane script copies the article page's own pane, so clicking and refreshing agree", () => {
+  const h = renderListPage([a1]);
+  assert.ok(
+    /doc\.getElementById\('tide-pane'\)/.test(h),
+    "脚本搬的是文章页自己的 #tide-pane —— 点开和刷新是同一份 DOM"
+  );
+  assert.ok(
+    /doc\.getElementById\('tide-pane-toc'\)/.test(h),
+    "大纲也搬文章页自己的那份"
+  );
+  assert.ok(
+    !/querySelector\('\.x-doc-title'\)/.test(h),
+    "不再自己拼标题节点 —— 搬原文的就好"
+  );
+});
+
+test("the pane script is shared with the article page", () => {
+  const h = renderListPage([a1]);
+  assert.ok(h.includes("tideListPane"), "列表页的就地打开脚本");
+  assert.ok(h.includes("tideTocSpy"), "目录高亮一份实现，两个页面共用");
 });
 
 test("the theme css braces balance, so no rule gets swallowed", () => {
@@ -353,15 +391,15 @@ test("the list page carries the article-style top bar", () => {
 test("the pane carries the article page's own title node", () => {
   const h = renderListPage([a]);
   // 文章页标题是 <h1 class="x-doc-title">（34px/800，内联样式自带）——
-  // 右栏不能自造 <h2 class="pane-title">，要把原文的标题节点搬过来，
-  // 这样点开和刷新的标题元素完全一致。
+  // 现在整段搬文章页的右栏，标题节点就是原文那个：
+  // 点开和刷新看到的是同一个元素，不会一个 34px 一个 32px。
   assert.ok(
-    /querySelector\('\.x-doc-title'\)/.test(h),
-    "脚本里要取回文章的 x-doc-title 节点"
+    /doc\.getElementById\('tide-pane'\)/.test(h),
+    "脚本搬的是文章页的右栏整段"
   );
   assert.ok(
-    /importNode\(docTitle/.test(h),
-    "标题节点要原样搬进右栏"
+    /importNode/.test(h),
+    "跨文档搬节点要用 importNode"
   );
 });
 
@@ -386,11 +424,11 @@ test("the pane view does not duplicate the page-level top bar", () => {
 
 test("the pane view keeps the article cover, which sits outside .container", () => {
   const h = renderListPage([a]);
-  // 封面区块（x-cover）在 .container 之前 —— 只搬 container 会永远丢封面。
-  // 脚本要把封面一起搬进右栏，跨文档节点用 importNode。
+  // 封面区块（x-cover）在 .container 之外 —— 以前脚本只搬 container，封面就没了。
+  // 现在整段搬文章页的右栏（标题、封面、正文都在里面），封面自然跟着来。
   assert.ok(
-    /doc\.body\.querySelector\('\.x-cover'\)/.test(h),
-    "脚本里要出现取回封面区块的调用"
+    /doc\.getElementById\('tide-pane'\)/.test(h),
+    "脚本搬的是文章页的右栏整段"
   );
   assert.ok(
     /importNode/.test(h),

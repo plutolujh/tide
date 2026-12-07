@@ -3,6 +3,7 @@
 
 import { escapeHtml } from "./text.mjs";
 import { safeUrl } from "./sanitize.mjs";
+import { TOC_SPY_SCRIPT, PANE_SCRIPT, DIVIDER_SCRIPT } from "./pane.mjs";
 
 // 与潮汐主站同一份字体。
 const FONTS = `<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,36 +31,8 @@ export const THEME_SCRIPT = `<script>(function () {
   });
 })();</script>`;
 
-// 滚动高亮：IntersectionObserver 观察参与目录的标题，进视口的标题对应的
-// .toc 链接加 aria-current。与 THEME_SCRIPT 同款内联手法；无 JS 时目录仍是纯链接列表。
-// 一份目录两份 DOM（宽屏 sticky aside、窄屏折叠 details）—— 同 href 的链接
-// 两边都要标，只标最后查到的那份会让宽屏可视那份永远不亮。
-export const TOCOLLAPSE_SCRIPT = `<script>(function () {
-  function init() {
-    var links = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'));
-    if (!links.length || !('IntersectionObserver' in window)) return;
-    var map = {};
-    links.forEach(function (a) {
-      var k = a.getAttribute('href').slice(1);
-      (map[k] = map[k] || []).push(a);
-    });
-    var obs = new IntersectionObserver(function (entries) {
-      for (var i = 0; i < entries.length; i++) {
-        var group = map[entries[i].target.id];
-        if (!group || !entries[i].isIntersecting) continue;
-        document.querySelectorAll('.toc a[aria-current]').forEach(function (p) {
-          p.removeAttribute('aria-current');
-        });
-        group.forEach(function (a) { a.setAttribute('aria-current', 'true'); });
-      }
-    }, { rootMargin: '-30% 0px -60% 0px' });
-    links.forEach(function (a) {
-      var el = document.getElementById(a.getAttribute('href').slice(1));
-      if (el) obs.observe(el);
-    });
-  }
-  document.addEventListener('DOMContentLoaded', init);
-})();</script>`;
+// 滚动高亮脚本住在 pane.mjs（列表页与文章页共用一份）。
+export { TOC_SPY_SCRIPT as TOCOLLAPSE_SCRIPT } from "./pane.mjs";
 
 function absoluteCover(meta) {
   if (!meta.cover) return null;
@@ -75,6 +48,7 @@ function topbar() {
   return `<nav class="tide-topbar">
       <a href="/">← 潮汐 · Tides</a>
       <a href="/article/">文章</a>
+      <a href="/article/feed.xml">RSS</a>
       <span class="tide-topbar-spacer"></span>
       <button class="tide-theme-btn" id="tide-theme-btn" type="button" onclick="tideToggleTheme()">☀ 浅色</button>
     </nav>`;
@@ -106,15 +80,16 @@ function sidebar({ toc = null, groups = [], current = null } = {}) {
     : "";
   // 左栏是文章导航树（GitHub Docs 形制）；目录搬到右侧浮动的「On this page」面板。
   const aside = `<aside class="tide-sidebar">\n${navHtml}\n    </aside>`;
-  // details 是 aside 的兄弟（不在 aside 内）：窄屏 aside 被 display:none，
-  // details 要在窄屏可见，所以两份目录分别放。
+  // details 是窄屏那份目录（宽屏藏起来，窄屏 aside 被藏起来时顶上）。
+  // 链接套在 .toc 里 —— 与浮动面板同一套样式，滚动高亮也认它。
   const details = toc && toc.length
-    ? `<details class="toc-collapse">\n      <summary>本文目录</summary>\n${tocLinks(toc)}\n    </details>`
+    ? `<details class="toc-collapse">\n      <summary>本文目录</summary>\n      <nav class="toc">\n${tocLinks(toc)}\n      </nav>\n    </details>`
     : "";
-  // 右侧浮动大纲 —— 与首页 .tide-pane-toc 同款视觉，position: fixed 脱离网格流。
-  const onPage = toc && toc.length
-    ? `<nav class="toc tide-article-toc" id="tide-article-toc" aria-label="On this page">\n${tocLinks(toc)}\n    </nav>`
-    : "";
+  // 右侧浮动大纲 —— 与列表页同一个面板（同一个 id、同一套样式）。
+  // 列表页点开文章时把文章页这一段原样搬过去，所以两边必须长得一样。
+  const onPage = `<nav class="toc tide-pane-toc" id="tide-pane-toc" aria-label="On this page">${
+    toc && toc.length ? `\n${tocLinks(toc)}\n    ` : ""
+  }</nav>`;
   return { aside, details, onPage };
 }
 
@@ -205,7 +180,7 @@ export function renderArticlePage({ html, meta, toc = null, groups = [] }) {
     FONTS,
     `<script type="application/ld+json">${ldJson}</script>`,
     THEME_SCRIPT,
-    TOCOLLAPSE_SCRIPT,
+    TOC_SPY_SCRIPT,
   ]
     .filter(Boolean)
     .join("\n    ");
@@ -223,22 +198,37 @@ export function renderArticlePage({ html, meta, toc = null, groups = [] }) {
   const { aside, details, onPage } = sidebar({ toc, groups, current: meta.slug });
 
   // 源文档的 body 自带 max-width: 720px 内联样式 —— 会夹住整个网格，正文列只剩
-  // 356px。剥掉宽度类声明（留字体/行高），让 .tide-layout 的 1120px 生效。
+  // 356px。剥掉宽度类声明（留字体），让 .tide-layout 的宽度生效。
+  // 行高也要剥：它只在这一个页面生效的话，同一篇文章在列表页右栏里（继承
+  // 主题的 normal）和刷新后（继承 1.85）会长得不一样 —— 封面下多 6px、页脚每行高 7px。
+  // body 上加一个类：窄屏要靠它区分「列表页」（右栏收起）与「文章页」（右栏是正文）。
   out = out.replace(/<body\b([^>]*)>/, (m, attrs) => {
     const cleaned = attrs.replace(/\s*style="([^"]*)"/, (s, style) => {
       const kept = style
         .replace(/max-width:\s*[^;]+;?/g, "")
+        .replace(/line-height:\s*[^;]+;?/g, "")
         .replace(/(^|;)\s*padding:\s*[^;]+;?/g, "$1")
         .replace(/(^|;)\s*margin:\s*[^;]+;?/g, "$1")
         .replace(/;;/g, ";")
+        .replace(/\s{2,}/g, " ")
         .replace(/^;\s*/, "")
         .trim();
       return kept ? ` style="${kept}"` : "";
     });
-    return `<body${cleaned}>\n  ${topbar()}\n  <div class="tide-layout">${aside}${details}\n    <main class="tide-article-body">`;
+    const withClass = /\bclass=/.test(cleaned)
+      ? cleaned.replace(/\bclass="([^"]*)"/, 'class="$1 tide-article-page"')
+      : `${cleaned} class="tide-article-page"`;
+    // 与列表页同一套两栏框架：左导航 + 分隔条 + 右栏正文。
+    // 全文装在 #tide-pane 里，列表页点开文章时把这一段原样搬过去 ——
+    // 点开与刷新看到的是同一份 DOM。
+    return `<body${withClass}>\n  ${topbar()}\n  <div class="tide-layout two-column">${aside}\n    <div class="tide-divider" id="tide-divider" role="separator" aria-label="拖动调整左右栏比例"></div>\n    <section class="tide-pane" id="tide-pane" aria-live="polite">\n      <div class="tide-pane-body">${details}`;
   });
 
-  out = out.replace("</body>", () => `    </main>\n  </div>\n  ${onPage}\n  ${footer(meta)}\n</body>`);
+  out = out.replace(
+    "</body>",
+    () =>
+      `      ${footer(meta)}\n      </div>\n    </section>\n  </div>\n  ${onPage}\n  ${PANE_SCRIPT}\n  ${DIVIDER_SCRIPT}\n</body>`
+  );
 
   out = out.replace(/<html\b([^>]*)>/, (m, attrs) =>
     /\blang=/.test(attrs) ? m : `<html lang="zh-CN"${attrs}>`

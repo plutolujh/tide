@@ -166,9 +166,10 @@ pre code { background: none; padding: 0; }
 }
 
 @media (min-width: 1100px) {
-  /* 列表页与文章页同一框架：max-width 1560 的网格（左栏可拖，默认 220px 同文章页），
-     顶栏、间距、留白一致 —— 两个页面看起来就是同一个框架。 */
+  /* 列表页与文章页同一框架：max-width 1560 的网格（左栏可拖，默认 220px），
+     顶栏、间距、留白一致 —— 两个页面看起来就是同一个框架，刷新也不会变形。 */
   .tide-layout.two-column {
+    display: grid;
     grid-template-columns: var(--tide-col-left, 220px) minmax(0, 1fr);
     gap: 48px;
     align-items: start;
@@ -340,8 +341,15 @@ pre code { background: none; padding: 0; }
 }
 
 @media (max-width: 1099px) {
-  /* 窄屏右栏收起 —— 列表页本来就是单列滚动，点击直接跳文章页。 */
-  .tide-pane {
+  /* 窄屏右栏收起 —— 列表页本来就是单列滚动，点击直接跳文章页。
+     收起的只是列表页的右栏（文章页的右栏是正文，要留着）。 */
+  .tide-list-page .tide-pane {
+    display: none;
+  }
+
+  /* 浮动大纲面板是宽屏形制（fixed 在页面右侧）；窄屏用正文上方的
+     <details> 那份 —— 两份都在页面上会露一份没样式的链接列表。 */
+  .tide-pane-toc {
     display: none;
   }
 
@@ -401,51 +409,12 @@ details.toc-collapse {
 }
 
 @media (min-width: 1100px) {
-  .tide-layout {
-    display: grid;
-    grid-template-columns: 220px minmax(0, 1fr);
-    gap: 48px;
-    align-items: start;
-    margin: 0 auto;
-    /* 220 导航 + 48 间距 + 48 内边距 + 264 大纲预留之后，正文列仍有近千 px ——
-       早先的 1120px 把正文压到 540px，读起来太挤。 */
-    max-width: 1560px;
-    padding: 0 24px;
-  }
-
+  /* 左栏是 sticky 侧栏；限高 + 自己滚 —— 15 篇文章的导航树能撑到 1186px，
+     超过常见视口的 931px，sticky + overflow:visible 的组合下，底部那一截
+     既看不见也滚不到。列表页与文章页共用这一条。 */
   .tide-sidebar {
     position: sticky;
     top: 24px;
-  }
-
-  /* 文章页的左栏比列表页长：多一组当前文章的章节目录，15 篇文章时能撑到
-     1186px，超过常见视口的 931px。sticky + overflow:visible 的组合下，
-     底部那一截既看不见也滚不到 —— 刷新后目录像是被截断了。
-     跟列表页的左栏一样：限高，超出就自己滚。 */
-  .tide-layout:not(.two-column) aside.tide-sidebar {
-    max-height: calc(100vh - 48px);
-    overflow-y: auto;
-  }
-
-  /* 「On this page」浮动面板 —— GitHub Docs 形制，与首页 .tide-pane-toc 同款视觉，
-     position: fixed 脱离网格流，正文列留出右侧空间互不遮挡。 */
-  .tide-article-toc {
-    position: fixed;
-    right: 24px;
-    top: 88px;
-    width: 232px;
-    max-height: calc(100vh - 140px);
-    overflow-y: auto;
-    padding: 14px 10px;
-    background: var(--bg-primary);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    z-index: 6;
-  }
-
-  /* 正文列让出右侧浮动大纲的宽度 —— 文字永远不会被压住（同首页 264px 的手法）。 */
-  .tide-article-body {
-    padding-right: 264px;
   }
 
   .toc {
@@ -532,7 +501,7 @@ details.toc-collapse {
 @media (max-width: 1099px) {
   /* 只藏文章页的桌面侧栏（窄屏用 <details> 代替）。
      列表页的 aside 就是全部文章链接 —— 一起藏掉的话手机上文章区是空的。 */
-  .tide-layout:not(.two-column) aside.tide-sidebar {
+  .tide-article-page aside.tide-sidebar {
     display: none;
   }
 

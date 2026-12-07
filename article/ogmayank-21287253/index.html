@@ -14,7 +14,7 @@
     <meta property="og:image" content="https://blog.hao123456.cn/article/ogmayank-21287253/imgs/img-0.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <meta http-equiv="Cache-Control" content="no-cache">
-    <link rel="stylesheet" href="/article/assets/tide-theme.css?v=11c56b0c">
+    <link rel="stylesheet" href="/article/assets/tide-theme.css?v=bf076cbc">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" media="print" onload="this.media='all'">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to rewire your vrain to enjoy difficult things in 30 days (The 5 stage dopamine reset)","description":"You can spend three hours watching videos without noticing the time.","author":{"@type":"Person","name":"Mayank","url":"https://x.com/OGMayank"},"source":{"@type":"SocialMediaPosting","name":"X","url":"https://x.com/OGMayank/status/2128725350729547849"},"datePublished":"2026-12-04T13:37:28+08:00","dateModified":"2026-12-04T13:37:28+08:00","mainEntityOfPage":"https://blog.hao123456.cn/article/ogmayank-21287253/","publisher":{"@type":"Organization","name":"潮汐 · Tides"},"image":"https://blog.hao123456.cn/article/ogmayank-21287253/imgs/img-0.jpg"}</script>
@@ -39,6 +39,10 @@
 })();</script>
     <script>(function () {
   function init() {
+    if (window.tideTocObserver) {
+      window.tideTocObserver.disconnect();
+      window.tideTocObserver = null;
+    }
     var links = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'));
     if (!links.length || !('IntersectionObserver' in window)) return;
     var map = {};
@@ -46,7 +50,7 @@
       var k = a.getAttribute('href').slice(1);
       (map[k] = map[k] || []).push(a);
     });
-    var obs = new IntersectionObserver(function (entries) {
+    window.tideTocObserver = new IntersectionObserver(function (entries) {
       for (var i = 0; i < entries.length; i++) {
         var group = map[entries[i].target.id];
         if (!group || !entries[i].isIntersecting) continue;
@@ -58,20 +62,22 @@
     }, { rootMargin: '-30% 0px -60% 0px' });
     links.forEach(function (a) {
       var el = document.getElementById(a.getAttribute('href').slice(1));
-      if (el) obs.observe(el);
+      if (el) window.tideTocObserver.observe(el);
     });
   }
+  window.tideTocSpy = init;
   document.addEventListener('DOMContentLoaded', init);
 })();</script>
   </head>
-<body style="background: var(--bg-primary); font-family: Charter, 'Bitstream Charter', 'Songti SC', 'Source Han Serif SC', Georgia, serif; font-size: 17px; line-height: 1.85; text-align: left;">
+<body style="background: var(--bg-primary); font-family: Charter, 'Bitstream Charter', 'Songti SC', 'Source Han Serif SC', Georgia, serif; font-size: 17px; text-align: left;" class="tide-article-page">
   <nav class="tide-topbar">
       <a href="/">← 潮汐 · Tides</a>
       <a href="/article/">文章</a>
+      <a href="/article/feed.xml">RSS</a>
       <span class="tide-topbar-spacer"></span>
       <button class="tide-theme-btn" id="tide-theme-btn" type="button" onclick="tideToggleTheme()">☀ 浅色</button>
     </nav>
-  <div class="tide-layout"><aside class="tide-sidebar">
+  <div class="tide-layout two-column"><aside class="tide-sidebar">
 <nav class="tide-sidebar-nav" aria-label="文章索引">
       <p class="tide-sidebar-group-title">Addy Osmani</p>
       <a href="../addyosmani-21280263/">Your Ambition is your Agent&#39;s Bottleneck.</a>
@@ -100,7 +106,9 @@
       <a href="../trq212-20528098/">Using Claude Code: The Unreasonable Effectiveness of HTML</a>
     </nav>
     </aside>
-    <main class="tide-article-body">
+    <div class="tide-divider" id="tide-divider" role="separator" aria-label="拖动调整左右栏比例"></div>
+    <section class="tide-pane" id="tide-pane" aria-live="polite">
+      <div class="tide-pane-body">
   <div id="output">
 <h1 class="x-doc-title" style="font-size: 34px; font-weight: 800; line-height: 1.25; margin: 0 0 0.8em; text-align: left;font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;">How to rewire your vrain to enjoy difficult things in 30 days (The 5 stage dopamine reset)</h1>
 <p class="x-byline" style="margin: 0 0 1.4em; font-size: 14px; color: var(--text-tertiary); line-height: 1.7;"><a href="https://x.com/OGMayank" style="color: var(--text-primary); text-decoration: none; font-weight: 600;">Mayank @OGMayank</a> &nbsp;·&nbsp; <a href="https://x.com/OGMayank/status/2128725350729547849" style="color: var(--text-tertiary); text-decoration: none;">https://x.com/OGMayank/status/2128725350729547849</a></p>
@@ -109,12 +117,141 @@
 </section>
 <section class="container" style="font-family: Charter, 'Bitstream Charter', 'Songti SC', 'Source Han Serif SC', Georgia, serif; font-size: 17px; line-height: 1.75; text-align: left;"><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary); margin-top: 0 !important;">You can spend three hours watching videos without noticing the time.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">But ask yourself to read a book for 20 minutes, work on something important or sit quietly with your own thoughts, and suddenly every minute feels unusually long.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">You check your phone.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">You open another tab.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">You look for something to eat.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">You convince yourself you&#39;ll start when you feel more focused.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The strange part is that you aren&#39;t necessarily tired. You just don&#39;t want to do anything that doesn&#39;t give you an immediate reward.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">And the more often you give in to that feeling, the harder it becomes to tolerate activities that require patience.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">This is one of the most damaging patterns of modern life: you become accustomed to receiving stimulation without having to earn it.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Eventually, even ordinary effort starts feeling like an inconvenience.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">But there&#39;s a way to change that relationship.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Not by eliminating pleasure. Not by spending a day staring at a wall. And certainly not by trying to remove dopamine from your brain.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">You need to retrain the way you respond to effort, distraction and reward.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Here&#39;s a five-stage process you can practise over the next 30 days.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">First, understand what you&#39;re actually trying to change</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Dopamine is often described as the brain&#39;s pleasure chemical.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">That&#39;s an oversimplification.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">It plays an important role in motivation, reward learning and the process of deciding whether something is worth pursuing. Researchers have distinguished between wanting a reward and liking the reward once you receive it.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">These aren&#39;t exactly the same thing.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">You can desperately want to check your phone without enjoying the experience very much once you do.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">You can also know that exercising is good for you while feeling little desire to begin.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">This distinction helps explain a familiar experience: sometimes the anticipation of a reward is stronger than the satisfaction you actually get from it.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Your phone is a good example.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">You see a notification. You wonder who sent it. You open the app, check the message, scroll through a few posts and close it.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">A few minutes later, you&#39;re doing the same thing again.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The reward isn&#39;t necessarily the content itself. It&#39;s also the anticipation of discovering something new.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Dopamine is involved in this reward-learning process, but there is no established evidence that ordinary screen use drains your dopamine or that avoiding pleasure for a weekend resets your receptors. &lt;Cite refs={[&quot;turn890614search13&quot;,&quot;turn890614search1&quot;,&quot;turn890614search9&quot;]}/&gt;</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">So forget the idea of detoxing from a neurotransmitter.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The actual objective is to stop letting immediate rewards dictate what you do with your attention.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Stage 1: Remove the competition (Days 1–5)</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">You cannot expect yourself to concentrate on a difficult task when your environment offers dozens of easier alternatives.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Imagine trying to read a book while your phone is beside you, notifications keep appearing and several entertainment apps are one tap away.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Every interruption creates another opportunity to abandon the task.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The answer isn&#39;t to develop extraordinary willpower.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">It&#39;s to reduce the number of decisions you have to fight through.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">For the first five days, pay attention to the activities that repeatedly interrupt your concentration.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Not everything enjoyable needs to disappear. You need to identify the behaviours that have become automatic.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Start with three changes:</p><ol class="ol" style="padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">1. Remove unnecessary notifications.</li></ol><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Keep the notifications that genuinely matter. Turn off the ones designed to pull you back into an app.</p><ol class="ol" style="padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">2. Create distance from your phone.</li></ol><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">When working, studying or reading, put it somewhere you cannot reach without getting up.</p><ol class="ol" style="padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">3. Give entertainment a place in your day.</li></ol><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Instead of opening social media whenever you feel bored, choose a specific period for it.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The point is not to make your life miserable.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">It&#39;s to stop entertainment from occupying every available moment.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">For five days, observe how often you reach for stimulation without consciously deciding to.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">That awareness is your starting point.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Stage 2: Rebuild your tolerance for effort (Days 6–12)</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Here&#39;s something worth testing.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Tomorrow, sit down and read for 20 minutes without checking your phone.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">You might discover that the first few minutes are surprisingly uncomfortable.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Your mind wanders. You want to check something. You remember an unrelated task. You suddenly feel the need to get up.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Most people interpret this discomfort as a sign that they cannot concentrate.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">It isn&#39;t necessarily that.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Sometimes you&#39;re simply accustomed to switching activities whenever one becomes less stimulating.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The solution is to practise staying.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">For the next seven days, choose one activity that requires sustained attention.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">It could be reading, writing, studying, learning a language or working on a difficult project.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Begin with 20 minutes.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">During that period:</p><ul class="ul" style="list-style: circle; padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Keep your phone away.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Work on one task.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Don&#39;t switch activities just because you feel bored.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• When your mind wanders, return to what you were doing.</li></ul><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">After a few sessions, increase the duration to 25 or 30 minutes if it feels manageable.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">You&#39;re not trying to force yourself into hours of concentration overnight.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">You&#39;re teaching yourself that a temporary feeling of boredom doesn&#39;t require an immediate escape.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">This is a small but important change.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">You stop treating every uncomfortable moment as a problem that needs to be solved with stimulation.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Stage 3: Make effort the beginning of the reward (Days 13–18)</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Most people organise their day around rewards.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">First, they watch something, scroll through social media or play a game. Then, if they have enough time left, they work.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Try reversing that order.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">For the next six days, put one meaningful effort before one of your usual entertainment activities.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">For example:</p><ul class="ul" style="list-style: circle; padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Finish a focused work session before opening social media.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Complete your workout before watching a show.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Read 20 pages before playing a game.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Finish an important task before checking entertainment apps.</li></ul><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">But there&#39;s a second part.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Start paying attention to the satisfaction that comes from completing difficult work.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">You finished a chapter. You solved a problem. You completed a workout you nearly skipped.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Don&#39;t immediately rush to the next distraction.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Take a moment to recognise what you accomplished.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">This matters because reward learning depends partly on the relationship between actions and their consequences. Dopamine-related learning signals help the brain update expectations when outcomes differ from what was predicted. &lt;Cite refs={[&quot;turn890614search14&quot;,&quot;turn890614search7&quot;]}/&gt;</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">You want your daily experience to contain more meaningful progress and fewer automatic escapes.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">You won&#39;t suddenly fall in love with every difficult task.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">But you can begin to associate effort with progress, competence and satisfaction rather than seeing it only as something standing between you and entertainment.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Stage 4: Learn to enjoy delayed rewards (Days 19–25)</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Some of the most valuable things in life have a frustrating characteristic.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">They take time.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Building muscle takes months. Becoming good at a skill takes practice. Developing financial stability requires repeated decisions. Building meaningful relationships requires attention over years.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">There is no notification telling you that you&#39;ve become a better person.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">This creates a problem when you&#39;re accustomed to receiving immediate feedback.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">You start a project, see little progress after a week and wonder whether it&#39;s worth continuing.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">You train for several days, look in the mirror and feel disappointed.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">You study something difficult, struggle with it and assume you&#39;re not improving.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The mistake is judging a long-term process using short-term emotions.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">For the next seven days, choose one activity whose benefits take time to appear.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Track the effort rather than demanding an immediate result.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">For example:</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Activity| Measure daily<br>Exercise| Workout completed<br>Learning| Pages studied or problems solved<br>Writing| Words written<br>Business| Meaningful work completed<br>Reading| Pages read</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">At the end of each day, record what you did.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">At the end of the week, look at the accumulated work.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">You may not have a dramatic result yet, but you will have something more useful: evidence that your actions are producing progress.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">And that evidence makes it easier to continue.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Stage 5: Make the new behaviour your normal life (Days 26–30)</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The final stage is where you stop treating this as a temporary challenge.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">You don&#39;t want to spend 30 days avoiding distractions only to return to exactly the same environment afterwards.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">You want a way of living that makes focused effort easier to repeat.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Build three permanent rules.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Rule 1: Create before you consume.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Whenever possible, complete something meaningful before consuming other people&#39;s content.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Write before scrolling. Study before watching. Build before browsing.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Rule 2: Keep one daily difficult task.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Choose something that requires genuine effort and complete it every day or on a consistent schedule.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">It doesn&#39;t have to be enormous.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Thirty minutes of deliberate practice is more valuable than another hour of thinking about how much you should practise.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Rule 3: Protect periods of uninterrupted attention.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Give important work a defined place in your schedule.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Don&#39;t allow every notification, message and passing thought to negotiate with that commitment.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">At the end of the 30 days, review what changed.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Are you checking your phone less automatically? Can you stay with a difficult task longer? Are you completing more meaningful work before seeking entertainment?</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">These are better indicators of progress than trying to guess what&#39;s happening to your dopamine levels.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The daily system</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Here&#39;s how to put the five stages into practice without turning your life into a complicated experiment.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Every morning:</p><ul class="ul" style="list-style: circle; padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Avoid opening entertainment apps immediately after waking.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Decide on one difficult task that matters.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Schedule a focused period for it.</li></ul><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">During the day:</p><ul class="ul" style="list-style: circle; padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Keep your phone away during focused work.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Complete one meaningful effort before entertainment.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• When boredom appears, practise staying with the task.</li></ul><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Every evening:</p><ul class="ul" style="list-style: circle; padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Record what you completed.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Notice when you reached for stimulation automatically.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Decide what distraction you&#39;ll make harder to access tomorrow.</li></ul><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">You don&#39;t need to eliminate music, games, films, social media or other enjoyable activities.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">You need to be able to enjoy them without allowing them to consume the time and attention you intended to give to something else.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">And if you struggle with persistent loss of interest, severe difficulty concentrating or compulsive behaviours that interfere with everyday life, don&#39;t assume it&#39;s simply a discipline problem. Those difficulties can have other causes and may deserve professional support.</p><hr class="hr" style="border-style: solid; border-width: 2px 0 0; border-color: rgba(0, 0, 0, 0.1); -webkit-transform-origin: 0 0; -webkit-transform: scale(1, 0.5); transform-origin: 0 0; transform: scale(1, 0.5); height: 0.4em; margin: 1.5em 0;"><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The real goal isn&#39;t to enjoy suffering</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">There&#39;s a misunderstanding in a lot of self-improvement advice.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">It makes people believe that becoming disciplined means learning to hate comfort, eliminate pleasure and turn every day into a test of endurance.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">That&#39;s not the objective.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">You should still enjoy a good meal, spend time with friends, watch a film and take a break.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The problem begins when you can no longer choose those things deliberately.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">When you reach for your phone every time a task becomes difficult.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">When you need entertainment to fill every quiet moment.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">When you repeatedly sacrifice something important for a reward you&#39;ll barely remember tomorrow.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The real achievement is being able to choose.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">To read when reading is more valuable than scrolling.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">To work when work matters.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">To rest without feeling the need to consume something.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">To do difficult things without waiting for motivation to arrive first.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Give yourself 30 days of practising that.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">You might not emerge with a completely different brain. But you can build a different relationship with your attention, your habits and your effort.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">And that is a much more useful kind of reset.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">-Mayank<br>@OGMayank</p></section>
   </div>
-    </main>
-  </div>
-  
-  <footer class="tide-article-footer">
+      <footer class="tide-article-footer">
       <p>作者：<a href="https://x.com/OGMayank" rel="noopener">Mayank</a></p>
       <p><a href="https://x.com/OGMayank/status/2128725350729547849" rel="noopener">X 原帖</a>　2026-12-04　10 分钟</p>
     </footer>
+      </div>
+    </section>
+  </div>
+  <nav class="toc tide-pane-toc" id="tide-pane-toc" aria-label="On this page"></nav>
+  <script>(function () {
+  function tideListPane() {
+    // 记住本页的真实地址（replaceState 会改 location.href）——后续点击的
+    // 相对链接按它解析，不再受已打开文章 URL 污染。
+    var pageUrl = location.href.split('#')[0];
+    var pane = document.getElementById('tide-pane');
+    var list = document.querySelector('.tide-sidebar');
+    if (!pane || !list) return;
+    // 目录高亮：两个页面共用一份实现。
+    if (window.tideTocSpy) window.tideTocSpy();
+    // 只在宽屏就地取回正文；窄屏点击仍是普通导航。
+    if (!window.matchMedia || !window.matchMedia('(min-width: 1100px)').matches) return;
+    var links = function () { return Array.prototype.slice.call(list.querySelectorAll('.tide-sidebar-nav a')); };
+    var clear = function () { while (pane.firstChild) pane.removeChild(pane.firstChild); };
+    var placeholder = function () {
+      var p = document.createElement('p');
+      p.className = 'tide-pane-placeholder';
+      p.textContent = '← 在左边选一篇文章';
+      return p;
+    };
+    var setActive = function (el) {
+      links().forEach(function (a) {
+        if (a === el) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    };
+    // 正文里的相对路径（封面 imgs/…）是按文章页 URL 写的；注入到另一个文档里
+    // 会解析到错误的地址 —— 404 就是封面不见的原因。注入前按文章自己的 URL
+    // 补全，与刷新直开文章页的表现一致。
+    var absolutize = function (source, articleUrl) {
+      Array.prototype.forEach.call(source.querySelectorAll('img[src]'), function (img) {
+        var src = img.getAttribute('src');
+        if (!src || /^[a-z]+:/i.test(src) || src[0] === '#' || src[0] === '/') return;
+        try {
+          img.setAttribute('src', new URL(src, articleUrl).href);
+        } catch (e) {}
+      });
+    };
+    // 文章页与列表页是同一套框架：文章页的 #tide-pane 里装的就是全文（连页脚
+    // 一起），这里整段搬过去 —— 点开看到的就是刷新后看到的，一个像素都不差。
+    // 跨文档搬节点用 importNode。
+    var show = function (doc, articleUrl) {
+      clear();
+      absolutize(doc.body, articleUrl);
+      var src = doc.getElementById('tide-pane');
+      if (src) {
+        Array.prototype.slice.call(src.childNodes).forEach(function (n) {
+          pane.appendChild(document.importNode(n, true));
+        });
+      }
+      // 大纲面板在 pane 外面，切文章时 clear() 清不到它 —— 自己清，防止叠加。
+      var tocHost = document.getElementById('tide-pane-toc');
+      if (tocHost) while (tocHost.firstChild) tocHost.removeChild(tocHost.firstChild);
+      var srcToc = doc.getElementById('tide-pane-toc');
+      if (srcToc && tocHost) {
+        Array.prototype.slice.call(srcToc.childNodes).forEach(function (n) {
+          tocHost.appendChild(document.importNode(n, true));
+        });
+      }
+      if (window.tideTocSpy) window.tideTocSpy();
+    };
+    var load = function (el) {
+      var url = el.getAttribute('href');
+      // 用脚本启动时的页面 URL 做基数：replaceState 会把文档 URL 改成已打开
+      // 的文章，后续点击的相对链接就解析错（/article/A/B/ → 404「没能加载」）。
+      var absUrl = new URL(url, pageUrl).href;
+      fetch(absUrl).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.text();
+      }).then(function (html) {
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        show(doc, absUrl);
+        history.replaceState(null, '', absUrl);
+      }).catch(function () {
+        clear();
+        pane.appendChild(placeholder());
+        var p = document.createElement('p');
+        p.textContent = '这篇文章没能加载出来。';
+        pane.appendChild(p);
+      });
+    };
+    list.addEventListener('click', function (ev) {
+      var a = ev.target.closest ? ev.target.closest('.tide-sidebar-nav a') : null;
+      if (!a) return;
+      ev.preventDefault();
+      setActive(a);
+      load(a);
+    });
+  }
+  document.addEventListener('DOMContentLoaded', tideListPane);
+})();</script>
+  <script>(function () {
+  function tideListDivider() {
+    var divider = document.getElementById('tide-divider');
+    var layout = document.querySelector('.tide-layout.two-column');
+    if (!divider || !layout) return;
+    if (!window.matchMedia || !window.matchMedia('(min-width: 1100px)').matches) return;
+    var MIN = 240, MAX_RATIO = 0.7, dragging = false, moved = false, startX = 0;
+    var clamp = function (px) {
+      var max = Math.round(layout.clientWidth * MAX_RATIO);
+      return Math.max(MIN, Math.min(max, px));
+    };
+    function onMove(ev) {
+      if (!dragging) return;
+      if (Math.abs(ev.clientX - startX) > 5) moved = true;
+      if (moved && !layout.classList.contains('collapsed')) {
+        var rect = layout.getBoundingClientRect();
+        layout.style.setProperty('--tide-col-left', clamp(ev.clientX - rect.left) + 'px');
+      }
+    }
+    function onUp() {
+      dragging = false;
+      document.body.style.cursor = '';
+      document.removeEventListener('mousemove', onMove);
+      document.removeEventListener('mouseup', onUp);
+      // 没拖动过就是点击：左栏整栏折叠/翻回，正文独占全宽。
+      if (!moved) layout.classList.toggle('collapsed');
+    }
+    divider.addEventListener('mousedown', function (ev) {
+      ev.preventDefault();
+      dragging = true; moved = false; startX = ev.clientX;
+      document.body.style.cursor = 'col-resize';
+      document.addEventListener('mousemove', onMove);
+      document.addEventListener('mouseup', onUp);
+    });
+  }
+  document.addEventListener('DOMContentLoaded', tideListDivider);
+})();</script>
 </body>
 </html>

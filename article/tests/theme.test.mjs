@@ -28,14 +28,12 @@ test("lays the noise overlay over the page like the main site does", () => {
   assert.ok(css.includes("opacity: 0.025"));
 });
 
-test("the article page's left column scrolls when it outgrows the viewport", () => {
-  // 文章页的左栏比列表页长（多一组当前文章的章节目录），撑到 1186px 高，
-  // 超过常见视口的 931px。它是 position:sticky + overflow:visible，
-  // 于是底部那一截既看不见也滚不到 —— 刷新后目录像是被截断了。
-  // 列表页的左栏早就有 max-height + overflow-y，文章页要一样。
+test("the left column scrolls when it outgrows the viewport", () => {
+  // 左栏（文章导航树）比视口高时，底部那一截既看不见也滚不到 ——
+  // 限高 + 自己滚。两个页面现在共用一条规则。
   const wide = css.slice(css.indexOf("@media (min-width: 1100px)"));
-  const rule = wide.match(/\.tide-layout:not\(\.two-column\)\s+aside\.tide-sidebar\s*\{([^}]*)\}/);
-  assert.ok(rule, "文章页左栏要有一条自己的规则");
+  const rule = wide.match(/\.tide-layout\.two-column\s+\.tide-sidebar\s*\{([^}]*)\}/);
+  assert.ok(rule, "左栏要限高");
   assert.ok(/max-height:\s*calc\(100vh\s*-\s*48px\)/.test(rule[1]), "左栏不能高过视口");
   assert.ok(/overflow-y:\s*auto/.test(rule[1]), "超出的部分要能滚");
 });

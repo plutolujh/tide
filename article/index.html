@@ -8,7 +8,7 @@
 <meta name="description" content="潮汐「文章」区 —— X 上的好文，转成静态页面读。">
 <link rel="canonical" href="https://blog.hao123456.cn/article/">
 <link rel="alternate" type="application/rss+xml" title="潮汐 · 文章" href="/article/feed.xml">
-<link rel="stylesheet" href="/article/assets/tide-theme.css?v=11c56b0c">
+<link rel="stylesheet" href="/article/assets/tide-theme.css?v=bf076cbc">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" media="print" onload="this.media='all'">
 <script>(function () {
@@ -30,8 +30,39 @@
     if (btn) btn.textContent = label(root.getAttribute('data-theme'));
   });
 })();</script>
+<script>(function () {
+  function init() {
+    if (window.tideTocObserver) {
+      window.tideTocObserver.disconnect();
+      window.tideTocObserver = null;
+    }
+    var links = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+    if (!links.length || !('IntersectionObserver' in window)) return;
+    var map = {};
+    links.forEach(function (a) {
+      var k = a.getAttribute('href').slice(1);
+      (map[k] = map[k] || []).push(a);
+    });
+    window.tideTocObserver = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        var group = map[entries[i].target.id];
+        if (!group || !entries[i].isIntersecting) continue;
+        document.querySelectorAll('.toc a[aria-current]').forEach(function (p) {
+          p.removeAttribute('aria-current');
+        });
+        group.forEach(function (a) { a.setAttribute('aria-current', 'true'); });
+      }
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    links.forEach(function (a) {
+      var el = document.getElementById(a.getAttribute('href').slice(1));
+      if (el) window.tideTocObserver.observe(el);
+    });
+  }
+  window.tideTocSpy = init;
+  document.addEventListener('DOMContentLoaded', init);
+})();</script>
 </head>
-<body>
+<body class="tide-list-page">
 <nav class="tide-topbar">
       <a href="/">← 潮汐 · Tides</a>
       <a href="/article/">文章</a>
@@ -86,12 +117,15 @@
 <nav class="toc tide-pane-toc" id="tide-pane-toc" aria-label="当前文章大纲"></nav>
 <script>(function () {
   function tideListPane() {
-    // 记住列表页的真实地址（replaceState 会改 location.href）——后续点击
-    // 的相对链接按它解析，不再受已打开文章 URL 污染。
+    // 记住本页的真实地址（replaceState 会改 location.href）——后续点击的
+    // 相对链接按它解析，不再受已打开文章 URL 污染。
     var pageUrl = location.href.split('#')[0];
     var pane = document.getElementById('tide-pane');
     var list = document.querySelector('.tide-sidebar');
     if (!pane || !list) return;
+    // 目录高亮：两个页面共用一份实现。
+    if (window.tideTocSpy) window.tideTocSpy();
+    // 只在宽屏就地取回正文；窄屏点击仍是普通导航。
     if (!window.matchMedia || !window.matchMedia('(min-width: 1100px)').matches) return;
     var links = function () { return Array.prototype.slice.call(list.querySelectorAll('.tide-sidebar-nav a')); };
     var clear = function () { while (pane.firstChild) pane.removeChild(pane.firstChild); };
@@ -107,48 +141,9 @@
         else a.removeAttribute('aria-current');
       });
     };
-    // 大纲从取回文章的 h1–h3 生成；这些标题在发布时已有锚点（injectAnchors），
-    // id 保留在右栏文档里，# 链接可直接跳转。
-    function tideListPaneOutline(article) {
-      var heads = article.querySelectorAll('h1,h2,h3');
-      if (!heads.length) return null;
-      var nav = document.createElement('nav');
-      nav.className = 'toc pane-toc';
-      Array.prototype.forEach.call(heads, function (h) {
-        if (h.classList.contains('x-doc-title')) return; // 文档大标题不当大纲条目
-        var a = document.createElement('a');
-        a.href = '#' + h.id;
-        a.textContent = h.textContent;
-        a.setAttribute('data-toc', h.tagName[1]);
-        nav.appendChild(a);
-      });
-      return nav;
-    }
-    var spy = function () {
-      // 大纲面板在 #tide-pane-toc 宿主里（页面级浮动），不在 pane 内 —— 查文档全体。
-      var tocLinks = Array.prototype.slice.call(document.querySelectorAll('#tide-pane-toc .pane-toc a[href^="#"]'));
-      if (!tocLinks.length || !('IntersectionObserver' in window)) return;
-      var map = {};
-      tocLinks.forEach(function (a) {
-        var k = a.getAttribute('href').slice(1);
-        (map[k] = map[k] || []).push(a);
-      });
-      var obs = new IntersectionObserver(function (entries) {
-        for (var i = 0; i < entries.length; i++) {
-          var group = map[entries[i].target.id];
-          if (!group || !entries[i].isIntersecting) continue;
-          tocLinks.forEach(function (p) { p.removeAttribute('aria-current'); });
-          group.forEach(function (a) { a.setAttribute('aria-current', 'true'); });
-        }
-      }, { rootMargin: '-30% 0px -60% 0px' });
-      tocLinks.forEach(function (a) {
-        var el = document.getElementById(a.getAttribute('href').slice(1));
-        if (el) obs.observe(el);
-      });
-    };
-    // 正文里的相对路径（封面 imgs/…）是按文章页 URL 写的；注入到列表页文档
-    // （URL 是 /article/）会解析到错误的地址 —— 404 就是封面不见的原因。
-    // 注入前按文章自己的 URL 补全，与刷新直开文章页的表现一致。
+    // 正文里的相对路径（封面 imgs/…）是按文章页 URL 写的；注入到另一个文档里
+    // 会解析到错误的地址 —— 404 就是封面不见的原因。注入前按文章自己的 URL
+    // 补全，与刷新直开文章页的表现一致。
     var absolutize = function (source, articleUrl) {
       Array.prototype.forEach.call(source.querySelectorAll('img[src]'), function (img) {
         var src = img.getAttribute('src');
@@ -158,41 +153,28 @@
         } catch (e) {}
       });
     };
-    var show = function (html, titleText, articleUrl) {
+    // 文章页与列表页是同一套框架：文章页的 #tide-pane 里装的就是全文（连页脚
+    // 一起），这里整段搬过去 —— 点开看到的就是刷新后看到的，一个像素都不差。
+    // 跨文档搬节点用 importNode。
+    var show = function (doc, articleUrl) {
       clear();
-      var doc = new DOMParser().parseFromString(html, 'text/html');
-      // 封面区块（x-cover）在 .container 之外 —— 只搬 container 会永远丢封面。
-      // 一并搬进右栏，跨文档节点用 importNode；absolutize 覆盖正文全部 img。
-      var source = doc.body.querySelector('.container') || doc.body;
       absolutize(doc.body, articleUrl);
-      var toc = tideListPaneOutline(source);
-      var tocHost = document.getElementById('tide-pane-toc');
-      // 宿主在 pane 外面，切文章时 clear() 清不到它 —— 自己清，防止大纲叠加。
-      if (tocHost) while (tocHost.firstChild) tocHost.removeChild(tocHost.firstChild);
-      if (toc && tocHost) tocHost.appendChild(toc);
-      // 大纲区固定，正文包进 .tide-pane-body 自己滚 —— 两者互不遮挡。
-      var body = document.createElement('div');
-      body.className = 'tide-pane-body';
-      // 标题与署名在文章页 body 顶层（.container 之外）——直接用原文的
-      // <h1 class="x-doc-title">（34px/800 内联自带），点开与刷新后元素完全一致。
-      var docTitle = doc.body.querySelector('.x-doc-title');
-      if (docTitle) {
-        body.appendChild(document.importNode(docTitle, true));
-        var byline = doc.body.querySelector('.x-byline');
-        if (byline) body.appendChild(document.importNode(byline, true));
-      } else {
-        var title = document.createElement('h2');
-        title.className = 'pane-title';
-        title.textContent = titleText || source.querySelector('title')?.textContent || '';
-        body.appendChild(title);
+      var src = doc.getElementById('tide-pane');
+      if (src) {
+        Array.prototype.slice.call(src.childNodes).forEach(function (n) {
+          pane.appendChild(document.importNode(n, true));
+        });
       }
-      var cover = doc.body.querySelector('.x-cover');
-      if (cover) body.appendChild(document.importNode(cover, true));
-      while (source.firstChild) body.appendChild(source.firstChild);
-      // 页面级顶栏已在 <body> 顶部（与文章页同款），右栏不再重复搬 ——
-      // 之前搬了一份，顶栏在页面上出现两遍。
-      pane.appendChild(body);
-      spy();
+      // 大纲面板在 pane 外面，切文章时 clear() 清不到它 —— 自己清，防止叠加。
+      var tocHost = document.getElementById('tide-pane-toc');
+      if (tocHost) while (tocHost.firstChild) tocHost.removeChild(tocHost.firstChild);
+      var srcToc = doc.getElementById('tide-pane-toc');
+      if (srcToc && tocHost) {
+        Array.prototype.slice.call(srcToc.childNodes).forEach(function (n) {
+          tocHost.appendChild(document.importNode(n, true));
+        });
+      }
+      if (window.tideTocSpy) window.tideTocSpy();
     };
     var load = function (el) {
       var url = el.getAttribute('href');
@@ -203,7 +185,8 @@
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.text();
       }).then(function (html) {
-        show(html, el.textContent, absUrl);
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        show(doc, absUrl);
         history.replaceState(null, '', absUrl);
       }).catch(function () {
         clear();
