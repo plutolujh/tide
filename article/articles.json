@@ -1,6 +1,22 @@
 {
   "articles": [
     {
+      "slug": "satyanadella-21296017",
+      "title": "The Two Frontiers of Intelligence",
+      "url": "https://blog.hao123456.cn/article/satyanadella-21296017/",
+      "author": "Satya Nadella",
+      "authorUrl": "https://x.com/satyanadella",
+      "translator": null,
+      "translatorUrl": null,
+      "source": "X",
+      "sourceUrl": "https://x.com/satyanadella/status/2129601701812592963",
+      "published": "2026-12-06T23:39:46+08:00",
+      "excerpt": "There are two frontiers we need to pursue: the frontier of building intelligence, and the frontier of building with",
+      "readingMinutes": 9,
+      "cover": null,
+      "promo_cut": []
+    },
+    {
       "slug": "aihuman-37-21291444",
       "title": "一周啃完一本书： 7 天深度阅读 SOP（附全套 Prompt ）",
       "url": "https://blog.hao123456.cn/article/aihuman-37-21291444/",
