@@ -14,7 +14,7 @@
     <meta property="og:image" content="https://blog.hao123456.cn/article/gregisenberg-20123165/imgs/img-0.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <meta http-equiv="Cache-Control" content="no-cache">
-    <link rel="stylesheet" href="/article/assets/tide-theme.css?v=bf076cbc">
+    <link rel="stylesheet" href="/article/assets/tide-theme.css?v=a6ae64a7">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" media="print" onload="this.media='all'">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to win in your 20s (this applies to anyone ANY age)","description":"Move to a big city. Don’t have to live there forever, but being in NYC or SF even for a short while will pay you back","author":{"@type":"Person","name":"GREG ISENBERG","url":"https://x.com/gregisenberg"},"source":{"@type":"SocialMediaPosting","name":"X","url":"https://x.com/gregisenberg/status/2012316514922201347"},"datePublished":"2026-01-17T08:10:18+08:00","dateModified":"2026-01-17T08:10:18+08:00","mainEntityOfPage":"https://blog.hao123456.cn/article/gregisenberg-20123165/","publisher":{"@type":"Organization","name":"潮汐 · Tides"},"image":"https://blog.hao123456.cn/article/gregisenberg-20123165/imgs/img-0.jpg"}</script>
@@ -37,6 +37,69 @@
     if (btn) btn.textContent = label(root.getAttribute('data-theme'));
   });
 })();</script>
+    <style id="tide-reader-style">
+/* 阅读偏好面板 —— 主站与文章区共用 */
+.tide-reader-btn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  padding: 4px 10px;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+.tide-reader-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+.tide-reader-panel {
+  position: fixed;
+  z-index: 100;
+  min-width: 252px;
+  padding: 14px 16px 16px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 14px 44px rgba(0, 0, 0, 0.35);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.tide-reader-panel[hidden] { display: none; }
+.tide-reader-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.tide-reader-row:last-child { margin-bottom: 0; }
+.tide-reader-label {
+  flex: none;
+  width: 32px;
+  padding-top: 4px;
+  color: var(--text-tertiary);
+  letter-spacing: 0.12em;
+}
+.tide-reader-choices { display: flex; gap: 6px; flex-wrap: wrap; }
+.tide-reader-choices button {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 11px;
+  padding: 3px 8px;
+  transition: color var(--transition-fast), border-color var(--transition-fast),
+    background var(--transition-fast);
+}
+.tide-reader-choices button:hover { color: var(--accent); border-color: var(--accent); }
+.tide-reader-choices button.is-on {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+</style>
     <script>(function () {
   function init() {
     if (window.tideTocObserver) {
@@ -75,7 +138,7 @@
       <a href="/article/">文章</a>
       <a href="/article/feed.xml">RSS</a>
       <span class="tide-topbar-spacer"></span>
-      <button class="tide-theme-btn" id="tide-theme-btn" type="button" onclick="tideToggleTheme()">☀ 浅色</button>
+      <button class="tide-reader-btn" type="button" data-reader-toggle>阅读</button>
     </nav>
   <div class="tide-layout two-column"><aside class="tide-sidebar">
 <nav class="tide-sidebar-nav" aria-label="文章索引">
@@ -141,6 +204,180 @@
   <nav class="toc tide-pane-toc" id="tide-pane-toc" aria-label="On this page">
       <a href="#gregisenberg-20123165-1" data-toc="2">For all those in their 20s, and those who want to REMINISCE about their 20s, have a read below (#45 is my fav):</a>
     </nav>
+  <div class="tide-reader-panel" id="tide-reader-panel" hidden>
+  <div class="tide-reader-row">
+    <span class="tide-reader-label">背景</span>
+    <div class="tide-reader-choices">
+      <button type="button" data-reader-choice="theme" data-value="dark">夜间</button>
+      <button type="button" data-reader-choice="theme" data-value="light">日间</button>
+      <button type="button" data-reader-choice="theme" data-value="sepia">护眼</button>
+    </div>
+  </div>
+  <div class="tide-reader-row">
+    <span class="tide-reader-label">字色</span>
+    <div class="tide-reader-choices">
+      <button type="button" data-reader-choice="tone" data-value="normal">标准</button>
+      <button type="button" data-reader-choice="tone" data-value="soft">柔和</button>
+    </div>
+  </div>
+  <div class="tide-reader-row">
+    <span class="tide-reader-label">字号</span>
+    <div class="tide-reader-choices">
+      <button type="button" data-reader-choice="size" data-value="normal">正常</button>
+      <button type="button" data-reader-choice="size" data-value="large">大</button>
+      <button type="button" data-reader-choice="size" data-value="xlarge">特大</button>
+    </div>
+  </div>
+  <div class="tide-reader-row">
+    <span class="tide-reader-label">字体</span>
+    <div class="tide-reader-choices">
+      <button type="button" data-reader-choice="font" data-value="cormorant">Cormorant</button>
+      <button type="button" data-reader-choice="font" data-value="charter">Charter</button>
+      <button type="button" data-reader-choice="font" data-value="georgia">Georgia</button>
+    </div>
+  </div>
+</div>
+  <script id="tide-reader-script">
+(function () {
+  var root = document.documentElement;
+  // 四个维度 → (localStorage 键, <html> 上的属性)
+  var DIM = {
+    theme: ['theme', 'data-theme'],
+    size: ['fontSize', 'data-font-size'],
+    font: ['bodyFont', 'data-font-body'],
+    tone: ['textTone', 'data-text-tone']
+  };
+  // 正文字体：没选过时两个区各有各的默认（文章区 Charter，主站 Cormorant），
+  // 所以当前值要从计算样式里读，不能只看有没有存过。
+  var FONTS = ['cormorant', 'charter', 'georgia'];
+
+  function read(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function write(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) {}
+  }
+
+  function currentFont() {
+    var raw = '';
+    try {
+      raw = getComputedStyle(root).getPropertyValue('--font-body') || '';
+    } catch (e) {}
+    var first = raw.split(',')[0].replace(/["']/g, '').trim().toLowerCase();
+    for (var i = 0; i < FONTS.length; i++) {
+      if (first.indexOf(FONTS[i]) === 0) return FONTS[i];
+    }
+    return FONTS[0];
+  }
+
+  function current(kind) {
+    if (kind === 'font') return currentFont();
+    var attr = DIM[kind][1];
+    return root.getAttribute(attr) || (kind === 'theme' ? 'dark' : 'normal');
+  }
+
+  function apply(kind, value) {
+    var d = DIM[kind];
+    if (!d) return;
+    root.setAttribute(d[1], value);
+    write(d[0], value);
+    // 主站页脚有一行主题提示 —— 面板改了主题，那行字要跟上。
+    var label = document.getElementById('theme-label');
+    if (label && kind === 'theme') {
+      // 页脚那行字显示的是「当前是什么主题」—— 面板取代了原来的一键切换，
+      // 没有「点一下会变成什么」可说了。
+      label.textContent = value === 'dark' ? 'Dark Mode'
+        : value === 'light' ? 'Light Mode' : 'Sepia Mode';
+    }
+    mark();
+  }
+
+  // 把当前值标在对应的按钮上。
+  function mark() {
+    var buttons = document.querySelectorAll('[data-reader-choice]');
+    for (var i = 0; i < buttons.length; i++) {
+      var b = buttons[i];
+      var on = b.getAttribute('data-value') === current(b.getAttribute('data-reader-choice'));
+      if (on) b.classList.add('is-on');
+      else b.classList.remove('is-on');
+    }
+  }
+
+  function panel() { return document.getElementById('tide-reader-panel'); }
+
+  function place(btn) {
+    var p = panel();
+    if (!p || !btn) return;
+    var r = btn.getBoundingClientRect();
+    p.style.top = Math.round(r.bottom + 8) + 'px';
+    var left = Math.round(r.left);
+    var max = window.innerWidth - p.offsetWidth - 12;
+    p.style.left = Math.max(12, Math.min(left, max)) + 'px';
+  }
+
+  function open(btn) {
+    var p = panel();
+    if (!p) return;
+    p.hidden = false;
+    place(btn);
+    mark();
+  }
+
+  function close() {
+    var p = panel();
+    if (p) p.hidden = true;
+  }
+
+  function toggle(btn) {
+    var p = panel();
+    if (!p) return;
+    if (p.hidden) open(btn);
+    else close();
+  }
+
+  // 存过的选择要盖到 <html> 上 —— 主题与字号的主题脚本也会写同样的属性，
+  // 值是一样的（同一个键），所以谁先写都一样。
+  function restore() {
+    for (var kind in DIM) {
+      if (!Object.prototype.hasOwnProperty.call(DIM, kind)) continue;
+      var v = read(DIM[kind][0]);
+      if (v) root.setAttribute(DIM[kind][1], v);
+    }
+    mark();
+  }
+
+  document.addEventListener('click', function (ev) {
+    var choice = ev.target.closest ? ev.target.closest('[data-reader-choice]') : null;
+    if (choice) {
+      apply(choice.getAttribute('data-reader-choice'), choice.getAttribute('data-value'));
+      ev.preventDefault();
+      return;
+    }
+    var toggleBtn = ev.target.closest ? ev.target.closest('[data-reader-toggle]') : null;
+    if (toggleBtn) {
+      toggle(toggleBtn);
+      ev.preventDefault();
+      return;
+    }
+    var p = panel();
+    if (p && !p.hidden && !ev.target.closest('.tide-reader-panel')) close();
+  });
+
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') close();
+  });
+
+  window.addEventListener('resize', function () { close(); });
+
+  window.tideReader = { open: open, close: close, toggle: toggle, apply: apply };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', restore);
+  } else {
+    restore();
+  }
+})();
+</script>
   <script>(function () {
   function tideListPane() {
     // 记住本页的真实地址（replaceState 会改 location.href）——后续点击的

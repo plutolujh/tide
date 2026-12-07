@@ -4,6 +4,7 @@
 import { escapeHtml } from "./text.mjs";
 import { safeUrl } from "./sanitize.mjs";
 import { TOC_SPY_SCRIPT, PANE_SCRIPT, DIVIDER_SCRIPT } from "./pane.mjs";
+import { READER_STYLE, READER_PANEL, READER_BUTTON, READER_SCRIPT } from "./reader.mjs";
 
 // 与潮汐主站同一份字体。
 const FONTS = `<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,12 +46,14 @@ function absoluteCover(meta) {
 }
 
 function topbar() {
+  // 「阅读」按钮取代了原来的浅色/深色开关 —— 面板里的「背景」一行管三档
+  // （夜间/日间/护眼），一个按钮换掉一个按钮。
   return `<nav class="tide-topbar">
       <a href="/">← 潮汐 · Tides</a>
       <a href="/article/">文章</a>
       <a href="/article/feed.xml">RSS</a>
       <span class="tide-topbar-spacer"></span>
-      <button class="tide-theme-btn" id="tide-theme-btn" type="button" onclick="tideToggleTheme()">☀ 浅色</button>
+      ${READER_BUTTON}
     </nav>`;
 }
 
@@ -180,6 +183,7 @@ export function renderArticlePage({ html, meta, toc = null, groups = [] }) {
     FONTS,
     `<script type="application/ld+json">${ldJson}</script>`,
     THEME_SCRIPT,
+    READER_STYLE,
     TOC_SPY_SCRIPT,
   ]
     .filter(Boolean)
@@ -224,10 +228,12 @@ export function renderArticlePage({ html, meta, toc = null, groups = [] }) {
     return `<body${withClass}>\n  ${topbar()}\n  <div class="tide-layout two-column">${aside}\n    <div class="tide-divider" id="tide-divider" role="separator" aria-label="拖动调整左右栏比例"></div>\n    <section class="tide-pane" id="tide-pane" aria-live="polite">\n      <div class="tide-pane-body">${details}`;
   });
 
+  // 面板与它的脚本放在页脚之后 —— 页脚之前那一段是安全闸的扫描区间，
+  // 面板里的 <button> 落在那里会被当成第三方内容拦下来。
   out = out.replace(
     "</body>",
     () =>
-      `      ${footer(meta)}\n      </div>\n    </section>\n  </div>\n  ${onPage}\n  ${PANE_SCRIPT}\n  ${DIVIDER_SCRIPT}\n</body>`
+      `      ${footer(meta)}\n      </div>\n    </section>\n  </div>\n  ${onPage}\n  ${READER_PANEL}\n  ${READER_SCRIPT}\n  ${PANE_SCRIPT}\n  ${DIVIDER_SCRIPT}\n</body>`
   );
 
   out = out.replace(/<html\b([^>]*)>/, (m, attrs) =>

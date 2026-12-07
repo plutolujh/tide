@@ -6,6 +6,7 @@ import { escapeHtml } from "./text.mjs";
 import { safeUrl } from "./sanitize.mjs";
 import { THEME_SCRIPT } from "./render.mjs";
 import { TOC_SPY_SCRIPT, PANE_SCRIPT, DIVIDER_SCRIPT } from "./pane.mjs";
+import { READER_STYLE, READER_PANEL, READER_BUTTON, READER_SCRIPT } from "./reader.mjs";
 
 const BLOG = "https://blog.hao123456.cn";
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -140,6 +141,10 @@ export function renderListPage(articles) {
     .replace("{{DESCRIPTION}}", () => "潮汐「文章」区 —— X 上的好文，转成静态页面读。")
     .replace("{{ITEMS}}", () => items)
     .replace("{{THEME_SCRIPT}}", () => THEME_SCRIPT)
+    .replace("{{READER_STYLE}}", () => READER_STYLE)
+    .replace("{{READER_BUTTON}}", () => READER_BUTTON)
+    .replace("{{READER_PANEL}}", () => READER_PANEL)
+    .replace("{{READER_SCRIPT}}", () => READER_SCRIPT)
     .replace("{{TOC_SPY}}", () => TOC_SPY_SCRIPT)
     .replace("{{PANE_SCRIPT}}", () => PANE_SCRIPT)
     .replace("{{DIVIDER_SCRIPT}}", () => DIVIDER_SCRIPT);

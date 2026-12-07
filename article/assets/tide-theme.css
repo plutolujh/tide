@@ -39,6 +39,63 @@
   --on-accent: #f5f0e8;
 }
 
+/* 护眼：暖黄的纸色，白天看不刺眼 */
+[data-theme="sepia"] {
+  --bg-primary: #f2ead8;
+  --bg-secondary: #ebe0c8;
+  --bg-tertiary: #e1d4b8;
+  --text-primary: #3b3125;
+  --text-secondary: #6d5f4b;
+  --text-tertiary: #9c8b70;
+  --accent: #8a5a2b;
+  --accent-dim: rgba(138, 90, 43, 0.12);
+  --border: #d8c9a9;
+  --border-light: #e3d6b8;
+  --code-ink: #9c4a1e;
+  --on-accent: #f2ead8;
+}
+
+/* 字色的「柔和」档 —— 每套配色各有一份淡一点的文字色 */
+:root {
+  --text-soft-primary: #cfc7ba;
+  --text-soft-secondary: #a29a8d;
+  --text-soft-tertiary: #6e675e;
+}
+[data-theme="light"] {
+  --text-soft-primary: #4a443c;
+  --text-soft-secondary: #7d766c;
+  --text-soft-tertiary: #b0a99e;
+}
+[data-theme="sepia"] {
+  --text-soft-primary: #5c5040;
+  --text-soft-secondary: #877760;
+  --text-soft-tertiary: #b3a58a;
+}
+[data-text-tone="soft"] {
+  --text-primary: var(--text-soft-primary);
+  --text-secondary: var(--text-soft-secondary);
+  --text-tertiary: var(--text-soft-tertiary);
+}
+
+/* 正文字体。文章区默认 Charter —— 源文档的内联字体就是它，
+   没选过的时候不要换掉读者已经习惯的排版。 */
+:root {
+  --font-body: Charter, 'Bitstream Charter', 'Songti SC', 'Source Han Serif SC', Georgia, serif;
+}
+[data-font-body="cormorant"] { --font-body: 'Cormorant Garamond', Georgia, serif; }
+[data-font-body="charter"] { --font-body: Charter, 'Bitstream Charter', 'Songti SC', 'Source Han Serif SC', Georgia, serif; }
+[data-font-body="georgia"] { --font-body: Georgia, 'Songti SC', 'Source Han Serif SC', serif; }
+
+/* 正文容器带着内联的 font-family 和 font-size（源文档留下的）——
+   内联的赢，样式表要盖过它们就得用 !important。
+   没有这两个覆盖，正文字号是死的：外层的 17px 被容器里的 16px 顶掉了。 */
+.container {
+  font-size: calc(17px * var(--font-size-base, 1)) !important;
+}
+[data-font-body] .container {
+  font-family: var(--font-body) !important;
+}
+
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
