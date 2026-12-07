@@ -78,28 +78,44 @@ export function bodyText(html) {
 
 // 摘要：从正文区里第一个真正的段落开始 —— 跳过引用推文的 blockquote，
 // 跳过「原文作者：…」那一行。一段不够长就接着接下一段，凑到约 120 字。
+//
+// 有些文章正文是一份编号清单，后面才跟几段作者的签名 —— 只找段落的话，
+// 摘要会落到文末的签名上（「Written by your friend, …」）。所以先看正文的
+// 第一个内容块是什么：是列表就取列表项，是段落就取段落。
 export function excerptFromHtml(html) {
   const c = containerOf(html).replace(/<blockquote\b[\s\S]*?<\/blockquote>/g, "");
   const ps = [...c.matchAll(/<p class="p"[^>]*>([\s\S]*?)<\/p>/g)];
+  const lis = [...c.matchAll(/<li class="listitem"[^>]*>([\s\S]*?)<\/li>/g)];
+  const firstPara = ps.length ? ps[0].index : Infinity;
+  const firstItem = lis.length ? lis[0].index : Infinity;
+  const candidates = firstItem < firstPara ? lis : ps;
   const parts = [];
-  for (const m of ps) {
+  for (const m of candidates) {
     const text = stripTags(m[1]);
     if (!text) continue;
     if (text.startsWith("原文作者：")) continue;
-    parts.push(text);
+    parts.push(dropEnumerator(text));
     const joined = joinParts(parts);
     // 取够长度就收工（cutAtSentence 会在句末断开）。
     if (joined.length >= TARGET_EXCERPT) break;
     // 段都用完了就到此为止 —— 短也只能这么短。
-    if (parts.length >= ps.length) break;
+    if (parts.length >= candidates.length) break;
   }
   if (!parts.length) return "";
   return cutAtSentence(joinParts(parts));
 }
 
+// 渲染器把「1.」写进了列表项的文本里 —— 摘要开头不该带着序号。
+function dropEnumerator(text) {
+  return text.replace(/^\s*\d+[.)]\s*/, "");
+}
+
 // 摘要的目标长度。中文的句子比英文短，一段常常只有二十几个字 —— 只取一段
 // 会得到一句太短的引子，所以要连着取几段。
 const TARGET_EXCERPT = 100;
+
+// 摘要的下限。断在句末后只剩几十个字的话，这一段当引子太短。
+const MIN_EXCERPT = 60;
 
 // 两段之间：拉丁文之间补一个空格，中文之间补一个句号。
 // 中文段落末尾常常没有标点（原文如此），直接拼起来会粘成
@@ -123,7 +139,13 @@ function cutAtSentence(text, max = 120) {
   if (text.length <= max) return text;
   const head = text.slice(0, max);
   for (let i = head.length - 1; i >= 0; i--) {
-    if (/[。！？.!?]/.test(head[i])) return head.slice(0, i + 1);
+    if (/[。！？.!?]/.test(head[i])) {
+      const cut = head.slice(0, i + 1);
+      // 断在句末却只剩几十个字 —— 那一小段当引子不够看。
+      // 宁可断在词中间（下一句的前半截），也要凑够长度。
+      if (cut.length >= MIN_EXCERPT) return cut;
+      break;
+    }
   }
   const at = head.lastIndexOf(" ");
   if (at > 0) return head.slice(0, at);

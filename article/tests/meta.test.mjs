@@ -86,6 +86,29 @@ test("finds the cover image in the cover section", () => {
   assert.equal(coverFromHtml(en), null);
 });
 
+test("takes the excerpt from the first list item when the body is a list, not paragraphs", () => {
+  // 这类文章（一份编号清单）正文里没有 <p class="p"> —— 只找段落的话，
+  // 摘要会落到文末作者的签名（「Written by your friend, …」）上。
+  const li = (t) => `<li class="listitem">${t}</li>`;
+  const list = `<html><body><section class="container"><ol class="ol">${li(
+    "1. Move to a big city. Don’t have to live there forever, but being in NYC or SF even for a short while will pay you back like crazy in your 30s."
+  )}${li("2. Be a YouTuber. You’re young, your unfair advantage is how you film.")}</ol><p class="p">Written by your friend,</p></section></body></html>`;
+  const e = excerptFromHtml(list);
+  assert.ok(e.startsWith("Move to a big city"), e);
+  assert.ok(!/Written by your friend/.test(e), e);
+});
+
+test("drops the list enumerator from the excerpt", () => {
+  // 渲染器把「1.」写进了列表项的文本里 —— 摘要开头不该带着序号。
+  const li = (t) => `<li class="listitem">${t}</li>`;
+  const list = `<html><body><section class="container"><ol class="ol">${li(
+    "1. Move to a big city. Don’t have to live there forever, but being in NYC or SF even for a short while will pay you back like crazy in your 30s."
+  )}</ol></section></body></html>`;
+  const e = excerptFromHtml(list);
+  assert.ok(e.startsWith("Move to a big city"), e);
+  assert.ok(!/^\d+[.)]/.test(e), e);
+});
+
 test("joins short paragraphs so the excerpt is a useful length", () => {
   const p = (t) => `<p class="p">${t}</p>`;
   const para = "这是一段不长不短的中文段落，用来凑长度。";
