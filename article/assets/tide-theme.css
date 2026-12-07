@@ -418,6 +418,15 @@ details.toc-collapse {
     top: 24px;
   }
 
+  /* 文章页的左栏比列表页长：多一组当前文章的章节目录，15 篇文章时能撑到
+     1186px，超过常见视口的 931px。sticky + overflow:visible 的组合下，
+     底部那一截既看不见也滚不到 —— 刷新后目录像是被截断了。
+     跟列表页的左栏一样：限高，超出就自己滚。 */
+  .tide-layout:not(.two-column) aside.tide-sidebar {
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+  }
+
   /* 「On this page」浮动面板 —— GitHub Docs 形制，与首页 .tide-pane-toc 同款视觉，
      position: fixed 脱离网格流，正文列留出右侧空间互不遮挡。 */
   .tide-article-toc {
