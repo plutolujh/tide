@@ -1,6 +1,22 @@
 {
   "articles": [
     {
+      "slug": "rwayne-21301654",
+      "title": "为什么 Anthropic 企业 Agent 实战手册是一份极好的 FDE 教材（含全文翻译）",
+      "url": "https://blog.hao123456.cn/article/rwayne-21301654/",
+      "author": "阮一峰",
+      "authorUrl": "https://x.com/rwayne",
+      "translator": null,
+      "translatorUrl": null,
+      "source": "X",
+      "sourceUrl": "https://x.com/rwayne/status/2130165464181645464",
+      "published": "2026-12-08T12:59:57+08:00",
+      "excerpt": "就在今天，Anthropic 公开了他们的工程师团队是如何帮助企业将想法转化为生产级 AI Agent（下文简称 Agent）。本文之后的附录为这份文档的中文读者适配译文。",
+      "readingMinutes": 31,
+      "cover": "imgs/img-0.jpg",
+      "promo_cut": []
+    },
+    {
       "slug": "satyanadella-21296017",
       "title": "The Two Frontiers of Intelligence",
       "url": "https://blog.hao123456.cn/article/satyanadella-21296017/",
