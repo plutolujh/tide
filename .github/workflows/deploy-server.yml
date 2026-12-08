@@ -244,6 +244,15 @@ jobs:
       # re-synced from github. Remove them explicitly so the web root holds
       # only what the server needs. Nothing here is referenced by the
       # service, the cron job or nginx.
+      #
+      # server.log and nohup.out are the leftovers of the pre-hardening
+      # setup: the sync server used to be started with nohup from the web
+      # root, so its output landed in the document root. Checked on
+      # 2026-12-08 — no process holds either file open, the last write was
+      # months ago, and the unit now logs to journal
+      # (StandardOutput=journal), so nothing writes them any more. nginx
+      # already denies them, but a deny rule is one config edit away from
+      # not applying.
       - name: Remove untracked local-only files from the web root
         run: |
           ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts \
@@ -251,6 +260,7 @@ jobs:
               cd /var/www/tide
               rm -f .mcp.json anthropicApi.md PROJECT_SUMMARY.md \
                     start.sh start-server.sh sync-hn.js sync-hn.mjs \
+                    server.log nohup.out \
                     logs/sync-all-2026-05-05.log
               echo "removed local-only files"
               ls -A /var/www/tide | tr "\n" " "; echo'
