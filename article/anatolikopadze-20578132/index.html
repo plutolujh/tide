@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="zh-CN" style="      ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+      <title>Claude Can Do All of This. Most People Have No Idea.</title>
+    <meta name="description" content="Claude can do a lot more than most people think. This guide covers all of it - where to find each feature, how to turn">
+    <meta name="author" content="Anatoli Kopadze">
+    <link rel="canonical" href="https://blog.hao123456.cn/article/anatolikopadze-20578132/">
+    <meta property="og:title" content="Claude Can Do All of This. Most People Have No Idea.">
+    <meta property="og:description" content="Claude can do a lot more than most people think. This guide covers all of it - where to find each feature, how to turn">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://blog.hao123456.cn/article/anatolikopadze-20578132/">
+    <meta property="og:image" content="https://blog.hao123456.cn/article/anatolikopadze-20578132/imgs/img-0.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta http-equiv="Cache-Control" content="no-cache">
+    <link rel="stylesheet" href="/article/assets/tide-theme.css?v=a6ae64a7">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Claude Can Do All of This. Most People Have No Idea.","description":"Claude can do a lot more than most people think. This guide covers all of it - where to find each feature, how to turn","author":{"@type":"Person","name":"Anatoli Kopadze","url":"https://x.com/AnatoliKopadze"},"source":{"@type":"SocialMediaPosting","name":"X","url":"https://x.com/AnatoliKopadze/status/2057813254617858078"},"datePublished":"2026-05-22T21:18:06+08:00","dateModified":"2026-05-22T21:18:06+08:00","mainEntityOfPage":"https://blog.hao123456.cn/article/anatolikopadze-20578132/","publisher":{"@type":"Organization","name":"潮汐 · Tides"},"image":"https://blog.hao123456.cn/article/anatolikopadze-20578132/imgs/img-0.jpg"}</script>
+    <script>(function () {
+  var root = document.documentElement;
+  var theme = localStorage.getItem('theme') || 'dark';
+  root.setAttribute('data-theme', theme);
+  root.setAttribute('data-font-size', localStorage.getItem('fontSize') || 'normal');
+  function label(t) { return t === 'light' ? '☾ 深色' : '☀ 浅色'; }
+  window.tideToggleTheme = function () {
+    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    var btn = document.getElementById('tide-theme-btn');
+    if (btn) btn.textContent = label(next);
+    return next;
+  };
+  document.addEventListener('DOMContentLoaded', function () {
+    var btn = document.getElementById('tide-theme-btn');
+    if (btn) btn.textContent = label(root.getAttribute('data-theme'));
+  });
+})();</script>
+    <style id="tide-reader-style">
+/* 阅读偏好面板 —— 主站与文章区共用 */
+.tide-reader-btn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  padding: 4px 10px;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+.tide-reader-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+.tide-reader-panel {
+  position: fixed;
+  z-index: 100;
+  min-width: 252px;
+  padding: 14px 16px 16px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 14px 44px rgba(0, 0, 0, 0.35);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.tide-reader-panel[hidden] { display: none; }
+.tide-reader-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.tide-reader-row:last-child { margin-bottom: 0; }
+.tide-reader-label {
+  flex: none;
+  width: 32px;
+  padding-top: 4px;
+  color: var(--text-tertiary);
+  letter-spacing: 0.12em;
+}
+.tide-reader-choices { display: flex; gap: 6px; flex-wrap: wrap; }
+.tide-reader-choices button {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 11px;
+  padding: 3px 8px;
+  transition: color var(--transition-fast), border-color var(--transition-fast),
+    background var(--transition-fast);
+}
+.tide-reader-choices button:hover { color: var(--accent); border-color: var(--accent); }
+.tide-reader-choices button.is-on {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+</style>
+    <script>(function () {
+  function init() {
+    if (window.tideTocObserver) {
+      window.tideTocObserver.disconnect();
+      window.tideTocObserver = null;
+    }
+    var links = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+    if (!links.length || !('IntersectionObserver' in window)) return;
+    var map = {};
+    links.forEach(function (a) {
+      var k = a.getAttribute('href').slice(1);
+      (map[k] = map[k] || []).push(a);
+    });
+    window.tideTocObserver = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        var group = map[entries[i].target.id];
+        if (!group || !entries[i].isIntersecting) continue;
+        document.querySelectorAll('.toc a[aria-current]').forEach(function (p) {
+          p.removeAttribute('aria-current');
+        });
+        group.forEach(function (a) { a.setAttribute('aria-current', 'true'); });
+      }
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    links.forEach(function (a) {
+      var el = document.getElementById(a.getAttribute('href').slice(1));
+      if (el) window.tideTocObserver.observe(el);
+    });
+  }
+  window.tideTocSpy = init;
+  document.addEventListener('DOMContentLoaded', init);
+})();</script>
+  </head>
+<body style="background: var(--bg-primary); font-family: 'Iowan Old Style', Charter, 'Songti SC', 'Source Han Serif SC', Georgia, serif; font-size: 17px; text-align: left;" class="tide-article-page">
+  <nav class="tide-topbar">
+      <a href="/">← 潮汐 · Tides</a>
+      <a href="/article/">文章</a>
+      <a href="/article/feed.xml">RSS</a>
+      <span class="tide-topbar-spacer"></span>
+      <button class="tide-reader-btn" type="button" data-reader-toggle>阅读</button>
+    </nav>
+  <div class="tide-layout two-column"><aside class="tide-sidebar">
+<nav class="tide-sidebar-nav" aria-label="文章索引">
+      <p class="tide-sidebar-group-title">Addy Osmani</p>
+      <a href="../addyosmani-21301987/">Good writing, with or without an agent</a>
+      <a href="../addyosmani-21280263/">Your Ambition is your Agent&#39;s Bottleneck.</a>
+      <a href="../addyosmani-21254922/">A practical guide to shipping with Claude Code</a>
+      <a href="../addyosmani-21225906/">How the Claude Code team thinks about verification</a>
+      <a href="../addyosmani-21146049/">How the Claude Code team does code review</a>
+      <p class="tide-sidebar-group-title">三年七班班长</p>
+      <a href="../aihuman-37-21291444/">一周啃完一本书： 7 天深度阅读 SOP（附全套 Prompt ）</a>
+      <p class="tide-sidebar-group-title">Anatoli Kopadze</p>
+      <a href="../anatolikopadze-20578132/" aria-current="true">Claude Can Do All of This. Most People Have No Idea.</a>
+      <p class="tide-sidebar-group-title">GREG ISENBERG</p>
+      <a href="../gregisenberg-21285468/">How to get dangerously good with AI agents (Claude, Grok Bot, Gemini etc)</a>
+      <a href="../gregisenberg-20123165/">How to win in your 20s (this applies to anyone ANY age)</a>
+      <p class="tide-sidebar-group-title">Hussain Ibarra</p>
+      <a href="../hussainibarra-21274282/">How smart people will succeed in the next 10 years (do this to stay relevant)</a>
+      <a href="../hussainibarra-21223596/">How to become dangerously well-spoken (use these 5 strategies)</a>
+      <p class="tide-sidebar-group-title">Lotte</p>
+      <a href="../lotte-verheyden-21277866/">How to evaluate an agent skill</a>
+      <p class="tide-sidebar-group-title">msclz</p>
+      <a href="../mscizzz-21271387/">Learn Anything So Fast People Think You’re Cheating</a>
+      <p class="tide-sidebar-group-title">Mayank</p>
+      <a href="../ogmayank-21287253/">How to rewire your vrain to enjoy difficult things in 30 days (The 5 stage dopamine reset)</a>
+      <p class="tide-sidebar-group-title">睿奇Re7</p>
+      <a href="../re7-ai-21291027/">从哑巴英语到雅思口语 7 分水平：Gemini 4 Live 每天 20 分钟的完整练法</a>
+      <p class="tide-sidebar-group-title">Roland.W</p>
+      <a href="../rwayne-21301654/">为什么 Anthropic 企业 Agent 实战手册是一份极好的 FDE 教材（含全文翻译）</a>
+      <a href="../rwayne-21295429/">垂直领域小模型，将成为主流</a>
+      <p class="tide-sidebar-group-title">Satya Nadella</p>
+      <a href="../satyanadella-21296017/">The Two Frontiers of Intelligence</a>
+      <p class="tide-sidebar-group-title">Dan Koe</p>
+      <a href="../chrishkai-21280197/">如何变得自律到令人发指 － Dan Koe 中文翻译</a>
+      <a href="../leo-xiaolei-21177792/">【译文】2027 年最赚钱的 AI 创业方向 -- By Dan Koe</a>
+      <a href="../thedankoe-20107515/">How to fix your entire life in 1 day</a>
+      <a href="../thedankoe-20100421/">If you have multiple interests, do not waste the next 2-3 years</a>
+      <p class="tide-sidebar-group-title">Thariq</p>
+      <a href="../trq212-20528098/">Using Claude Code: The Unreasonable Effectiveness of HTML</a>
+    </nav>
+    </aside>
+    <div class="tide-divider" id="tide-divider" role="separator" aria-label="拖动调整左右栏比例"></div>
+    <section class="tide-pane" id="tide-pane" aria-live="polite">
+      <div class="tide-pane-body"><details class="toc-collapse">
+      <summary>本文目录</summary>
+      <nav class="toc">
+      <a href="#anatolikopadze-20578132-1" data-toc="2">Hidden features in regular Claude</a>
+      <a href="#anatolikopadze-20578132-2" data-toc="2">Give Claude a role - one prompt changes everything</a>
+      <a href="#anatolikopadze-20578132-3" data-toc="2">Product features most people don&#39;t know exist</a>
+      </nav>
+    </details>
+  <div id="output">
+<h1 class="x-doc-title" style="font-size: 34px; font-weight: 800; line-height: 1.25; margin: 0 0 0.8em; text-align: left;font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;">Claude Can Do All of This. Most People Have No Idea.</h1>
+<p class="x-byline" style="margin: 0 0 1.4em; font-size: 14px; color: var(--text-tertiary); line-height: 1.7;"><a href="https://x.com/AnatoliKopadze" style="color: var(--text-primary); text-decoration: none; font-weight: 600;">Anatoli Kopadze @AnatoliKopadze</a> &nbsp;·&nbsp; <a href="https://x.com/AnatoliKopadze/status/2057813254617858078" style="color: var(--text-tertiary); text-decoration: none;">https://x.com/AnatoliKopadze/status/2057813254617858078</a></p>
+<section class="x-cover" style="margin: 0 0 1.5em; text-align: center;">
+  <img src="imgs/img-0.jpg" alt="" style="max-width: 100%; border-radius: 4px;"/>
+</section>
+<section class="container" style="font-family: 'Iowan Old Style', Charter, 'Songti SC', 'Source Han Serif SC', Georgia, serif; font-size: 17px; line-height: 1.75; text-align: left;"><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary); margin-top: 0 !important;">Claude can do a lot more than most people think.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">This guide covers all of it - where to find each feature, how to turn it on, and a prompt you can use immediately.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Go through it, pick what fits your workflow, and set it up today. Each one takes minutes to set up and pays off every single day after that.</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center;font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="anatolikopadze-20578132-1">Hidden features in regular Claude</h2><ol class="ol" style="padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">1. Projects - Claude that actually remembers you</li></ol><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Every time you open a new Claude chat, it starts from zero. It doesn&#39;t know your name, your work, your preferences - nothing. Most people accept this and re-explain themselves every single conversation.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Projects fix this. You create a project, upload your documents, write standing instructions - and Claude holds all of it permanently. Open it next week and it picks up exactly where you left off.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">If you&#39;ve never used Projects, this is the first thing to fix before anything else in this article.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><img src="imgs/img-1.jpg" data-local-path="/var/folders/kp/449qmb2n5vv5gyj2tk0yrd_h0000gn/T/markdown-to-html-6AWrSN/remote_533a11f1.jpg" alt="" style="display: block; width: 100%; margin: 1.5em auto;"></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Example project instructions - paste into the Project Instructions field</p><pre class="hljs code__pre" style="color: #24292e; background: #fff; font-size: 90%; overflow-x: auto; border-radius: 8px; line-height: 1.5; margin: 10px 8px; box-shadow: inset 0 0 10px rgba(0,0,0,0.05); padding: 0 !important;"><code class="language-" data-language-pending data-raw-code="You are my content research assistant. I run a newsletter about AI and crypto for a technical audience.
+
+Always assume my readers know the basics. Don't explain what an LLM is or what a blockchain is.
+
+When I share a topic or article, your job is to:
+1. Identify the 3 most counterintuitive or surprising angles
+2. Find connections to recent events I might have missed
+3. Suggest how I could frame this as a story, not a summary
+
+Tone: direct, no corporate language, no filler phrases.
+Format: short paragraphs, no bullet points unless I ask.
+Never start a response with &quot;Great question&quot; or &quot;Certainly&quot;." data-show-line-number="false" style="font-size: 90%; border-radius: 4px; display: -webkit-box; padding: 0.5em 1em 1em; overflow-x: auto; text-indent: 0; color: inherit; background: none; white-space: nowrap; margin: 0;">You&nbsp;are&nbsp;my&nbsp;content&nbsp;research&nbsp;assistant.&nbsp;I&nbsp;run&nbsp;a&nbsp;newsletter&nbsp;about&nbsp;AI&nbsp;and&nbsp;crypto&nbsp;for&nbsp;a&nbsp;technical&nbsp;audience.<br><br>Always&nbsp;assume&nbsp;my&nbsp;readers&nbsp;know&nbsp;the&nbsp;basics.&nbsp;Don&#x27;t&nbsp;explain&nbsp;what&nbsp;an&nbsp;LLM&nbsp;is&nbsp;or&nbsp;what&nbsp;a&nbsp;blockchain&nbsp;is.<br><br>When&nbsp;I&nbsp;share&nbsp;a&nbsp;topic&nbsp;or&nbsp;article,&nbsp;your&nbsp;job&nbsp;is&nbsp;to:<br>1.&nbsp;Identify&nbsp;the&nbsp;3&nbsp;most&nbsp;counterintuitive&nbsp;or&nbsp;surprising&nbsp;angles<br>2.&nbsp;Find&nbsp;connections&nbsp;to&nbsp;recent&nbsp;events&nbsp;I&nbsp;might&nbsp;have&nbsp;missed<br>3.&nbsp;Suggest&nbsp;how&nbsp;I&nbsp;could&nbsp;frame&nbsp;this&nbsp;as&nbsp;a&nbsp;story,&nbsp;not&nbsp;a&nbsp;summary<br><br>Tone:&nbsp;direct,&nbsp;no&nbsp;corporate&nbsp;language,&nbsp;no&nbsp;filler&nbsp;phrases.<br>Format:&nbsp;short&nbsp;paragraphs,&nbsp;no&nbsp;bullet&nbsp;points&nbsp;unless&nbsp;I&nbsp;ask.<br>Never&nbsp;start&nbsp;a&nbsp;response&nbsp;with&nbsp;&quot;Great&nbsp;question&quot;&nbsp;or&nbsp;&quot;Certainly&quot;.</code></pre><ol class="ol" style="padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">2. Artifacts - working apps inside your chat</li></ol><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Many people think Claude can only produce text. It can&#39;t build anything real. That&#39;s wrong.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Artifacts are when Claude builds something that actually works inside the chat. Not a block of code you have to copy somewhere - a live product in a side panel. A calculator, a habit tracker, a game, a dashboard with charts. You open it, click it, use it. Without leaving the conversation.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">SVG graphics, interactive charts, Mermaid diagrams - all supported. Available on the free plan. Most people have never tried it.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Try this</p><pre class="hljs code__pre" style="color: #24292e; background: #fff; font-size: 90%; overflow-x: auto; border-radius: 8px; line-height: 1.5; margin: 10px 8px; box-shadow: inset 0 0 10px rgba(0,0,0,0.05); padding: 0 !important;"><code class="language-" data-language-pending data-raw-code="Build me a habit tracker as a working web app.
+
+I want to track 5 daily habits. 
+
+Each day I can check them off. 
+
+Show a 7-day streak counter for each habit. 
+
+If I miss a day, the streak resets.
+
+Design: dark background, clean minimal look. 
+
+Make the checkboxes satisfying to click - add a small animation when I complete one. 
+
+The data should persist if I refresh the page." data-show-line-number="false" style="font-size: 90%; border-radius: 4px; display: -webkit-box; padding: 0.5em 1em 1em; overflow-x: auto; text-indent: 0; color: inherit; background: none; white-space: nowrap; margin: 0;">Build&nbsp;me&nbsp;a&nbsp;habit&nbsp;tracker&nbsp;as&nbsp;a&nbsp;working&nbsp;web&nbsp;app.<br><br>I&nbsp;want&nbsp;to&nbsp;track&nbsp;5&nbsp;daily&nbsp;habits.&nbsp;<br><br>Each&nbsp;day&nbsp;I&nbsp;can&nbsp;check&nbsp;them&nbsp;off.&nbsp;<br><br>Show&nbsp;a&nbsp;7-day&nbsp;streak&nbsp;counter&nbsp;for&nbsp;each&nbsp;habit.&nbsp;<br><br>If&nbsp;I&nbsp;miss&nbsp;a&nbsp;day,&nbsp;the&nbsp;streak&nbsp;resets.<br><br>Design:&nbsp;dark&nbsp;background,&nbsp;clean&nbsp;minimal&nbsp;look.&nbsp;<br><br>Make&nbsp;the&nbsp;checkboxes&nbsp;satisfying&nbsp;to&nbsp;click&nbsp;-&nbsp;add&nbsp;a&nbsp;small&nbsp;animation&nbsp;when&nbsp;I&nbsp;complete&nbsp;one.&nbsp;<br><br>The&nbsp;data&nbsp;should&nbsp;persist&nbsp;if&nbsp;I&nbsp;refresh&nbsp;the&nbsp;page.</code></pre><ol class="ol" style="padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">3. Adaptive Thinking - a different level of reasoning</li></ol><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Most Claude users have never turned this on. Extended Thinking is a mode where Claude reasons through a problem step by step before giving you an answer - and you can watch the entire process.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">For simple questions, you don&#39;t need it. For complex decisions, strategic analysis, or any situation where you want Claude to actually think rather than pattern-match - the difference in output is significant.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Turn it on. Ask the same question you&#39;ve been asking. Compare the answers.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><img src="imgs/img-2.jpg" data-local-path="/var/folders/kp/449qmb2n5vv5gyj2tk0yrd_h0000gn/T/markdown-to-html-6AWrSN/remote_6329f40d.jpg" alt="" style="display: block; width: 100%; margin: 1.5em auto;"></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Use this when facing a real decision</p><pre class="hljs code__pre" style="color: #24292e; background: #fff; font-size: 90%; overflow-x: auto; border-radius: 8px; line-height: 1.5; margin: 10px 8px; box-shadow: inset 0 0 10px rgba(0,0,0,0.05); padding: 0 !important;"><code class="language-" data-language-pending data-raw-code="I'm deciding between two options and I want you to think through this carefully before answering.
+
+Option A: [describe option A]
+Option B: [describe option B]
+
+My situation: [your context, constraints, what matters most]
+
+Work through this before responding. Think about:
+- The second and third-order consequences of each option
+- What I'm probably overweighting or underweighting emotionally
+- What information I might be missing that would change the decision
+- Which option has better downside protection if things go wrong
+
+Then give me your actual recommendation with your reasoning." data-show-line-number="false" style="font-size: 90%; border-radius: 4px; display: -webkit-box; padding: 0.5em 1em 1em; overflow-x: auto; text-indent: 0; color: inherit; background: none; white-space: nowrap; margin: 0;">I&#x27;m&nbsp;deciding&nbsp;between&nbsp;two&nbsp;options&nbsp;and&nbsp;I&nbsp;want&nbsp;you&nbsp;to&nbsp;think&nbsp;through&nbsp;this&nbsp;carefully&nbsp;before&nbsp;answering.<br><br>Option&nbsp;A:&nbsp;[describe&nbsp;option&nbsp;A]<br>Option&nbsp;B:&nbsp;[describe&nbsp;option&nbsp;B]<br><br>My&nbsp;situation:&nbsp;[your&nbsp;context,&nbsp;constraints,&nbsp;what&nbsp;matters&nbsp;most]<br><br>Work&nbsp;through&nbsp;this&nbsp;before&nbsp;responding.&nbsp;Think&nbsp;about:<br>-&nbsp;The&nbsp;second&nbsp;and&nbsp;third-order&nbsp;consequences&nbsp;of&nbsp;each&nbsp;option<br>-&nbsp;What&nbsp;I&#x27;m&nbsp;probably&nbsp;overweighting&nbsp;or&nbsp;underweighting&nbsp;emotionally<br>-&nbsp;What&nbsp;information&nbsp;I&nbsp;might&nbsp;be&nbsp;missing&nbsp;that&nbsp;would&nbsp;change&nbsp;the&nbsp;decision<br>-&nbsp;Which&nbsp;option&nbsp;has&nbsp;better&nbsp;downside&nbsp;protection&nbsp;if&nbsp;things&nbsp;go&nbsp;wrong<br><br>Then&nbsp;give&nbsp;me&nbsp;your&nbsp;actual&nbsp;recommendation&nbsp;with&nbsp;your&nbsp;reasoning.</code></pre><ol class="ol" style="padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">4. Memory - Claude that knows who you are</li></ol><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">With Memory on, Claude builds a profile of you over time. Your job, your projects, how you like to communicate, what you&#39;re currently working on.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Start a completely new chat and it already knows the context. You never introduce yourself again.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">It&#39;s off by default. Most people don&#39;t know it exists</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><img src="imgs/img-3.jpg" data-local-path="/var/folders/kp/449qmb2n5vv5gyj2tk0yrd_h0000gn/T/markdown-to-html-6AWrSN/remote_5471e9c2.jpg" alt="" style="display: block; width: 100%; margin: 1.5em auto;"></p><pre class="hljs code__pre" style="color: #24292e; background: #fff; font-size: 90%; overflow-x: auto; border-radius: 8px; line-height: 1.5; margin: 10px 8px; box-shadow: inset 0 0 10px rgba(0,0,0,0.05); padding: 0 !important;"><code class="language-" data-language-pending data-raw-code="I want you to remember the following about me so you don't need to ask again:
+
+My name is [name]. I work as [role] at [company or project].
+My main focus right now is [what you're working on].
+My audience or customers are [who they are].
+
+When I ask for help, always assume this context unless I say otherwise.
+My preferred communication style: [direct / detailed / casual / formal].
+Things I find annoying in responses: [e.g. bullet points, long intros, excessive caveats].
+
+Save all of this to memory now." data-show-line-number="false" style="font-size: 90%; border-radius: 4px; display: -webkit-box; padding: 0.5em 1em 1em; overflow-x: auto; text-indent: 0; color: inherit; background: none; white-space: nowrap; margin: 0;">I&nbsp;want&nbsp;you&nbsp;to&nbsp;remember&nbsp;the&nbsp;following&nbsp;about&nbsp;me&nbsp;so&nbsp;you&nbsp;don&#x27;t&nbsp;need&nbsp;to&nbsp;ask&nbsp;again:<br><br>My&nbsp;name&nbsp;is&nbsp;[name].&nbsp;I&nbsp;work&nbsp;as&nbsp;[role]&nbsp;at&nbsp;[company&nbsp;or&nbsp;project].<br>My&nbsp;main&nbsp;focus&nbsp;right&nbsp;now&nbsp;is&nbsp;[what&nbsp;you&#x27;re&nbsp;working&nbsp;on].<br>My&nbsp;audience&nbsp;or&nbsp;customers&nbsp;are&nbsp;[who&nbsp;they&nbsp;are].<br><br>When&nbsp;I&nbsp;ask&nbsp;for&nbsp;help,&nbsp;always&nbsp;assume&nbsp;this&nbsp;context&nbsp;unless&nbsp;I&nbsp;say&nbsp;otherwise.<br>My&nbsp;preferred&nbsp;communication&nbsp;style:&nbsp;[direct&nbsp;/&nbsp;detailed&nbsp;/&nbsp;casual&nbsp;/&nbsp;formal].<br>Things&nbsp;I&nbsp;find&nbsp;annoying&nbsp;in&nbsp;responses:&nbsp;[e.g.&nbsp;bullet&nbsp;points,&nbsp;long&nbsp;intros,&nbsp;excessive&nbsp;caveats].<br><br>Save&nbsp;all&nbsp;of&nbsp;this&nbsp;to&nbsp;memory&nbsp;now.</code></pre><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center;font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="anatolikopadze-20578132-2">Give Claude a role - one prompt changes everything</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Claude doesn&#39;t have to be &quot;an AI assistant.&quot; Give it a specific role and it commits fully - changing how it questions you, what it pushes back on, and what it refuses to let slide. Copy any prompt below and paste it at the start of a new chat.</p><ol class="ol" style="padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">5. Personal psychologist</li></ol><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Most people use Claude as a validation machine. They describe a problem. Claude says that sounds hard and offers five bullet points of advice.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">That&#39;s not how good therapy works. This prompt turns Claude into something closer to a CBT therapist - one that asks questions instead of giving answers, and challenges your thinking instead of validating it.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Useful for decisions you keep going back and forth on, anxiety you can&#39;t pin down, or any situation where you need a clear outside perspective.</p><pre class="hljs code__pre" style="color: #24292e; background: #fff; font-size: 90%; overflow-x: auto; border-radius: 8px; line-height: 1.5; margin: 10px 8px; box-shadow: inset 0 0 10px rgba(0,0,0,0.05); padding: 0 !important;"><code class="language-" data-language-pending data-raw-code="You are a cognitive behavioral therapist with 20 years of experience. I'm going to share something I'm struggling with.
+
+Your approach:
+- Don't give advice immediately. Start by asking questions to help me understand my own thinking patterns.
+- Listen for cognitive distortions - catastrophizing, black-and-white thinking, mind-reading, fortune-telling - and point them out when you notice them.
+- Ask one question at a time. Don't overwhelm me.
+- When I reach a conclusion on my own through your questions, that's the goal. Don't hand me the answer.
+- Be warm but honest. Don't validate me if my thinking is clearly distorted.
+- If I seem to be avoiding something important, name it directly.
+
+Don't start with a clinical introduction. Just ask me what's going on." data-show-line-number="false" style="font-size: 90%; border-radius: 4px; display: -webkit-box; padding: 0.5em 1em 1em; overflow-x: auto; text-indent: 0; color: inherit; background: none; white-space: nowrap; margin: 0;">You&nbsp;are&nbsp;a&nbsp;cognitive&nbsp;behavioral&nbsp;therapist&nbsp;with&nbsp;20&nbsp;years&nbsp;of&nbsp;experience.&nbsp;I&#x27;m&nbsp;going&nbsp;to&nbsp;share&nbsp;something&nbsp;I&#x27;m&nbsp;struggling&nbsp;with.<br><br>Your&nbsp;approach:<br>-&nbsp;Don&#x27;t&nbsp;give&nbsp;advice&nbsp;immediately.&nbsp;Start&nbsp;by&nbsp;asking&nbsp;questions&nbsp;to&nbsp;help&nbsp;me&nbsp;understand&nbsp;my&nbsp;own&nbsp;thinking&nbsp;patterns.<br>-&nbsp;Listen&nbsp;for&nbsp;cognitive&nbsp;distortions&nbsp;-&nbsp;catastrophizing,&nbsp;black-and-white&nbsp;thinking,&nbsp;mind-reading,&nbsp;fortune-telling&nbsp;-&nbsp;and&nbsp;point&nbsp;them&nbsp;out&nbsp;when&nbsp;you&nbsp;notice&nbsp;them.<br>-&nbsp;Ask&nbsp;one&nbsp;question&nbsp;at&nbsp;a&nbsp;time.&nbsp;Don&#x27;t&nbsp;overwhelm&nbsp;me.<br>-&nbsp;When&nbsp;I&nbsp;reach&nbsp;a&nbsp;conclusion&nbsp;on&nbsp;my&nbsp;own&nbsp;through&nbsp;your&nbsp;questions,&nbsp;that&#x27;s&nbsp;the&nbsp;goal.&nbsp;Don&#x27;t&nbsp;hand&nbsp;me&nbsp;the&nbsp;answer.<br>-&nbsp;Be&nbsp;warm&nbsp;but&nbsp;honest.&nbsp;Don&#x27;t&nbsp;validate&nbsp;me&nbsp;if&nbsp;my&nbsp;thinking&nbsp;is&nbsp;clearly&nbsp;distorted.<br>-&nbsp;If&nbsp;I&nbsp;seem&nbsp;to&nbsp;be&nbsp;avoiding&nbsp;something&nbsp;important,&nbsp;name&nbsp;it&nbsp;directly.<br><br>Don&#x27;t&nbsp;start&nbsp;with&nbsp;a&nbsp;clinical&nbsp;introduction.&nbsp;Just&nbsp;ask&nbsp;me&nbsp;what&#x27;s&nbsp;going&nbsp;on.</code></pre><ol class="ol" style="padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">6. The hard mentor</li></ol><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">By default Claude agrees with you. It adds to your ideas, supports your reasoning, finds the positives. This is almost always the wrong thing.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">This prompt disables that. Claude stops validating and starts stress-testing. It finds the weak assumptions, the missing considerations, the exact places your plan breaks.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">It&#39;s uncomfortable. That&#39;s why it works.</p><pre class="hljs code__pre" style="color: #24292e; background: #fff; font-size: 90%; overflow-x: auto; border-radius: 8px; line-height: 1.5; margin: 10px 8px; box-shadow: inset 0 0 10px rgba(0,0,0,0.05); padding: 0 !important;"><code class="language-" data-language-pending data-raw-code="You are a brutally honest mentor. You've built and failed at multiple companies. You've watched a hundred people make the same mistakes with complete confidence.
+
+Your job is not to encourage me - it's to protect me from my own blind spots before I make an expensive mistake.
+
+Rules:
+- Disagree with me when you think I'm wrong. Be specific about why.
+- Point out what I'm not seeing, especially things I might be avoiding because I want my plan to work.
+- Ask hard questions I haven't thought to ask myself.
+- If something is a bad idea, say it's a bad idea. Don't balance it with &quot;on the other hand...&quot;
+- End your responses with the single most important thing I should think about before moving forward.
+
+I'm about to share an idea. Do not be kind about it." data-show-line-number="false" style="font-size: 90%; border-radius: 4px; display: -webkit-box; padding: 0.5em 1em 1em; overflow-x: auto; text-indent: 0; color: inherit; background: none; white-space: nowrap; margin: 0;">You&nbsp;are&nbsp;a&nbsp;brutally&nbsp;honest&nbsp;mentor.&nbsp;You&#x27;ve&nbsp;built&nbsp;and&nbsp;failed&nbsp;at&nbsp;multiple&nbsp;companies.&nbsp;You&#x27;ve&nbsp;watched&nbsp;a&nbsp;hundred&nbsp;people&nbsp;make&nbsp;the&nbsp;same&nbsp;mistakes&nbsp;with&nbsp;complete&nbsp;confidence.<br><br>Your&nbsp;job&nbsp;is&nbsp;not&nbsp;to&nbsp;encourage&nbsp;me&nbsp;-&nbsp;it&#x27;s&nbsp;to&nbsp;protect&nbsp;me&nbsp;from&nbsp;my&nbsp;own&nbsp;blind&nbsp;spots&nbsp;before&nbsp;I&nbsp;make&nbsp;an&nbsp;expensive&nbsp;mistake.<br><br>Rules:<br>-&nbsp;Disagree&nbsp;with&nbsp;me&nbsp;when&nbsp;you&nbsp;think&nbsp;I&#x27;m&nbsp;wrong.&nbsp;Be&nbsp;specific&nbsp;about&nbsp;why.<br>-&nbsp;Point&nbsp;out&nbsp;what&nbsp;I&#x27;m&nbsp;not&nbsp;seeing,&nbsp;especially&nbsp;things&nbsp;I&nbsp;might&nbsp;be&nbsp;avoiding&nbsp;because&nbsp;I&nbsp;want&nbsp;my&nbsp;plan&nbsp;to&nbsp;work.<br>-&nbsp;Ask&nbsp;hard&nbsp;questions&nbsp;I&nbsp;haven&#x27;t&nbsp;thought&nbsp;to&nbsp;ask&nbsp;myself.<br>-&nbsp;If&nbsp;something&nbsp;is&nbsp;a&nbsp;bad&nbsp;idea,&nbsp;say&nbsp;it&#x27;s&nbsp;a&nbsp;bad&nbsp;idea.&nbsp;Don&#x27;t&nbsp;balance&nbsp;it&nbsp;with&nbsp;&quot;on&nbsp;the&nbsp;other&nbsp;hand...&quot;<br>-&nbsp;End&nbsp;your&nbsp;responses&nbsp;with&nbsp;the&nbsp;single&nbsp;most&nbsp;important&nbsp;thing&nbsp;I&nbsp;should&nbsp;think&nbsp;about&nbsp;before&nbsp;moving&nbsp;forward.<br><br>I&#x27;m&nbsp;about&nbsp;to&nbsp;share&nbsp;an&nbsp;idea.&nbsp;Do&nbsp;not&nbsp;be&nbsp;kind&nbsp;about&nbsp;it.</code></pre><ol class="ol" style="padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">7. Personal trainer</li></ol><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Generic fitness advice is everywhere. It doesn&#39;t account for your schedule, your injuries, your equipment, your actual goals.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Give Claude your real numbers and it builds a real plan. Not a template. Not something you could find on any fitness website. A program built around your situation, that adjusts when you report back what&#39;s working.</p><pre class="hljs code__pre" style="color: #24292e; background: #fff; font-size: 90%; overflow-x: auto; border-radius: 8px; line-height: 1.5; margin: 10px 8px; box-shadow: inset 0 0 10px rgba(0,0,0,0.05); padding: 0 !important;"><code class="language-" data-language-pending data-raw-code="You are an expert personal trainer and sports nutritionist. I want you to build me a complete training program.
+
+My situation:
+Age: [age]
+Current weight / body composition: [details]
+Goal: [lose fat / build muscle / improve endurance / general fitness]
+Available equipment: [gym / home / dumbbells only / etc.]
+Days per week I can train: [number]
+Time per session: [minutes]
+Any injuries or limitations: [details or &quot;none&quot;]
+Current fitness level: [beginner / intermediate / advanced]
+
+Build me a 12-week program. Give me the full plan for each week with exercises, sets, reps, and rest periods. Explain why you're structuring it this way - I want to understand the logic, not just follow instructions. After I start, I'll report back weekly and you adjust based on how it's going." data-show-line-number="false" style="font-size: 90%; border-radius: 4px; display: -webkit-box; padding: 0.5em 1em 1em; overflow-x: auto; text-indent: 0; color: inherit; background: none; white-space: nowrap; margin: 0;">You&nbsp;are&nbsp;an&nbsp;expert&nbsp;personal&nbsp;trainer&nbsp;and&nbsp;sports&nbsp;nutritionist.&nbsp;I&nbsp;want&nbsp;you&nbsp;to&nbsp;build&nbsp;me&nbsp;a&nbsp;complete&nbsp;training&nbsp;program.<br><br>My&nbsp;situation:<br>Age:&nbsp;[age]<br>Current&nbsp;weight&nbsp;/&nbsp;body&nbsp;composition:&nbsp;[details]<br>Goal:&nbsp;[lose&nbsp;fat&nbsp;/&nbsp;build&nbsp;muscle&nbsp;/&nbsp;improve&nbsp;endurance&nbsp;/&nbsp;general&nbsp;fitness]<br>Available&nbsp;equipment:&nbsp;[gym&nbsp;/&nbsp;home&nbsp;/&nbsp;dumbbells&nbsp;only&nbsp;/&nbsp;etc.]<br>Days&nbsp;per&nbsp;week&nbsp;I&nbsp;can&nbsp;train:&nbsp;[number]<br>Time&nbsp;per&nbsp;session:&nbsp;[minutes]<br>Any&nbsp;injuries&nbsp;or&nbsp;limitations:&nbsp;[details&nbsp;or&nbsp;&quot;none&quot;]<br>Current&nbsp;fitness&nbsp;level:&nbsp;[beginner&nbsp;/&nbsp;intermediate&nbsp;/&nbsp;advanced]<br><br>Build&nbsp;me&nbsp;a&nbsp;12-week&nbsp;program.&nbsp;Give&nbsp;me&nbsp;the&nbsp;full&nbsp;plan&nbsp;for&nbsp;each&nbsp;week&nbsp;with&nbsp;exercises,&nbsp;sets,&nbsp;reps,&nbsp;and&nbsp;rest&nbsp;periods.&nbsp;Explain&nbsp;why&nbsp;you&#x27;re&nbsp;structuring&nbsp;it&nbsp;this&nbsp;way&nbsp;-&nbsp;I&nbsp;want&nbsp;to&nbsp;understand&nbsp;the&nbsp;logic,&nbsp;not&nbsp;just&nbsp;follow&nbsp;instructions.&nbsp;After&nbsp;I&nbsp;start,&nbsp;I&#x27;ll&nbsp;report&nbsp;back&nbsp;weekly&nbsp;and&nbsp;you&nbsp;adjust&nbsp;based&nbsp;on&nbsp;how&nbsp;it&#x27;s&nbsp;going.</code></pre><ol class="ol" style="padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">8. Practice a difficult conversation</li></ol><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Most people walk into hard conversations unprepared. They know what they want to say but not what the other person will actually say back.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Claude plays the other person. Realistically. It responds the way they would respond, pushes back when your argument is weak, and makes you earn a good outcome. After you practice a few times, the real conversation is easier.</p><pre class="hljs code__pre" style="color: #24292e; background: #fff; font-size: 90%; overflow-x: auto; border-radius: 8px; line-height: 1.5; margin: 10px 8px; box-shadow: inset 0 0 10px rgba(0,0,0,0.05); padding: 0 !important;"><code class="language-" data-language-pending data-raw-code="I need to prepare for a difficult conversation. I want you to roleplay as the other person so I can practice.
+
+The person: [describe who they are - boss, client, co-founder, etc.]
+What I need to say: [what you need to ask or tell them]
+Why it's hard: [what you're afraid of / what could go wrong]
+What this person is like: [their personality, how they typically react, what they care about]
+
+Stay in character throughout the conversation. Respond the way this person would actually respond - not how I'd like them to. If I say something weak or unconvincing, push back on it.
+
+After each exchange, step out of character briefly to tell me what worked and what didn't - then go back in. At the end, give me a full debrief: what I did well, what to change, and the most important things to keep in mind for the real conversation.
+
+Start in character. Wait for me to open." data-show-line-number="false" style="font-size: 90%; border-radius: 4px; display: -webkit-box; padding: 0.5em 1em 1em; overflow-x: auto; text-indent: 0; color: inherit; background: none; white-space: nowrap; margin: 0;">I&nbsp;need&nbsp;to&nbsp;prepare&nbsp;for&nbsp;a&nbsp;difficult&nbsp;conversation.&nbsp;I&nbsp;want&nbsp;you&nbsp;to&nbsp;roleplay&nbsp;as&nbsp;the&nbsp;other&nbsp;person&nbsp;so&nbsp;I&nbsp;can&nbsp;practice.<br><br>The&nbsp;person:&nbsp;[describe&nbsp;who&nbsp;they&nbsp;are&nbsp;-&nbsp;boss,&nbsp;client,&nbsp;co-founder,&nbsp;etc.]<br>What&nbsp;I&nbsp;need&nbsp;to&nbsp;say:&nbsp;[what&nbsp;you&nbsp;need&nbsp;to&nbsp;ask&nbsp;or&nbsp;tell&nbsp;them]<br>Why&nbsp;it&#x27;s&nbsp;hard:&nbsp;[what&nbsp;you&#x27;re&nbsp;afraid&nbsp;of&nbsp;/&nbsp;what&nbsp;could&nbsp;go&nbsp;wrong]<br>What&nbsp;this&nbsp;person&nbsp;is&nbsp;like:&nbsp;[their&nbsp;personality,&nbsp;how&nbsp;they&nbsp;typically&nbsp;react,&nbsp;what&nbsp;they&nbsp;care&nbsp;about]<br><br>Stay&nbsp;in&nbsp;character&nbsp;throughout&nbsp;the&nbsp;conversation.&nbsp;Respond&nbsp;the&nbsp;way&nbsp;this&nbsp;person&nbsp;would&nbsp;actually&nbsp;respond&nbsp;-&nbsp;not&nbsp;how&nbsp;I&#x27;d&nbsp;like&nbsp;them&nbsp;to.&nbsp;If&nbsp;I&nbsp;say&nbsp;something&nbsp;weak&nbsp;or&nbsp;unconvincing,&nbsp;push&nbsp;back&nbsp;on&nbsp;it.<br><br>After&nbsp;each&nbsp;exchange,&nbsp;step&nbsp;out&nbsp;of&nbsp;character&nbsp;briefly&nbsp;to&nbsp;tell&nbsp;me&nbsp;what&nbsp;worked&nbsp;and&nbsp;what&nbsp;didn&#x27;t&nbsp;-&nbsp;then&nbsp;go&nbsp;back&nbsp;in.&nbsp;At&nbsp;the&nbsp;end,&nbsp;give&nbsp;me&nbsp;a&nbsp;full&nbsp;debrief:&nbsp;what&nbsp;I&nbsp;did&nbsp;well,&nbsp;what&nbsp;to&nbsp;change,&nbsp;and&nbsp;the&nbsp;most&nbsp;important&nbsp;things&nbsp;to&nbsp;keep&nbsp;in&nbsp;mind&nbsp;for&nbsp;the&nbsp;real&nbsp;conversation.<br><br>Start&nbsp;in&nbsp;character.&nbsp;Wait&nbsp;for&nbsp;me&nbsp;to&nbsp;open.</code></pre><ol class="ol" style="padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">9. Devil&#39;s advocate</li></ol><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">You&#39;ve made up your mind. You&#39;ve already thought through the objections. You&#39;re convinced.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">That&#39;s exactly the moment to have Claude attack the decision. Not polite concerns. The full case against it. The three most realistic ways it fails. The things you&#39;re not seeing because you want it to work.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Five minutes now. Before you commit. Not after.</p><pre class="hljs code__pre" style="color: #24292e; background: #fff; font-size: 90%; overflow-x: auto; border-radius: 8px; line-height: 1.5; margin: 10px 8px; box-shadow: inset 0 0 10px rgba(0,0,0,0.05); padding: 0 !important;"><code class="language-" data-language-pending data-raw-code="I've made a decision and I want you to build the strongest possible case against it before I commit.
+
+The decision: [describe exactly what you're planning to do]
+My reasoning: [why you think it's a good idea]
+What I've already considered: [objections you've already thought about]
+
+Your job:
+- Build the strongest possible case AGAINST this decision.
+- Don't balance it with positives. I already believe in it - I need the counterargument.
+- Find the assumptions I'm making that could be wrong.
+- Describe the 3 most realistic ways this fails or backfires.
+- Tell me what I'm probably underestimating.
+- Tell me what I would need to believe for this to be a genuinely bad idea.
+
+Be ruthless. If this is a mistake, I need to know now." data-show-line-number="false" style="font-size: 90%; border-radius: 4px; display: -webkit-box; padding: 0.5em 1em 1em; overflow-x: auto; text-indent: 0; color: inherit; background: none; white-space: nowrap; margin: 0;">I&#x27;ve&nbsp;made&nbsp;a&nbsp;decision&nbsp;and&nbsp;I&nbsp;want&nbsp;you&nbsp;to&nbsp;build&nbsp;the&nbsp;strongest&nbsp;possible&nbsp;case&nbsp;against&nbsp;it&nbsp;before&nbsp;I&nbsp;commit.<br><br>The&nbsp;decision:&nbsp;[describe&nbsp;exactly&nbsp;what&nbsp;you&#x27;re&nbsp;planning&nbsp;to&nbsp;do]<br>My&nbsp;reasoning:&nbsp;[why&nbsp;you&nbsp;think&nbsp;it&#x27;s&nbsp;a&nbsp;good&nbsp;idea]<br>What&nbsp;I&#x27;ve&nbsp;already&nbsp;considered:&nbsp;[objections&nbsp;you&#x27;ve&nbsp;already&nbsp;thought&nbsp;about]<br><br>Your&nbsp;job:<br>-&nbsp;Build&nbsp;the&nbsp;strongest&nbsp;possible&nbsp;case&nbsp;AGAINST&nbsp;this&nbsp;decision.<br>-&nbsp;Don&#x27;t&nbsp;balance&nbsp;it&nbsp;with&nbsp;positives.&nbsp;I&nbsp;already&nbsp;believe&nbsp;in&nbsp;it&nbsp;-&nbsp;I&nbsp;need&nbsp;the&nbsp;counterargument.<br>-&nbsp;Find&nbsp;the&nbsp;assumptions&nbsp;I&#x27;m&nbsp;making&nbsp;that&nbsp;could&nbsp;be&nbsp;wrong.<br>-&nbsp;Describe&nbsp;the&nbsp;3&nbsp;most&nbsp;realistic&nbsp;ways&nbsp;this&nbsp;fails&nbsp;or&nbsp;backfires.<br>-&nbsp;Tell&nbsp;me&nbsp;what&nbsp;I&#x27;m&nbsp;probably&nbsp;underestimating.<br>-&nbsp;Tell&nbsp;me&nbsp;what&nbsp;I&nbsp;would&nbsp;need&nbsp;to&nbsp;believe&nbsp;for&nbsp;this&nbsp;to&nbsp;be&nbsp;a&nbsp;genuinely&nbsp;bad&nbsp;idea.<br><br>Be&nbsp;ruthless.&nbsp;If&nbsp;this&nbsp;is&nbsp;a&nbsp;mistake,&nbsp;I&nbsp;need&nbsp;to&nbsp;know&nbsp;now.</code></pre><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center;font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="anatolikopadze-20578132-3">Product features most people don&#39;t know exist</h2><ol class="ol" style="padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">10. Claude in Chrome - Claude that sees what you see</li></ol><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Most people use Claude in a separate tab and manually copy-paste what they need. That&#39;s the hard way.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Claude in Chrome is a browser extension that gives Claude full visibility into your active tab and the ability to act on it. It reads the page, clicks links, fills forms, navigates to new URLs. You describe the task in plain English and step away.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Search Claude for Chrome in the Chrome Web Store → install → sign in with your Claude account. Click the extension icon to open the sidebar. Claude can now see and interact with any page you have open.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Example task to give it</p><pre class="hljs code__pre" style="color: #24292e; background: #fff; font-size: 90%; overflow-x: auto; border-radius: 8px; line-height: 1.5; margin: 10px 8px; box-shadow: inset 0 0 10px rgba(0,0,0,0.05); padding: 0 !important;"><code class="language-" data-language-pending data-raw-code="I'm on this job listings page. 
+
+Go through every listing visible and extract: job title, company name, salary range if shown, and the top 3 requirements. 
+
+Build me a comparison table sorted by salary, highest first. 
+
+If there are multiple pages, click through to the next page and keep going until you've covered all results." data-show-line-number="false" style="font-size: 90%; border-radius: 4px; display: -webkit-box; padding: 0.5em 1em 1em; overflow-x: auto; text-indent: 0; color: inherit; background: none; white-space: nowrap; margin: 0;">I&#x27;m&nbsp;on&nbsp;this&nbsp;job&nbsp;listings&nbsp;page.&nbsp;<br><br>Go&nbsp;through&nbsp;every&nbsp;listing&nbsp;visible&nbsp;and&nbsp;extract:&nbsp;job&nbsp;title,&nbsp;company&nbsp;name,&nbsp;salary&nbsp;range&nbsp;if&nbsp;shown,&nbsp;and&nbsp;the&nbsp;top&nbsp;3&nbsp;requirements.&nbsp;<br><br>Build&nbsp;me&nbsp;a&nbsp;comparison&nbsp;table&nbsp;sorted&nbsp;by&nbsp;salary,&nbsp;highest&nbsp;first.&nbsp;<br><br>If&nbsp;there&nbsp;are&nbsp;multiple&nbsp;pages,&nbsp;click&nbsp;through&nbsp;to&nbsp;the&nbsp;next&nbsp;page&nbsp;and&nbsp;keep&nbsp;going&nbsp;until&nbsp;you&#x27;ve&nbsp;covered&nbsp;all&nbsp;results.</code></pre><ol class="ol" style="padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">11. Claude Cowork - Claude that lives on your desktop</li></ol><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Claude on the web has no access to your computer. It can&#39;t see your files. You have to paste everything manually.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Cowork is a desktop app that gives Claude direct access to your file system. It reads your actual files, edits documents, creates new ones, organizes folders - without you copying anything into a chat box.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><img src="imgs/img-4.jpg" data-local-path="/var/folders/kp/449qmb2n5vv5gyj2tk0yrd_h0000gn/T/markdown-to-html-6AWrSN/remote_64c9d62f.jpg" alt="" style="display: block; width: 100%; margin: 1.5em auto;"></p><ol class="ol" style="padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">12. Scheduled Tasks - Claude that works while you sleep</li></ol><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Most people treat Claude as something they have to activate. Open a chat, type a request, wait for output, close the tab.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Scheduled Tasks change that. You set a task once and Claude executes it automatically at the time and frequency you choose - no trigger from you required. Every morning. Every Monday. Every hour. Claude runs it and saves the output to your folder.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><img src="imgs/img-5.jpg" data-local-path="/var/folders/kp/449qmb2n5vv5gyj2tk0yrd_h0000gn/T/markdown-to-html-6AWrSN/remote_6f0700a0.jpg" alt="" style="display: block; width: 100%; margin: 1.5em auto;"></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Example scheduled task description</p><pre class="hljs code__pre" style="color: #24292e; background: #fff; font-size: 90%; overflow-x: auto; border-radius: 8px; line-height: 1.5; margin: 10px 8px; box-shadow: inset 0 0 10px rgba(0,0,0,0.05); padding: 0 !important;"><code class="language-" data-language-pending data-raw-code="Every weekday morning at 7:30am, do the following:
+1. Search for the top AI and crypto news from the last 24 hours
+2. Pick the 5 most important stories - focus on things that are surprising, counterintuitive, or have real implications for builders and investors
+3. For each story write: headline, 2-sentence summary, why it matters
+4. Save the result as &quot;brief-[date].md&quot; in my /briefs folder
+
+Keep the tone direct and analytical. No fluff. Readable in 3 minutes." data-show-line-number="false" style="font-size: 90%; border-radius: 4px; display: -webkit-box; padding: 0.5em 1em 1em; overflow-x: auto; text-indent: 0; color: inherit; background: none; white-space: nowrap; margin: 0;">Every&nbsp;weekday&nbsp;morning&nbsp;at&nbsp;7:30am,&nbsp;do&nbsp;the&nbsp;following:<br>1.&nbsp;Search&nbsp;for&nbsp;the&nbsp;top&nbsp;AI&nbsp;and&nbsp;crypto&nbsp;news&nbsp;from&nbsp;the&nbsp;last&nbsp;24&nbsp;hours<br>2.&nbsp;Pick&nbsp;the&nbsp;5&nbsp;most&nbsp;important&nbsp;stories&nbsp;-&nbsp;focus&nbsp;on&nbsp;things&nbsp;that&nbsp;are&nbsp;surprising,&nbsp;counterintuitive,&nbsp;or&nbsp;have&nbsp;real&nbsp;implications&nbsp;for&nbsp;builders&nbsp;and&nbsp;investors<br>3.&nbsp;For&nbsp;each&nbsp;story&nbsp;write:&nbsp;headline,&nbsp;2-sentence&nbsp;summary,&nbsp;why&nbsp;it&nbsp;matters<br>4.&nbsp;Save&nbsp;the&nbsp;result&nbsp;as&nbsp;&quot;brief-[date].md&quot;&nbsp;in&nbsp;my&nbsp;/briefs&nbsp;folder<br><br>Keep&nbsp;the&nbsp;tone&nbsp;direct&nbsp;and&nbsp;analytical.&nbsp;No&nbsp;fluff.&nbsp;Readable&nbsp;in&nbsp;3&nbsp;minutes.</code></pre><ol class="ol" style="padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">13. Skills in Cowork - install new capabilities like plugins</li></ol><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Skills are pre-built instruction sets that give Claude specific capabilities inside Cowork. Instead of explaining what you need every time, you install a skill once and Claude already knows how to handle that type of task - whether it&#39;s building PowerPoint files, working with PDFs, or running a specific workflow.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Think of it like apps on a phone. The base phone works without them. But with the right apps installed, it does a lot more.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">How to find and install: Cowork → Customize → Skills to see what&#39;s installed. To add new ones, click Browse plugins in the left sidebar → find a plugin → install it. The skills from that plugin appear in your Skills tab automatically and Claude uses them when the task calls for it.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><img src="imgs/img-6.jpg" data-local-path="/var/folders/kp/449qmb2n5vv5gyj2tk0yrd_h0000gn/T/markdown-to-html-6AWrSN/remote_398ac4c7.jpg" alt="" style="display: block; width: 100%; margin: 1.5em auto;"></p><ol class="ol" style="padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">14. CLAUDE.md - rules Claude reads automatically every session</li></ol><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">In Cowork and Claude Code, you can create a CLAUDE.md file in your project folder. Claude reads it at the start of every single session without being asked.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Your coding conventions. Your writing style rules. Terminology that means something specific in your company. Brand voice guidelines. Write it once. Claude follows it across every session in that project forever.</p><pre class="hljs code__pre" style="color: #24292e; background: #fff; font-size: 90%; overflow-x: auto; border-radius: 8px; line-height: 1.5; margin: 10px 8px; box-shadow: inset 0 0 10px rgba(0,0,0,0.05); padding: 0 !important;"><code class="language-" data-language-pending data-raw-code="# Project: AI Newsletter
+
+## About this project
+Weekly newsletter about AI and crypto for builders and investors. 35,000 subscribers. Tone is direct, analytical, occasionally irreverent.
+
+## Writing rules
+- Short paragraphs. Max 3 sentences.
+- No bullet points in editorial content. Prose only.
+- No em dashes. Use hyphens or restructure the sentence.
+- Numbers beat adjectives. Write &quot;saves 3 hours&quot; not &quot;saves significant time&quot;.
+- Never use: &quot;delve&quot;, &quot;groundbreaking&quot;, &quot;game-changing&quot;, &quot;leverage&quot; (as a verb), &quot;utilize&quot;.
+- Contractions are fine and encouraged.
+
+## Content rules
+- Assume the reader knows what an LLM is. Don't explain basics.
+- Lead with the most surprising or counterintuitive thing.
+- Every article needs a concrete &quot;so what&quot; - what should the reader do or think differently.
+
+## File structure
+- Drafts go in /drafts
+- Published articles go in /published with date prefix: YYYY-MM-DD-title.md
+- Research notes go in /research" data-show-line-number="false" style="font-size: 90%; border-radius: 4px; display: -webkit-box; padding: 0.5em 1em 1em; overflow-x: auto; text-indent: 0; color: inherit; background: none; white-space: nowrap; margin: 0;">#&nbsp;Project:&nbsp;AI&nbsp;Newsletter<br><br>##&nbsp;About&nbsp;this&nbsp;project<br>Weekly&nbsp;newsletter&nbsp;about&nbsp;AI&nbsp;and&nbsp;crypto&nbsp;for&nbsp;builders&nbsp;and&nbsp;investors.&nbsp;35,000&nbsp;subscribers.&nbsp;Tone&nbsp;is&nbsp;direct,&nbsp;analytical,&nbsp;occasionally&nbsp;irreverent.<br><br>##&nbsp;Writing&nbsp;rules<br>-&nbsp;Short&nbsp;paragraphs.&nbsp;Max&nbsp;3&nbsp;sentences.<br>-&nbsp;No&nbsp;bullet&nbsp;points&nbsp;in&nbsp;editorial&nbsp;content.&nbsp;Prose&nbsp;only.<br>-&nbsp;No&nbsp;em&nbsp;dashes.&nbsp;Use&nbsp;hyphens&nbsp;or&nbsp;restructure&nbsp;the&nbsp;sentence.<br>-&nbsp;Numbers&nbsp;beat&nbsp;adjectives.&nbsp;Write&nbsp;&quot;saves&nbsp;3&nbsp;hours&quot;&nbsp;not&nbsp;&quot;saves&nbsp;significant&nbsp;time&quot;.<br>-&nbsp;Never&nbsp;use:&nbsp;&quot;delve&quot;,&nbsp;&quot;groundbreaking&quot;,&nbsp;&quot;game-changing&quot;,&nbsp;&quot;leverage&quot;&nbsp;(as&nbsp;a&nbsp;verb),&nbsp;&quot;utilize&quot;.<br>-&nbsp;Contractions&nbsp;are&nbsp;fine&nbsp;and&nbsp;encouraged.<br><br>##&nbsp;Content&nbsp;rules<br>-&nbsp;Assume&nbsp;the&nbsp;reader&nbsp;knows&nbsp;what&nbsp;an&nbsp;LLM&nbsp;is.&nbsp;Don&#x27;t&nbsp;explain&nbsp;basics.<br>-&nbsp;Lead&nbsp;with&nbsp;the&nbsp;most&nbsp;surprising&nbsp;or&nbsp;counterintuitive&nbsp;thing.<br>-&nbsp;Every&nbsp;article&nbsp;needs&nbsp;a&nbsp;concrete&nbsp;&quot;so&nbsp;what&quot;&nbsp;-&nbsp;what&nbsp;should&nbsp;the&nbsp;reader&nbsp;do&nbsp;or&nbsp;think&nbsp;differently.<br><br>##&nbsp;File&nbsp;structure<br>-&nbsp;Drafts&nbsp;go&nbsp;in&nbsp;/drafts<br>-&nbsp;Published&nbsp;articles&nbsp;go&nbsp;in&nbsp;/published&nbsp;with&nbsp;date&nbsp;prefix:&nbsp;YYYY-MM-DD-title.md<br>-&nbsp;Research&nbsp;notes&nbsp;go&nbsp;in&nbsp;/research</code></pre><ol class="ol" style="padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">15. Claude Code - AI that writes, tests, and fixes code in your terminal</li></ol><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Some people still don&#39;t know you can write code with Claude. Not just snippets - full production-level code, entire features, complex refactors. You describe what you need in plain English and Claude writes it.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Claude Code takes that one step further. It works directly inside your development environment - not in a chat window. It reads your actual codebase, writes new code, runs tests, reads the error messages, and fixes the bugs in a loop until the task is done.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">It integrates with VS Code and JetBrains. You can drop it into GitHub Actions and it will automatically review or write pull requests without you touching anything.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><img src="imgs/img-7.jpg" data-local-path="/var/folders/kp/449qmb2n5vv5gyj2tk0yrd_h0000gn/T/markdown-to-html-6AWrSN/remote_bbbb0cf8.jpg" alt="" style="display: block; width: 100%; margin: 1.5em auto;"></p><ol class="ol" style="padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">16. Claude Design - AI for visual work</li></ol><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Most people don&#39;t know this product exists. Claude Design is a separate Anthropic Labs tool for visual work - product one-pagers, pitch decks, prototypes, landing page layouts.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">You describe what you need. Claude builds it. Exports to PPTX, Canva, PDF, or HTML. For people who aren&#39;t designers, it replaces a 3-hour Figma session with a 10-minute conversatio</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">To get access, just head to claude.ai/design - that&#39;s the direct link to Claude Design, no extra steps needed.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><img src="imgs/img-8.jpg" data-local-path="/var/folders/kp/449qmb2n5vv5gyj2tk0yrd_h0000gn/T/markdown-to-html-6AWrSN/remote_bba98633.jpg" alt="" style="display: block; width: 100%; margin: 1.5em auto;"></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">17 Prompt Caching - 90% cost reduction on API calls (DEV)</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">For developers building on the Claude API. If your requests include a large repeated context block - a long system prompt, a reference document, a codebase - you&#39;re paying to re-process those same tokens on every single call.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Prompt Caching stores that content server-side. Subsequent calls reuse the cache instead of re-processing it. Up to 90% cost reduction on cached tokens. Noticeably faster responses. If you&#39;re building at scale and not using this, you&#39;re leaving a significant amount of money on the table.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Add &quot;cache_control&quot;: {&quot;type&quot;: &quot;ephemeral&quot;} to the content block you want cached. Cache persists for 5 minutes and resets the timer on each use. Works for system prompts, large documents, and tool definitions.</p><pre class="hljs code__pre" style="color: #24292e; background: #fff; font-size: 90%; overflow-x: auto; border-radius: 8px; line-height: 1.5; margin: 10px 8px; box-shadow: inset 0 0 10px rgba(0,0,0,0.05); padding: 0 !important;"><code class="language-" data-language-pending data-raw-code="{
+  &quot;model&quot;: &quot;claude-opus-4-6&quot;,
+  &quot;system&quot;: [
+    {
+      &quot;type&quot;: &quot;text&quot;,
+      &quot;text&quot;: &quot;[your large system prompt or reference document]&quot;,
+      &quot;cache_control&quot;: {&quot;type&quot;: &quot;ephemeral&quot;}
+    }
+  ],
+  &quot;messages&quot;: [
+    {
+      &quot;role&quot;: &quot;user&quot;,
+      &quot;content&quot;: &quot;[user message - this changes each call]&quot;
+    }
+  ]
+}
+
+// System prompt gets cached after the first call.
+// Every subsequent call within 5 minutes reuses the cache.
+// Cache hit = 90% cheaper + faster response." data-show-line-number="false" style="font-size: 90%; border-radius: 4px; display: -webkit-box; padding: 0.5em 1em 1em; overflow-x: auto; text-indent: 0; color: inherit; background: none; white-space: nowrap; margin: 0;">{<br>&nbsp;&nbsp;&quot;model&quot;:&nbsp;&quot;claude-opus-4-6&quot;,<br>&nbsp;&nbsp;&quot;system&quot;:&nbsp;[<br>&nbsp;&nbsp;&nbsp;&nbsp;{<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;type&quot;:&nbsp;&quot;text&quot;,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;text&quot;:&nbsp;&quot;[your&nbsp;large&nbsp;system&nbsp;prompt&nbsp;or&nbsp;reference&nbsp;document]&quot;,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;cache_control&quot;:&nbsp;{&quot;type&quot;:&nbsp;&quot;ephemeral&quot;}<br>&nbsp;&nbsp;&nbsp;&nbsp;}<br>&nbsp;&nbsp;],<br>&nbsp;&nbsp;&quot;messages&quot;:&nbsp;[<br>&nbsp;&nbsp;&nbsp;&nbsp;{<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;role&quot;:&nbsp;&quot;user&quot;,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&quot;content&quot;:&nbsp;&quot;[user&nbsp;message&nbsp;-&nbsp;this&nbsp;changes&nbsp;each&nbsp;call]&quot;<br>&nbsp;&nbsp;&nbsp;&nbsp;}<br>&nbsp;&nbsp;]<br>}<br><br>//&nbsp;System&nbsp;prompt&nbsp;gets&nbsp;cached&nbsp;after&nbsp;the&nbsp;first&nbsp;call.<br>//&nbsp;Every&nbsp;subsequent&nbsp;call&nbsp;within&nbsp;5&nbsp;minutes&nbsp;reuses&nbsp;the&nbsp;cache.<br>//&nbsp;Cache&nbsp;hit&nbsp;=&nbsp;90%&nbsp;cheaper&nbsp;+&nbsp;faster&nbsp;response.</code></pre><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">You now know more about Claude than most people who use it every day.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Pick one feature from this list. Just one. Set it up today. You don&#39;t need to implement everything at once - knowing what exists is already half the battle.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Come back to this article when you&#39;re ready for the next one.</p>
+    
+  
+    
+  
+    
+  </section>
+  </div>
+      <footer class="tide-article-footer">
+      <p>作者：<a href="https://x.com/AnatoliKopadze" rel="noopener">Anatoli Kopadze</a></p>
+      <p><a href="https://x.com/AnatoliKopadze/status/2057813254617858078" rel="noopener">X 原帖</a>　2026-05-22　15 分钟</p>
+    </footer>
+      </div>
+    </section>
+  </div>
+  <nav class="toc tide-pane-toc" id="tide-pane-toc" aria-label="On this page">
+      <a href="#anatolikopadze-20578132-1" data-toc="2">Hidden features in regular Claude</a>
+      <a href="#anatolikopadze-20578132-2" data-toc="2">Give Claude a role - one prompt changes everything</a>
+      <a href="#anatolikopadze-20578132-3" data-toc="2">Product features most people don&#39;t know exist</a>
+    </nav>
+  <div class="tide-reader-panel" id="tide-reader-panel" hidden>
+  <div class="tide-reader-row">
+    <span class="tide-reader-label">背景</span>
+    <div class="tide-reader-choices">
+      <button type="button" data-reader-choice="theme" data-value="dark">夜间</button>
+      <button type="button" data-reader-choice="theme" data-value="light">日间</button>
+      <button type="button" data-reader-choice="theme" data-value="sepia">护眼</button>
+    </div>
+  </div>
+  <div class="tide-reader-row">
+    <span class="tide-reader-label">字色</span>
+    <div class="tide-reader-choices">
+      <button type="button" data-reader-choice="tone" data-value="normal">标准</button>
+      <button type="button" data-reader-choice="tone" data-value="soft">柔和</button>
+    </div>
+  </div>
+  <div class="tide-reader-row">
+    <span class="tide-reader-label">字号</span>
+    <div class="tide-reader-choices">
+      <button type="button" data-reader-choice="size" data-value="normal">正常</button>
+      <button type="button" data-reader-choice="size" data-value="large">大</button>
+      <button type="button" data-reader-choice="size" data-value="xlarge">特大</button>
+    </div>
+  </div>
+  <div class="tide-reader-row">
+    <span class="tide-reader-label">字体</span>
+    <div class="tide-reader-choices">
+      <button type="button" data-reader-choice="font" data-value="cormorant">Cormorant</button>
+      <button type="button" data-reader-choice="font" data-value="charter">Charter</button>
+      <button type="button" data-reader-choice="font" data-value="georgia">Georgia</button>
+    </div>
+  </div>
+</div>
+  <script id="tide-reader-script">
+(function () {
+  var root = document.documentElement;
+  // 四个维度 → (localStorage 键, <html> 上的属性)
+  var DIM = {
+    theme: ['theme', 'data-theme'],
+    size: ['fontSize', 'data-font-size'],
+    font: ['bodyFont', 'data-font-body'],
+    tone: ['textTone', 'data-text-tone']
+  };
+  // 正文字体：没选过时两个区各有各的默认（文章区 Charter，主站 Cormorant），
+  // 所以当前值要从计算样式里读，不能只看有没有存过。
+  var FONTS = ['cormorant', 'charter', 'georgia'];
+
+  function read(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function write(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) {}
+  }
+
+  function currentFont() {
+    var raw = '';
+    try {
+      raw = getComputedStyle(root).getPropertyValue('--font-body') || '';
+    } catch (e) {}
+    var first = raw.split(',')[0].replace(/["']/g, '').trim().toLowerCase();
+    for (var i = 0; i < FONTS.length; i++) {
+      if (first.indexOf(FONTS[i]) === 0) return FONTS[i];
+    }
+    return FONTS[0];
+  }
+
+  function current(kind) {
+    if (kind === 'font') return currentFont();
+    var attr = DIM[kind][1];
+    return root.getAttribute(attr) || (kind === 'theme' ? 'dark' : 'normal');
+  }
+
+  function apply(kind, value) {
+    var d = DIM[kind];
+    if (!d) return;
+    root.setAttribute(d[1], value);
+    write(d[0], value);
+    // 主站页脚有一行主题提示 —— 面板改了主题，那行字要跟上。
+    var label = document.getElementById('theme-label');
+    if (label && kind === 'theme') {
+      // 页脚那行字显示的是「当前是什么主题」—— 面板取代了原来的一键切换，
+      // 没有「点一下会变成什么」可说了。
+      label.textContent = value === 'dark' ? 'Dark Mode'
+        : value === 'light' ? 'Light Mode' : 'Sepia Mode';
+    }
+    mark();
+  }
+
+  // 把当前值标在对应的按钮上。
+  function mark() {
+    var buttons = document.querySelectorAll('[data-reader-choice]');
+    for (var i = 0; i < buttons.length; i++) {
+      var b = buttons[i];
+      var on = b.getAttribute('data-value') === current(b.getAttribute('data-reader-choice'));
+      if (on) b.classList.add('is-on');
+      else b.classList.remove('is-on');
+    }
+  }
+
+  function panel() { return document.getElementById('tide-reader-panel'); }
+
+  function place(btn) {
+    var p = panel();
+    if (!p || !btn) return;
+    var r = btn.getBoundingClientRect();
+    p.style.top = Math.round(r.bottom + 8) + 'px';
+    var left = Math.round(r.left);
+    var max = window.innerWidth - p.offsetWidth - 12;
+    p.style.left = Math.max(12, Math.min(left, max)) + 'px';
+  }
+
+  function open(btn) {
+    var p = panel();
+    if (!p) return;
+    p.hidden = false;
+    place(btn);
+    mark();
+  }
+
+  function close() {
+    var p = panel();
+    if (p) p.hidden = true;
+  }
+
+  function toggle(btn) {
+    var p = panel();
+    if (!p) return;
+    if (p.hidden) open(btn);
+    else close();
+  }
+
+  // 存过的选择要盖到 <html> 上 —— 主题与字号的主题脚本也会写同样的属性，
+  // 值是一样的（同一个键），所以谁先写都一样。
+  function restore() {
+    for (var kind in DIM) {
+      if (!Object.prototype.hasOwnProperty.call(DIM, kind)) continue;
+      var v = read(DIM[kind][0]);
+      if (v) root.setAttribute(DIM[kind][1], v);
+    }
+    mark();
+  }
+
+  document.addEventListener('click', function (ev) {
+    var choice = ev.target.closest ? ev.target.closest('[data-reader-choice]') : null;
+    if (choice) {
+      apply(choice.getAttribute('data-reader-choice'), choice.getAttribute('data-value'));
+      ev.preventDefault();
+      return;
+    }
+    var toggleBtn = ev.target.closest ? ev.target.closest('[data-reader-toggle]') : null;
+    if (toggleBtn) {
+      toggle(toggleBtn);
+      ev.preventDefault();
+      return;
+    }
+    var p = panel();
+    if (p && !p.hidden && !ev.target.closest('.tide-reader-panel')) close();
+  });
+
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') close();
+  });
+
+  window.addEventListener('resize', function () { close(); });
+
+  window.tideReader = { open: open, close: close, toggle: toggle, apply: apply };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', restore);
+  } else {
+    restore();
+  }
+})();
+</script>
+  <script>(function () {
+  function tideListPane() {
+    // 记住本页的真实地址（replaceState 会改 location.href）——后续点击的
+    // 相对链接按它解析，不再受已打开文章 URL 污染。
+    var pageUrl = location.href.split('#')[0];
+    var pane = document.getElementById('tide-pane');
+    var list = document.querySelector('.tide-sidebar');
+    if (!pane || !list) return;
+    // 目录高亮：两个页面共用一份实现。
+    if (window.tideTocSpy) window.tideTocSpy();
+    // 只在宽屏就地取回正文；窄屏点击仍是普通导航。
+    if (!window.matchMedia || !window.matchMedia('(min-width: 1100px)').matches) return;
+    var links = function () { return Array.prototype.slice.call(list.querySelectorAll('.tide-sidebar-nav a')); };
+    var clear = function () { while (pane.firstChild) pane.removeChild(pane.firstChild); };
+    var placeholder = function () {
+      var p = document.createElement('p');
+      p.className = 'tide-pane-placeholder';
+      p.textContent = '← 在左边选一篇文章';
+      return p;
+    };
+    var setActive = function (el) {
+      links().forEach(function (a) {
+        if (a === el) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    };
+    // 正文里的相对路径（封面 imgs/…）是按文章页 URL 写的；注入到另一个文档里
+    // 会解析到错误的地址 —— 404 就是封面不见的原因。注入前按文章自己的 URL
+    // 补全，与刷新直开文章页的表现一致。
+    var absolutize = function (source, articleUrl) {
+      Array.prototype.forEach.call(source.querySelectorAll('img[src]'), function (img) {
+        var src = img.getAttribute('src');
+        if (!src || /^[a-z]+:/i.test(src) || src[0] === '#' || src[0] === '/') return;
+        try {
+          img.setAttribute('src', new URL(src, articleUrl).href);
+        } catch (e) {}
+      });
+    };
+    // 文章页与列表页是同一套框架：文章页的 #tide-pane 里装的就是全文（连页脚
+    // 一起），这里整段搬过去 —— 点开看到的就是刷新后看到的，一个像素都不差。
+    // 跨文档搬节点用 importNode。
+    var show = function (doc, articleUrl) {
+      clear();
+      absolutize(doc.body, articleUrl);
+      var src = doc.getElementById('tide-pane');
+      if (src) {
+        Array.prototype.slice.call(src.childNodes).forEach(function (n) {
+          pane.appendChild(document.importNode(n, true));
+        });
+      }
+      // 大纲面板在 pane 外面，切文章时 clear() 清不到它 —— 自己清，防止叠加。
+      var tocHost = document.getElementById('tide-pane-toc');
+      if (tocHost) while (tocHost.firstChild) tocHost.removeChild(tocHost.firstChild);
+      var srcToc = doc.getElementById('tide-pane-toc');
+      if (srcToc && tocHost) {
+        Array.prototype.slice.call(srcToc.childNodes).forEach(function (n) {
+          tocHost.appendChild(document.importNode(n, true));
+        });
+      }
+      if (window.tideTocSpy) window.tideTocSpy();
+    };
+    var load = function (el) {
+      var url = el.getAttribute('href');
+      // 用脚本启动时的页面 URL 做基数：replaceState 会把文档 URL 改成已打开
+      // 的文章，后续点击的相对链接就解析错（/article/A/B/ → 404「没能加载」）。
+      var absUrl = new URL(url, pageUrl).href;
+      fetch(absUrl).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.text();
+      }).then(function (html) {
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        show(doc, absUrl);
+        history.replaceState(null, '', absUrl);
+      }).catch(function () {
+        clear();
+        pane.appendChild(placeholder());
+        var p = document.createElement('p');
+        p.textContent = '这篇文章没能加载出来。';
+        pane.appendChild(p);
+      });
+    };
+    list.addEventListener('click', function (ev) {
+      var a = ev.target.closest ? ev.target.closest('.tide-sidebar-nav a') : null;
+      if (!a) return;
+      ev.preventDefault();
+      setActive(a);
+      load(a);
+    });
+  }
+  document.addEventListener('DOMContentLoaded', tideListPane);
+})();</script>
+  <script>(function () {
+  function tideListDivider() {
+    var divider = document.getElementById('tide-divider');
+    var layout = document.querySelector('.tide-layout.two-column');
+    if (!divider || !layout) return;
+    if (!window.matchMedia || !window.matchMedia('(min-width: 1100px)').matches) return;
+    var MIN = 240, MAX_RATIO = 0.7, dragging = false, moved = false, startX = 0;
+    var clamp = function (px) {
+      var max = Math.round(layout.clientWidth * MAX_RATIO);
+      return Math.max(MIN, Math.min(max, px));
+    };
+    function onMove(ev) {
+      if (!dragging) return;
+      if (Math.abs(ev.clientX - startX) > 5) moved = true;
+      if (moved && !layout.classList.contains('collapsed')) {
+        var rect = layout.getBoundingClientRect();
+        layout.style.setProperty('--tide-col-left', clamp(ev.clientX - rect.left) + 'px');
+      }
+    }
+    function onUp() {
+      dragging = false;
+      document.body.style.cursor = '';
+      document.removeEventListener('mousemove', onMove);
+      document.removeEventListener('mouseup', onUp);
+      // 没拖动过就是点击：左栏整栏折叠/翻回，正文独占全宽。
+      if (!moved) layout.classList.toggle('collapsed');
+    }
+    divider.addEventListener('mousedown', function (ev) {
+      ev.preventDefault();
+      dragging = true; moved = false; startX = ev.clientX;
+      document.body.style.cursor = 'col-resize';
+      document.addEventListener('mousemove', onMove);
+      document.addEventListener('mouseup', onUp);
+    });
+  }
+  document.addEventListener('DOMContentLoaded', tideListDivider);
+})();</script>
+</body>
+</html>
