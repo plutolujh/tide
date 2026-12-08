@@ -1,6 +1,22 @@
 {
   "articles": [
     {
+      "slug": "addyosmani-21301987",
+      "title": "Good writing, with or without an agent",
+      "url": "https://blog.hao123456.cn/article/addyosmani-21301987/",
+      "author": "Addy Osmani",
+      "authorUrl": "https://x.com/addyosmani",
+      "translator": null,
+      "translatorUrl": null,
+      "source": "X",
+      "sourceUrl": "https://x.com/addyosmani/status/2130198795678015606",
+      "published": "2026-12-08T15:12:24+08:00",
+      "excerpt": "Good writing is something only you can write: your perspective, your experiences, your passion for something.",
+      "readingMinutes": 13,
+      "cover": "imgs/img-0.jpg",
+      "promo_cut": []
+    },
+    {
       "slug": "rwayne-21301654",
       "title": "为什么 Anthropic 企业 Agent 实战手册是一份极好的 FDE 教材（含全文翻译）",
       "url": "https://blog.hao123456.cn/article/rwayne-21301654/",

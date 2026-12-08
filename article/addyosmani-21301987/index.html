@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="zh-CN" style="      ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+      <title>Good writing, with or without an agent</title>
+    <meta name="description" content="Good writing is something only you can write: your perspective, your experiences, your passion for something.">
+    <meta name="author" content="Addy Osmani">
+    <link rel="canonical" href="https://blog.hao123456.cn/article/addyosmani-21301987/">
+    <meta property="og:title" content="Good writing, with or without an agent">
+    <meta property="og:description" content="Good writing is something only you can write: your perspective, your experiences, your passion for something.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://blog.hao123456.cn/article/addyosmani-21301987/">
+    <meta property="og:image" content="https://blog.hao123456.cn/article/addyosmani-21301987/imgs/img-0.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta http-equiv="Cache-Control" content="no-cache">
+    <link rel="stylesheet" href="/article/assets/tide-theme.css?v=a6ae64a7">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Good writing, with or without an agent","description":"Good writing is something only you can write: your perspective, your experiences, your passion for something.","author":{"@type":"Person","name":"Addy Osmani","url":"https://x.com/addyosmani"},"source":{"@type":"SocialMediaPosting","name":"X","url":"https://x.com/addyosmani/status/2130198795678015606"},"datePublished":"2026-12-08T15:12:24+08:00","dateModified":"2026-12-08T15:12:24+08:00","mainEntityOfPage":"https://blog.hao123456.cn/article/addyosmani-21301987/","publisher":{"@type":"Organization","name":"潮汐 · Tides"},"image":"https://blog.hao123456.cn/article/addyosmani-21301987/imgs/img-0.jpg"}</script>
+    <script>(function () {
+  var root = document.documentElement;
+  var theme = localStorage.getItem('theme') || 'dark';
+  root.setAttribute('data-theme', theme);
+  root.setAttribute('data-font-size', localStorage.getItem('fontSize') || 'normal');
+  function label(t) { return t === 'light' ? '☾ 深色' : '☀ 浅色'; }
+  window.tideToggleTheme = function () {
+    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    var btn = document.getElementById('tide-theme-btn');
+    if (btn) btn.textContent = label(next);
+    return next;
+  };
+  document.addEventListener('DOMContentLoaded', function () {
+    var btn = document.getElementById('tide-theme-btn');
+    if (btn) btn.textContent = label(root.getAttribute('data-theme'));
+  });
+})();</script>
+    <style id="tide-reader-style">
+/* 阅读偏好面板 —— 主站与文章区共用 */
+.tide-reader-btn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  padding: 4px 10px;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+.tide-reader-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+.tide-reader-panel {
+  position: fixed;
+  z-index: 100;
+  min-width: 252px;
+  padding: 14px 16px 16px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 14px 44px rgba(0, 0, 0, 0.35);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.tide-reader-panel[hidden] { display: none; }
+.tide-reader-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.tide-reader-row:last-child { margin-bottom: 0; }
+.tide-reader-label {
+  flex: none;
+  width: 32px;
+  padding-top: 4px;
+  color: var(--text-tertiary);
+  letter-spacing: 0.12em;
+}
+.tide-reader-choices { display: flex; gap: 6px; flex-wrap: wrap; }
+.tide-reader-choices button {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 11px;
+  padding: 3px 8px;
+  transition: color var(--transition-fast), border-color var(--transition-fast),
+    background var(--transition-fast);
+}
+.tide-reader-choices button:hover { color: var(--accent); border-color: var(--accent); }
+.tide-reader-choices button.is-on {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+</style>
+    <script>(function () {
+  function init() {
+    if (window.tideTocObserver) {
+      window.tideTocObserver.disconnect();
+      window.tideTocObserver = null;
+    }
+    var links = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+    if (!links.length || !('IntersectionObserver' in window)) return;
+    var map = {};
+    links.forEach(function (a) {
+      var k = a.getAttribute('href').slice(1);
+      (map[k] = map[k] || []).push(a);
+    });
+    window.tideTocObserver = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        var group = map[entries[i].target.id];
+        if (!group || !entries[i].isIntersecting) continue;
+        document.querySelectorAll('.toc a[aria-current]').forEach(function (p) {
+          p.removeAttribute('aria-current');
+        });
+        group.forEach(function (a) { a.setAttribute('aria-current', 'true'); });
+      }
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    links.forEach(function (a) {
+      var el = document.getElementById(a.getAttribute('href').slice(1));
+      if (el) window.tideTocObserver.observe(el);
+    });
+  }
+  window.tideTocSpy = init;
+  document.addEventListener('DOMContentLoaded', init);
+})();</script>
+  </head>
+<body style="background: var(--bg-primary); font-family: 'Iowan Old Style', Charter, 'Songti SC', 'Source Han Serif SC', Georgia, serif; font-size: 17px; text-align: left;" class="tide-article-page">
+  <nav class="tide-topbar">
+      <a href="/">← 潮汐 · Tides</a>
+      <a href="/article/">文章</a>
+      <a href="/article/feed.xml">RSS</a>
+      <span class="tide-topbar-spacer"></span>
+      <button class="tide-reader-btn" type="button" data-reader-toggle>阅读</button>
+    </nav>
+  <div class="tide-layout two-column"><aside class="tide-sidebar">
+<nav class="tide-sidebar-nav" aria-label="文章索引">
+      <p class="tide-sidebar-group-title">Addy Osmani</p>
+      <a href="../addyosmani-21301987/" aria-current="true">Good writing, with or without an agent</a>
+      <a href="../addyosmani-21280263/">Your Ambition is your Agent&#39;s Bottleneck.</a>
+      <a href="../addyosmani-21254922/">A practical guide to shipping with Claude Code</a>
+      <a href="../addyosmani-21225906/">How the Claude Code team thinks about verification</a>
+      <a href="../addyosmani-21146049/">How the Claude Code team does code review</a>
+      <p class="tide-sidebar-group-title">三年七班班长</p>
+      <a href="../aihuman-37-21291444/">一周啃完一本书： 7 天深度阅读 SOP（附全套 Prompt ）</a>
+      <p class="tide-sidebar-group-title">GREG ISENBERG</p>
+      <a href="../gregisenberg-21285468/">How to get dangerously good with AI agents (Claude, Grok Bot, Gemini etc)</a>
+      <a href="../gregisenberg-20123165/">How to win in your 20s (this applies to anyone ANY age)</a>
+      <p class="tide-sidebar-group-title">Hussain Ibarra</p>
+      <a href="../hussainibarra-21274282/">How smart people will succeed in the next 10 years (do this to stay relevant)</a>
+      <a href="../hussainibarra-21223596/">How to become dangerously well-spoken (use these 5 strategies)</a>
+      <p class="tide-sidebar-group-title">Lotte</p>
+      <a href="../lotte-verheyden-21277866/">How to evaluate an agent skill</a>
+      <p class="tide-sidebar-group-title">msclz</p>
+      <a href="../mscizzz-21271387/">Learn Anything So Fast People Think You’re Cheating</a>
+      <p class="tide-sidebar-group-title">Mayank</p>
+      <a href="../ogmayank-21287253/">How to rewire your vrain to enjoy difficult things in 30 days (The 5 stage dopamine reset)</a>
+      <p class="tide-sidebar-group-title">睿奇Re7</p>
+      <a href="../re7-ai-21291027/">从哑巴英语到雅思口语 7 分水平：Gemini 4 Live 每天 20 分钟的完整练法</a>
+      <p class="tide-sidebar-group-title">Roland.W</p>
+      <a href="../rwayne-21301654/">为什么 Anthropic 企业 Agent 实战手册是一份极好的 FDE 教材（含全文翻译）</a>
+      <a href="../rwayne-21295429/">垂直领域小模型，将成为主流</a>
+      <p class="tide-sidebar-group-title">Satya Nadella</p>
+      <a href="../satyanadella-21296017/">The Two Frontiers of Intelligence</a>
+      <p class="tide-sidebar-group-title">Dan Koe</p>
+      <a href="../chrishkai-21280197/">如何变得自律到令人发指 － Dan Koe 中文翻译</a>
+      <a href="../leo-xiaolei-21177792/">【译文】2027 年最赚钱的 AI 创业方向 -- By Dan Koe</a>
+      <a href="../thedankoe-20107515/">How to fix your entire life in 1 day</a>
+      <a href="../thedankoe-20100421/">If you have multiple interests, do not waste the next 2-3 years</a>
+      <p class="tide-sidebar-group-title">Thariq</p>
+      <a href="../trq212-20528098/">Using Claude Code: The Unreasonable Effectiveness of HTML</a>
+    </nav>
+    </aside>
+    <div class="tide-divider" id="tide-divider" role="separator" aria-label="拖动调整左右栏比例"></div>
+    <section class="tide-pane" id="tide-pane" aria-live="polite">
+      <div class="tide-pane-body"><details class="toc-collapse">
+      <summary>本文目录</summary>
+      <nav class="toc">
+      <a href="#addyosmani-21301987-1" data-toc="2">Useful</a>
+      <a href="#addyosmani-21301987-2" data-toc="2">Clear</a>
+      <a href="#addyosmani-21301987-3" data-toc="2">Yours</a>
+      <a href="#addyosmani-21301987-4" data-toc="2">Making it</a>
+      <a href="#addyosmani-21301987-5" data-toc="2">Getting it on the page</a>
+      </nav>
+    </details>
+  <div id="output">
+<h1 class="x-doc-title" style="font-size: 34px; font-weight: 800; line-height: 1.25; margin: 0 0 0.8em; text-align: left;font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;">Good writing, with or without an agent</h1>
+<p class="x-byline" style="margin: 0 0 1.4em; font-size: 14px; color: var(--text-tertiary); line-height: 1.7;"><a href="https://x.com/addyosmani" style="color: var(--text-primary); text-decoration: none; font-weight: 600;">Addy Osmani @addyosmani</a> &nbsp;·&nbsp; <a href="https://x.com/addyosmani/status/2130198795678015606" style="color: var(--text-tertiary); text-decoration: none;">https://x.com/addyosmani/status/2130198795678015606</a></p>
+<section class="x-cover" style="margin: 0 0 1.5em; text-align: center;">
+  <img src="imgs/img-0.jpg" alt="" style="max-width: 100%; border-radius: 4px;"/>
+</section>
+<section class="container" style="font-family: 'Iowan Old Style', Charter, 'Songti SC', 'Source Han Serif SC', Georgia, serif; font-size: 17px; line-height: 1.75; text-align: left;"><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary); margin-top: 0 !important;">Good writing is something only you can write: your perspective, your experiences, your passion for something. If you don&#39;t have these, no amount of polish from agents will save it.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Writing is fundamentally a human endeavor.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">We can use tools and AI agents to help, but the important parts are always yours. When I started using agents for my own writing, I leaned on them heavily for ideation and outlining. Then I used them as an adversarial editor, to tell me where a draft could improve, and as a technical reviewer. Later, when the models got better, I tried them for full generation. It was okay. But unless you have something unique to actually say, agents won&#39;t help:</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">If you had an empty afternoon, you could ask Claude to write an essay on what makes good writing, and you would get a clean, grammatically correct response. Someone else who asks the same question would get much the same response. If all you contribute is the prompt, your content is no different than anyone else&#39;s. A compelling article is something only you can write.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">I think full generation in a way that really feels human is still a way off. The models keep improving and so does their writing (as you&#39;ve seen with Opus 5.5 and friends), but you still see AI patterns in it today. That doesn&#39;t mean it hasn&#39;t gotten significantly better. It has. But a human reader can still pick up certain words or sentence constructions that don&#39;t quite land the way they ought to.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">This year I&#39;ve also spent a lot of my time trying to get agents to write better (whether it&#39;s with models/skills/context/prompts), and what surprised me is that the mechanical part of writing is the easiest.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">I can tell a model to &quot;make a draft less formal&quot;, &quot;rewrite it for someone who&#39;s a deeper expert&quot;, or &quot;write in ASD-STE100 (Simplified Technical English)&quot; and I&#39;ll have a decent version in a minute. The hard part is the stuff a model can&#39;t do: capture what your personal experience was, the numbers you measured, the things you messed up, the beliefs you&#39;re willing to defend in public. Without that, your sentences are well written but meaningless.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">I still use AI as a collaborator constantly. It helps me figure out what my perspective is, gather and synthesize research, refine a broad topic into something I can argue, and get started so I&#39;m not looking at a blank page. But at the end of the day, you still need a human to shape the final clay.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">AI can&#39;t tell you who you&#39;re writing for, what you think, or why people should read your article. In the end, I think good writing is useful, clear, and yours, and only the last of those is out of reach for a model.</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center;font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="addyosmani-21301987-1">Useful</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Write for one person you can picture. A piece written by you, to a specific audience: a specific set of people, at a specific point in their lives, in a specific set of roles.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">It might be the engineer who&#39;s been writing software for three years and now wonders if they&#39;re keeping up well enough with AI. It might be you, back when you thought that you&#39;d never write well enough for others to take your words seriously.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">This is not hypothetical: you are, right now, writing. So you&#39;re making decisions. What&#39;s the best way to explain this stuff? What words should I use? Where should I start? Does this joke land? All these decisions get softer when you write to everyone. You end up helping someone at one end of the bell curve who needs clarity while frustrating someone at the other end who knows all that stuff already and is missing something subtler.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Writing with deliberate direction helps you, and it helps your reader, see which part you need to land on.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Once you know who they are, work out what they bring. The reader has something in their head as they sit down to read. Some of it&#39;s correct, some of it&#39;s stale and needs replacing, and some of it&#39;s a misconception that you&#39;re writing to correct.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">You&#39;re always answering two questions: what context does the reader already have, and, crucially, what context do they need?</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The piece lives in the gap between those. This is the main place writers of technical material fail in a first draft. They go straight from the question they want to answer to the answer they want to give, completely skipping what the reader actually knows already.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Your piece should center on a single thing, stated in a sentence, ideally somewhere close to the beginning.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">(Even now you may feel an internal twitch that says &quot;I should start with the bigger picture before getting down to specifics.&quot; Stick with it anyway.) And state it in a way someone could reasonably argue with. That&#39;s the difference between a subject and a claim. A subject lets you talk about everything you know, and you slowly drift. A claim makes you persuade.</p><blockquote class="blockquote" style="margin-top: 0; margin-right: 0; margin-left: 0; font-style: normal; padding: 1em; border-left: 4px solid var(--accent); border-radius: 6px; color: var(--text-primary); background: var(--bg-secondary); margin-bottom: 1em;"><p class="p" style="display: block; font-size: 1em; letter-spacing: 0.02em; color: var(--text-primary); margin: 0;">Every successful piece of nonfiction should leave the reader with one provocative thought that he or she didn&#39;t have before. Not two thoughts, or five, just one. - William Zinsser, On Writing Well</p></blockquote><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The claim should be one only you could make. I have a rubric for checking my paragraphs. Ask yourself: &quot;could I copy and paste this paragraph into someone else&#39;s article about the same topic?&quot; If the answer is yes, no matter how well written, it&#39;s fluff. Trim it down to the unique, original, worth-reading parts: your measurement, your anecdote, your counterargument, your change of mind.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">If your entire draft is fluff, you have a content problem, not a writing problem. Every sentence needs to earn its place.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Most of the time, fluff isn&#39;t a matter of too little content; it&#39;s a matter of the writer deciding the piece needs to be longer than the core insight, or the writer imitating some formula they&#39;ve seen (think intro paragraphs that aren&#39;t intros, concluding paragraphs that don&#39;t conclude). Trim the fluff; you&#39;re better off writing a short, great piece than a long, boring one.</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center;font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="addyosmani-21301987-2">Clear</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Be specific. You might be wrong, but you can&#39;t be unverifiable.</p><blockquote class="blockquote" style="margin-top: 0; margin-right: 0; margin-left: 0; font-style: normal; padding: 1em; border-left: 4px solid var(--accent); border-radius: 6px; color: var(--text-primary); background: var(--bg-secondary); margin-bottom: 1em;"><p class="p" style="display: block; font-size: 1em; letter-spacing: 0.02em; color: var(--text-primary); margin: 0;">Prefer the specific to the general, the definite to the vague, the concrete to the abstract -  Strunk &amp; White, The Elements of Style</p></blockquote><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Don&#39;t lean on &quot;studies show&quot; or &quot;experts agree&quot; either.  When you do this, you make the reader trust a source they can&#39;t really see. You should either be specific and cite a source or tell your reader it&#39;s what you think personally. Similarly, you should be specific when you&#39;re referring to humans in situations. For example, &quot;the release slipped&quot; is something that happened. &quot;I slipped the release because I underestimated how much time the migration would take&quot; is a person with reasons and accountability.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">If there&#39;s no specific person who can be identified, use the word &quot;you.&quot; It makes you engage the reader directly.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Use the plain word, and break the long sentence.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Short words and single-idea sentences read more easily than long words and sentences that express more than one idea. A simple style is the result of thorough thinking. Ornate prose often indicates that the writer still doesn&#39;t have a clear picture of what they are trying to say.</p><blockquote class="blockquote" style="margin-top: 0; margin-right: 0; margin-left: 0; font-style: normal; padding: 1em; border-left: 4px solid var(--accent); border-radius: 6px; color: var(--text-primary); background: var(--bg-secondary); margin-bottom: 1em;"><p class="p" style="display: block; font-size: 1em; letter-spacing: 0.02em; color: var(--text-primary); margin: 0;">Never use a long word where a short one will do -  George Orwell, Politics and the English Language</p></blockquote><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Don&#39;t use fancy metaphor either. &quot;The connective tissue of the system.&quot; &quot;A load-bearing assumption.&quot; These are convoluted ways of saying something that can be said simply. &quot;Crucial,&quot; &quot;pivotal,&quot; and &quot;transformative&quot; are close to useless. They say &quot;this thing is important&quot; rather than saying what happens. Let the reader decide how important it is.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">When editing, flag every passage that you suspect might be superfluous. Then consider whether the piece still works without it.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">If it does, remove it. Hedges are okay, but use them sparingly. Eliminating every &quot;probably&quot; and &quot;I think&quot; makes writing read as though it was written by no one. Some hedging is a sign the writer is uneasy about a claim; eliminate it. If the writer is genuinely unsure, leave it in.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Watch out for two incomplete sentences sitting next to each other. e.g. &quot;The benchmark is saturated. The model still fails in production.&quot;</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">On a fast scan, it reads as an argument. But what is it arguing? What causes what? It&#39;s impossible to tell. Try to wedge a word between them: &quot;because,&quot; &quot;although,&quot; &quot;so.&quot; If it doesn&#39;t work without you making up the relationship, there isn&#39;t a relationship. In this case &quot;although&quot; works. Put it in and you&#39;ve got something somebody could go and test: the benchmark isn&#39;t tracking what ships anymore.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">You&#39;ll see the same fake reasoning in other kinds of AI-written text and are probably used to &quot;It&#39;s not X, it&#39;s Y&quot;, lists of three and overly generic claims. These end up having the look of an argument you&#39;re not actually making and happens to be one of the first things that can catch a reader&#39;s eye when reading something an agent wrote, but a human didn&#39;t take time to even edit.</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center;font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="addyosmani-21301987-3">Yours</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">People want to read opinions, especially well informed ones. Take a stance.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">How do you really feel about topics? If you play both sides your audience is going to see through that and shy away. So tell them what your position is. It&#39;s okay to point out any bias you have as well as any doubts or unresolved questions you have. You can then look for the best counter-argument or cede the point.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Write like you speak. Read your writing aloud. If you wouldn&#39;t say it to your peer over lunch, don&#39;t write it.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">That&#39;s why it&#39;s okay to use contractions, &quot;but&quot; at the beginning of a sentence, first person: writing is a two-person transaction. Hiding one of the people throws away half the potential.</p><blockquote class="blockquote" style="margin-top: 0; margin-right: 0; margin-left: 0; font-style: normal; padding: 1em; border-left: 4px solid var(--accent); border-radius: 6px; color: var(--text-primary); background: var(--bg-secondary); margin-bottom: 1em;"><p class="p" style="display: block; font-size: 1em; letter-spacing: 0.02em; color: var(--text-primary); margin: 0;">Never say anything in writing that you wouldn&#39;t comfortably say in conversation. - William Zinsser, On Writing Well</p></blockquote><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Don&#39;t perform, either. No affectation of false erudition, false humility, roughness, or studiedness.</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center;font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="addyosmani-21301987-4">Making it</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Use the first sentence to invite the second. Effective openings are often a startling fact, a scene-setting description, a number, a provocative claim, or a leading question. A definition of the topic or an explanation of your intent will not work.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">From there, each paragraph must justify the next. It should be the answer to the previous question or the setup for the next. To check, cover your writing and see if you can predict the next step. If all your structure is driven by your headings, you&#39;ve written a list, not an essay.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">End when the thought is complete. Often bad endings are because the author is returning to summarize a laundry list of things to avoid, be wary of, or be aware of. Other times, it&#39;s because the writer is looking for a clever, quotable last line. Good endings often have the author returning to a concrete point from the article, pointing out what remains relevant, and stopping. It might feel abrupt and incomplete, but that&#39;s better than vague, corny optimism.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Rewriting is reorganizing, not smoothing. Rewriting is moving the third paragraph to the first, deleting the most prideful part of your first draft, and finding the real sentence that&#39;s buried in your written one. Smoothing, editing a rough, real sentence into a boring one and polishing away the interesting part of your draft, is not rewriting. Don&#39;t just chop, though. Writing that&#39;s only been pared down is correct but cold. After you cut, put back the life, the quip, or the picture you might have trimmed.</p><blockquote class="blockquote" style="margin-top: 0; margin-right: 0; margin-left: 0; font-style: normal; padding: 1em; border-left: 4px solid var(--accent); border-radius: 6px; color: var(--text-primary); background: var(--bg-secondary); margin-bottom: 1em;"><p class="p" style="display: block; font-size: 1em; letter-spacing: 0.02em; color: var(--text-primary); margin: 0;">Rewriting is the essence of writing well: it&#39;s where the game is won or lost -  William Zinsser, On Writing Well</p></blockquote><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Read your writing aloud before you post it. My ear catches what my eye skips over: a plodding paragraph, an out-of-breath clause, three sentences in a row that all have the same sentence structure. If you stumble on reading it, the sentence is wrong.</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center;font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="addyosmani-21301987-5">Getting it on the page</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">There&#39;s more than one way to get from what you think to a finished draft, and asking an agent to write it is only one of them. Once you know what you want to say, it&#39;s often better to just write it yourself. You&#39;ll spend less time than you would asking a model for a draft and then pulling the AI patterns back out of it.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">I&#39;m also a really big fan of voice dictation. Talking out loud through a piece is a great way to preserve your own voice and style. I&#39;ve used this approach on a number of articles. I clean it up afterward, and sometimes I&#39;ll have an agent help with that part.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">If you do have an agent write a full draft, or the whole thing end to end, I think you&#39;d probably want to spend some time with Pangram.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">I kind of love and hate Pangram, because it can take a lot of time to get to a high or even a reasonable score, compared to just writing the thing yourself from the start. I&#39;ve learned that a few times while tracking its releases. It&#39;s not perfect. But it&#39;s actually pretty good at telling you whether a piece of writing, overall, is likely to read as human or AI.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">What I&#39;ve seen is that it does pretty well at rewarding a unique perspective and personal stories, so it&#39;s been a good check on me to make sure those are in my writing, though not everything is going to benefit from them.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Take Pangram as a guide, not the end goal. The end goal is writing that feels authentically human: your values, your stories, your experience. Pangram helps me with that, because if I&#39;m forgetting them or not doing a good enough job, the score calls me out. Yes, there are occasional cases where it flags things incorrectly. I&#39;ve run into some over time and I&#39;ve generally emailed the team, but for the most part I think it does a pretty decent job of pointing at the places you could be better. I encourage you to try it.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">I&#39;ve used Pangram on everything from my articles on X, which is why you&#39;ll see a Pangram score at the end of many of my articles, to at least one book I&#39;m working on in the background. That one was interesting. I have a version of the book where I didn&#39;t use Pangram and one where I did, and the one that does well on Pangram happens to have a lot more personal stories in it. That was exactly what the first version was missing.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Human writing still has a lot of value, and we need to keep it. You don&#39;t want a reader a few paragraphs into your article to realize it&#39;s heavily AI-generated and think, &quot;Wait, is this person asking me to read slop? Why are they asking me to read slop?&quot;</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">But there&#39;s a silver lining. Comparing the two drafts of my book, what stands out to me most in the second version are the stories that weren&#39;t yet in the first. AI models will keep getting better at constructing sentences, and you can use them to help craft those. The rest of whatever you write will still improve the same way my book did: by adding more of you. After all, only you were there.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Good writing is useful, clear, and yours.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><img src="imgs/img-1.png" data-local-path="/var/folders/kp/449qmb2n5vv5gyj2tk0yrd_h0000gn/T/markdown-to-html-P2hqgK/remote_533f7a6f.png" alt="" style="display: block; width: 100%; margin: 1.5em auto;"></p>
+    
+  
+    
+  
+    
+  </section>
+  </div>
+      <footer class="tide-article-footer">
+      <p>作者：<a href="https://x.com/addyosmani" rel="noopener">Addy Osmani</a></p>
+      <p><a href="https://x.com/addyosmani/status/2130198795678015606" rel="noopener">X 原帖</a>　2026-12-08　13 分钟</p>
+    </footer>
+      </div>
+    </section>
+  </div>
+  <nav class="toc tide-pane-toc" id="tide-pane-toc" aria-label="On this page">
+      <a href="#addyosmani-21301987-1" data-toc="2">Useful</a>
+      <a href="#addyosmani-21301987-2" data-toc="2">Clear</a>
+      <a href="#addyosmani-21301987-3" data-toc="2">Yours</a>
+      <a href="#addyosmani-21301987-4" data-toc="2">Making it</a>
+      <a href="#addyosmani-21301987-5" data-toc="2">Getting it on the page</a>
+    </nav>
+  <div class="tide-reader-panel" id="tide-reader-panel" hidden>
+  <div class="tide-reader-row">
+    <span class="tide-reader-label">背景</span>
+    <div class="tide-reader-choices">
+      <button type="button" data-reader-choice="theme" data-value="dark">夜间</button>
+      <button type="button" data-reader-choice="theme" data-value="light">日间</button>
+      <button type="button" data-reader-choice="theme" data-value="sepia">护眼</button>
+    </div>
+  </div>
+  <div class="tide-reader-row">
+    <span class="tide-reader-label">字色</span>
+    <div class="tide-reader-choices">
+      <button type="button" data-reader-choice="tone" data-value="normal">标准</button>
+      <button type="button" data-reader-choice="tone" data-value="soft">柔和</button>
+    </div>
+  </div>
+  <div class="tide-reader-row">
+    <span class="tide-reader-label">字号</span>
+    <div class="tide-reader-choices">
+      <button type="button" data-reader-choice="size" data-value="normal">正常</button>
+      <button type="button" data-reader-choice="size" data-value="large">大</button>
+      <button type="button" data-reader-choice="size" data-value="xlarge">特大</button>
+    </div>
+  </div>
+  <div class="tide-reader-row">
+    <span class="tide-reader-label">字体</span>
+    <div class="tide-reader-choices">
+      <button type="button" data-reader-choice="font" data-value="cormorant">Cormorant</button>
+      <button type="button" data-reader-choice="font" data-value="charter">Charter</button>
+      <button type="button" data-reader-choice="font" data-value="georgia">Georgia</button>
+    </div>
+  </div>
+</div>
+  <script id="tide-reader-script">
+(function () {
+  var root = document.documentElement;
+  // 四个维度 → (localStorage 键, <html> 上的属性)
+  var DIM = {
+    theme: ['theme', 'data-theme'],
+    size: ['fontSize', 'data-font-size'],
+    font: ['bodyFont', 'data-font-body'],
+    tone: ['textTone', 'data-text-tone']
+  };
+  // 正文字体：没选过时两个区各有各的默认（文章区 Charter，主站 Cormorant），
+  // 所以当前值要从计算样式里读，不能只看有没有存过。
+  var FONTS = ['cormorant', 'charter', 'georgia'];
+
+  function read(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function write(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) {}
+  }
+
+  function currentFont() {
+    var raw = '';
+    try {
+      raw = getComputedStyle(root).getPropertyValue('--font-body') || '';
+    } catch (e) {}
+    var first = raw.split(',')[0].replace(/["']/g, '').trim().toLowerCase();
+    for (var i = 0; i < FONTS.length; i++) {
+      if (first.indexOf(FONTS[i]) === 0) return FONTS[i];
+    }
+    return FONTS[0];
+  }
+
+  function current(kind) {
+    if (kind === 'font') return currentFont();
+    var attr = DIM[kind][1];
+    return root.getAttribute(attr) || (kind === 'theme' ? 'dark' : 'normal');
+  }
+
+  function apply(kind, value) {
+    var d = DIM[kind];
+    if (!d) return;
+    root.setAttribute(d[1], value);
+    write(d[0], value);
+    // 主站页脚有一行主题提示 —— 面板改了主题，那行字要跟上。
+    var label = document.getElementById('theme-label');
+    if (label && kind === 'theme') {
+      // 页脚那行字显示的是「当前是什么主题」—— 面板取代了原来的一键切换，
+      // 没有「点一下会变成什么」可说了。
+      label.textContent = value === 'dark' ? 'Dark Mode'
+        : value === 'light' ? 'Light Mode' : 'Sepia Mode';
+    }
+    mark();
+  }
+
+  // 把当前值标在对应的按钮上。
+  function mark() {
+    var buttons = document.querySelectorAll('[data-reader-choice]');
+    for (var i = 0; i < buttons.length; i++) {
+      var b = buttons[i];
+      var on = b.getAttribute('data-value') === current(b.getAttribute('data-reader-choice'));
+      if (on) b.classList.add('is-on');
+      else b.classList.remove('is-on');
+    }
+  }
+
+  function panel() { return document.getElementById('tide-reader-panel'); }
+
+  function place(btn) {
+    var p = panel();
+    if (!p || !btn) return;
+    var r = btn.getBoundingClientRect();
+    p.style.top = Math.round(r.bottom + 8) + 'px';
+    var left = Math.round(r.left);
+    var max = window.innerWidth - p.offsetWidth - 12;
+    p.style.left = Math.max(12, Math.min(left, max)) + 'px';
+  }
+
+  function open(btn) {
+    var p = panel();
+    if (!p) return;
+    p.hidden = false;
+    place(btn);
+    mark();
+  }
+
+  function close() {
+    var p = panel();
+    if (p) p.hidden = true;
+  }
+
+  function toggle(btn) {
+    var p = panel();
+    if (!p) return;
+    if (p.hidden) open(btn);
+    else close();
+  }
+
+  // 存过的选择要盖到 <html> 上 —— 主题与字号的主题脚本也会写同样的属性，
+  // 值是一样的（同一个键），所以谁先写都一样。
+  function restore() {
+    for (var kind in DIM) {
+      if (!Object.prototype.hasOwnProperty.call(DIM, kind)) continue;
+      var v = read(DIM[kind][0]);
+      if (v) root.setAttribute(DIM[kind][1], v);
+    }
+    mark();
+  }
+
+  document.addEventListener('click', function (ev) {
+    var choice = ev.target.closest ? ev.target.closest('[data-reader-choice]') : null;
+    if (choice) {
+      apply(choice.getAttribute('data-reader-choice'), choice.getAttribute('data-value'));
+      ev.preventDefault();
+      return;
+    }
+    var toggleBtn = ev.target.closest ? ev.target.closest('[data-reader-toggle]') : null;
+    if (toggleBtn) {
+      toggle(toggleBtn);
+      ev.preventDefault();
+      return;
+    }
+    var p = panel();
+    if (p && !p.hidden && !ev.target.closest('.tide-reader-panel')) close();
+  });
+
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') close();
+  });
+
+  window.addEventListener('resize', function () { close(); });
+
+  window.tideReader = { open: open, close: close, toggle: toggle, apply: apply };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', restore);
+  } else {
+    restore();
+  }
+})();
+</script>
+  <script>(function () {
+  function tideListPane() {
+    // 记住本页的真实地址（replaceState 会改 location.href）——后续点击的
+    // 相对链接按它解析，不再受已打开文章 URL 污染。
+    var pageUrl = location.href.split('#')[0];
+    var pane = document.getElementById('tide-pane');
+    var list = document.querySelector('.tide-sidebar');
+    if (!pane || !list) return;
+    // 目录高亮：两个页面共用一份实现。
+    if (window.tideTocSpy) window.tideTocSpy();
+    // 只在宽屏就地取回正文；窄屏点击仍是普通导航。
+    if (!window.matchMedia || !window.matchMedia('(min-width: 1100px)').matches) return;
+    var links = function () { return Array.prototype.slice.call(list.querySelectorAll('.tide-sidebar-nav a')); };
+    var clear = function () { while (pane.firstChild) pane.removeChild(pane.firstChild); };
+    var placeholder = function () {
+      var p = document.createElement('p');
+      p.className = 'tide-pane-placeholder';
+      p.textContent = '← 在左边选一篇文章';
+      return p;
+    };
+    var setActive = function (el) {
+      links().forEach(function (a) {
+        if (a === el) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    };
+    // 正文里的相对路径（封面 imgs/…）是按文章页 URL 写的；注入到另一个文档里
+    // 会解析到错误的地址 —— 404 就是封面不见的原因。注入前按文章自己的 URL
+    // 补全，与刷新直开文章页的表现一致。
+    var absolutize = function (source, articleUrl) {
+      Array.prototype.forEach.call(source.querySelectorAll('img[src]'), function (img) {
+        var src = img.getAttribute('src');
+        if (!src || /^[a-z]+:/i.test(src) || src[0] === '#' || src[0] === '/') return;
+        try {
+          img.setAttribute('src', new URL(src, articleUrl).href);
+        } catch (e) {}
+      });
+    };
+    // 文章页与列表页是同一套框架：文章页的 #tide-pane 里装的就是全文（连页脚
+    // 一起），这里整段搬过去 —— 点开看到的就是刷新后看到的，一个像素都不差。
+    // 跨文档搬节点用 importNode。
+    var show = function (doc, articleUrl) {
+      clear();
+      absolutize(doc.body, articleUrl);
+      var src = doc.getElementById('tide-pane');
+      if (src) {
+        Array.prototype.slice.call(src.childNodes).forEach(function (n) {
+          pane.appendChild(document.importNode(n, true));
+        });
+      }
+      // 大纲面板在 pane 外面，切文章时 clear() 清不到它 —— 自己清，防止叠加。
+      var tocHost = document.getElementById('tide-pane-toc');
+      if (tocHost) while (tocHost.firstChild) tocHost.removeChild(tocHost.firstChild);
+      var srcToc = doc.getElementById('tide-pane-toc');
+      if (srcToc && tocHost) {
+        Array.prototype.slice.call(srcToc.childNodes).forEach(function (n) {
+          tocHost.appendChild(document.importNode(n, true));
+        });
+      }
+      if (window.tideTocSpy) window.tideTocSpy();
+    };
+    var load = function (el) {
+      var url = el.getAttribute('href');
+      // 用脚本启动时的页面 URL 做基数：replaceState 会把文档 URL 改成已打开
+      // 的文章，后续点击的相对链接就解析错（/article/A/B/ → 404「没能加载」）。
+      var absUrl = new URL(url, pageUrl).href;
+      fetch(absUrl).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.text();
+      }).then(function (html) {
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        show(doc, absUrl);
+        history.replaceState(null, '', absUrl);
+      }).catch(function () {
+        clear();
+        pane.appendChild(placeholder());
+        var p = document.createElement('p');
+        p.textContent = '这篇文章没能加载出来。';
+        pane.appendChild(p);
+      });
+    };
+    list.addEventListener('click', function (ev) {
+      var a = ev.target.closest ? ev.target.closest('.tide-sidebar-nav a') : null;
+      if (!a) return;
+      ev.preventDefault();
+      setActive(a);
+      load(a);
+    });
+  }
+  document.addEventListener('DOMContentLoaded', tideListPane);
+})();</script>
+  <script>(function () {
+  function tideListDivider() {
+    var divider = document.getElementById('tide-divider');
+    var layout = document.querySelector('.tide-layout.two-column');
+    if (!divider || !layout) return;
+    if (!window.matchMedia || !window.matchMedia('(min-width: 1100px)').matches) return;
+    var MIN = 240, MAX_RATIO = 0.7, dragging = false, moved = false, startX = 0;
+    var clamp = function (px) {
+      var max = Math.round(layout.clientWidth * MAX_RATIO);
+      return Math.max(MIN, Math.min(max, px));
+    };
+    function onMove(ev) {
+      if (!dragging) return;
+      if (Math.abs(ev.clientX - startX) > 5) moved = true;
+      if (moved && !layout.classList.contains('collapsed')) {
+        var rect = layout.getBoundingClientRect();
+        layout.style.setProperty('--tide-col-left', clamp(ev.clientX - rect.left) + 'px');
+      }
+    }
+    function onUp() {
+      dragging = false;
+      document.body.style.cursor = '';
+      document.removeEventListener('mousemove', onMove);
+      document.removeEventListener('mouseup', onUp);
+      // 没拖动过就是点击：左栏整栏折叠/翻回，正文独占全宽。
+      if (!moved) layout.classList.toggle('collapsed');
+    }
+    divider.addEventListener('mousedown', function (ev) {
+      ev.preventDefault();
+      dragging = true; moved = false; startX = ev.clientX;
+      document.body.style.cursor = 'col-resize';
+      document.addEventListener('mousemove', onMove);
+      document.addEventListener('mouseup', onUp);
+    });
+  }
+  document.addEventListener('DOMContentLoaded', tideListDivider);
+})();</script>
+</body>
+</html>
