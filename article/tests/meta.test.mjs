@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { slugFromDir, publishedFromTweetId, titleFromHtml, titleFromMarkdown, authorInfo, excerptFromHtml, coverFromHtml } from "../tools/lib/meta.mjs";
+import { slugFromDir, publishedFromTweetId, titleFromHtml, titleFromMarkdown, authorInfo, excerptFromHtml, coverFromHtml, sourceKind, slugForSource, publishedForSource, sourceNameFor, sourceLabel } from "../tools/lib/meta.mjs";
 
 const html = readFileSync(new URL("./fixtures/sample.html", import.meta.url), "utf8");
 const en = readFileSync(new URL("./fixtures/english.html", import.meta.url), "utf8");
@@ -167,4 +167,68 @@ test("rolls the date over to Beijing time", () => {
   assert.equal(publishedFromTweetId("2127545710801846272"), "2026-12-01T07:30:00+08:00");
   // UTC 的 12 月 1 日 16:59 是北京时间的 12 月 2 日零点。
   assert.equal(publishedFromTweetId("2127809947759542272"), "2026-12-02T00:59:59+08:00");
+});
+
+// 目录名不是数字、原文链接不是 x.com —— 网页来源
+const webDir = "/Users/java/Documents/x-to-markdown/claude/how-anthropics-engineers-turn-ideas-into-ai-agents";
+const webData = {
+  url: "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
+  authorName: "Anthropic",
+  authorUsername: "claudeai",
+  authorUrl: "https://x.com/claudeai",
+  siteName: "Claude",
+  publishedAt: "2026-12-07",
+};
+
+test("an x.com url means an X source even when the directory is not a tweet id", () => {
+  assert.equal(sourceKind({ sourceUrl: "https://x.com/chrishkai/status/2128019785435000973", dirName: "2128019785435000973" }), "x");
+  assert.equal(sourceKind({ sourceUrl: "https://x.com/chrishkai/status/2128019785435000973", dirName: "some-folder" }), "x");
+  assert.equal(sourceKind({ sourceUrl: "https://twitter.com/a/status/1", dirName: "1" }), "x");
+});
+
+test("a numeric directory name means an X source even without a url", () => {
+  assert.equal(sourceKind({ sourceUrl: null, dirName: "2128019785435000973" }), "x");
+});
+
+test("anything else is a web source", () => {
+  assert.equal(sourceKind({ sourceUrl: "https://claude.com/resources/articles/x", dirName: "x" }), "web");
+  assert.equal(sourceKind({ sourceUrl: null, dirName: "x" }), "web");
+});
+
+test("builds the slug of a web article from the frontmatter or the directory name", () => {
+  assert.equal(slugForSource({ sourceDir: webDir, data: webData, kind: "web" }), "how-anthropics-engineers-turn-ideas-into-ai-agents");
+  assert.equal(slugForSource({ sourceDir: webDir, data: { ...webData, slug: "custom-slug" }, kind: "web" }), "custom-slug");
+});
+
+test("slugifies a directory name that is not already a slug", () => {
+  assert.equal(slugForSource({ sourceDir: "/x/My Article_2026", data: {}, kind: "web" }), "my-article-2026");
+});
+
+test("leaves the slug of an X article exactly as it was", () => {
+  assert.equal(slugForSource({ sourceDir: "/Users/java/Documents/x-to-markdown/chrishkai/2128019785435000973", data: {}, kind: "x" }), "chrishkai-21280197");
+});
+
+test("takes the published date of a web article from the frontmatter", () => {
+  assert.equal(publishedForSource({ sourceDir: webDir, data: webData, kind: "web" }), "2026-12-07T00:00:00+08:00");
+});
+
+test("converts a full iso published date to Beijing time", () => {
+  assert.equal(publishedForSource({ sourceDir: webDir, data: { ...webData, publishedAt: "2026-12-07T01:42:09Z" }, kind: "web" }), "2026-12-07T09:42:09+08:00");
+});
+
+test("names the missing field when a web article has no published date", () => {
+  assert.throws(() => publishedForSource({ sourceDir: webDir, data: {}, kind: "web" }), /publishedAt/);
+});
+
+test("names the source after the site for a web article, and after X for a tweet", () => {
+  assert.equal(sourceNameFor({ data: webData, kind: "web" }), "Claude");
+  assert.equal(sourceNameFor({ data: { url: "https://blog.example.com/post" }, kind: "web" }), "blog.example.com");
+  assert.equal(sourceNameFor({ data: {}, kind: "x" }), "X");
+});
+
+test("writes the source link label per source", () => {
+  assert.equal(sourceLabel("X"), "X 原帖");
+  assert.equal(sourceLabel("Claude"), "Claude 原文");
+  assert.equal(sourceLabel("blog.example.com"), "blog.example.com 原文");
+  assert.equal(sourceLabel(""), "原文链接");
 });

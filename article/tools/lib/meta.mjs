@@ -34,6 +34,64 @@ export function publishedFromTweetId(id) {
   return new Date(ms + 8 * 3600 * 1000).toISOString().slice(0, 19) + "+08:00";
 }
 
+// 域名：小写，去掉 www.。
+function hostOf(url) {
+  const m = String(url || "").match(/^https?:\/\/([^/?#]+)/i);
+  if (!m) return "";
+  return m[1].toLowerCase().replace(/^www\./, "");
+}
+
+// 这篇文章是哪来的：「x」= 从 X 抓的，「web」= 从别的网站来的。
+// 原文链接是 x.com / twitter.com 的，是 X 来的；目录名是纯数字（推文 id）的，
+// 也是 X 来的 —— 那是 /xbook 的老约定。
+export function sourceKind({ sourceUrl, dirName }) {
+  const host = hostOf(sourceUrl);
+  if (host === "x.com" || host === "twitter.com") return "x";
+  if (/^\d+$/.test(String(dirName || ""))) return "x";
+  return "web";
+}
+
+// slug：X 的还是 <handle>-<推文id前8位>；网页的用 frontmatter 里写的，
+// 没有就把目录名净化成 slug（小写、非字母数字转 -、去首尾 -）。
+export function slugForSource({ sourceDir, data, kind }) {
+  if (kind === "x") return slugFromDir(sourceDir);
+  if (data && data.slug) return String(data.slug).trim();
+  const dirName = sourceDir.replace(/\/+$/, "").split("/").pop();
+  return String(dirName).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+}
+
+// 发布时间：X 的从推文 id 反推；网页的读 frontmatter 的 publishedAt。
+// 只有日期就取当天零点；是完整 ISO 就转成北京时间的墙上时钟 ——
+// 格式跟推文 id 反推出来的一样。
+export function publishedForSource({ sourceDir, data, kind }) {
+  if (kind === "x") return publishedFromTweetId(tweetIdFromDir(sourceDir));
+  const raw = String((data && data.publishedAt) || "").trim();
+  if (!raw) {
+    throw new Error("这篇不是从 X 来的，frontmatter 里必须有 publishedAt（原文的发布日期）。");
+  }
+  if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return `${raw}T00:00:00+08:00`;
+  const t = new Date(raw);
+  if (Number.isNaN(t.getTime())) {
+    throw new Error(`publishedAt 不是合法的日期：${raw}`);
+  }
+  return new Date(t.getTime() + 8 * 3600 * 1000).toISOString().slice(0, 19) + "+08:00";
+}
+
+// 来源的名字：X 的就叫「X」；网页的叫站点名（siteName），没有就用域名。
+export function sourceNameFor({ data, kind }) {
+  if (kind === "x") return "X";
+  if (data && data.siteName) return String(data.siteName).trim();
+  return hostOf(data && data.url);
+}
+
+// 页脚那个原文链接的文案。
+export function sourceLabel(source) {
+  const s = String(source || "").trim();
+  if (!s) return "原文链接";
+  if (s === "X") return "X 原帖";
+  return `${s} 原文`;
+}
+
 export function titleFromHtml(html) {
   const m = html.match(/<h1 class="x-doc-title"[^>]*>([\s\S]*?)<\/h1>/);
   return m ? stripTags(m[1]) : "";
@@ -157,11 +215,12 @@ export function coverFromHtml(html) {
   return m ? m[1] : null;
 }
 
-export function deriveMeta({ sourceDir, md, html }) {
-  const { data } = parseFrontmatter(md);
-  const slug = slugFromDir(sourceDir);
+export function deriveMeta({ sourceDir, md, html, data = null }) {
+  const fm = data ?? parseFrontmatter(md).data;
+  const kind = sourceKind({ sourceUrl: fm.url, dirName: tweetIdFromDir(sourceDir) });
+  const slug = slugForSource({ sourceDir, data: fm, kind });
   const title = titleFromMarkdown(md) ?? titleFromHtml(html);
-  const { author, authorUrl, translator, translatorUrl } = authorInfo(html, data);
+  const { author, authorUrl, translator, translatorUrl } = authorInfo(html, fm);
 
   return {
     slug,
@@ -171,9 +230,9 @@ export function deriveMeta({ sourceDir, md, html }) {
     authorUrl,
     translator,
     translatorUrl,
-    source: "X",
-    sourceUrl: data.url || null,
-    published: publishedFromTweetId(tweetIdFromDir(sourceDir)),
+    source: sourceNameFor({ data: fm, kind }),
+    sourceUrl: fm.url || null,
+    published: publishedForSource({ sourceDir, data: fm, kind }),
     excerpt: excerptFromHtml(html),
     readingMinutes: readingMinutes(bodyText(html)),
     cover: coverFromHtml(html),
