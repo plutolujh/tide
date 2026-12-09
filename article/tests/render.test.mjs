@@ -380,3 +380,17 @@ test("the scrollspy marks the visible tofu copy as well as the collapsed one", (
     globalThis.document = realDoc;
   }
 });
+
+test("labels the source link by where the article came from", () => {
+  const x = renderArticlePage({ html: base, meta });
+  assert.ok(x.includes("X 原帖"), "X 来源还是「X 原帖」");
+  const web = renderArticlePage({ html: base, meta: { ...meta, source: "Claude", sourceUrl: "https://claude.com/a" } });
+  assert.ok(web.includes("Claude 原文"), web.slice(0, 400));
+  assert.ok(!web.includes("X 原帖"), "网页来源不该说「X 原帖」");
+});
+
+test("types the structured data source by where the article came from", () => {
+  const web = renderArticlePage({ html: base, meta: { ...meta, source: "Claude", sourceUrl: "https://claude.com/a" } });
+  assert.ok(web.includes("CreativeWork"), web.slice(0, 600));
+  assert.ok(!web.includes("SocialMediaPosting"), "网页来源不是社交媒体帖");
+});

@@ -3,6 +3,7 @@
 
 import { escapeHtml } from "./text.mjs";
 import { safeUrl } from "./sanitize.mjs";
+import { sourceLabel } from "./meta.mjs";
 import { TOC_SPY_SCRIPT, PANE_SCRIPT, DIVIDER_SCRIPT } from "./pane.mjs";
 import { READER_STYLE, READER_PANEL, READER_BUTTON, READER_SCRIPT } from "./reader.mjs";
 import { navToolsHtml, NAV_EMPTY_HTML, NAV_SEARCH_SCRIPT } from "./navsearch.mjs";
@@ -131,7 +132,7 @@ function footer(meta) {
   const date = (meta.published || "").slice(0, 10);
   const right = [];
   if (sourceUrl) {
-    right.push(`<a href="${escapeHtml(sourceUrl)}" rel="noopener">X 原帖</a>`);
+    right.push(`<a href="${escapeHtml(sourceUrl)}" rel="noopener">${escapeHtml(sourceLabel(meta.source))}</a>`);
   }
   if (date) right.push(escapeHtml(date));
   if (meta.readingMinutes) right.push(`${meta.readingMinutes} 分钟`);
@@ -158,13 +159,13 @@ export function renderArticlePage({ html, meta, toc = null, groups = [], total =
       name: meta.author || "",
       ...(safeUrl(meta.authorUrl) ? { url: safeUrl(meta.authorUrl) } : {}),
     },
-    // 转译平台：X（设计文档 §6②）。
+    // 转译平台：X（设计文档 §6②）；别的来源是普通网页文章。
     ...(meta.source
       ? {
           source: {
-            "@type": "SocialMediaPosting",
+            "@type": meta.source === "X" ? "SocialMediaPosting" : "CreativeWork",
             name: meta.source,
-            url: safeUrl(meta.sourceUrl) || "https://x.com",
+            url: safeUrl(meta.sourceUrl) || "",
           },
         }
       : {}),
