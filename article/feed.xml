@@ -181,5 +181,12 @@
         <description>Society made you think that having multiple interests was a weakness. Go to school. Get a degree. Get a job.</description>
         <pubDate>Sun, 11 Jan 2026 01:32:40 +0800</pubDate>
       </item>
+      <item>
+        <title>Building effective AI agents</title>
+        <link>https://blog.hao123456.cn/article/building-effective-agents/</link>
+        <guid isPermaLink="true">https://blog.hao123456.cn/article/building-effective-agents/</guid>
+        <description>Note: Much of the tooling landscape described in this post has changed since December 2024.</description>
+        <pubDate>Thu, 19 Dec 2024 00:00:00 +0800</pubDate>
+      </item>
   </channel>
 </rss>

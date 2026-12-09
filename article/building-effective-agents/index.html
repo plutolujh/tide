@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="zh-CN" style="      ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+      <title>Building effective AI agents</title>
+    <meta name="description" content="Note: Much of the tooling landscape described in this post has changed since December 2024.">
+    <meta name="author" content="Anthropic">
+    <link rel="canonical" href="https://blog.hao123456.cn/article/building-effective-agents/">
+    <meta property="og:title" content="Building effective AI agents">
+    <meta property="og:description" content="Note: Much of the tooling landscape described in this post has changed since December 2024.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://blog.hao123456.cn/article/building-effective-agents/">
+    <meta property="og:image" content="https://blog.hao123456.cn/article/building-effective-agents/imgs/img-009-62ee69f140ef8421d0390ef6f39e411d785b0be1.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta http-equiv="Cache-Control" content="no-cache">
+    <link rel="stylesheet" href="/article/assets/tide-theme.css?v=43686371">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Building effective AI agents","description":"Note: Much of the tooling landscape described in this post has changed since December 2024.","author":{"@type":"Person","name":"Anthropic","url":"https://x.com/AnthropicAI"},"source":{"@type":"CreativeWork","name":"Anthropic","url":"https://www.anthropic.com/research/building-effective-agents"},"datePublished":"2024-12-19T00:00:00+08:00","dateModified":"2024-12-19T00:00:00+08:00","mainEntityOfPage":"https://blog.hao123456.cn/article/building-effective-agents/","publisher":{"@type":"Organization","name":"潮汐 · Tides"},"image":"https://blog.hao123456.cn/article/building-effective-agents/imgs/img-009-62ee69f140ef8421d0390ef6f39e411d785b0be1.jpg"}</script>
+    <script>(function () {
+  var root = document.documentElement;
+  var theme = localStorage.getItem('theme') || 'dark';
+  root.setAttribute('data-theme', theme);
+  root.setAttribute('data-font-size', localStorage.getItem('fontSize') || 'normal');
+  function label(t) { return t === 'light' ? '☾ 深色' : '☀ 浅色'; }
+  window.tideToggleTheme = function () {
+    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    var btn = document.getElementById('tide-theme-btn');
+    if (btn) btn.textContent = label(next);
+    return next;
+  };
+  document.addEventListener('DOMContentLoaded', function () {
+    var btn = document.getElementById('tide-theme-btn');
+    if (btn) btn.textContent = label(root.getAttribute('data-theme'));
+  });
+})();</script>
+    <style id="tide-reader-style">
+/* 阅读偏好面板 —— 主站与文章区共用 */
+.tide-reader-btn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  padding: 4px 10px;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+.tide-reader-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+.tide-reader-panel {
+  position: fixed;
+  z-index: 100;
+  min-width: 252px;
+  padding: 14px 16px 16px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 14px 44px rgba(0, 0, 0, 0.35);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.tide-reader-panel[hidden] { display: none; }
+.tide-reader-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.tide-reader-row:last-child { margin-bottom: 0; }
+.tide-reader-label {
+  flex: none;
+  width: 32px;
+  padding-top: 4px;
+  color: var(--text-tertiary);
+  letter-spacing: 0.12em;
+}
+.tide-reader-choices { display: flex; gap: 6px; flex-wrap: wrap; }
+.tide-reader-choices button {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 11px;
+  padding: 3px 8px;
+  transition: color var(--transition-fast), border-color var(--transition-fast),
+    background var(--transition-fast);
+}
+.tide-reader-choices button:hover { color: var(--accent); border-color: var(--accent); }
+.tide-reader-choices button.is-on {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+</style>
+    <script>(function () {
+  function init() {
+    if (window.tideTocObserver) {
+      window.tideTocObserver.disconnect();
+      window.tideTocObserver = null;
+    }
+    var links = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+    if (!links.length || !('IntersectionObserver' in window)) return;
+    var map = {};
+    links.forEach(function (a) {
+      var k = a.getAttribute('href').slice(1);
+      (map[k] = map[k] || []).push(a);
+    });
+    window.tideTocObserver = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        var group = map[entries[i].target.id];
+        if (!group || !entries[i].isIntersecting) continue;
+        document.querySelectorAll('.toc a[aria-current]').forEach(function (p) {
+          p.removeAttribute('aria-current');
+        });
+        group.forEach(function (a) { a.setAttribute('aria-current', 'true'); });
+      }
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    links.forEach(function (a) {
+      var el = document.getElementById(a.getAttribute('href').slice(1));
+      if (el) window.tideTocObserver.observe(el);
+    });
+  }
+  window.tideTocSpy = init;
+  document.addEventListener('DOMContentLoaded', init);
+})();</script>
+  </head>
+<body style="background: var(--bg-primary); font-family: 'Iowan Old Style', Charter, 'Songti SC', 'Source Han Serif SC', Georgia, serif; font-size: 17px; text-align: left;" class="tide-article-page">
+  <nav class="tide-topbar">
+      <a href="/">← 潮汐 · Tides</a>
+      <a href="/article/">文章</a>
+      <a href="/article/feed.xml">RSS</a>
+      <span class="tide-topbar-spacer"></span>
+      <button class="tide-reader-btn" type="button" data-reader-toggle>阅读</button>
+    </nav>
+  <div class="tide-layout two-column"><aside class="tide-sidebar">
+<nav class="tide-sidebar-nav" id="tide-nav-index" aria-label="文章索引">
+    <div class="tide-nav-tools">
+      <input type="search" id="tide-nav-search" class="tide-nav-search" placeholder="搜索标题或作者" aria-label="搜索文章标题或作者" autocomplete="off">
+      <p class="tide-nav-count">26 篇文章 · 15 位作者</p>
+    </div>
+      <details class="tide-nav-group" data-group="addyosmani" data-author="Addy Osmani">
+        <summary class="tide-sidebar-group-title">Addy Osmani<span class="tide-group-count">5</span></summary>
+        <a href="../addyosmani-21301987/">Good writing, with or without an agent</a>
+        <a href="../addyosmani-21280263/">Your Ambition is your Agent&#39;s Bottleneck.</a>
+        <a href="../addyosmani-21254922/">A practical guide to shipping with Claude Code</a>
+        <a href="../addyosmani-21225906/">How the Claude Code team thinks about verification</a>
+        <a href="../addyosmani-21146049/">How the Claude Code team does code review</a>
+      </details>
+      <details class="tide-nav-group" data-group="aihuman_37" data-author="三年七班班长">
+        <summary class="tide-sidebar-group-title">三年七班班长<span class="tide-group-count">1</span></summary>
+        <a href="../aihuman-37-21291444/">一周啃完一本书： 7 天深度阅读 SOP（附全套 Prompt ）</a>
+      </details>
+      <details class="tide-nav-group" data-group="anatolikopadze" data-author="Anatoli Kopadze">
+        <summary class="tide-sidebar-group-title">Anatoli Kopadze<span class="tide-group-count">1</span></summary>
+        <a href="../anatolikopadze-20578132/">Claude Can Do All of This. Most People Have No Idea.</a>
+      </details>
+      <details class="tide-nav-group" data-group="anthropic-com" data-author="Anthropic" data-current="1">
+        <summary class="tide-sidebar-group-title">Anthropic<span class="tide-group-count">2</span></summary>
+        <a href="../migrating-api-to-rust/">Migrating our Messages API to Rust</a>
+        <a href="../building-effective-agents/" aria-current="true">Building effective AI agents</a>
+      </details>
+      <details class="tide-nav-group" data-group="claude-com" data-author="Claude">
+        <summary class="tide-sidebar-group-title">Claude<span class="tide-group-count">1</span></summary>
+        <a href="../how-anthropics-engineers-turn-ideas-into-ai-agents/">How Anthropic&#39;s engineers turn ideas into AI agents</a>
+      </details>
+      <details class="tide-nav-group" data-group="gregisenberg" data-author="GREG ISENBERG">
+        <summary class="tide-sidebar-group-title">GREG ISENBERG<span class="tide-group-count">2</span></summary>
+        <a href="../gregisenberg-21285468/">How to get dangerously good with AI agents (Claude, Grok Bot, Gemini etc)</a>
+        <a href="../gregisenberg-20123165/">How to win in your 20s (this applies to anyone ANY age)</a>
+      </details>
+      <details class="tide-nav-group" data-group="hussainibarra" data-author="Hussain Ibarra">
+        <summary class="tide-sidebar-group-title">Hussain Ibarra<span class="tide-group-count">2</span></summary>
+        <a href="../hussainibarra-21274282/">How smart people will succeed in the next 10 years (do this to stay relevant)</a>
+        <a href="../hussainibarra-21223596/">How to become dangerously well-spoken (use these 5 strategies)</a>
+      </details>
+      <details class="tide-nav-group" data-group="lotte_verheyden" data-author="Lotte">
+        <summary class="tide-sidebar-group-title">Lotte<span class="tide-group-count">1</span></summary>
+        <a href="../lotte-verheyden-21277866/">How to evaluate an agent skill</a>
+      </details>
+      <details class="tide-nav-group" data-group="mscizzz" data-author="msclz">
+        <summary class="tide-sidebar-group-title">msclz<span class="tide-group-count">1</span></summary>
+        <a href="../mscizzz-21271387/">Learn Anything So Fast People Think You’re Cheating</a>
+      </details>
+      <details class="tide-nav-group" data-group="ogmayank" data-author="Mayank">
+        <summary class="tide-sidebar-group-title">Mayank<span class="tide-group-count">1</span></summary>
+        <a href="../ogmayank-21287253/">How to rewire your vrain to enjoy difficult things in 30 days (The 5 stage dopamine reset)</a>
+      </details>
+      <details class="tide-nav-group" data-group="re7_ai" data-author="睿奇Re7">
+        <summary class="tide-sidebar-group-title">睿奇Re7<span class="tide-group-count">1</span></summary>
+        <a href="../re7-ai-21291027/">从哑巴英语到雅思口语 7 分水平：Gemini 4 Live 每天 20 分钟的完整练法</a>
+      </details>
+      <details class="tide-nav-group" data-group="rwayne" data-author="Roland.W">
+        <summary class="tide-sidebar-group-title">Roland.W<span class="tide-group-count">2</span></summary>
+        <a href="../rwayne-21301654/">为什么 Anthropic 企业 Agent 实战手册是一份极好的 FDE 教材（含全文翻译）</a>
+        <a href="../rwayne-21295429/">垂直领域小模型，将成为主流</a>
+      </details>
+      <details class="tide-nav-group" data-group="satyanadella" data-author="Satya Nadella">
+        <summary class="tide-sidebar-group-title">Satya Nadella<span class="tide-group-count">1</span></summary>
+        <a href="../satyanadella-21296017/">The Two Frontiers of Intelligence</a>
+      </details>
+      <details class="tide-nav-group" data-group="thedankoe" data-author="Dan Koe">
+        <summary class="tide-sidebar-group-title">Dan Koe<span class="tide-group-count">4</span></summary>
+        <a href="../chrishkai-21280197/">如何变得自律到令人发指 － Dan Koe 中文翻译</a>
+        <a href="../leo-xiaolei-21177792/">【译文】2027 年最赚钱的 AI 创业方向 -- By Dan Koe</a>
+        <a href="../thedankoe-20107515/">How to fix your entire life in 1 day</a>
+        <a href="../thedankoe-20100421/">If you have multiple interests, do not waste the next 2-3 years</a>
+      </details>
+      <details class="tide-nav-group" data-group="trq212" data-author="Thariq">
+        <summary class="tide-sidebar-group-title">Thariq<span class="tide-group-count">1</span></summary>
+        <a href="../trq212-20528098/">Using Claude Code: The Unreasonable Effectiveness of HTML</a>
+      </details>
+    <p class="tide-nav-empty" id="tide-nav-empty" hidden>没有匹配的文章</p>
+    </nav>
+    </aside>
+    <div class="tide-divider" id="tide-divider" role="separator" aria-label="拖动调整左右栏比例"></div>
+    <section class="tide-pane" id="tide-pane" aria-live="polite">
+      <div class="tide-pane-body"><details class="toc-collapse">
+      <summary>本文目录</summary>
+      <nav class="toc">
+      <a href="#building-effective-agents-1" data-toc="2">What are agents?</a>
+      <a href="#building-effective-agents-2" data-toc="2">When (and when not) to use agents</a>
+      <a href="#building-effective-agents-3" data-toc="2">When and how to use frameworks</a>
+      <a href="#building-effective-agents-4" data-toc="2">Building blocks, workflows, and agents</a>
+      <a href="#building-effective-agents-5" data-toc="3">Building block: The augmented LLM</a>
+      <a href="#building-effective-agents-6" data-toc="3">Workflow: Prompt chaining</a>
+      <a href="#building-effective-agents-7" data-toc="3">Workflow: Routing</a>
+      <a href="#building-effective-agents-8" data-toc="3">Workflow: Parallelization</a>
+      <a href="#building-effective-agents-9" data-toc="3">Workflow: Orchestrator-workers</a>
+      <a href="#building-effective-agents-10" data-toc="3">Workflow: Evaluator-optimizer</a>
+      <a href="#building-effective-agents-11" data-toc="3">Agents</a>
+      <a href="#building-effective-agents-12" data-toc="2">Combining and customizing these patterns</a>
+      <a href="#building-effective-agents-13" data-toc="2">Summary</a>
+      <a href="#building-effective-agents-14" data-toc="2">Appendix 1: Agents in practice</a>
+      <a href="#building-effective-agents-15" data-toc="3">A. Customer support</a>
+      <a href="#building-effective-agents-16" data-toc="3">B. Coding agents</a>
+      <a href="#building-effective-agents-17" data-toc="2">Appendix 2: Prompt engineering your tools</a>
+      </nav>
+    </details>
+  <div id="output">
+<h1 class="x-doc-title" style="font-size: 34px; font-weight: 800; line-height: 1.25; margin: 0 0 0.8em; text-align: left;font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;">Building effective AI agents</h1>
+<p class="x-byline" style="margin: 0 0 1.4em; font-size: 14px; color: var(--text-tertiary); line-height: 1.7;"><a href="https://x.com/AnthropicAI" style="color: var(--text-primary); text-decoration: none; font-weight: 600;">Anthropic @AnthropicAI</a> &nbsp;·&nbsp; <a href="https://www.anthropic.com/research/building-effective-agents" style="color: var(--text-tertiary); text-decoration: none;">https://www.anthropic.com/research/building-effective-agents</a></p>
+<section class="x-cover" style="margin: 0 0 1.5em; text-align: center;">
+  <img src="imgs/img-009-62ee69f140ef8421d0390ef6f39e411d785b0be1.jpg" alt="" style="max-width: 100%; border-radius: 4px;"/>
+</section>
+<section class="container" style="font-family: 'Iowan Old Style', Charter, 'Songti SC', 'Source Han Serif SC', Georgia, serif; font-size: 17px; line-height: 1.75; text-align: left;"><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary); margin-top: 0 !important;"><em style="font-style: italic; font-size: inherit;">Note: Much of the tooling landscape described in this post has changed since December 2024. For our current approach, see </em> <em style="font-style: italic; font-size: inherit;">and the .</em></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Over the past year, we&#39;ve worked with dozens of teams building large language model (LLM) agents across industries. Consistently, the most successful implementations weren&#39;t using complex frameworks or specialized libraries. Instead, they were building with simple, composable patterns.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">In this post, we share what we’ve learned from working with our customers and building agents ourselves, and give practical advice for developers on building effective agents.</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center;font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="building-effective-agents-1">What are agents?</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">&quot;Agent&quot; can be defined in several ways. Some customers define agents as fully autonomous systems that operate independently over extended periods, using various tools to accomplish complex tasks. Others use the term to describe more prescriptive implementations that follow predefined workflows. At Anthropic, we categorize all these variations as <strong style="color: var(--accent); font-weight: bold; font-size: inherit;">agentic systems</strong>, but draw an important architectural distinction between <strong style="color: var(--accent); font-weight: bold; font-size: inherit;">workflows</strong> and <strong style="color: var(--accent); font-weight: bold; font-size: inherit;">agents</strong>:</p><ul class="ul" style="list-style: circle; padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• <strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Workflows</strong> are systems where LLMs and tools are orchestrated through predefined code paths.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• <strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Agents</strong>, on the other hand, are systems where LLMs dynamically direct their own processes and tool usage, maintaining control over how they accomplish tasks.</li></ul><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Below, we will explore both types of agentic systems in detail. In Appendix 1 (“Agents in Practice”), we describe two domains where customers have found particular value in using these kinds of systems.</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center;font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="building-effective-agents-2">When (and when not) to use agents</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">When building applications with LLMs, we recommend finding the simplest solution possible, and only increasing complexity when needed. This might mean not building agentic systems at all. Agentic systems often trade latency and cost for better task performance, and you should consider when this tradeoff makes sense.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">When more complexity is warranted, workflows offer predictability and consistency for well-defined tasks, whereas agents are the better option when flexibility and model-driven decision-making are needed at scale. For many applications, however, optimizing single LLM calls with retrieval and in-context examples is usually enough.</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center;font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="building-effective-agents-3">When and how to use frameworks</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">There are many frameworks that make agentic systems easier to implement, including:</p></li></li></li></li><ul class="ul" style="list-style: circle; padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• The <a href="https://platform.claude.com/docs/en/agent-sdk/overview" title="Claude Agent SDK" style="color: var(--accent); text-decoration: none;">Claude Agent SDK</a>;</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• <a href="https://strandsagents.com/latest/" title="Strands Agents SDK by AWS" style="color: var(--accent); text-decoration: none;">Strands Agents SDK by AWS</a>;</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• <a href="https://rivet.ironcladapp.com/" title="Rivet" style="color: var(--accent); text-decoration: none;">Rivet</a>, a drag and drop GUI LLM workflow builder; and</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• <a href="https://www.vellum.ai/" title="Vellum" style="color: var(--accent); text-decoration: none;">Vellum</a>, another GUI tool for building and testing complex workflows.</li></ul><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">These frameworks make it easy to get started by simplifying standard low-level tasks like calling LLMs, defining and parsing tools, and chaining calls together. However, they often create extra layers of abstraction that can obscure the underlying prompts and responses, making them harder to debug. They can also make it tempting to add complexity when a simpler setup would suffice.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">We suggest that developers start by using LLM APIs directly: many patterns can be implemented in a few lines of code. If you do use a framework, ensure you understand the underlying code. Incorrect assumptions about what&#39;s under the hood are a common source of customer error.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">See our <a href="https://platform.claude.com/cookbook/patterns-agents-basic-workflows" title="cookbook" style="color: var(--accent); text-decoration: none;">cookbook</a> for some sample implementations.</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center;font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="building-effective-agents-4">Building blocks, workflows, and agents</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">In this section, we’ll explore the common patterns for agentic systems we’ve seen in production. We&#39;ll start with our foundational building block—the augmented LLM—and progressively increase complexity, from simple compositional workflows to autonomous agents.</p><h3 class="h3" data-heading="true" style="padding-left: 8px; border-left: 3px solid var(--accent); margin: 2em 8px 0.75em 0; color: var(--text-primary); font-size: calc(16px * 1.1); font-weight: bold; line-height: 1.2;font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="building-effective-agents-5">Building block: The augmented LLM</h3><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The basic building block of agentic systems is an LLM enhanced with augmentations such as retrieval, tools, and memory. Our current models can actively use these capabilities—generating their own search queries, selecting appropriate tools, and determining what information to retain.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><img src="imgs/img-001-bba3d0e7336751fea8440726d52709047334962d-png.webp" data-local-path="/Users/java/Documents/x-to-markdown/www-anthropic-com/research/imgs/img-001-bba3d0e7336751fea8440726d52709047334962d-png.webp" alt="" style="display: block; width: 100%; margin: 1.5em auto;"></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The augmented LLM</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">We recommend focusing on two key aspects of the implementation: tailoring these capabilities to your specific use case and ensuring they provide an easy, well-documented interface for your LLM. While there are many ways to implement these augmentations, one approach is through our recently released <a href="https://www.anthropic.com/news/model-context-protocol" title="Model Context Protocol" style="color: var(--accent); text-decoration: none;">Model Context Protocol</a>, which allows developers to integrate with a growing ecosystem of third-party tools with a simple <a href="https://modelcontextprotocol.io/tutorials/building-a-client#building-mcp-clients" title="client implementation" style="color: var(--accent); text-decoration: none;">client implementation</a>.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">For the remainder of this post, we&#39;ll assume each LLM call has access to these augmented capabilities.</p><h3 class="h3" data-heading="true" style="padding-left: 8px; border-left: 3px solid var(--accent); margin: 2em 8px 0.75em 0; color: var(--text-primary); font-size: calc(16px * 1.1); font-weight: bold; line-height: 1.2;font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="building-effective-agents-6">Workflow: Prompt chaining</h3><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Prompt chaining decomposes a task into a sequence of steps, where each LLM call processes the output of the previous one. You can add programmatic checks (see &quot;gate” in the diagram below) on any intermediate steps to ensure that the process is still on track.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><img src="imgs/img-002-430f593e41769039c477d3e4d6222dc9ad304816-png.webp" data-local-path="/Users/java/Documents/x-to-markdown/www-anthropic-com/research/imgs/img-002-430f593e41769039c477d3e4d6222dc9ad304816-png.webp" alt="" style="display: block; width: 100%; margin: 1.5em auto;"></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The prompt chaining workflow</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">When to use this workflow:</strong> This workflow is ideal for situations where the task can be easily and cleanly decomposed into fixed subtasks. The main goal is to trade off latency for higher accuracy, by making each LLM call an easier task.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Examples where prompt chaining is useful:</strong></p><ul class="ul" style="list-style: circle; padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Generating Marketing copy, then translating it into a different language.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Writing an outline of a document, checking that the outline meets certain criteria, then writing the document based on the outline.</li></ul><h3 class="h3" data-heading="true" style="padding-left: 8px; border-left: 3px solid var(--accent); margin: 2em 8px 0.75em 0; color: var(--text-primary); font-size: calc(16px * 1.1); font-weight: bold; line-height: 1.2;font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="building-effective-agents-7">Workflow: Routing</h3><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Routing classifies an input and directs it to a specialized followup task. This workflow allows for separation of concerns, and building more specialized prompts. Without this workflow, optimizing for one kind of input can hurt performance on other inputs.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><img src="imgs/img-003-65050af354d6cb7a930735dc3c6f6e693b9385a4-png.webp" data-local-path="/Users/java/Documents/x-to-markdown/www-anthropic-com/research/imgs/img-003-65050af354d6cb7a930735dc3c6f6e693b9385a4-png.webp" alt="" style="display: block; width: 100%; margin: 1.5em auto;"></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The routing workflow</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">When to use this workflow:</strong> Routing works well for complex tasks where there are distinct categories that are better handled separately, and where classification can be handled accurately, either by an LLM or a more traditional classification model/algorithm.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Examples where routing is useful:</strong></p><ul class="ul" style="list-style: circle; padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Directing different types of customer service queries (general questions, refund requests, technical support) into different downstream processes, prompts, and tools.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Routing easy/common questions to smaller, cost-efficient models like Claude Haiku 4.5 and hard/unusual questions to more capable models like Claude Sonnet 4.5 to optimize for best performance.</li></ul><h3 class="h3" data-heading="true" style="padding-left: 8px; border-left: 3px solid var(--accent); margin: 2em 8px 0.75em 0; color: var(--text-primary); font-size: calc(16px * 1.1); font-weight: bold; line-height: 1.2;font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="building-effective-agents-8">Workflow: Parallelization</h3><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">LLMs can sometimes work simultaneously on a task and have their outputs aggregated programmatically. This workflow, parallelization, manifests in two key variations:</p><ul class="ul" style="list-style: circle; padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• <strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Sectioning</strong>: Breaking a task into independent subtasks run in parallel.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• <strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Voting:</strong> Running the same task multiple times to get diverse outputs.</li></ul><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><img src="imgs/img-004-1ac29508ce49cac6f58ec37dd360982dd618cbaa-png.webp" data-local-path="/Users/java/Documents/x-to-markdown/www-anthropic-com/research/imgs/img-004-1ac29508ce49cac6f58ec37dd360982dd618cbaa-png.webp" alt="" style="display: block; width: 100%; margin: 1.5em auto;"></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The parallelization workflow</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">When to use this workflow:</strong> Parallelization is effective when the divided subtasks can be parallelized for speed, or when multiple perspectives or attempts are needed for higher confidence results. For complex tasks with multiple considerations, LLMs generally perform better when each consideration is handled by a separate LLM call, allowing focused attention on each specific aspect.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Examples where parallelization is useful:</strong></p><ul class="ul" style="list-style: circle; padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• <strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Sectioning</strong>:<ul class="ul" style="list-style: circle; padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Implementing guardrails where one model instance processes user queries while another screens them for inappropriate content or requests. This tends to perform better than having the same LLM call handle both guardrails and the core response.<ul class="ul" style="list-style: circle; padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Automating evals for evaluating LLM performance, where each LLM call evaluates a different aspect of the model’s performance on a given prompt.</li></ul></ul><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• <strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Voting</strong>:<ul class="ul" style="list-style: circle; padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Reviewing a piece of code for vulnerabilities, where several different prompts review and flag the code if they find a problem.<ul class="ul" style="list-style: circle; padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Evaluating whether a given piece of content is inappropriate, with multiple prompts evaluating different aspects or requiring different vote thresholds to balance false positives and negatives.</li></ul></ul></ul><h3 class="h3" data-heading="true" style="padding-left: 8px; border-left: 3px solid var(--accent); margin: 2em 8px 0.75em 0; color: var(--text-primary); font-size: calc(16px * 1.1); font-weight: bold; line-height: 1.2;font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="building-effective-agents-9">Workflow: Orchestrator-workers</h3><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">In the orchestrator-workers workflow, a central LLM dynamically breaks down tasks, delegates them to worker LLMs, and synthesizes their results.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><img src="imgs/img-005-c8fc5373e187c2e37ab755fac1cf82b3bf366718-png.webp" data-local-path="/Users/java/Documents/x-to-markdown/www-anthropic-com/research/imgs/img-005-c8fc5373e187c2e37ab755fac1cf82b3bf366718-png.webp" alt="" style="display: block; width: 100%; margin: 1.5em auto;"></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The orchestrator-workers workflow</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">When to use this workflow:</strong> This workflow is well-suited for complex tasks where you can’t predict the subtasks needed (in coding, for example, the number of files that need to be changed and the nature of the change in each file likely depend on the task). Whereas it’s topographically similar, the key difference from parallelization is its flexibility—subtasks aren&#39;t pre-defined, but determined by the orchestrator based on the specific input.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Example where orchestrator-workers is useful:</strong></p><ul class="ul" style="list-style: circle; padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Coding products that make complex changes to multiple files each time.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Search tasks that involve gathering and analyzing information from multiple sources for possible relevant information.</li></ul><h3 class="h3" data-heading="true" style="padding-left: 8px; border-left: 3px solid var(--accent); margin: 2em 8px 0.75em 0; color: var(--text-primary); font-size: calc(16px * 1.1); font-weight: bold; line-height: 1.2;font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="building-effective-agents-10">Workflow: Evaluator-optimizer</h3><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">In the evaluator-optimizer workflow, one LLM call generates a response while another provides evaluation and feedback in a loop.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><img src="imgs/img-006-4b2dd710371f70a2380356de4ee3ebbf902f319c-png.webp" data-local-path="/Users/java/Documents/x-to-markdown/www-anthropic-com/research/imgs/img-006-4b2dd710371f70a2380356de4ee3ebbf902f319c-png.webp" alt="" style="display: block; width: 100%; margin: 1.5em auto;"></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The evaluator-optimizer workflow</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">When to use this workflow:</strong> This workflow is particularly effective when we have clear evaluation criteria, and when iterative refinement provides measurable value. The two signs of good fit are, first, that LLM responses can be demonstrably improved when a human articulates their feedback; and second, that the LLM can provide such feedback. This is analogous to the iterative writing process a human writer might go through when producing a polished document.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Examples where evaluator-optimizer is useful:</strong></p><ul class="ul" style="list-style: circle; padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Literary translation where there are nuances that the translator LLM might not capture initially, but where an evaluator LLM can provide useful critiques.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Complex search tasks that require multiple rounds of searching and analysis to gather comprehensive information, where the evaluator decides whether further searches are warranted.</li></ul><h3 class="h3" data-heading="true" style="padding-left: 8px; border-left: 3px solid var(--accent); margin: 2em 8px 0.75em 0; color: var(--text-primary); font-size: calc(16px * 1.1); font-weight: bold; line-height: 1.2;font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="building-effective-agents-11">Agents</h3><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Agents are emerging in production as LLMs mature in key capabilities—understanding complex inputs, engaging in reasoning and planning, using tools reliably, and recovering from errors. Agents begin their work with either a command from, or interactive discussion with, the human user. Once the task is clear, agents plan and operate independently, potentially returning to the human for further information or judgement. During execution, it&#39;s crucial for the agents to gain “ground truth” from the environment at each step (such as tool call results or code execution) to assess its progress. Agents can then pause for human feedback at checkpoints or when encountering blockers. The task often terminates upon completion, but it’s also common to include stopping conditions (such as a maximum number of iterations) to maintain control.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Agents can handle sophisticated tasks, but their implementation is often straightforward. They are typically just LLMs using tools based on environmental feedback in a loop. It is therefore crucial to design toolsets and their documentation clearly and thoughtfully. We expand on best practices for tool development in Appendix 2 (&quot;Prompt Engineering your Tools&quot;).</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><img src="imgs/img-007-ecba32d35b19d94e892c3c89c3bf59b130e25eb0-png.webp" data-local-path="/Users/java/Documents/x-to-markdown/www-anthropic-com/research/imgs/img-007-ecba32d35b19d94e892c3c89c3bf59b130e25eb0-png.webp" alt="" style="display: block; width: 100%; margin: 1.5em auto;"></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Autonomous agent</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">When to use agents:</strong> Agents can be used for open-ended problems where it’s difficult or impossible to predict the required number of steps, and where you can’t hardcode a fixed path. The LLM will potentially operate for many turns, and you must have some level of trust in its decision-making. Agents&#39; autonomy makes them ideal for scaling tasks in trusted environments.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The autonomous nature of agents means higher costs, and the potential for compounding errors. We recommend extensive testing in sandboxed environments, along with the appropriate guardrails.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Examples where agents are useful:</strong></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The following examples are from our own implementations:</p><ul class="ul" style="list-style: circle; padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• A coding Agent to resolve <a href="https://www.anthropic.com/research/swe-bench-sonnet" title="SWE-bench tasks" style="color: var(--accent); text-decoration: none;">SWE-bench tasks</a>, which involve edits to many files based on a task description;</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Our <a href="https://github.com/anthropics/anthropic-quickstarts/tree/main/computer-use-demo" title="“computer use” reference implementation" style="color: var(--accent); text-decoration: none;">“computer use” reference implementation</a>, where Claude uses a computer to accomplish tasks.</li></ul><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><img src="imgs/img-008-41f764808903bc7f18215b43f04e3ed4fc72e2ca-png.webp" data-local-path="/Users/java/Documents/x-to-markdown/www-anthropic-com/research/imgs/img-008-41f764808903bc7f18215b43f04e3ed4fc72e2ca-png.webp" alt="" style="display: block; width: 100%; margin: 1.5em auto;"></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">High-level flow of a coding agent</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center;font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="building-effective-agents-12">Combining and customizing these patterns</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">These building blocks aren&#39;t prescriptive. They&#39;re common patterns that developers can shape and combine to fit different use cases. The key to success, as with any LLM features, is measuring performance and iterating on implementations. To repeat: you should consider adding complexity <em style="font-style: italic; font-size: inherit;">only</em> when it demonstrably improves outcomes.</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center;font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="building-effective-agents-13">Summary</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Success in the LLM space isn&#39;t about building the most sophisticated system. It&#39;s about building the <em style="font-style: italic; font-size: inherit;">right</em> system for your needs. Start with simple prompts, optimize them with comprehensive evaluation, and add multi-step agentic systems only when simpler solutions fall short.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">When implementing agents, we try to follow three core principles:</p><ol class="ol" style="padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">1. Maintain <strong style="color: var(--accent); font-weight: bold; font-size: inherit;">simplicity</strong> in your agent&#39;s design.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">2. Prioritize <strong style="color: var(--accent); font-weight: bold; font-size: inherit;">transparency</strong> by explicitly showing the agent’s planning steps.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">3. Carefully craft your agent-computer interface (ACI) through thorough tool <strong style="color: var(--accent); font-weight: bold; font-size: inherit;">documentation and testing</strong>.</li></ol><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Frameworks can help you get started quickly, but don&#39;t hesitate to reduce abstraction layers and build with basic components as you move to production. By following these principles, you can create agents that are not only powerful but also reliable, maintainable, and trusted by their users.</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center;font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="building-effective-agents-14">Appendix 1: Agents in practice</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Our work with customers has revealed two particularly promising applications for AI agents that demonstrate the practical value of the patterns discussed above. Both applications illustrate how agents add the most value for tasks that require both conversation and action, have clear success criteria, enable feedback loops, and integrate meaningful human oversight.</p><h3 class="h3" data-heading="true" style="padding-left: 8px; border-left: 3px solid var(--accent); margin: 2em 8px 0.75em 0; color: var(--text-primary); font-size: calc(16px * 1.1); font-weight: bold; line-height: 1.2;font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="building-effective-agents-15">A. Customer support</h3><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Customer support combines familiar chatbot interfaces with enhanced capabilities through tool integration. This is a natural fit for more open-ended agents because:</p><ul class="ul" style="list-style: circle; padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Support interactions naturally follow a conversation flow while requiring access to external information and actions;</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Tools can be integrated to pull customer data, order history, and knowledge base articles;</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Actions such as issuing refunds or updating tickets can be handled programmatically; and</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Success can be clearly measured through user-defined resolutions.</li></ul><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Several companies have demonstrated the viability of this approach through usage-based pricing models that charge only for successful resolutions, showing confidence in their agents&#39; effectiveness.</p><h3 class="h3" data-heading="true" style="padding-left: 8px; border-left: 3px solid var(--accent); margin: 2em 8px 0.75em 0; color: var(--text-primary); font-size: calc(16px * 1.1); font-weight: bold; line-height: 1.2;font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="building-effective-agents-16">B. Coding agents</h3><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The software development space has shown remarkable potential for LLM features, with capabilities evolving from code completion to autonomous problem-solving. Agents are particularly effective because:</p><ul class="ul" style="list-style: circle; padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Code solutions are verifiable through automated tests;</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Agents can iterate on solutions using test results as feedback;</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• The problem space is well-defined and structured; and</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Output quality can be measured objectively.</li></ul><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">In our own implementation, agents can now solve real GitHub issues in the <a href="https://www.anthropic.com/research/swe-bench-sonnet" title="SWE-bench Verified" style="color: var(--accent); text-decoration: none;">SWE-bench Verified</a> benchmark based on the pull request description alone. However, whereas automated testing helps verify functionality, human review remains crucial for ensuring solutions align with broader system requirements.</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center;font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="building-effective-agents-17">Appendix 2: Prompt engineering your tools</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">No matter which agentic system you&#39;re building, tools will likely be an important part of your agent. <a href="https://www.anthropic.com/news/tool-use-ga" title="Tools" style="color: var(--accent); text-decoration: none;">Tools</a> enable Claude to interact with external services and APIs by specifying their exact structure and definition in our API. When Claude responds, it will include a <a href="https://docs.anthropic.com/en/docs/build-with-claude/tool-use#example-api-response-with-a-tool-use-content-block" title="tool use block" style="color: var(--accent); text-decoration: none;">tool use block</a> in the API response if it plans to invoke a tool. Tool definitions and specifications should be given just as much prompt engineering attention as your overall prompts. In this brief appendix, we describe how to prompt engineer your tools.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">There are often several ways to specify the same action. For instance, you can specify a file edit by writing a diff, or by rewriting the entire file. For structured output, you can return code inside markdown or inside JSON. In software engineering, differences like these are cosmetic and can be converted losslessly from one to the other. However, some formats are much more difficult for an LLM to write than others. Writing a diff requires knowing how many lines are changing in the chunk header before the new code is written. Writing code inside JSON (compared to markdown) requires extra escaping of newlines and quotes.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Our suggestions for deciding on tool formats are the following:</p><ul class="ul" style="list-style: circle; padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Give the model enough tokens to &quot;think&quot; before it writes itself into a corner.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Keep the format close to what the model has seen naturally occurring in text on the internet.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Make sure there&#39;s no formatting &quot;overhead&quot; such as having to keep an accurate count of thousands of lines of code, or string-escaping any code it writes.</li></ul><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">One rule of thumb is to think about how much effort goes into human-computer interfaces (HCI), and plan to invest just as much effort in creating good <em style="font-style: italic; font-size: inherit;">agent</em> -computer interfaces (ACI). Here are some thoughts on how to do so:</p><ul class="ul" style="list-style: circle; padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Put yourself in the model&#39;s shoes. Is it obvious how to use this tool, based on the description and parameters, or would you need to think carefully about it? If so, then it’s probably also true for the model. A good tool definition often includes example usage, edge cases, input format requirements, and clear boundaries from other tools.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• How can you change parameter names or descriptions to make things more obvious? Think of this as writing a great docstring for a junior developer on your team. This is especially important when using many similar tools.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Test how the model uses your tools: Run many example inputs in our <a href="https://console.anthropic.com/workbench" title="workbench" style="color: var(--accent); text-decoration: none;">workbench</a> to see what mistakes the model makes, and iterate.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• <a href="https://en.wikipedia.org/wiki/Poka-yoke" title="Poka-yoke" style="color: var(--accent); text-decoration: none;">Poka-yoke</a> your tools. Change the arguments so that it is harder to make mistakes.</li></ul><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">While building our agent for <a href="https://www.anthropic.com/research/swe-bench-sonnet" title="SWE-bench" style="color: var(--accent); text-decoration: none;">SWE-bench</a>, we actually spent more time optimizing our tools than the overall prompt. For example, we found that the model would make mistakes with tools using relative filepaths after the agent had moved out of the root directory. To fix this, we changed the tool to always require absolute filepaths—and we found that the model used this method flawlessly.</p>
+    
+  
+    
+  
+    
+  </section>
+  </div>
+      <footer class="tide-article-footer">
+      <p>作者：<a href="https://x.com/AnthropicAI" rel="noopener">Anthropic</a></p>
+      <p><a href="https://www.anthropic.com/research/building-effective-agents" rel="noopener">Anthropic 原文</a>　2024-12-19　14 分钟</p>
+    </footer>
+      </div>
+    </section>
+  </div>
+  <nav class="toc tide-pane-toc" id="tide-pane-toc" aria-label="On this page">
+      <a href="#building-effective-agents-1" data-toc="2">What are agents?</a>
+      <a href="#building-effective-agents-2" data-toc="2">When (and when not) to use agents</a>
+      <a href="#building-effective-agents-3" data-toc="2">When and how to use frameworks</a>
+      <a href="#building-effective-agents-4" data-toc="2">Building blocks, workflows, and agents</a>
+      <a href="#building-effective-agents-5" data-toc="3">Building block: The augmented LLM</a>
+      <a href="#building-effective-agents-6" data-toc="3">Workflow: Prompt chaining</a>
+      <a href="#building-effective-agents-7" data-toc="3">Workflow: Routing</a>
+      <a href="#building-effective-agents-8" data-toc="3">Workflow: Parallelization</a>
+      <a href="#building-effective-agents-9" data-toc="3">Workflow: Orchestrator-workers</a>
+      <a href="#building-effective-agents-10" data-toc="3">Workflow: Evaluator-optimizer</a>
+      <a href="#building-effective-agents-11" data-toc="3">Agents</a>
+      <a href="#building-effective-agents-12" data-toc="2">Combining and customizing these patterns</a>
+      <a href="#building-effective-agents-13" data-toc="2">Summary</a>
+      <a href="#building-effective-agents-14" data-toc="2">Appendix 1: Agents in practice</a>
+      <a href="#building-effective-agents-15" data-toc="3">A. Customer support</a>
+      <a href="#building-effective-agents-16" data-toc="3">B. Coding agents</a>
+      <a href="#building-effective-agents-17" data-toc="2">Appendix 2: Prompt engineering your tools</a>
+    </nav>
+  <div class="tide-reader-panel" id="tide-reader-panel" hidden>
+  <div class="tide-reader-row">
+    <span class="tide-reader-label">背景</span>
+    <div class="tide-reader-choices">
+      <button type="button" data-reader-choice="theme" data-value="dark">夜间</button>
+      <button type="button" data-reader-choice="theme" data-value="light">日间</button>
+      <button type="button" data-reader-choice="theme" data-value="sepia">护眼</button>
+    </div>
+  </div>
+  <div class="tide-reader-row">
+    <span class="tide-reader-label">字色</span>
+    <div class="tide-reader-choices">
+      <button type="button" data-reader-choice="tone" data-value="normal">标准</button>
+      <button type="button" data-reader-choice="tone" data-value="soft">柔和</button>
+    </div>
+  </div>
+  <div class="tide-reader-row">
+    <span class="tide-reader-label">字号</span>
+    <div class="tide-reader-choices">
+      <button type="button" data-reader-choice="size" data-value="normal">正常</button>
+      <button type="button" data-reader-choice="size" data-value="large">大</button>
+      <button type="button" data-reader-choice="size" data-value="xlarge">特大</button>
+    </div>
+  </div>
+  <div class="tide-reader-row">
+    <span class="tide-reader-label">字体</span>
+    <div class="tide-reader-choices">
+      <button type="button" data-reader-choice="font" data-value="cormorant">Cormorant</button>
+      <button type="button" data-reader-choice="font" data-value="charter">Charter</button>
+      <button type="button" data-reader-choice="font" data-value="georgia">Georgia</button>
+    </div>
+  </div>
+</div>
+  <script id="tide-reader-script">
+(function () {
+  var root = document.documentElement;
+  // 四个维度 → (localStorage 键, <html> 上的属性)
+  var DIM = {
+    theme: ['theme', 'data-theme'],
+    size: ['fontSize', 'data-font-size'],
+    font: ['bodyFont', 'data-font-body'],
+    tone: ['textTone', 'data-text-tone']
+  };
+  // 正文字体：没选过时两个区各有各的默认（文章区 Charter，主站 Cormorant），
+  // 所以当前值要从计算样式里读，不能只看有没有存过。
+  var FONTS = ['cormorant', 'charter', 'georgia'];
+
+  function read(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function write(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) {}
+  }
+
+  function currentFont() {
+    var raw = '';
+    try {
+      raw = getComputedStyle(root).getPropertyValue('--font-body') || '';
+    } catch (e) {}
+    var first = raw.split(',')[0].replace(/["']/g, '').trim().toLowerCase();
+    for (var i = 0; i < FONTS.length; i++) {
+      if (first.indexOf(FONTS[i]) === 0) return FONTS[i];
+    }
+    return FONTS[0];
+  }
+
+  function current(kind) {
+    if (kind === 'font') return currentFont();
+    var attr = DIM[kind][1];
+    return root.getAttribute(attr) || (kind === 'theme' ? 'dark' : 'normal');
+  }
+
+  function apply(kind, value) {
+    var d = DIM[kind];
+    if (!d) return;
+    root.setAttribute(d[1], value);
+    write(d[0], value);
+    // 主站页脚有一行主题提示 —— 面板改了主题，那行字要跟上。
+    var label = document.getElementById('theme-label');
+    if (label && kind === 'theme') {
+      // 页脚那行字显示的是「当前是什么主题」—— 面板取代了原来的一键切换，
+      // 没有「点一下会变成什么」可说了。
+      label.textContent = value === 'dark' ? 'Dark Mode'
+        : value === 'light' ? 'Light Mode' : 'Sepia Mode';
+    }
+    mark();
+  }
+
+  // 把当前值标在对应的按钮上。
+  function mark() {
+    var buttons = document.querySelectorAll('[data-reader-choice]');
+    for (var i = 0; i < buttons.length; i++) {
+      var b = buttons[i];
+      var on = b.getAttribute('data-value') === current(b.getAttribute('data-reader-choice'));
+      if (on) b.classList.add('is-on');
+      else b.classList.remove('is-on');
+    }
+  }
+
+  function panel() { return document.getElementById('tide-reader-panel'); }
+
+  function place(btn) {
+    var p = panel();
+    if (!p || !btn) return;
+    var r = btn.getBoundingClientRect();
+    p.style.top = Math.round(r.bottom + 8) + 'px';
+    var left = Math.round(r.left);
+    var max = window.innerWidth - p.offsetWidth - 12;
+    p.style.left = Math.max(12, Math.min(left, max)) + 'px';
+  }
+
+  function open(btn) {
+    var p = panel();
+    if (!p) return;
+    p.hidden = false;
+    place(btn);
+    mark();
+  }
+
+  function close() {
+    var p = panel();
+    if (p) p.hidden = true;
+  }
+
+  function toggle(btn) {
+    var p = panel();
+    if (!p) return;
+    if (p.hidden) open(btn);
+    else close();
+  }
+
+  // 存过的选择要盖到 <html> 上 —— 主题与字号的主题脚本也会写同样的属性，
+  // 值是一样的（同一个键），所以谁先写都一样。
+  function restore() {
+    for (var kind in DIM) {
+      if (!Object.prototype.hasOwnProperty.call(DIM, kind)) continue;
+      var v = read(DIM[kind][0]);
+      if (v) root.setAttribute(DIM[kind][1], v);
+    }
+    mark();
+  }
+
+  document.addEventListener('click', function (ev) {
+    var choice = ev.target.closest ? ev.target.closest('[data-reader-choice]') : null;
+    if (choice) {
+      apply(choice.getAttribute('data-reader-choice'), choice.getAttribute('data-value'));
+      ev.preventDefault();
+      return;
+    }
+    var toggleBtn = ev.target.closest ? ev.target.closest('[data-reader-toggle]') : null;
+    if (toggleBtn) {
+      toggle(toggleBtn);
+      ev.preventDefault();
+      return;
+    }
+    var p = panel();
+    if (p && !p.hidden && !ev.target.closest('.tide-reader-panel')) close();
+  });
+
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') close();
+  });
+
+  window.addEventListener('resize', function () { close(); });
+
+  window.tideReader = { open: open, close: close, toggle: toggle, apply: apply };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', restore);
+  } else {
+    restore();
+  }
+})();
+</script>
+  <script>(function () {
+  function tideListPane() {
+    // 记住本页的真实地址（replaceState 会改 location.href）——后续点击的
+    // 相对链接按它解析，不再受已打开文章 URL 污染。
+    var pageUrl = location.href.split('#')[0];
+    var pane = document.getElementById('tide-pane');
+    var list = document.querySelector('.tide-sidebar');
+    if (!pane || !list) return;
+    // 目录高亮：两个页面共用一份实现。
+    if (window.tideTocSpy) window.tideTocSpy();
+    // 只在宽屏就地取回正文；窄屏点击仍是普通导航。
+    if (!window.matchMedia || !window.matchMedia('(min-width: 1100px)').matches) return;
+    var links = function () { return Array.prototype.slice.call(list.querySelectorAll('.tide-sidebar-nav a')); };
+    var clear = function () { while (pane.firstChild) pane.removeChild(pane.firstChild); };
+    var placeholder = function () {
+      var p = document.createElement('p');
+      p.className = 'tide-pane-placeholder';
+      p.textContent = '← 在左边选一篇文章';
+      return p;
+    };
+    var setActive = function (el) {
+      links().forEach(function (a) {
+        if (a === el) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    };
+    // 正文里的相对路径（封面 imgs/…）是按文章页 URL 写的；注入到另一个文档里
+    // 会解析到错误的地址 —— 404 就是封面不见的原因。注入前按文章自己的 URL
+    // 补全，与刷新直开文章页的表现一致。
+    var absolutize = function (source, articleUrl) {
+      Array.prototype.forEach.call(source.querySelectorAll('img[src]'), function (img) {
+        var src = img.getAttribute('src');
+        if (!src || /^[a-z]+:/i.test(src) || src[0] === '#' || src[0] === '/') return;
+        try {
+          img.setAttribute('src', new URL(src, articleUrl).href);
+        } catch (e) {}
+      });
+    };
+    // 文章页与列表页是同一套框架：文章页的 #tide-pane 里装的就是全文（连页脚
+    // 一起），这里整段搬过去 —— 点开看到的就是刷新后看到的，一个像素都不差。
+    // 跨文档搬节点用 importNode。
+    var show = function (doc, articleUrl) {
+      clear();
+      absolutize(doc.body, articleUrl);
+      var src = doc.getElementById('tide-pane');
+      if (src) {
+        Array.prototype.slice.call(src.childNodes).forEach(function (n) {
+          pane.appendChild(document.importNode(n, true));
+        });
+      }
+      // 大纲面板在 pane 外面，切文章时 clear() 清不到它 —— 自己清，防止叠加。
+      var tocHost = document.getElementById('tide-pane-toc');
+      if (tocHost) while (tocHost.firstChild) tocHost.removeChild(tocHost.firstChild);
+      var srcToc = doc.getElementById('tide-pane-toc');
+      if (srcToc && tocHost) {
+        Array.prototype.slice.call(srcToc.childNodes).forEach(function (n) {
+          tocHost.appendChild(document.importNode(n, true));
+        });
+      }
+      if (window.tideTocSpy) window.tideTocSpy();
+    };
+    var load = function (el) {
+      var url = el.getAttribute('href');
+      // 用脚本启动时的页面 URL 做基数：replaceState 会把文档 URL 改成已打开
+      // 的文章，后续点击的相对链接就解析错（/article/A/B/ → 404「没能加载」）。
+      var absUrl = new URL(url, pageUrl).href;
+      fetch(absUrl).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.text();
+      }).then(function (html) {
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        show(doc, absUrl);
+        history.replaceState(null, '', absUrl);
+      }).catch(function () {
+        clear();
+        pane.appendChild(placeholder());
+        var p = document.createElement('p');
+        p.textContent = '这篇文章没能加载出来。';
+        pane.appendChild(p);
+      });
+    };
+    list.addEventListener('click', function (ev) {
+      var a = ev.target.closest ? ev.target.closest('.tide-sidebar-nav a') : null;
+      if (!a) return;
+      ev.preventDefault();
+      setActive(a);
+      load(a);
+    });
+  }
+  document.addEventListener('DOMContentLoaded', tideListPane);
+})();</script>
+  <script>(function () {
+  function tideListDivider() {
+    var divider = document.getElementById('tide-divider');
+    var layout = document.querySelector('.tide-layout.two-column');
+    if (!divider || !layout) return;
+    if (!window.matchMedia || !window.matchMedia('(min-width: 1100px)').matches) return;
+    var MIN = 240, MAX_RATIO = 0.7, dragging = false, moved = false, startX = 0;
+    var clamp = function (px) {
+      var max = Math.round(layout.clientWidth * MAX_RATIO);
+      return Math.max(MIN, Math.min(max, px));
+    };
+    function onMove(ev) {
+      if (!dragging) return;
+      if (Math.abs(ev.clientX - startX) > 5) moved = true;
+      if (moved && !layout.classList.contains('collapsed')) {
+        var rect = layout.getBoundingClientRect();
+        layout.style.setProperty('--tide-col-left', clamp(ev.clientX - rect.left) + 'px');
+      }
+    }
+    function onUp() {
+      dragging = false;
+      document.body.style.cursor = '';
+      document.removeEventListener('mousemove', onMove);
+      document.removeEventListener('mouseup', onUp);
+      // 没拖动过就是点击：左栏整栏折叠/翻回，正文独占全宽。
+      if (!moved) layout.classList.toggle('collapsed');
+    }
+    divider.addEventListener('mousedown', function (ev) {
+      ev.preventDefault();
+      dragging = true; moved = false; startX = ev.clientX;
+      document.body.style.cursor = 'col-resize';
+      document.addEventListener('mousemove', onMove);
+      document.addEventListener('mouseup', onUp);
+    });
+  }
+  document.addEventListener('DOMContentLoaded', tideListDivider);
+})();</script>
+  <script>
+(function () {
+  var input = document.getElementById('tide-nav-search');
+  var nav = document.getElementById('tide-nav-index');
+  if (!input || !nav) return;
+  var groups = Array.prototype.slice.call(nav.querySelectorAll('.tide-nav-group'));
+  var empty = document.getElementById('tide-nav-empty');
+  var KEY = 'tide-nav-collapsed';
+
+  function readCollapsed() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(KEY) || '[]');
+      return Array.isArray(raw) ? raw : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function writeCollapsed() {
+    var ids = [];
+    groups.forEach(function (g) {
+      if (g.getAttribute('data-collapsed') === '1') ids.push(g.getAttribute('data-group'));
+    });
+    try { localStorage.setItem(KEY, JSON.stringify(ids)); } catch (e) {}
+  }
+
+  // 初始状态：读者收起过的组保持收起；当前文章所在的组永远展开
+  // （不然读者在文章页上找不到自己在哪一篇）。
+  var collapsed = readCollapsed();
+  groups.forEach(function (g) {
+    var id = g.getAttribute('data-group');
+    if (collapsed.indexOf(id) !== -1) g.setAttribute('data-collapsed', '1');
+    if (g.getAttribute('data-current') === '1') {
+      g.open = true;
+      return;
+    }
+    g.open = g.getAttribute('data-collapsed') !== '1';
+  });
+
+  // 折叠状态跟着 summary 的点击走。details 的 toggle 事件是异步派发的，
+  // 搜索也会改 open —— 所以这里读「点击之后」的 open，而不是监听 toggle。
+  nav.addEventListener('click', function (ev) {
+    var summary = ev.target && ev.target.closest ? ev.target.closest('summary') : null;
+    if (!summary) return;
+    var group = summary.parentElement;
+    if (!group || !group.classList.contains('tide-nav-group')) return;
+    setTimeout(function () {
+      if (group.open) group.removeAttribute('data-collapsed');
+      else group.setAttribute('data-collapsed', '1');
+      writeCollapsed();
+    }, 0);
+  });
+
+  input.addEventListener('input', function () {
+    var q = input.value.trim().toLowerCase();
+    var hits = 0;
+    groups.forEach(function (g) {
+      var author = (g.getAttribute('data-author') || '').toLowerCase();
+      var authorHit = q !== '' && author.indexOf(q) !== -1;
+      var links = Array.prototype.slice.call(g.querySelectorAll('a'));
+      var shown = 0;
+      links.forEach(function (a) {
+        var text = (a.textContent || '').toLowerCase();
+        var ok = q === '' || authorHit || text.indexOf(q) !== -1;
+        a.hidden = !ok;
+        if (ok) shown++;
+      });
+      if (q === '') {
+        g.hidden = false;
+        g.open = g.getAttribute('data-current') === '1' || g.getAttribute('data-collapsed') !== '1';
+      } else if (shown > 0) {
+        g.hidden = false;
+        g.open = true;   // 命中的组要展开，否则命中项藏在折起来的地方看不见
+      } else {
+        g.hidden = true;
+      }
+      hits += shown;
+    });
+    if (empty) empty.hidden = !(q !== '' && hits === 0);
+  });
+})();
+</script>
+</body>
+</html>

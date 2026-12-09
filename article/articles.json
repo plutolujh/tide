@@ -399,6 +399,22 @@
       "readingMinutes": 27,
       "cover": "imgs/img-0.jpg",
       "promo_cut": []
+    },
+    {
+      "slug": "building-effective-agents",
+      "title": "Building effective AI agents",
+      "url": "https://blog.hao123456.cn/article/building-effective-agents/",
+      "author": "Anthropic",
+      "authorUrl": "https://x.com/AnthropicAI",
+      "translator": null,
+      "translatorUrl": null,
+      "source": "Anthropic",
+      "sourceUrl": "https://www.anthropic.com/research/building-effective-agents",
+      "published": "2024-12-19T00:00:00+08:00",
+      "excerpt": "Note: Much of the tooling landscape described in this post has changed since December 2024.",
+      "readingMinutes": 14,
+      "cover": "imgs/img-009-62ee69f140ef8421d0390ef6f39e411d785b0be1.jpg",
+      "promo_cut": []
     }
   ]
 }
