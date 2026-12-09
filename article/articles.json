@@ -33,6 +33,22 @@
       "promo_cut": []
     },
     {
+      "slug": "how-anthropics-engineers-turn-ideas-into-ai-agents",
+      "title": "How Anthropic's engineers turn ideas into AI agents",
+      "url": "https://blog.hao123456.cn/article/how-anthropics-engineers-turn-ideas-into-ai-agents/",
+      "author": "Anthropic",
+      "authorUrl": "https://x.com/claudeai",
+      "translator": null,
+      "translatorUrl": null,
+      "source": "Claude",
+      "sourceUrl": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
+      "published": "2026-12-07T00:00:00+08:00",
+      "excerpt": "In our Notes from the Field series, Anthropic forward deployed engineers and technical deployment leads share best",
+      "readingMinutes": 24,
+      "cover": "imgs/img-007-og.png",
+      "promo_cut": []
+    },
+    {
       "slug": "satyanadella-21296017",
       "title": "The Two Frontiers of Intelligence",
       "url": "https://blog.hao123456.cn/article/satyanadella-21296017/",
