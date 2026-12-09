@@ -22,7 +22,8 @@ import {
 import { join, resolve, extname, dirname, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { slugFromDir, deriveMeta, bodyText } from "./lib/meta.mjs";
+import { deriveMeta, bodyText, sourceKind, slugForSource } from "./lib/meta.mjs";
+import { parseFrontmatter } from "./lib/frontmatter.mjs";
 import { trimArticleHtml } from "./lib/trim.mjs";
 import { reskin } from "./lib/reskin.mjs";
 import { renderArticlePage } from "./lib/render.mjs";
@@ -92,15 +93,27 @@ function prepare(sourceDir) {
     fail(`这个目录里没有 Markdown —— 先跑 /xbook 生成内容再发布：${sourceDir}`);
   }
 
-  // 目录名就是推文 id：发布时间、slug 都从它来。
-  const id = sourceDir.replace(/\/+$/, "").split("/").pop();
-  if (!/^\d+$/.test(id)) {
-    fail(`源目录名必须是推文 id（数字），现在是「${id}」—— /xbook 的输出目录是 <handle>/<推文id>/。`);
-  }
-  const slug = slugFromDir(sourceDir);
-
   const md = readFileSync(mdPath, "utf8");
   const raw = readFileSync(htmlPath, "utf8");
+  const { data } = parseFrontmatter(md);
+
+  // 从 X 来的文章：目录名就是推文 id，发布时间、slug 都从它来。
+  // 不是从 X 来的（claude.com、个人博客……）：目录名只是存放位置，
+  // 日期、作者、原文链接都读 frontmatter。
+  const id = sourceDir.replace(/\/+$/, "").split("/").pop();
+  const kind = sourceKind({ sourceUrl: data.url, dirName: id });
+  if (kind === "x" && !/^\d+$/.test(id)) {
+    fail(`源目录名必须是推文 id（数字），现在是「${id}」—— /xbook 的输出目录是 <handle>/<推文id>/。`);
+  }
+  if (kind === "web") {
+    if (!data.publishedAt) {
+      fail(`这篇不是从 X 来的，frontmatter 里必须有 publishedAt（原文的发布日期）：${sourceDir}`);
+    }
+    if (!data.authorName) {
+      fail(`这篇不是从 X 来的，frontmatter 里必须有 authorName（作者）：${sourceDir}`);
+    }
+  }
+  const slug = slugForSource({ sourceDir, data, kind });
 
   // 上一版的人工标注（promo_cut）要沿用 —— 重新发布不能把推销段放回来。
   const prev = readManifest()?.articles?.find((a) => a.slug === slug);
@@ -169,7 +182,7 @@ function prepare(sourceDir) {
     }
   }
 
-  const meta = deriveMeta({ sourceDir, md, html: skinned.html });
+  const meta = deriveMeta({ sourceDir, md, html: skinned.html, data });
   // 封面文件不在（源目录没有 imgs/）就不能给 og:image —— 否则是个 404。
   if (meta.cover && !existsSync(join(sourceDir, meta.cover))) meta.cover = null;
 

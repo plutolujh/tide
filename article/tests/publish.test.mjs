@@ -203,3 +203,39 @@ test("a cold --all run gives every article the full grouped nav, current one hig
   assert.ok(pageB.includes('href="../chrishkai-21280197/"'), "后发布的那篇要链到先那篇");
   assert.ok(pageB.includes('href="../secondauthor-88888888/" aria-current="true"'), "当前文章高亮");
 });
+
+const webFixture = new URL("./fixtures/source/claude/how-anthropics-engineers-turn-ideas-into-ai-agents", import.meta.url).pathname;
+
+test("publishes an article that did not come from X", () => {
+  const out = tmpRepo();
+  const r = publish(webFixture, out);
+  assert.equal(r.status, 0, r.stderr);
+  assert.ok(existsSync(join(out, "how-anthropics-engineers-turn-ideas-into-ai-agents/index.html")));
+  const manifest = JSON.parse(readFileSync(join(out, "articles.json"), "utf8"));
+  const a = manifest.articles[0];
+  assert.equal(a.published, "2026-12-07T00:00:00+08:00");
+  assert.equal(a.source, "Claude");
+  assert.equal(a.author, "Anthropic");
+});
+
+test("names the missing field when a web article has no published date", () => {
+  const out = tmpRepo();
+  const src = join(mkdtempSync(join(tmpdir(), "tide-")), "claude", "no-date");
+  cpSync(webFixture, src, { recursive: true });
+  const md = readFileSync(join(src, "agents.md"), "utf8").replace(/^publishedAt:.*$/m, "");
+  writeFileSync(join(src, "agents.md"), md);
+  const r = publish(src, out);
+  assert.notEqual(r.status, 0);
+  assert.ok(r.stderr.includes("publishedAt"), r.stderr);
+});
+
+test("names the missing field when a web article has no author", () => {
+  const out = tmpRepo();
+  const src = join(mkdtempSync(join(tmpdir(), "tide-")), "claude", "no-author");
+  cpSync(webFixture, src, { recursive: true });
+  const md = readFileSync(join(src, "agents.md"), "utf8").replace(/^authorName:.*$/m, "");
+  writeFileSync(join(src, "agents.md"), md);
+  const r = publish(src, out);
+  assert.notEqual(r.status, 0);
+  assert.ok(r.stderr.includes("authorName"), r.stderr);
+});
