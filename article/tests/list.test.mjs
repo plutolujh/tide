@@ -530,3 +530,12 @@ test("unifies a web author's spelling by their own link, not by the domain", () 
   assert.equal(articles[1].author, "Anthropic", "同一个人的两种写法要统一");
   assert.equal(articles[2].author, "Someone Else", "同域名的另一个人不能被统一掉");
 });
+
+test("one domain is one group even when its articles name the site differently", () => {
+  const groups = groupByAuthor([
+    { slug: "a", author: "A", source: "Claude", sourceUrl: "https://claude.com/a" },
+    { slug: "b", author: "B", source: "claude.com", sourceUrl: "https://claude.com/b" },
+  ]);
+  assert.equal(groups.length, 1);
+  assert.equal(groups[0].name, "Claude");
+});

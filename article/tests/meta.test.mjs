@@ -236,3 +236,13 @@ test("writes the source link label per source", () => {
 test("a non-x url is a web source even when the directory looks like a tweet id", () => {
   assert.equal(sourceKind({ sourceUrl: "https://claude.com/resources/articles/x", dirName: "2128019785435000973" }), "web");
 });
+
+test("sanitizes a slug from the frontmatter so it cannot escape the article directory", () => {
+  assert.equal(slugForSource({ sourceDir: webDir, data: { ...webData, slug: "../../pwned" }, kind: "web" }), "pwned");
+  assert.equal(slugForSource({ sourceDir: webDir, data: { ...webData, slug: "My Slug" }, kind: "web" }), "my-slug");
+  assert.equal(slugForSource({ sourceDir: webDir, data: { ...webData, slug: "../index.html" }, kind: "web" }), "index-html");
+});
+
+test("refuses to make a slug when neither the frontmatter nor the directory name gives one", () => {
+  assert.throws(() => slugForSource({ sourceDir: "/tmp/中文目录", data: { ...webData, slug: "   " }, kind: "web" }), /slug/);
+});

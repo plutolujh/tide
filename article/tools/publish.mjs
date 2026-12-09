@@ -112,6 +112,10 @@ function prepare(sourceDir) {
     if (!data.authorName) {
       fail(`这篇不是从 X 来的，frontmatter 里必须有 authorName（作者）：${sourceDir}`);
     }
+    // 没有原文链接就没法分组、没法在页脚给出处 —— 文章会发布成功却谁也找不到。
+    if (!data.url) {
+      fail(`这篇不是从 X 来的，frontmatter 里必须有 url（原文链接）：${sourceDir}`);
+    }
   }
   const slug = slugForSource({ sourceDir, data, kind });
 
@@ -176,6 +180,10 @@ function prepare(sourceDir) {
   // 图片路径必须留在文章目录里。带 .. 的路径能把文件写到输出目录外面去 ——
   // 那是文章目录之外的地方，甚至是仓库之外。检查在写任何文件之前做。
   const dir = join(ROOT, slug);
+  // 文章目录本身也必须在发布根里面 —— slug 会变成目录名。
+  if (!inside(ROOT, dir)) {
+    fail(`slug 越界：${slug} —— 文章目录必须落在发布根里面。`);
+  }
   for (const rel of localImgs) {
     if (!inside(dir, join(dir, rel)) || !inside(sourceDir, join(sourceDir, rel))) {
       fail(`文章引用的图片路径越界：${rel}\n只能引用 imgs/ 里的图。`);

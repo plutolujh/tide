@@ -249,3 +249,45 @@ test("a web article in a tweet-id-named directory keeps its own date", () => {
   const manifest = JSON.parse(readFileSync(join(out, "articles.json"), "utf8"));
   assert.equal(manifest.articles[0].published, "2026-12-07T00:00:00+08:00");
 });
+
+test("keeps a web article inside the publish root even when its slug tries to escape", () => {
+  const out = tmpRepo();
+  const src = join(mkdtempSync(join(tmpdir(), "tide-")), "claude", "escaping");
+  cpSync(webFixture, src, { recursive: true });
+  const md = readFileSync(join(src, "agents.md"), "utf8").replace(
+    /^publishedAt:.*$/m,
+    'publishedAt: "2026-12-07"\nslug: "../../pwned"'
+  );
+  writeFileSync(join(src, "agents.md"), md);
+  const r = publish(src, out);
+  assert.equal(r.status, 0, r.stderr);
+  assert.ok(existsSync(join(out, "pwned/index.html")), "文章应该落在发布根里面");
+  assert.ok(!existsSync(join(out, "../../pwned")), "不能写到发布根外面去");
+});
+
+test("names the missing field when a web article has no original url", () => {
+  const out = tmpRepo();
+  const src = join(mkdtempSync(join(tmpdir(), "tide-")), "claude", "no-url");
+  cpSync(webFixture, src, { recursive: true });
+  const md = readFileSync(join(src, "agents.md"), "utf8").replace(/^url:.*$/m, "");
+  writeFileSync(join(src, "agents.md"), md);
+  const r = publish(src, out);
+  assert.notEqual(r.status, 0);
+  assert.ok(r.stderr.includes("url"), r.stderr);
+});
+
+test("a web article's author comes from the frontmatter, not from a byline in the body", () => {
+  const out = tmpRepo();
+  const src = join(mkdtempSync(join(tmpdir(), "tide-")), "claude", "byline");
+  cpSync(webFixture, src, { recursive: true });
+  const html = readFileSync(join(src, "agents.html"), "utf8").replace(
+    "<p class=\"p\"",
+    "<p class=\"p\">原文作者：Someone Else（@someone）</p><p class=\"p\""
+  );
+  writeFileSync(join(src, "agents.html"), html);
+  const r = publish(src, out);
+  assert.equal(r.status, 0, r.stderr);
+  const manifest = JSON.parse(readFileSync(join(out, "articles.json"), "utf8"));
+  assert.equal(manifest.articles[0].author, "Anthropic");
+  assert.equal(manifest.articles[0].authorUrl, "https://x.com/claudeai");
+});

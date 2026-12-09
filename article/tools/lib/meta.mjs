@@ -55,11 +55,30 @@ export function sourceKind({ sourceUrl, dirName }) {
 
 // slug：X 的还是 <handle>-<推文id前8位>；网页的用 frontmatter 里写的，
 // 没有就把目录名净化成 slug（小写、非字母数字转 -、去首尾 -）。
+// 净化是必须的：slug 会变成输出目录名，不净化的话 "../../x" 就能把文件
+// 写到 article/ 外面去。
 export function slugForSource({ sourceDir, data, kind }) {
   if (kind === "x") return slugFromDir(sourceDir);
-  if (data && data.slug) return String(data.slug).trim();
+  const fromFrontmatter = slugify(data && data.slug);
+  if (fromFrontmatter) return fromFrontmatter;
   const dirName = sourceDir.replace(/\/+$/, "").split("/").pop();
-  return String(dirName).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  const fromDir = slugify(dirName);
+  if (!fromDir) {
+    throw new Error(
+      `这篇不是从 X 来的，frontmatter 里必须有 slug（英文小写、数字、连字符），` +
+        `目录名「${dirName}」也用不了：${sourceDir}`
+    );
+  }
+  return fromDir;
+}
+
+// slug 净化：只留小写字母、数字、连字符，其余一律转成连字符。
+function slugify(raw) {
+  return String(raw == null ? "" : raw)
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
 }
 
 // 发布时间：X 的从推文 id 反推；网页的读 frontmatter 的 publishedAt。
@@ -104,7 +123,18 @@ export function titleFromMarkdown(md) {
   return m ? m[1].trim() : null;
 }
 
-export function authorInfo(html, frontmatter) {
+export function authorInfo(html, frontmatter, kind = "x") {
+  // 网页文章不做正文署名推断 —— 作者名只认 frontmatter 里写的。
+  // 正文里的「原文作者：X（@handle）」是 X 译文那条约定，不该改掉别人
+  // 自己写在 frontmatter 里的署名。
+  if (kind === "web") {
+    return {
+      author: frontmatter.authorName || frontmatter.author || "",
+      authorUrl: frontmatter.authorUrl || null,
+      translator: null,
+      translatorUrl: null,
+    };
+  }
   // 译文有两种署名写法：「原文作者：X（@handle）」和「作者：X（@handle）」。
   // 两种都要认 —— 否则译文的作者会被错标成译者。
   const m = stripTags(html).match(/(?:原文作者|作者)：(.+?)\s*（@(\w+)）/);
@@ -222,7 +252,7 @@ export function deriveMeta({ sourceDir, md, html, data = null }) {
   const kind = sourceKind({ sourceUrl: fm.url, dirName: tweetIdFromDir(sourceDir) });
   const slug = slugForSource({ sourceDir, data: fm, kind });
   const title = titleFromMarkdown(md) ?? titleFromHtml(html);
-  const { author, authorUrl, translator, translatorUrl } = authorInfo(html, fm);
+  const { author, authorUrl, translator, translatorUrl } = authorInfo(html, fm, kind);
 
   return {
     slug,
