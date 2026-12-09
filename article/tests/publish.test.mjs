@@ -239,3 +239,13 @@ test("names the missing field when a web article has no author", () => {
   assert.notEqual(r.status, 0);
   assert.ok(r.stderr.includes("authorName"), r.stderr);
 });
+
+test("a web article in a tweet-id-named directory keeps its own date", () => {
+  const out = tmpRepo();
+  const src = join(mkdtempSync(join(tmpdir(), "tide-")), "claude", "2128019785435000973");
+  cpSync(webFixture, src, { recursive: true });
+  const r = publish(src, out);
+  assert.equal(r.status, 0, r.stderr);
+  const manifest = JSON.parse(readFileSync(join(out, "articles.json"), "utf8"));
+  assert.equal(manifest.articles[0].published, "2026-12-07T00:00:00+08:00");
+});

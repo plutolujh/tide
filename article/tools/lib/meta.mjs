@@ -46,9 +46,11 @@ function hostOf(url) {
 // 也是 X 来的 —— 那是 /xbook 的老约定。
 export function sourceKind({ sourceUrl, dirName }) {
   const host = hostOf(sourceUrl);
-  if (host === "x.com" || host === "twitter.com") return "x";
-  if (/^\d+$/.test(String(dirName || ""))) return "x";
-  return "web";
+  // 有原文链接就以链接为准：非 x.com / twitter.com 的一律是网页文章 ——
+  // 哪怕目录名长得像推文 id，也不能按推文去推日期。
+  if (host) return host === "x.com" || host === "twitter.com" ? "x" : "web";
+  // 没有链接只能看目录名：/xbook 的输出目录是 <handle>/<推文id>/。
+  return /^\d+$/.test(String(dirName || "")) ? "x" : "web";
 }
 
 // slug：X 的还是 <handle>-<推文id前8位>；网页的用 frontmatter 里写的，

@@ -232,3 +232,7 @@ test("writes the source link label per source", () => {
   assert.equal(sourceLabel("blog.example.com"), "blog.example.com 原文");
   assert.equal(sourceLabel(""), "原文链接");
 });
+
+test("a non-x url is a web source even when the directory looks like a tweet id", () => {
+  assert.equal(sourceKind({ sourceUrl: "https://claude.com/resources/articles/x", dirName: "2128019785435000973" }), "web");
+});
