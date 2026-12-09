@@ -24,6 +24,10 @@ const ALLOWED_TAGS = new Set([
   "a", "img", "figure", "figcaption", "picture", "source",
   "blockquote", "table", "caption", "thead", "tbody", "tfoot", "tr", "th", "td",
   "details", "summary", "time", "wbr", "ruby", "rt", "rp",
+  // input 是左栏那个搜索框（我们自己生成的，不是第三方的）。它本身执行不了
+  // 任何东西：没有 form（提交不出去）、on* 事件属性另有一道闸、
+  // src/formaction 里的协议也在 URL_ATTRS 里查。
+  "input",
 ]);
 
 // 这些属性里的值是 URL。

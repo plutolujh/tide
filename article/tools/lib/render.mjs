@@ -5,6 +5,7 @@ import { escapeHtml } from "./text.mjs";
 import { safeUrl } from "./sanitize.mjs";
 import { TOC_SPY_SCRIPT, PANE_SCRIPT, DIVIDER_SCRIPT } from "./pane.mjs";
 import { READER_STYLE, READER_PANEL, READER_BUTTON, READER_SCRIPT } from "./reader.mjs";
+import { navToolsHtml, NAV_EMPTY_HTML, NAV_SEARCH_SCRIPT } from "./navsearch.mjs";
 
 // 与潮汐主站同一份字体。
 const FONTS = `<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,21 +66,30 @@ function tocLinks(toc) {
 
 // 左栏导航：全部文章按作者分组（GitHub Docs 的左侧导航树形制），当前文章也在
 // 列表里并标 aria-current；列表用相对路径链接（itemPath 风格），读者留在当前域。
-function sidebar({ toc = null, groups = [], current = null } = {}) {
+// 作者分组是可折叠的 <details> —— 组多了以后标题行本身占掉半屏。
+// 与列表页共用同一份左栏：搜索框、篇数统计、折叠状态都一致。
+function sidebar({ toc = null, groups = [], current = null, total = 0 } = {}) {
+  // 总数没给就按组里的条目数算 —— 免得调用方忘了传，页面上写着「0 篇文章」。
+  const count = total || groups.reduce((n, g) => n + g.items.length, 0);
   const navHtml = groups.length
-    ? `<nav class="tide-sidebar-nav" aria-label="文章索引">\n${groups
+    ? `<nav class="tide-sidebar-nav" id="tide-nav-index" aria-label="文章索引">\n${navToolsHtml({
+        total: count,
+        authors: groups.length,
+      })}\n${groups
         .map(
           (g) =>
-            `      <p class="tide-sidebar-group-title">${escapeHtml(g.name)}</p>\n${g.items
+            `      <details class="tide-nav-group" data-group="${escapeHtml(g.handle)}" data-author="${escapeHtml(g.name)}"${
+              current != null && g.items.some((it) => it.slug === current) ? ' data-current="1"' : ""
+            }>\n        <summary class="tide-sidebar-group-title">${escapeHtml(g.name)}<span class="tide-group-count">${g.items.length}</span></summary>\n${g.items
               .map(
                 (it) =>
-                  `      <a href="${escapeHtml(safeUrl(it.href))}"${
+                  `        <a href="${escapeHtml(safeUrl(it.href))}"${
                     current != null && it.slug === current ? ' aria-current="true"' : ""
                   }>${escapeHtml(it.title)}</a>`
               )
-              .join("\n")}`
+              .join("\n")}\n      </details>`
         )
-        .join("\n")}\n    </nav>`
+        .join("\n")}\n${NAV_EMPTY_HTML}\n    </nav>`
     : "";
   // 左栏是文章导航树（GitHub Docs 形制）；目录搬到右侧浮动的「On this page」面板。
   const aside = `<aside class="tide-sidebar">\n${navHtml}\n    </aside>`;
@@ -132,7 +142,7 @@ function footer(meta) {
     </footer>`;
 }
 
-export function renderArticlePage({ html, meta, toc = null, groups = [] }) {
+export function renderArticlePage({ html, meta, toc = null, groups = [], total = 0 }) {
   const title = escapeHtml(meta.title || "");
   const excerpt = escapeHtml(meta.excerpt || "");
   const url = escapeHtml(meta.url || "");
@@ -199,7 +209,7 @@ export function renderArticlePage({ html, meta, toc = null, groups = [] }) {
 
   out = out.replace("</head>", () => `    ${head}\n  </head>`);
 
-  const { aside, details, onPage } = sidebar({ toc, groups, current: meta.slug });
+  const { aside, details, onPage } = sidebar({ toc, groups, current: meta.slug, total });
 
   // 源文档的 body 自带 max-width: 720px 内联样式 —— 会夹住整个网格，正文列只剩
   // 356px。剥掉宽度类声明（留字体），让 .tide-layout 的宽度生效。
@@ -233,7 +243,7 @@ export function renderArticlePage({ html, meta, toc = null, groups = [] }) {
   out = out.replace(
     "</body>",
     () =>
-      `      ${footer(meta)}\n      </div>\n    </section>\n  </div>\n  ${onPage}\n  ${READER_PANEL}\n  ${READER_SCRIPT}\n  ${PANE_SCRIPT}\n  ${DIVIDER_SCRIPT}\n</body>`
+      `      ${footer(meta)}\n      </div>\n    </section>\n  </div>\n  ${onPage}\n  ${READER_PANEL}\n  ${READER_SCRIPT}\n  ${PANE_SCRIPT}\n  ${DIVIDER_SCRIPT}\n  ${NAV_SEARCH_SCRIPT}\n</body>`
   );
 
   out = out.replace(/<html\b([^>]*)>/, (m, attrs) =>

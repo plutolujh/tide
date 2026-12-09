@@ -125,7 +125,7 @@ test("the list page's nav carries a group title for every author", () => {
   assert.ok(handles.length >= 2, "应有多个作者组");
   for (const a of manifest.articles) {
     assert.ok(
-      list.includes(`<p class="tide-sidebar-group-title">${a.author || a.slug}</p>`),
+      list.includes(`<summary class="tide-sidebar-group-title">${a.author || a.slug}`),
       `列表页缺作者组标题：${a.author || a.slug}`
     );
   }

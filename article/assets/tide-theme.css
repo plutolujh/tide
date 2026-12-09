@@ -397,6 +397,138 @@ pre code { background: none; padding: 0; }
   }
 }
 
+/* 左栏导航的管理件：搜索框 + 篇数统计 + 可折叠的作者组。
+   列表页和文章页共用同一份左栏，所以这些规则不限定页面。 */
+
+.tide-nav-tools {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--bg-primary);
+  padding: 0 0 10px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tide-nav-search {
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 1.4;
+  padding: 6px 8px;
+  transition: border-color var(--transition-fast);
+}
+
+.tide-nav-search::placeholder {
+  color: var(--text-tertiary);
+}
+
+.tide-nav-search:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.tide-nav-count {
+  margin: 8px 0 0;
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.tide-nav-empty {
+  margin: 14px 0 0;
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+
+/* 作者组是 <details>：summary 自带三角，但 display:block 会把它抹掉 ——
+   自己画一个，折叠 ▸ / 展开 ▾。 */
+.tide-nav-group {
+  /* 链接从 nav 的 flex 子项挪进了 <details>，不扶一把就退回 inline 流 ——
+     两个短标题会并排，hover 底色也只包住文字。组自己当 flex 列，链接就还是整行。 */
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* 链接从 nav 的 flex 子项挪进了 <details>，不扶一把就退回 inline 流 ——
+   两个短标题会并排，hover 底色也只包住文字。
+   注意不能只靠 <details> 上的 display:flex：Chrome 把非 summary 的子元素
+   包进了 ::details-content，链接并不在 details 的 flex 排布里，
+   得直接点名链接本身。 */
+.tide-nav-group a {
+  display: block;
+}
+
+/* 加搜索之前链接是 nav 的 flex 子项，彼此之间有 2px 的 gap；
+   现在它们在 <details> 的块流里，间距得自己补上，否则整栏紧 2px。
+   只补中间那条 —— 旧布局里最后一条后面是没有间距的。 */
+.tide-nav-group a:not(:last-child) {
+  margin-bottom: 2px;
+}
+
+/* 收起时链接要真的藏住，不能只靠浏览器自己的 details 行为 ——
+   窄屏那条 .tide-sidebar-nav a { display: block } 是作者规则，
+   权重高过浏览器用来收起内容的 display:none，链接会漏出来。 */
+.tide-nav-group:not([open]) > a {
+  display: none;
+}
+
+.tide-nav-group > summary {
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.tide-nav-group > summary::-webkit-details-marker {
+  display: none;
+}
+
+.tide-nav-group > summary::before {
+  content: "▸";
+  display: inline-block;
+  width: 1em;
+  margin-right: 2px;
+  letter-spacing: 0;
+  color: var(--text-tertiary);
+  /* 行高归零：这个三角是加搜索之后才有的，不能让它把组标题的行高撑高 1px ——
+     那样整栏的标题间距会和加搜索之前对不上（每组差 1px，13 组差 13px）。
+     字形照常画（overflow 可见），只是不占行高。 */
+  line-height: 0;
+}
+
+.tide-nav-group[open] > summary::before {
+  content: "▾";
+}
+
+.tide-group-count {
+  margin-left: 6px;
+  letter-spacing: 0;
+  opacity: 0.65;
+}
+
+/* 被搜索筛掉的条目要真的消失：.tide-sidebar-nav a 的 display:block
+   权重高过 UA 的 [hidden]{display:none}，得专门压过它。 */
+.tide-sidebar-nav a[hidden] {
+  display: none;
+}
+
+.tide-nav-group[hidden] {
+  display: none;
+}
+
+.tide-nav-empty[hidden] {
+  display: none;
+}
+
 @media (max-width: 1099px) {
   /* 窄屏右栏收起 —— 列表页本来就是单列滚动，点击直接跳文章页。
      收起的只是列表页的右栏（文章页的右栏是正文，要留着）。 */
@@ -448,7 +580,10 @@ pre code { background: none; padding: 0; }
     padding: 22px 0 8px;
   }
 
-  .tide-sidebar-group-title:first-child {
+  /* 只有第一组的标题不额外留白。以前标题是 nav 的直接子元素，用 :first-child
+     就能挑出第一组；现在每个 summary 都是自己 <details> 的第一个子元素，
+     :first-child 会命中每一组 —— 组与组之间那 14px 的分隔就全没了。 */
+  .tide-nav-group:first-of-type > .tide-sidebar-group-title {
     padding-top: 0;
   }
 
@@ -526,7 +661,10 @@ details.toc-collapse {
     padding: 14px 0 6px;
   }
 
-  .tide-sidebar-group-title:first-child {
+  /* 只有第一组的标题不额外留白。以前标题是 nav 的直接子元素，用 :first-child
+     就能挑出第一组；现在每个 summary 都是自己 <details> 的第一个子元素，
+     :first-child 会命中每一组 —— 组与组之间那 14px 的分隔就全没了。 */
+  .tide-nav-group:first-of-type > .tide-sidebar-group-title {
     padding-top: 0;
   }
 

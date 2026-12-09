@@ -7,6 +7,7 @@ import { safeUrl } from "./sanitize.mjs";
 import { THEME_SCRIPT } from "./render.mjs";
 import { TOC_SPY_SCRIPT, PANE_SCRIPT, DIVIDER_SCRIPT } from "./pane.mjs";
 import { READER_STYLE, READER_PANEL, READER_BUTTON, READER_SCRIPT } from "./reader.mjs";
+import { navToolsHtml, NAV_EMPTY_HTML, NAV_SEARCH_SCRIPT } from "./navsearch.mjs";
 
 const BLOG = "https://blog.hao123456.cn";
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -43,10 +44,15 @@ function linkHtml(m) {
   return `      <a href="${escapeHtml(safeUrl(href))}" rel="noopener">${escapeHtml(m.title)}</a>`;
 }
 
+// 作者分组是可折叠的 <details> —— 组多了以后（现在 13 组）标题行本身
+// 就占掉半屏，点作者名才展开。summary 里带着这一组有几篇，
+// 收起时也还看得见规模。
 function groupHtml(g) {
   const rows = g.items.map(linkHtml).join("\n");
-  return `    <p class="tide-sidebar-group-title">${escapeHtml(g.name)}</p>
-${rows}`;
+  return `    <details class="tide-nav-group" data-group="${escapeHtml(g.handle)}" data-author="${escapeHtml(g.name)}">
+      <summary class="tide-sidebar-group-title">${escapeHtml(g.name)}<span class="tide-group-count">${g.items.length}</span></summary>
+${rows}
+    </details>`;
 }
 
 // 按作者 handle 分组（chip 链 /article/#group-<handle>）；authorUrl 缺失或不是
@@ -134,12 +140,16 @@ export function unifyAuthorNames(articles) {
 
 export function renderListPage(articles) {
   const template = readFileSync(new URL("../templates/list.html", import.meta.url), "utf8");
-  const items = groupByAuthor(articles).map(groupHtml).join("\n");
+  const groups = groupByAuthor(articles);
+  const items = groups.map(groupHtml).join("\n");
+  const tools = navToolsHtml({ total: articles.length, authors: groups.length });
 
   return template
     .replace("{{TITLE}}", () => "潮汐 · 文章")
     .replace("{{DESCRIPTION}}", () => "潮汐「文章」区 —— X 上的好文，转成静态页面读。")
+    .replace("{{TOOLS}}", () => tools)
     .replace("{{ITEMS}}", () => items)
+    .replace("{{NAV_EMPTY}}", () => NAV_EMPTY_HTML)
     .replace("{{THEME_SCRIPT}}", () => THEME_SCRIPT)
     .replace("{{READER_STYLE}}", () => READER_STYLE)
     .replace("{{READER_BUTTON}}", () => READER_BUTTON)
@@ -147,7 +157,8 @@ export function renderListPage(articles) {
     .replace("{{READER_SCRIPT}}", () => READER_SCRIPT)
     .replace("{{TOC_SPY}}", () => TOC_SPY_SCRIPT)
     .replace("{{PANE_SCRIPT}}", () => PANE_SCRIPT)
-    .replace("{{DIVIDER_SCRIPT}}", () => DIVIDER_SCRIPT);
+    .replace("{{DIVIDER_SCRIPT}}", () => DIVIDER_SCRIPT)
+    .replace("{{NAV_SEARCH_SCRIPT}}", () => NAV_SEARCH_SCRIPT);
 }
 
 export function renderFeed(articles) {

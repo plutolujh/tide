@@ -193,7 +193,7 @@ function renderEntry(entry, allArticles) {
     }))
     .filter((g) => g.items.length);
 
-  const page = renderArticlePage({ html: anchored, meta, toc, groups: navGroups });
+  const page = renderArticlePage({ html: anchored, meta, toc, groups: navGroups, total: allArticles.length });
 
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, "index.html"), withCssVersion(page));

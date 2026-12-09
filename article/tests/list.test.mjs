@@ -12,7 +12,7 @@ test("the left column is the article page's sidebar nav, same markup", () => {
   // 组标题 + 文章链接（当前文章高亮由脚本加 aria-current）。
   assert.ok(h.includes('<aside class="tide-sidebar">'), "左栏是文章页侧栏的 aside");
   assert.ok(h.includes('<nav class="tide-sidebar-nav"'), "左栏导航是 tide-sidebar-nav");
-  assert.ok(h.includes('<p class="tide-sidebar-group-title">Dan Koe</p>'), "组标题同文章页");
+  assert.ok(h.includes('<summary class="tide-sidebar-group-title">Dan Koe'), "组标题同文章页（可折叠的 details/summary）");
   assert.ok(!/href="\/article\/thedankoe-1\/"/.test(h), "不出现旧的条目式绝对链接");
   assert.ok(h.includes('href="thedankoe-1/"'), "文章链接是 nav 的直链（aria-current 由脚本运行时加）");
 });
@@ -36,7 +36,7 @@ test("lists newest first", () => {
 
 test("the nav carries the author group titles", () => {
   const h = renderListPage([a]);
-  assert.ok(h.includes('<p class="tide-sidebar-group-title">Dan Koe</p>'), "作者分组标题");
+  assert.ok(h.includes('<summary class="tide-sidebar-group-title">Dan Koe'), "作者分组标题");
   assert.ok(h.includes("Dan Koe"), "作者名在左栏");
 });
 
@@ -260,7 +260,7 @@ test("the list column shares the article sidebar-nav's look via shared css", () 
 
 test("the sidebar-nav look needs author group titles, shown on wide screens", () => {
   const h = renderListPage([a1, a2]);
-  assert.ok(h.includes('<p class="tide-sidebar-group-title">Dan Koe</p>'), "按作者分组标题");
+  assert.ok(h.includes('<summary class="tide-sidebar-group-title">Dan Koe'), "按作者分组标题");
   const css = readFileSync(new URL("../assets/tide-theme.css", import.meta.url), "utf8");
   assert.ok(
     /@media \(min-width: 1100px\)[\s\S]*?\.tide-sidebar-group-title\s*\{[^}]*display:\s*block/.test(css),
