@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { renderListPage, renderFeed, renderSitemap, groupByAuthor } from "../tools/lib/list.mjs";
+import { renderListPage, renderFeed, renderSitemap, groupByAuthor, unifyAuthorNames } from "../tools/lib/list.mjs";
 
 const a = { slug: "chrishkai-21280197", title: "如何变得自律", url: "https://blog.hao123456.cn/article/chrishkai-21280197/", published: "2026-12-02T14:53:48+08:00", excerpt: "你看看下面这一幕熟不熟悉。", readingMinutes: 7, cover: "imgs/img-0.jpg", author: "Dan Koe", authorUrl: "https://x.com/thedankoe", translator: "Chris (@ChrisHKAI)", translatorUrl: "https://x.com/ChrisHKAI", source: "X", sourceUrl: "u", promo_cut: [] };
 const b = { ...a, slug: "old-11111111", title: "旧文章", url: "https://blog.hao123456.cn/article/old-11111111/", published: "2026-05-08T17:56:00+08:00" };
@@ -471,4 +471,62 @@ test("the pane view absolutizes relative image urls against the article's own ur
     /img\.setAttribute\('src'/.test(h),
     "补全后的地址要写回 img 的 src"
   );
+});
+
+const webArticle = {
+  slug: "how-anthropics-engineers-turn-ideas-into-ai-agents",
+  title: "How Anthropic's engineers turn ideas into AI agents",
+  author: "Anthropic",
+  authorUrl: "https://x.com/claudeai",
+  source: "Claude",
+  sourceUrl: "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
+  published: "2026-12-07T00:00:00+08:00",
+};
+
+test("groups web articles by the domain they came from", () => {
+  // 两篇作者链接都不同（一个 X 账号、一个个人页），但都来自 claude.com ——
+  // 同一个域名就该在同一组。
+  const groups = groupByAuthor([
+    webArticle,
+    { ...webArticle, slug: "b", author: "Someone Else", authorUrl: "https://example.com/someone", sourceUrl: "https://claude.com/other" },
+  ]);
+  assert.equal(groups.length, 1);
+  assert.equal(groups[0].items.length, 2);
+});
+
+test("names a web group after the site", () => {
+  const groups = groupByAuthor([webArticle]);
+  assert.equal(groups[0].name, "Claude");
+});
+
+test("falls back to the domain when the site has no name", () => {
+  const groups = groupByAuthor([{ ...webArticle, source: "blog.example.com", sourceUrl: "https://blog.example.com/post" }]);
+  assert.equal(groups[0].name, "blog.example.com");
+});
+
+test("keeps X articles grouped by their handle", () => {
+  const groups = groupByAuthor([
+    { slug: "a", author: "Dan Koe", authorUrl: "https://x.com/thedankoe", source: "X", sourceUrl: "https://x.com/thedankoe/status/1" },
+    { slug: "b", author: "Dan Koe", authorUrl: "https://x.com/thedankoe", source: "X", sourceUrl: "https://x.com/thedankoe/status/2" },
+  ]);
+  assert.equal(groups.length, 1);
+  assert.equal(groups[0].handle, "thedankoe");
+  assert.equal(groups[0].name, "Dan Koe");
+});
+
+test("keeps a web article in the sidebar even when its author has no x.com link", () => {
+  const groups = groupByAuthor([{ ...webArticle, authorUrl: null }]);
+  assert.equal(groups.length, 1);
+  assert.equal(groups[0].items.length, 1);
+});
+
+test("unifies a web author's spelling by their own link, not by the domain", () => {
+  const articles = unifyAuthorNames([
+    { slug: "a", author: "Anthropic", authorUrl: "https://example.com/team", source: "Claude" },
+    { slug: "b", author: "anthropic", authorUrl: "https://example.com/team", source: "Claude" },
+    { slug: "c", author: "Someone Else", authorUrl: "https://example.com/other", source: "Claude" },
+  ]);
+  assert.equal(articles[0].author, "Anthropic");
+  assert.equal(articles[1].author, "Anthropic", "同一个人的两种写法要统一");
+  assert.equal(articles[2].author, "Someone Else", "同域名的另一个人不能被统一掉");
 });
