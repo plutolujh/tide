@@ -289,6 +289,22 @@
       "promo_cut": []
     },
     {
+      "slug": "building-always-on-agents",
+      "title": "Building always-on agents",
+      "url": "https://blog.hao123456.cn/article/building-always-on-agents/",
+      "author": "Anthropic",
+      "authorUrl": "https://x.com/claudeai",
+      "translator": null,
+      "translatorUrl": null,
+      "source": "Claude",
+      "sourceUrl": "https://claude.com/resources/articles/building-always-on-agents",
+      "published": "2026-11-13T00:00:00+08:00",
+      "excerpt": "Over the past few months, we’ve seen a resurgence of always-on agents.",
+      "readingMinutes": 13,
+      "cover": "imgs/img-009-og.png",
+      "promo_cut": []
+    },
+    {
       "slug": "leo-xiaolei-21177792",
       "title": "【译文】2027 年最赚钱的 AI 创业方向 -- By Dan Koe",
       "url": "https://blog.hao123456.cn/article/leo-xiaolei-21177792/",
