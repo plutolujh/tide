@@ -159,3 +159,20 @@ test("every page agrees with the manifest about its own metadata", () => {
     );
   }
 });
+
+test("no published page keeps a colour the palette doesn't know", () => {
+  for (const dir of readdirSync(root)) {
+    const page = join(root, dir, "index.html");
+    if (!existsSync(page)) continue;
+    const styles = [...readFileSync(page, "utf8").matchAll(/style="([^"]*)"/g)]
+      .map((m) => m[1])
+      .join(";");
+    const unmapped = [
+      ...new Set([
+        ...(styles.match(/#[0-9a-fA-F]{3,8}\b/g) || []),
+        ...(styles.match(/rgba?\([^)]*\)/g) || []),
+      ]),
+    ];
+    assert.deepEqual(unmapped, [], `${dir} 的样式里还留着没换掉的颜色`);
+  }
+});

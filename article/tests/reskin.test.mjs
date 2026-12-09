@@ -37,3 +37,15 @@ test("finds nothing unknown in a clean article", () => {
   const r = reskin(html);
   assert.deepEqual(r.unknown, []);
 });
+
+test("drops the declarations that carry a colour it cannot map", () => {
+  const r = reskin('<pre class="hljs" style="color: #24292e; background: #fff; font-size: 90%;"></pre>');
+  assert.ok(!r.html.includes("#24292e"), r.html);
+  assert.ok(!r.html.includes("#fff"), r.html);
+  assert.ok(r.html.includes("font-size: 90%"), "别的声明要留着：" + r.html);
+});
+
+test("still reports the colours it dropped", () => {
+  const r = reskin('<pre class="hljs" style="background: #fff;"></pre>');
+  assert.ok(r.unknown.includes("#fff"), JSON.stringify(r.unknown));
+});

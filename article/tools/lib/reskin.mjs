@@ -71,5 +71,29 @@ export function reskin(html) {
     ]),
   ];
 
+  // 调色板里没有的颜色：把带着它的声明整条去掉，交给站点的 CSS 去管
+  // （pre 有自己的 background，正文颜色由 body 继承）。留着原始色值的话，
+  // 深色主题下就是一块白底代码块 —— 深色主题里读得到，但跟整页不搭。
+  out = dropUnmappedColours(out);
+
   return { html: out, unknown };
+}
+
+// 把 style 属性里带「映射不了的颜色」的声明去掉，其余声明原样留着。
+function dropUnmappedColours(html) {
+  return html.replace(/<[^>]*\sstyle="[^"]*"[^>]*>/g, (tag) => {
+    const m = tag.match(/style="([^"]*)"/);
+    if (!m) return tag;
+    const kept = m[1]
+      .split(";")
+      .filter((decl) => !/#[0-9a-fA-F]{3,8}\b|rgba?\([^)]*\)/.test(decl))
+      .map((decl) => decl.trim())
+      .filter(Boolean)
+      .join("; ");
+    if (kept === m[1]) return tag;
+    if (!kept) return tag.replace(/\sstyle="[^"]*"/, "");
+    // 末尾那个分号留着 —— 不然每次发布都会在每个 style 属性上差一个字符。
+    const tail = m[1].trimEnd().endsWith(";") ? ";" : "";
+    return tag.replace(/style="[^"]*"/, `style="${kept}${tail}"`);
+  });
 }
