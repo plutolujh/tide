@@ -241,6 +241,22 @@
       "promo_cut": []
     },
     {
+      "slug": "migrating-api-to-rust",
+      "title": "Migrating our Messages API to Rust",
+      "url": "https://blog.hao123456.cn/article/migrating-api-to-rust/",
+      "author": "Anthropic",
+      "authorUrl": "https://x.com/AnthropicAI",
+      "translator": null,
+      "translatorUrl": null,
+      "source": "Anthropic",
+      "sourceUrl": "https://www.anthropic.com/research/migrating-api-to-rust",
+      "published": "2026-11-25T00:00:00+08:00",
+      "excerpt": "Many problems have a generator–verifier gap: it’s often far easier to verify that a solution is correct than to come up",
+      "readingMinutes": 23,
+      "cover": "imgs/img-016-faac348155bf01d5c59ab38cbd05294eb2fa8197.jpg",
+      "promo_cut": []
+    },
+    {
       "slug": "addyosmani-21225906",
       "title": "How the Claude Code team thinks about verification",
       "url": "https://blog.hao123456.cn/article/addyosmani-21225906/",

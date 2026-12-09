@@ -112,6 +112,13 @@
         <pubDate>Wed, 25 Nov 2026 15:30:08 +0800</pubDate>
       </item>
       <item>
+        <title>Migrating our Messages API to Rust</title>
+        <link>https://blog.hao123456.cn/article/migrating-api-to-rust/</link>
+        <guid isPermaLink="true">https://blog.hao123456.cn/article/migrating-api-to-rust/</guid>
+        <description>Many problems have a generator–verifier gap: it’s often far easier to verify that a solution is correct than to come up</description>
+        <pubDate>Wed, 25 Nov 2026 00:00:00 +0800</pubDate>
+      </item>
+      <item>
         <title>How the Claude Code team thinks about verification</title>
         <link>https://blog.hao123456.cn/article/addyosmani-21225906/</link>
         <guid isPermaLink="true">https://blog.hao123456.cn/article/addyosmani-21225906/</guid>
