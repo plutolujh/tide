@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+      <title>How to master the game of money</title>
+    <meta name="description" content="One page, one day a year, and a lifetime to compound. There&#39;s a moment a lot of people know.">
+    <meta name="author" content="Noah">
+    <link rel="canonical" href="https://blog.hao123456.cn/article/antibearthesis-21303697/">
+    <meta property="og:title" content="How to master the game of money">
+    <meta property="og:description" content="One page, one day a year, and a lifetime to compound. There&#39;s a moment a lot of people know.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://blog.hao123456.cn/article/antibearthesis-21303697/">
+    <meta property="og:image" content="https://blog.hao123456.cn/article/antibearthesis-21303697/imgs/img-0.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta http-equiv="Cache-Control" content="no-cache">
+    <link rel="stylesheet" href="/article/assets/tide-theme.css?v=43686371">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to master the game of money","description":"One page, one day a year, and a lifetime to compound. There's a moment a lot of people know.","author":{"@type":"Person","name":"Noah","url":"https://x.com/antibearthesis"},"source":{"@type":"SocialMediaPosting","name":"X","url":"https://x.com/antibearthesis/status/2130369758831034744"},"datePublished":"2026-12-09T02:31:45+08:00","dateModified":"2026-12-09T02:31:45+08:00","mainEntityOfPage":"https://blog.hao123456.cn/article/antibearthesis-21303697/","publisher":{"@type":"Organization","name":"潮汐 · Tides"},"image":"https://blog.hao123456.cn/article/antibearthesis-21303697/imgs/img-0.jpg"}</script>
+    <script>(function () {
+  var root = document.documentElement;
+  var theme = localStorage.getItem('theme') || 'dark';
+  root.setAttribute('data-theme', theme);
+  root.setAttribute('data-font-size', localStorage.getItem('fontSize') || 'normal');
+  function label(t) { return t === 'light' ? '☾ 深色' : '☀ 浅色'; }
+  window.tideToggleTheme = function () {
+    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    var btn = document.getElementById('tide-theme-btn');
+    if (btn) btn.textContent = label(next);
+    return next;
+  };
+  document.addEventListener('DOMContentLoaded', function () {
+    var btn = document.getElementById('tide-theme-btn');
+    if (btn) btn.textContent = label(root.getAttribute('data-theme'));
+  });
+})();</script>
+    <style id="tide-reader-style">
+/* 阅读偏好面板 —— 主站与文章区共用 */
+.tide-reader-btn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  padding: 4px 10px;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+.tide-reader-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+.tide-reader-panel {
+  position: fixed;
+  z-index: 100;
+  min-width: 252px;
+  padding: 14px 16px 16px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 14px 44px rgba(0, 0, 0, 0.35);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.tide-reader-panel[hidden] { display: none; }
+.tide-reader-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.tide-reader-row:last-child { margin-bottom: 0; }
+.tide-reader-label {
+  flex: none;
+  width: 32px;
+  padding-top: 4px;
+  color: var(--text-tertiary);
+  letter-spacing: 0.12em;
+}
+.tide-reader-choices { display: flex; gap: 6px; flex-wrap: wrap; }
+.tide-reader-choices button {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 11px;
+  padding: 3px 8px;
+  transition: color var(--transition-fast), border-color var(--transition-fast),
+    background var(--transition-fast);
+}
+.tide-reader-choices button:hover { color: var(--accent); border-color: var(--accent); }
+.tide-reader-choices button.is-on {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+</style>
+    <script>(function () {
+  function init() {
+    if (window.tideTocObserver) {
+      window.tideTocObserver.disconnect();
+      window.tideTocObserver = null;
+    }
+    var links = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+    if (!links.length || !('IntersectionObserver' in window)) return;
+    var map = {};
+    links.forEach(function (a) {
+      var k = a.getAttribute('href').slice(1);
+      (map[k] = map[k] || []).push(a);
+    });
+    window.tideTocObserver = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        var group = map[entries[i].target.id];
+        if (!group || !entries[i].isIntersecting) continue;
+        document.querySelectorAll('.toc a[aria-current]').forEach(function (p) {
+          p.removeAttribute('aria-current');
+        });
+        group.forEach(function (a) { a.setAttribute('aria-current', 'true'); });
+      }
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    links.forEach(function (a) {
+      var el = document.getElementById(a.getAttribute('href').slice(1));
+      if (el) window.tideTocObserver.observe(el);
+    });
+  }
+  window.tideTocSpy = init;
+  document.addEventListener('DOMContentLoaded', init);
+})();</script>
+  </head>
+<body style="background: var(--bg-primary); font-family: Charter, 'Bitstream Charter', 'Songti SC', 'Source Han Serif SC', Georgia, serif; font-size: 17px; text-align: left;" class="tide-article-page">
+  <nav class="tide-topbar">
+      <a href="/">← 潮汐 · Tides</a>
+      <a href="/article/">文章</a>
+      <a href="/article/feed.xml">RSS</a>
+      <span class="tide-topbar-spacer"></span>
+      <button class="tide-reader-btn" type="button" data-reader-toggle>阅读</button>
+    </nav>
+  <div class="tide-layout two-column"><aside class="tide-sidebar">
+<nav class="tide-sidebar-nav" id="tide-nav-index" aria-label="文章索引">
+    <div class="tide-nav-tools">
+      <input type="search" id="tide-nav-search" class="tide-nav-search" placeholder="搜索标题或作者" aria-label="搜索文章标题或作者" autocomplete="off">
+      <p class="tide-nav-count">28 篇文章 · 16 位作者</p>
+    </div>
+      <details class="tide-nav-group" data-group="addyosmani" data-author="Addy Osmani">
+        <summary class="tide-sidebar-group-title">Addy Osmani<span class="tide-group-count">5</span></summary>
+        <a href="../addyosmani-21301987/">Good writing, with or without an agent</a>
+        <a href="../addyosmani-21280263/">Your Ambition is your Agent&#39;s Bottleneck.</a>
+        <a href="../addyosmani-21254922/">A practical guide to shipping with Claude Code</a>
+        <a href="../addyosmani-21225906/">How the Claude Code team thinks about verification</a>
+        <a href="../addyosmani-21146049/">How the Claude Code team does code review</a>
+      </details>
+      <details class="tide-nav-group" data-group="aihuman_37" data-author="三年七班班长">
+        <summary class="tide-sidebar-group-title">三年七班班长<span class="tide-group-count">1</span></summary>
+        <a href="../aihuman-37-21291444/">一周啃完一本书： 7 天深度阅读 SOP（附全套 Prompt ）</a>
+      </details>
+      <details class="tide-nav-group" data-group="anatolikopadze" data-author="Anatoli Kopadze">
+        <summary class="tide-sidebar-group-title">Anatoli Kopadze<span class="tide-group-count">1</span></summary>
+        <a href="../anatolikopadze-20578132/">Claude Can Do All of This. Most People Have No Idea.</a>
+      </details>
+      <details class="tide-nav-group" data-group="anthropic-com" data-author="Anthropic">
+        <summary class="tide-sidebar-group-title">Anthropic<span class="tide-group-count">2</span></summary>
+        <a href="../migrating-api-to-rust/">Migrating our Messages API to Rust</a>
+        <a href="../building-effective-agents/">Building effective AI agents</a>
+      </details>
+      <details class="tide-nav-group" data-group="antibearthesis" data-author="Noah" data-current="1">
+        <summary class="tide-sidebar-group-title">Noah<span class="tide-group-count">1</span></summary>
+        <a href="../antibearthesis-21303697/" aria-current="true">How to master the game of money</a>
+      </details>
+      <details class="tide-nav-group" data-group="claude-com" data-author="Claude">
+        <summary class="tide-sidebar-group-title">Claude<span class="tide-group-count">2</span></summary>
+        <a href="../how-anthropics-engineers-turn-ideas-into-ai-agents/">How Anthropic&#39;s engineers turn ideas into AI agents</a>
+        <a href="../building-always-on-agents/">Building always-on agents</a>
+      </details>
+      <details class="tide-nav-group" data-group="gregisenberg" data-author="GREG ISENBERG">
+        <summary class="tide-sidebar-group-title">GREG ISENBERG<span class="tide-group-count">2</span></summary>
+        <a href="../gregisenberg-21285468/">How to get dangerously good with AI agents (Claude, Grok Bot, Gemini etc)</a>
+        <a href="../gregisenberg-20123165/">How to win in your 20s (this applies to anyone ANY age)</a>
+      </details>
+      <details class="tide-nav-group" data-group="hussainibarra" data-author="Hussain Ibarra">
+        <summary class="tide-sidebar-group-title">Hussain Ibarra<span class="tide-group-count">2</span></summary>
+        <a href="../hussainibarra-21274282/">How smart people will succeed in the next 10 years (do this to stay relevant)</a>
+        <a href="../hussainibarra-21223596/">How to become dangerously well-spoken (use these 5 strategies)</a>
+      </details>
+      <details class="tide-nav-group" data-group="lotte_verheyden" data-author="Lotte">
+        <summary class="tide-sidebar-group-title">Lotte<span class="tide-group-count">1</span></summary>
+        <a href="../lotte-verheyden-21277866/">How to evaluate an agent skill</a>
+      </details>
+      <details class="tide-nav-group" data-group="mscizzz" data-author="msclz">
+        <summary class="tide-sidebar-group-title">msclz<span class="tide-group-count">1</span></summary>
+        <a href="../mscizzz-21271387/">Learn Anything So Fast People Think You’re Cheating</a>
+      </details>
+      <details class="tide-nav-group" data-group="ogmayank" data-author="Mayank">
+        <summary class="tide-sidebar-group-title">Mayank<span class="tide-group-count">1</span></summary>
+        <a href="../ogmayank-21287253/">How to rewire your vrain to enjoy difficult things in 30 days (The 5 stage dopamine reset)</a>
+      </details>
+      <details class="tide-nav-group" data-group="re7_ai" data-author="睿奇Re7">
+        <summary class="tide-sidebar-group-title">睿奇Re7<span class="tide-group-count">1</span></summary>
+        <a href="../re7-ai-21291027/">从哑巴英语到雅思口语 7 分水平：Gemini 4 Live 每天 20 分钟的完整练法</a>
+      </details>
+      <details class="tide-nav-group" data-group="rwayne" data-author="Roland.W">
+        <summary class="tide-sidebar-group-title">Roland.W<span class="tide-group-count">2</span></summary>
+        <a href="../rwayne-21301654/">为什么 Anthropic 企业 Agent 实战手册是一份极好的 FDE 教材（含全文翻译）</a>
+        <a href="../rwayne-21295429/">垂直领域小模型，将成为主流</a>
+      </details>
+      <details class="tide-nav-group" data-group="satyanadella" data-author="Satya Nadella">
+        <summary class="tide-sidebar-group-title">Satya Nadella<span class="tide-group-count">1</span></summary>
+        <a href="../satyanadella-21296017/">The Two Frontiers of Intelligence</a>
+      </details>
+      <details class="tide-nav-group" data-group="thedankoe" data-author="Dan Koe">
+        <summary class="tide-sidebar-group-title">Dan Koe<span class="tide-group-count">4</span></summary>
+        <a href="../chrishkai-21280197/">如何变得自律到令人发指 － Dan Koe 中文翻译</a>
+        <a href="../leo-xiaolei-21177792/">【译文】2027 年最赚钱的 AI 创业方向 -- By Dan Koe</a>
+        <a href="../thedankoe-20107515/">How to fix your entire life in 1 day</a>
+        <a href="../thedankoe-20100421/">If you have multiple interests, do not waste the next 2-3 years</a>
+      </details>
+      <details class="tide-nav-group" data-group="trq212" data-author="Thariq">
+        <summary class="tide-sidebar-group-title">Thariq<span class="tide-group-count">1</span></summary>
+        <a href="../trq212-20528098/">Using Claude Code: The Unreasonable Effectiveness of HTML</a>
+      </details>
+    <p class="tide-nav-empty" id="tide-nav-empty" hidden>没有匹配的文章</p>
+    </nav>
+    </aside>
+    <div class="tide-divider" id="tide-divider" role="separator" aria-label="拖动调整左右栏比例"></div>
+    <section class="tide-pane" id="tide-pane" aria-live="polite">
+      <div class="tide-pane-body"><details class="toc-collapse">
+      <summary>本文目录</summary>
+      <nav class="toc">
+      <a href="#antibearthesis-21303697-1" data-toc="1">1. Nobody can predict the market. Good.</a>
+      <a href="#antibearthesis-21303697-2" data-toc="1">2. Wealth is the number of months you can say no.</a>
+      <a href="#antibearthesis-21303697-3" data-toc="1">3. You only have to get rich once.</a>
+      <a href="#antibearthesis-21303697-4" data-toc="1">4. Who actually creates the money.</a>
+      <a href="#antibearthesis-21303697-5" data-toc="1">5. You can be right about the future and still lose money.</a>
+      <a href="#antibearthesis-21303697-6" data-toc="1">6. When the price falls, ask what changed.</a>
+      <a href="#antibearthesis-21303697-7" data-toc="1">7. The legends disagreed because they were talking to different people.</a>
+      <a href="#antibearthesis-21303697-8" data-toc="1">8. Wealth Day</a>
+      <a href="#antibearthesis-21303697-9" data-toc="2">The day at a glance</a>
+      <a href="#antibearthesis-21303697-10" data-toc="2">Block 0: Gather everything (15 minutes)</a>
+      <a href="#antibearthesis-21303697-11" data-toc="2">Block 1: Balance sheet and runway (45 minutes)</a>
+      <a href="#antibearthesis-21303697-12" data-toc="2">Block 2: Enough and months of freedom (45 minutes)</a>
+      <a href="#antibearthesis-21303697-13" data-toc="2">Block 3: The Zero Audit (45 minutes)</a>
+      <a href="#antibearthesis-21303697-14" data-toc="2">Block 4: Gap audit and the honest mirror (60 minutes)</a>
+      <a href="#antibearthesis-21303697-15" data-toc="2">Block 5: Portfolio blueprint (45 minutes)</a>
+      <a href="#antibearthesis-21303697-16" data-toc="2">Block 6: Decision cards (45 minutes)</a>
+      <a href="#antibearthesis-21303697-17" data-toc="2">Block 7: The Crash Letter and your rules (30 minutes)</a>
+      <a href="#antibearthesis-21303697-18" data-toc="2">Block 8: Your Operating Manual (20 minutes)</a>
+      <a href="#antibearthesis-21303697-19" data-toc="1">A single lifetime</a>
+      <a href="#antibearthesis-21303697-20" data-toc="1">Sources</a>
+      <a href="#antibearthesis-21303697-21" data-toc="2">Studies and data</a>
+      <a href="#antibearthesis-21303697-22" data-toc="2">Berkshire Hathaway shareholder letters</a>
+      <a href="#antibearthesis-21303697-23" data-toc="2">Buffett, Lynch and Marks, in their own words</a>
+      <a href="#antibearthesis-21303697-24" data-toc="2">US tax rules</a>
+      </nav>
+    </details>
+  <div id="output">
+<h1 class="x-doc-title" style="font-size: 34px; font-weight: 800; line-height: 1.25; margin: 0 0 0.8em; text-align: left; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;">How to master the game of money</h1>
+<p class="x-byline" style="margin: 0 0 1.4em; font-size: 14px; color: var(--text-tertiary); line-height: 1.7;"><a href="https://x.com/antibearthesis" style="color: var(--text-primary); text-decoration: none; font-weight: 600;">Noah @antibearthesis</a> &nbsp;·&nbsp; <a href="https://x.com/antibearthesis/status/2130369758831034744" style="color: var(--text-tertiary); text-decoration: none;">https://x.com/antibearthesis/status/2130369758831034744</a></p>
+<section class="x-cover" style="margin: 0 0 1.5em; text-align: center;">
+  <img src="imgs/img-0.jpg" alt="" style="max-width: 100%; border-radius: 4px;"/>
+</section>
+<section class="container" style="font-family: Charter, 'Bitstream Charter', 'Songti SC', 'Source Han Serif SC', Georgia, serif; font-size: 17px; line-height: 1.75; text-align: left;"><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary); margin-top: 0 !important;">One page, one day a year, and a lifetime to compound.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">There&#39;s a moment a lot of people know. Someone with power over your paycheck asks you to do something you don&#39;t want to do, maybe something you think is wrong, and before you answer you run a quick calculation. How long could I last if I said no? Too often the honest answer is: not long. So you say yes.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">That moment is what never learning about money really costs. It rarely shows up as one dramatic loss. It shows up as a yes you didn&#39;t mean, a job you stay in a few years too long, a decision about your own life that someone else gets to make.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">I started investing when I was 18.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Not because I wanted to become a professional investor. Not because I was fascinated by financial statements. I started because I wanted to control what I spent my life doing.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">I had two plans. Plan A was to build something of my own or eventually become the CEO of a company. I knew the odds weren&#39;t necessarily in my favor. Plan B was simpler: work ordinary jobs, invest as much of my income as possible, and accumulate enough wealth to retire decades earlier than most people.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">I didn&#39;t know which plan would work. But I knew I didn&#39;t want to spend the next 45 years of my life working simply because I couldn&#39;t afford not to. Investing was my way of giving myself another chance at the life I wanted.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Plan B is the one nobody teaches. You can finish sixteen years of school able to find the area of a triangle and never once be shown how a paycheck turns into freedom. So the default takes over. You earn, you spend about what you earn, and you tell yourself you&#39;ll figure out investing later.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Later is a real place. It&#39;s the night you finally open a calculator, type in your age and what you&#39;ve saved, and see what the years you skipped could have done. Plenty of people end up there. Not many get there early.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">This article is about building that second plan, whether you&#39;re starting with $100 or managing $1 million. It ends with Wealth Day: one day of work, repeated once a year, that leaves you with a single page called your Operating Manual. That page tells the future you what to do when markets rise, when they crash, and when you&#39;re tempted to do something dumb. It&#39;s about a 30-minute read.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">I&#39;m not going to tell you what the market does next. I can&#39;t, and the greatest investors of the last half-century couldn&#39;t either. What they had instead was duller and far more useful: a way of operating that survived their own mistakes, so they were still standing when the rare big opportunity showed up. Underneath it sits one fact about the stock market that sounds made up. We&#39;ll get there.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">One definition first. Wealthy, in this article, means owning your time: enough money to say no, and knowing when you have enough. Nothing here guarantees you&#39;ll get there, and no honest system can promise it. This one is built to stop the usual things that take wealth away from people: ruin, panic, overpaying and never starting.</p><h1 class="h1" data-heading="true" style="display: table; padding: 0 1em; border-bottom: 2px solid var(--accent); margin: 2em auto 1em; color: var(--text-primary); font-size: 30px; font-weight: 800; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="antibearthesis-21303697-1">1. Nobody can predict the market. Good.</h1><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">In October 2008, with the financial system in a panic, Warren Buffett wrote an op-ed in The New York Times explaining that he was buying American stocks. In the same piece he wrote: &quot;I haven&#39;t the faintest idea as to whether stocks will be higher or lower a month — or a year — from now.&quot;</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">He bought anyway, without a forecast. He had decided the businesses were worth more than their prices, and next month&#39;s direction didn&#39;t enter into it.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The people paid to try don&#39;t do much better. In 2008 Buffett bet a hedge fund firm that a plain S&amp;P 500 index fund, a single fund that simply owns the 500 big US companies in that index, would beat five portfolios of hedge funds chosen by professionals over ten years. By the end of 2017 the index fund was up 125.8%, or 8.5% a year. The five professional portfolios averaged between 0.3% and 6.5% a year.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Buffett himself built his record picking individual businesses. Forecasting the market and understanding a business are different skills. The first may not exist in any reliable form. The second is rare and hard, and it&#39;s real.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">If the best investors of the last half-century couldn&#39;t call the next crash, calling crashes was never the job. You&#39;ve been worried about failing at a skill nobody has.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">So set prediction aside. The real starting point is smaller and more personal: what is the money for?</p><h1 class="h1" data-heading="true" style="display: table; padding: 0 1em; border-bottom: 2px solid var(--accent); margin: 2em auto 1em; color: var(--text-primary); font-size: 30px; font-weight: 800; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="antibearthesis-21303697-2">2. Wealth is the number of months you can say no.</h1><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Kurt Vonnegut once wrote about a party he and Joseph Heller, the author of Catch-22, attended at a billionaire&#39;s home. Heller said he had something their host could never have: &quot;The knowledge that I&#39;ve got enough.&quot; Vonnegut published it as a short poem in The New Yorker in 2005.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Most people share it as a thought about gratitude. Read it as an investor and it&#39;s a finish line. Without one, every bet can be justified: more leverage, a hotter stock, one more year at a job that&#39;s wearing you down.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The other half is what wealth is for. Morgan Housel has argued that the most valuable thing money buys is control over your own time, and research on people who spend money to buy back time points the same way.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">So measure wealth in months of freedom: the number of months you could keep living exactly as you do now without a paycheck.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Months of freedom = money you can reach quickly ÷ what you actually spend in a month</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">A hypothetical household with $15,000 in savings that spends $3,000 a month owns five months. Five months to leave a bad job, ride out a layoff or care for someone, without asking anyone&#39;s permission.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Use what you really spend, not the budget you wish you lived on. The unit then makes one thing obvious. Cut spending to $2,700 and the same $15,000 lasts about 5.6 months, while the $300 no longer spent piles up every month as well. A raise adds months slowly. A lower cost of living adds them twice.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Enough, then, is the months or years of freedom you want to own, priced in today&#39;s dollars. It doesn&#39;t cap your ambition. It tells you which risks you no longer need to take. You&#39;ll write yours down in Block 2 of Wealth Day.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">You only get one lifetime of months to build with, and one kind of mistake can take all of them back.</p><h1 class="h1" data-heading="true" style="display: table; padding: 0 1em; border-bottom: 2px solid var(--accent); margin: 2em auto 1em; color: var(--text-primary); font-size: 30px; font-weight: 800; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="antibearthesis-21303697-3">3. You only have to get rich once.</h1><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Buffett once put the arithmetic plainly: any string of gains, however impressive, multiplied by a single zero is zero. Charlie Munger&#39;s version was shorter: &quot;Don&#39;t count on getting rich twice.&quot;</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">A zero sounds like something that happens to other people.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The arithmetic disagrees. Lose 50% and you need a 100% gain just to get back to even. Gain 50% one year and lose 50% the next, and you&#39;re down 25%, not flat. The deeper the hole, the more of your limited years it eats.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><img src="imgs/img-1.jpg" data-local-path="/var/folders/kp/449qmb2n5vv5gyj2tk0yrd_h0000gn/T/markdown-to-html-KJNP2Q/remote_79a7ebad.jpg" alt="" style="display: block; width: 100%; margin: 1.5em auto;"></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Deep holes are normal. Peter Lynch, who ran Fidelity&#39;s Magellan fund, counted 53 declines of 10% or more in the US market over 95 years, 15 of them 25% or worse. Berkshire Hathaway compounded at 19.7% a year from 1965 to 2025, against 10.5% for the S&amp;P 500 with dividends, and its stock still fell by roughly half or more three times, plus 37.1% in October 1987. Buffett called those drops his strongest argument against ever borrowing money to own stocks.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Some holes last a long time. After 1929 the Dow fell from 381.17 to 41.22 and didn&#39;t regain its old high until November 1954. Counting dividends and falling consumer prices, an investor broke even by late 1936, which is better but still about seven years. Japan&#39;s Nikkei needed 34 years to climb back above its 1989 peak.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">There&#39;s an old saying about the six-foot-tall man who drowned crossing a stream that was five feet deep on average. Averages describe the stream. You have to survive the deepest point.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">I know what one of those deep points feels like. In April 2025, during the tariff-driven selloff in technology stocks, my portfolio fell approximately 60% in two weeks.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">It&#39;s easy to talk about long-term conviction when your portfolio is making new highs. It&#39;s an entirely different experience when more than half of your money disappears on a screen in fourteen days.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">It was painful. But I never sold, and I never lost conviction in my investments. That experience taught me something no investing book could have taught me quite as effectively: understanding volatility intellectually and experiencing it with your own money are two completely different things.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">That doesn&#39;t mean holding through every decline is the right decision. Sometimes the market is telling you something important about a business. Conviction without a willingness to reconsider your assumptions is just stubbornness. But if your investment thesis remains intact, a falling share price alone shouldn&#39;t be enough to destroy it.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">That&#39;s my experience, not a recommendation to run a portfolio that can fall that far. And holding through a drop is only a choice when nothing forces your hand: no margin call, no bill that needs the money, no deadline. Conviction can&#39;t help you if something else decides when you sell.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The common ways to hit zero don&#39;t take a forecast to avoid. Borrowing to invest. Options or leveraged products you don&#39;t fully understand. Too much in one company, especially the one that pays your salary. Money you&#39;ll need in a couple of years sitting in stocks. No cash cushion, so a layoff forces you to sell at the bottom. Avoiding them only takes deciding in advance, and the Zero Audit in Block 3 walks you through each one.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Staying safe pays a second time. In the 25 days of panic after Lehman Brothers failed in 2008, Berkshire put $15.6 billion to work, money it had because it had refused to stretch beforehand. Safety is what pays for offense. The cash that looks lazy in a boom is often the only money you can use to buy in a crash.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Staying alive gets you to the starting line. What happens after that comes down to one of the strangest findings in finance.</p><h1 class="h1" data-heading="true" style="display: table; padding: 0 1em; border-bottom: 2px solid var(--accent); margin: 2em auto 1em; color: var(--text-primary); font-size: 30px; font-weight: 800; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="antibearthesis-21303697-4">4. Who actually creates the money.</h1><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">In 2018 the finance professor Hendrik Bessembinder published a paper with a question that sounds too basic to need asking: &quot;Do stocks outperform Treasury bills?&quot; He checked every common stock in the main US database from 1926 to 2016.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Mostly, they don&#39;t.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The majority of those stocks returned less over their lifetimes than one-month Treasury bills, the dullest, most cash-like investment there is. Measured against those Treasury bills, all the net wealth the US stock market created over that period came from the best-performing 4% of companies.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><img src="imgs/img-2.png" data-local-path="/var/folders/kp/449qmb2n5vv5gyj2tk0yrd_h0000gn/T/markdown-to-html-KJNP2Q/remote_f5ada280.png" alt="" style="display: block; width: 100%; margin: 1.5em auto;"></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Four percent. Pick a stock at random, hold it for its whole life on the market, and history says you were more likely than not to trail cash.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">It sounds like an argument against stocks. Look closer and it settles the oldest fight in investing, because it shows why both sides are right.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">If a tiny minority of companies creates all the wealth, and you can&#39;t reliably tell which ones in advance, the rational move is to own all of them. A broad, low-cost index fund makes sure you hold the giants among the stocks it tracks, whoever they turn out to be. Jack Bogle, the founder of Vanguard, spent his career making that case for ordinary investors.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The same fact is the best argument for careful stock picking. If wealth is that concentrated, you don&#39;t need to be right very often. You need to find a few exceptional businesses and hold them long enough to matter. Lynch liked to point out that a handful of stocks rising tenfold is enough for a lifetime. Buffett, looking back over nearly six decades in his 2022 letter, counted &quot;about a dozen truly good decisions – that would be about one every five years.&quot;</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">This isn&#39;t an American quirk, either. A 2023 follow-up by Bessembinder and three co-authors, covering more than 64,000 stocks around the world from 1990 to 2020, found the same shape: about 2.4% of companies accounted for all the net wealth created.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">One caution, because this is where people get carried away. The study describes the past. It doesn&#39;t show that anyone can spot the next 4% in advance, and the hedge fund bet from Chapter 1 is a reminder of how hard that is even for professionals. Concentration explains why the winners matter. It doesn&#39;t tell you who they&#39;ll be.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Even the calendar is lopsided. J.P. Morgan calculated that $10,000 in the S&amp;P 500 from 2006 through 2025 grew to $80,619, but only $35,866 if you missed the 10 best days, and six of those days came within two weeks of the 10 worst. Dodging the worst days would help even more, which would be great advice if anyone could tell the two apart in advance.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">A few companies built the market&#39;s wealth. Yours will most likely come down to a few decisions. For an index investor, those are starting, contributing and staying in. For a stock picker, they&#39;re the handful of businesses you recognize early, size sensibly and refuse to sell too soon. Block 4 will help you work out which one you are.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">And recognizing them early is harder than it looks.</p><h1 class="h1" data-heading="true" style="display: table; padding: 0 1em; border-bottom: 2px solid var(--accent); margin: 2em auto 1em; color: var(--text-primary); font-size: 30px; font-weight: 800; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="antibearthesis-21303697-5">5. You can be right about the future and still lose money.</h1><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">In 1999, at the height of the internet boom, Buffett gave a talk that Fortune later published. Everyone in the room believed the internet would change the world, and they were right. He pointed them to two earlier technologies that had changed it too. Cars remade American life, yet hundreds of car makers disappeared. Of roughly 300 aircraft makers in the two decades from 1919, only a handful survived. And the money made by all US airlines as of 1992 was, in his words, &quot;zero. Absolutely zero.&quot;</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">His point was that changing the world and paying shareholders are different achievements. What matters is whether a particular company has a competitive advantage, and how long it can keep it.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Growth by itself doesn&#39;t pay you. It helps only when each new dollar a company invests earns a good return.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Then there&#39;s the price you pay. On December 31, 1964, the Dow closed at 874.12. On December 31, 1981, it closed at 875.00. Over those 17 years the economy&#39;s nominal output grew 370%. Businesses sold far more, and stockholders went nowhere on price, largely because long-term government bond yields climbed from about 4% to more than 15%.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">At the 1999 peak, investors with less than five years of experience told a survey they expected 22.6% a year for the next decade. Buffett forecast about 6% a year for the next 17 years. By 2016 the Dow had returned about 5.9% a year since November 1999, before costs, so the match is approximate. The gap between 22.6% and reality is the part worth remembering.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Company X: a great company at the wrong price (a made-up example)</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Company X is worth $200 billion and earns $4 billion a year, a price of 50 times earnings. Assume you want 10% a year for 10 years, and, to keep it simple, ignore dividends and changes in share count. Every number here is an assumption picked for illustration, not a forecast.</p><ul class="ul" style="list-style: circle; padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• To deliver that, Company X must be worth about $518.7 billion in 10 years ($200 billion × 1.1^10).</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Assume that in 10 years investors pay a more ordinary 20 times earnings. Then it has to earn about $25.9 billion, roughly 6.5 times today&#39;s profit.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• That takes earnings growth of about 20.6% a year for a decade.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Now suppose you&#39;re right that it&#39;s a great company, and earnings grow a very healthy 12% a year to about $12.4 billion. If the multiple drifts down to 20, the company is worth about $248.5 billion. Your return: about 2.2% a year.</li></ul><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The prediction was right. The investment wasn&#39;t.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><img src="imgs/img-3.png" data-local-path="/var/folders/kp/449qmb2n5vv5gyj2tk0yrd_h0000gn/T/markdown-to-html-KJNP2Q/remote_a42daabc.png" alt="" style="display: block; width: 100%; margin: 1.5em auto;"></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">This is where skilled stock pickers earn their edge. Buffett summed up his own shift in 1989: a wonderful company at a fair price beats a fair company at a wonderful price. The skill is judging three things together: whether the advantage will last, whether growth earns more than it costs, and whether the price already assumes all of it. Someone who can do that well, even a few times in a lifetime, has something valuable. In Block 6 you&#39;ll run every stock you own through the same test.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">You can be right about the future and still lose. The price bet on it first.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">And even a great business bought at a fair price still has to be held, through stretches that seem designed to shake you loose.</p><h1 class="h1" data-heading="true" style="display: table; padding: 0 1em; border-bottom: 2px solid var(--accent); margin: 2em auto 1em; color: var(--text-primary); font-size: 30px; font-weight: 800; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="antibearthesis-21303697-6">6. When the price falls, ask what changed.</h1><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">What investors should actually fear is permanent loss, not the ups and downs, as Howard Marks, the co-founder of Oaktree Capital, has long argued. A stock that falls 40% and later recovers has cost you time, not capital, as long as you didn&#39;t sell. But not every drop recovers. Sometimes a falling price is the market noticing something real: customers leaving, margins shrinking, a competitive edge wearing away. Then the drop is information, and the change-my-mind clause on your decision card exists for that moment.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">When the business is fine, the risk moves to the person holding it.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Morningstar regularly compares the returns funds earn with the returns their own investors get, which depend on when people buy and sell. In the 10 years through 2025, funds in aggregate returned 9.9% a year. The average dollar invested in them earned 8.7%. Morningstar estimates the timing effects behind that gap at about $3.8 trillion. Some of it comes from perfectly sensible habits, like investing part of every paycheck or rebalancing, and Morningstar warns against reading it as a story about &quot;dumb money.&quot; But watch where it grows. In the most volatile fifth of funds, investors earned 5.8% a year while the funds returned 8.0%. In the calmest fifth: 11.2% against 11.6%.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><img src="imgs/img-4.png" data-local-path="/var/folders/kp/449qmb2n5vv5gyj2tk0yrd_h0000gn/T/markdown-to-html-KJNP2Q/remote_dcc6dc95.png" alt="" style="display: block; width: 100%; margin: 1.5em auto;"></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Volatility isn&#39;t the risk. It&#39;s the trigger. The permanent loss happens when a temporary drop meets a person who can&#39;t sit still.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Resolving to be braver next time is a weak plan, because the person deciding in a crash isn&#39;t the calm one reading this. What works is taking the decision away from them. Brigitte Madrian and Dennis Shea studied a large company that switched its 401(k) plan from opt-in to automatic enrollment. Participation among newer employees jumped from 37.4% to 85.9%. Nobody became more disciplined. The default changed.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The deeper reason is in a 2013 study in Science of more than 19,000 people aged 18 to 68. It found that people readily admit they changed a lot over the past decade, yet expect to change very little over the next one. The researchers called it the end of history illusion. The future you will have different fears, different temptations and a different read of the news.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Write your rules for a stranger. In a crash, the stranger is you. The Crash Letter in Block 7 is written for exactly that person.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Whose rules, though? The legends of investing gave very different advice, and they were all right.</p><h1 class="h1" data-heading="true" style="display: table; padding: 0 1em; border-bottom: 2px solid var(--accent); margin: 2em auto 1em; color: var(--text-primary); font-size: 30px; font-weight: 800; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="antibearthesis-21303697-7">7. The legends disagreed because they were talking to different people.</h1><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Buffett moved away from his teacher Benjamin Graham&#39;s statistical bargains toward concentrated stakes in what he called wonderful companies. Yet he spent decades telling most people to buy low-cost index funds, and in his 2013 letter he shared the instructions he had written for a trust for his wife: &quot;Put 10% of the cash in short-term government bonds and 90% in a very low-cost S&amp;P 500 index fund.&quot;</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">He resolved the apparent contradiction in his 1993 letter. Investors who can&#39;t evaluate businesses, he argued, can beat most professionals simply by buying an index fund regularly: &quot;when &#39;dumb&#39; money acknowledges its limitations, it ceases to be dumb.&quot; Investors who can find five to ten sensibly priced companies they understand have no need for conventional diversification.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The advice depends on who&#39;s receiving it, and where you stand can be hard to see, even for the best. Lynch later admitted that he passed on Amazon in 1997 although the business was easy to understand, because he wasn&#39;t flexible enough to see the opportunity in its new form. Buffett&#39;s test, from his 1992 letter, was how realistically you define what you don&#39;t know.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">So this article won&#39;t tell you to pick stocks or to index. There are at least three honest ways to invest, and each is a rational answer for a particular person:</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The Index Builder owns the whole market through low-cost funds and puts their energy into income, savings and staying the course. This is the &quot;know-nothing&quot; investor who refuses to be dumb about it.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The Core-and-Conviction investor keeps most of their money in that index core, plus a limited sleeve for a few businesses they&#39;ve studied seriously, sized so that being wrong is survivable.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The Business Analyst can explain each holding&#39;s economics and competitive advantage, and has a record that holds up against an index over several years. This is the know-something investor, who might own five to ten businesses on purpose.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">None of these is a ranking. The expensive mistake is being one type while believing you&#39;re another. Block 4&#39;s self-test helps you think through which you are today.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Whichever type you are, you&#39;ll face the same test: everyone around you will sound sure. You can&#39;t earn unusual results while behaving like everyone else, a point Howard Marks has made in his memos, and the price of being different is looking wrong, sometimes for years. That&#39;s survivable only if you&#39;re sized for it.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Buffett&#39;s famous line about being fearful when others are greedy works far better as a plan than as a mood. Markets have tended to turn well before the news does. As he put it in 2008, &quot;if you wait for the robins, spring will be over.&quot; The only reliable way to act in that moment is to have decided earlier what you&#39;d buy, how much and at what price.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Independence also means changing your mind for the right reason. In 2020 Berkshire sold its entire stakes in four major US airlines, explaining that the world had changed for airlines in ways it couldn&#39;t yet see. People still argue about whether the sale was smart. The reason given was a change in the business, not a falling stock price.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Both halves come down to deciding in advance: what you&#39;ll do when everyone panics, and which facts about a business would prove you wrong. That work happens on paper, on a quiet day, before you need it. Wealth Day is that day.</p><h1 class="h1" data-heading="true" style="display: table; padding: 0 1em; border-bottom: 2px solid var(--accent); margin: 2em auto 1em; color: var(--text-primary); font-size: 30px; font-weight: 800; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="antibearthesis-21303697-8">8. Wealth Day</h1><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Wealth Day is about six hours of actual work, with breaks, done once now and then once a year for the rest of your life. You walk away with one thing: your Operating Manual, a single page your future self can follow without needing to feel brave. Save this section on its own. It&#39;s the part you&#39;ll come back to.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><img src="imgs/img-5.jpg" data-local-path="/var/folders/kp/449qmb2n5vv5gyj2tk0yrd_h0000gn/T/markdown-to-html-KJNP2Q/remote_175f6fe4.jpg" alt="" style="display: block; width: 100%; margin: 1.5em auto;"></p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="antibearthesis-21303697-9">The day at a glance</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Block 0. Gather everything (15 min) → every balance, debt and bill in one place</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Block 1. Balance sheet and runway (45 min) → net worth, runway, savings rate</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Block 2. Enough and months of freedom (45 min) → your Enough sentence</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Block 3. Zero Audit (45 min) → the risks that could reset you, and their fixes</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Block 4. Gap audit and honest mirror (60 min) → your investor type</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Block 5. Portfolio blueprint (45 min) → your layers, limits and automatic contributions</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Block 6. Decision cards (45 min) → a card for every stock, and &quot;No card, no buy&quot;</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Block 7. Crash Letter and rules (30 min) → the letter you open at your chosen drawdown</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Block 8. Operating Manual (20 min) → the one page</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Pick the date first. A day that already makes you think about time works well, like your birthday. Put next year&#39;s date in your calendar before you start.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Three ground rules. Use one notebook or one document. Be honest, because nobody else will see it. And don&#39;t trade today: if you decide to buy, sell or move money, write it down and do it tomorrow, with a calmer pulse.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Every block works for someone starting with $100, and most end with a short note for experienced investors. Every number below (the cash cushion, the limits, the waiting periods, the test cutoffs) is an example setting, not a law and not a rule anyone can set for you. Each comes with its reasoning so you can change it. Write down the setting you choose and why.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">To make it concrete, we&#39;ll follow Alex, a hypothetical investor invented for this example. Alex is 32 and takes home $4,200 a month. Everything Alex spends, from rent and the car payment to groceries, takeout and subscriptions, averages $3,000 a month. Alex has $9,000 in checking and savings, $42,000 in a 401(k) target-date fund and $6,500 in a brokerage account across three stocks, the largest worth $4,000. Alex owes $3,200 on a credit card at 24% interest and $11,000 on a car loan. The car itself would sell for about $13,000, an assumed resale value that we&#39;ll count as an asset.</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="antibearthesis-21303697-10">Block 0: Gather everything (15 minutes)</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Collect every balance, every debt with its interest rate, your last three months of spending and any automatic investments already running. If you&#39;re new, it may fit on a sticky note. The habit matters more than the size.</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="antibearthesis-21303697-11">Block 1: Balance sheet and runway (45 minutes)</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Write three numbers.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Net worth = everything you own − everything you owe. Count the car at what it would sell for today, not what you paid. Alex: $9,000 + $42,000 + $6,500 + $13,000 (car, assumed resale value) − $3,200 − $11,000 = $56,300.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Runway = cash you can reach within a week ÷ what you actually spend in a month. Alex: $9,000 ÷ $3,000 = 3.0 months.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Savings rate = (take-home pay − everything you actually spent) ÷ take-home pay. Alex: ($4,200 − $3,000) ÷ $4,200 ≈ 28.6%, or $1,200 a month. Count every dollar that left, not just the bills. Take-home pay is after any 401(k) or other pre-tax contributions, so those are extra savings on top; Alex&#39;s aren&#39;t in the 28.6%.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Then answer two questions in writing. Which number caught you off guard? If your income stopped tomorrow, what would you have to sell first?</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Veteran note: split your capital into working, locked and lifestyle money, and write down how much of it depends on one income, one employer or one asset.</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="antibearthesis-21303697-12">Block 2: Enough and months of freedom (45 minutes)</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Months of freedom = (cash plus taxable investments you could sell within days) ÷ monthly spending. Alex: ($9,000 + $6,500) ÷ $3,000 ≈ 5.2 months, plus about 14 months locked in the 401(k), reachable early only with income tax and, in most cases, a 10% penalty. Exceptions exist, including disability, certain medical expenses and leaving your employer in or after the year you turn 55 (the &quot;Rule of 55&quot;); the IRS lists them here. Count investments with care: they may be down on the day you need them, and selling can trigger taxes. That&#39;s why the runway in Block 1 counts cash only.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><img src="imgs/img-6.png" data-local-path="/var/folders/kp/449qmb2n5vv5gyj2tk0yrd_h0000gn/T/markdown-to-html-KJNP2Q/remote_699e2bc1.png" alt="" style="display: block; width: 100%; margin: 1.5em auto;"></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Enough = annual spending × the years of freedom you want. Alex picks ten years: $36,000 × 10 = $360,000 in today&#39;s dollars. This is a target, not a retirement formula, and it says nothing about how much you could safely withdraw each year.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Answer three questions. What would you stop or start doing with your enough? Which expenses buy you time, and which mostly buy status? How much money would tempt you into a bet that could reset you to zero? That last answer shows where your guardrails need to be strongest.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Then write your Enough sentence:</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Enough for me is ___ months or years of freedom, which costs about $___ in today&#39;s dollars, so that I can ___.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Veteran note: if you&#39;re already past your enough, the job has changed from growing to not losing. Write down what that means for the risk you still take.</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="antibearthesis-21303697-13">Block 3: The Zero Audit (45 minutes)</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Mark each line yes or no. Chapter 3 explains why each one matters.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Leverage or products you don&#39;t fully understand: margin, options, leveraged funds. Berkshire itself fell by roughly half or more three times; borrowed money can turn a drop like that into a permanent one.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">High-interest debt. Example setting: any debt whose rate is well above what you could reasonably expect from stocks. Credit cards almost always qualify. Paying off a 24% card saves 24% a year for certain, and because interest on personal credit cards generally isn&#39;t tax-deductible in the US (business-use exceptions can differ; see IRS Topic 505), that&#39;s 24% after tax. US stocks returned 9.8% a year from 1900 to 2025, before inflation and taxes: a historical average, not a promise. A certain 24% beats an uncertain single digit.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Runway below target. Example setting: 3 months of spending if your income is stable, 6 if it&#39;s variable or your household depends on one earner. The cushion should outlast a realistic job search, so a layoff never forces you to sell.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Money you&#39;ll need within about 5 years in stocks. Five years is an example; Chapter 3 showed how long recoveries can take. If your deadline is firm, be more conservative, not less.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Any single stock or asset above about 10% of your investable money, or a big stake in your own employer or industry. At 10%, even a total loss costs about what an ordinary market correction does. Going higher is a choice some experienced investors make on purpose. If you do, write down why and make sure you&#39;d survive that holding going to zero.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">One event that would force a sale at the bottom: a job loss, a big bill, a loan coming due. Name it.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Then take the 50% test: multiply what you have invested by 0.5. Alex: $48,500 × 0.5 = $24,250. Could you watch that happen without selling? Treat it as a stress test, not a forecast. If the honest answer is no, change the setup (more runway, less in stocks, fewer concentrated bets) instead of promising yourself more courage.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Alex&#39;s audit finds two problems: the 24% card and a thin runway. Paying the $3,200 card from cash leaves $5,800, about 1.9 months. Alex sets a 4-month target ($12,000), a little above the 3-month example for extra margin, and sends the $1,200 of monthly savings to cash until it gets there, which takes about five months.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">First-timer path: no high-interest debt, a small cash cushion that&#39;s growing, and no leverage. With $100, that alone is a strong Zero Audit.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Veteran note: list every way you could become a forced seller, including margin calls, tax bills and business obligations, and decide how much dry powder you want on hand for a crash.</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="antibearthesis-21303697-14">Block 4: Gap audit and the honest mirror (60 minutes)</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">This is the hardest hour of the day and the most valuable.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The gap. A fair comparison uses your own cash flows. List every deposit and withdrawal from the last three to five years, with dates, and ask: if exactly that money had gone into a broad index fund on exactly those days, what would it be worth now? Your brokerage&#39;s personal (dollar-weighted) return measures your side. For the index side, a portfolio tracker that supports benchmarks, or a spreadsheet with the XIRR function, can run the same cash flows. Comparing your result with the index&#39;s published return isn&#39;t a fair fight, because the index never added or pulled money when you did.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Alex&#39;s invented numbers: Alex&#39;s accounts earned 6.1% a year, while the same deposits, made on the same dates into a broad index fund, would have earned 9.4%. That&#39;s a 3.3-point gap, or about $1,600 a year on $48,500. Over decades it compounds: at a steady 9.4%, $10,000 grows to about $148,000 in 30 years; at a steady 6.1%, to about $59,000. (Real returns are never steady, and this ignores taxes and fees.) Morningstar&#39;s measured average gap was 1.2 points a year, not 3.3. Your own gap may be smaller, zero or even positive. The audit is there to find out.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The mirror. Treat this as a reflection exercise, not a validated test of investing ability. The six questions are prompts for an honest conversation with yourself, not a scientific instrument, and the score is only a way to organize your answers. Score each question 0, 1 or 2.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Have your own picks beaten the same deposits in a comparable index over at least three years, after costs? (No or don&#39;t know = 0, about even = 1, clearly yes = 2)</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">What did you do in the last big market drop? (Sold in fear = 0, froze or wasn&#39;t invested = 1, followed a plan or bought = 2)</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Hours a week spent studying businesses, not prices? (Under 1 = 0, 1–4 = 1, 5 or more = 2)</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Can you write a one-sentence reason to sell for every holding? (None = 0, some = 1, all = 2)</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Can you explain how each company you own makes money and what protects it? (No = 0, some = 1, all = 2)</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">How often do you check prices? (Several times a day = 0, daily = 1, weekly or less = 2)</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Example cutoffs: 0–5 Index Builder, 6–9 Core-and-Conviction, 10–12 Business Analyst. They&#39;re a starting point, not a verdict. If you scored 9 but know you sold everything in the last crash, be the more cautious type until your behavior says otherwise. Your score can rise as your record does.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Veteran note: compare dollar-weighted and time-weighted returns to see whether your timing helped or hurt, work out how much of your lifetime gains came from your three best decisions, and write down your three biggest mistakes and how long each took to fix.</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="antibearthesis-21303697-15">Block 5: Portfolio blueprint (45 minutes)</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Fill four layers, in order:</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Runway: cash for the months you chose in Block 3.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Core: a low-cost, broadly diversified index fund, the part that makes sure you own whichever of its holdings end up mattering.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Conviction sleeve: individual businesses you&#39;ve researched, if your mirror score supports it.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Dry powder: optional cash or short-term bonds set aside for big declines.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Example settings for the sleeve: an Index Builder holds none. A Core-and-Conviction investor might cap it at 10–20% of investable money, with no single pick above about 5%, so that even a sleeve that goes entirely to zero looks like a bad market year rather than a life-changing loss. A Business Analyst writes their own maximum, with the reason next to it, inside the Zero Audit limits.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Then automate a contribution to the core on payday. If you rebalance, do it on Wealth Day, not when the news makes you nervous.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Alex scored 7, so Alex is Core-and-Conviction and picks a 15% sleeve: $7,275 of $48,500. The $6,500 in stocks fits. But at a 5% per-pick limit of $2,425, the $4,000 holding is over. Alex stops adding to it and plans to trim it next Wealth Day unless its decision card makes a strong case for a higher limit. Once the runway hits four months, the $1,200 a month splits automatically: $1,000 to the index core, $200 to the sleeve.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">First-timer path: a growing cash cushion plus an automatic monthly contribution to a broad index fund, even $25 or $50 at a time. For a reference point, recall the 90/10 split from Chapter 7. You don&#39;t have to copy it. It shows how simple a serious plan can be.</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="antibearthesis-21303697-16">Block 6: Decision cards (45 minutes)</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Every individual stock you own, or want to own, gets a card in plain words:</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Story: why this business, in two sentences.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">World: what has to be true about the world for it to work.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Business: who keeps the value it creates, what protects it, and whether its growth earns more than it costs.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Price: what the current price already assumes. Use the Company X method from Chapter 5.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Skew: what happens if you&#39;re right, and if you&#39;re wrong.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Change-my-mind clause: a fact about the business, not a move in the stock price, that would make you sell.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Size: how much, and why that amount.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">If a stock bought at 50 times earnings needs about 20% earnings growth for a decade to give you 10% a year at a 20× exit multiple (Company X&#39;s numbers), you&#39;re paying for a very optimistic forecast, however good the company is.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The rule that makes the cards work: No card, no buy. If you can&#39;t fill one in plain words, the money goes to the core.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">First-timer path: write one practice card on a company whose product you use, with $0 at stake. Even Lynch, the investor most linked with &quot;buy what you know,&quot; warned that liking a store is a reason to research the company, not a reason to own the stock.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Veteran note: run a reverse discounted cash flow to see what growth each price implies, check your assumptions against base rates, and grade last year&#39;s cards. Were you right for the reasons you wrote down?</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="antibearthesis-21303697-17">Block 7: The Crash Letter and your rules (30 minutes)</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Write a letter to yourself, to be opened when your portfolio is down 30%. That trigger is an example; pick the level that would genuinely scare you. Write it now, while you&#39;re calm, because the person reading it won&#39;t be. Prompts:</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">&quot;Right now you&#39;re scared. When you were calm, you knew this: ___&quot;</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">&quot;This is why I own what I own.&quot; Attach your decision cards.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">&quot;You have ___ months of runway.&quot;</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">&quot;You already knew this could happen. Berkshire fell by roughly half or more three times. Missing the 10 best days cut a 20-year result by more than half, and most of them came within two weeks of the worst ones.&quot;</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">&quot;If prices fall 30%, I will ___&quot;</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">&quot;Before selling anything, I&#39;ll call ___ and wait ___ days.&quot; Seven days is an example. The point is a gap long enough for the panic to fade and for you to reread your cards. Write the exceptions down too: evidence of fraud or accounting problems, a genuine and urgent need for the cash, or a material change in the business that breaks your thesis. Those are reasons to act now, not to wait.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">&quot;The only reasons I&#39;ll sell are: ___&quot;</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Under it, write your rules. For example: no selling core holdings in a decline without the waiting period and a reread of the letter, except for the reasons above; no new position outside the sleeve, and none without a card; prices checked on a fixed schedule.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Veteran note: turn &quot;greedy when others are fearful&quot; into an order sheet: the businesses you&#39;d love to own, the prices you&#39;d pay and how much. When the moment comes, you&#39;re executing, not deciding.</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="antibearthesis-21303697-18">Block 8: Your Operating Manual (20 minutes)</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Put it all on one page. Here is Alex&#39;s, then a blank one for you.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">OPERATING MANUAL (EXAMPLE: Alex, hypothetical)</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Enough sentence: Enough for me is 10 years of freedom, which costs about $360,000 in today&#39;s dollars, so that I can choose my work.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Savings rate: 28.6% of take-home, all spending counted ($1,200 a month), with 401(k) contributions on top.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Runway: target 4 months ($12,000). Today 1.9 months after paying off the card. Savings go to cash until the target is hit.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Zero Audit rules: no margin, options or leveraged funds. No high-interest debt. No single stock above 10% of investable money. Money needed within 5 years stays out of stocks.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Investor type: Core-and-Conviction (mirror score 7).</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Layers: runway, then index core (401(k) target-date fund plus a broad index fund), then a sleeve of up to 15%. No dry powder yet.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Automatic: once runway is full, $1,000 a month to the core and $200 to the sleeve, on payday.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Limits: sleeve 15% ($7,275 today); any single pick 5% ($2,425 today). Trim the $4,000 position next Wealth Day unless its card justifies more.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">No card, no buy.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Crash Letter: opens at −30%. Kept in the desk drawer. Call a trusted friend, then wait 7 days before any sale, unless there&#39;s fraud, an urgent cash need or a broken thesis.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Next Wealth Day: the same date next year.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">MY OPERATING MANUAL</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Enough sentence: Enough for me is ___ months or years of freedom, which costs about $___ in today&#39;s dollars, so that I can ___.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Savings rate: ___% of take-home, all spending counted.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Runway: target ___ months ($___). Today ___ months.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Zero Audit rules: ___</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Investor type: ___ (mirror score ___)</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Layers: runway ___ / core ___ / sleeve up to ___% / dry powder ___</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Automatic: $___ a month to ___, on ___</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Limits: sleeve ___%; any single pick ___%</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">No card, no buy.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Crash Letter: opens at −___%. Kept in ___. Call ___, then wait ___ days. Exceptions: ___</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Next Wealth Day: ___</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><img src="imgs/img-7.jpg" data-local-path="/var/folders/kp/449qmb2n5vv5gyj2tk0yrd_h0000gn/T/markdown-to-html-KJNP2Q/remote_c8359460.jpg" alt="" style="display: block; width: 100%; margin: 1.5em auto;"></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><a href="https://drive.google.com/file/d/1xnMDotHGxksiY8oJuTWr65xC1KRR8RPf/view?usp=sharing" title="Download the free printable Operating Manual (PDF)." style="color: var(--accent); text-decoration: none;">Download the free printable Operating Manual (PDF).</a></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Print it or pin it where you&#39;ll see it. Next year, start by grading this year: which real decisions did you make, and how did they turn out? (Remember the dozen good decisions from Chapter 4. A quiet year is normal.) Which mistakes did you fix, and how fast? Did the gap shrink? Which change-my-mind clauses were triggered, and did you act? And how have you changed? Your enough, your work, your family and your tolerance for risk will drift, and the Manual should drift with them.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">You just built what most investors never write down. Let it run, and come back in a year.</p><h1 class="h1" data-heading="true" style="display: table; padding: 0 1em; border-bottom: 2px solid var(--accent); margin: 2em auto 1em; color: var(--text-primary); font-size: 30px; font-weight: 800; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="antibearthesis-21303697-19">A single lifetime</h1><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Go back to that moment at the start: the quick calculation before you answer, and how little room it leaves.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">When I think about being wealthy, I don&#39;t think about a number on a brokerage account.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">I think about walking into a grocery store without worrying about what things cost. I think about being able to book a flight anywhere in the world whenever I want. I think about waking up and deciding for myself what to do with the day ahead.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">I want to experience life to the fullest, without money constantly deciding what I can and cannot do. I don&#39;t want to spend my entire life accumulating money and forget why I started accumulating it in the first place.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">To me, the ultimate purpose of building wealth is to take ownership of my life.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">That&#39;s what the Operating Manual is for. You&#39;ve now done the work most people put off for decades. Enough has a number. The few things that could reset you to zero have names and fixes. You&#39;ve been honest about what kind of investor you are today, and the scared version of you has a letter waiting.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">None of it predicts anything, and it doesn&#39;t have to. You can&#39;t predict the few moments that will make you wealthy. You can only make sure you&#39;re still there when they arrive.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">You get one lifetime to compound. Give it one day a year.</p><h1 class="h1" data-heading="true" style="display: table; padding: 0 1em; border-bottom: 2px solid var(--accent); margin: 2em auto 1em; color: var(--text-primary); font-size: 30px; font-weight: 800; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="antibearthesis-21303697-20">Sources</h1><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Primary sources for the main studies and figures. Alex and Company X are made-up examples, and the personal passages are my own experience.</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="antibearthesis-21303697-21">Studies and data</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Hendrik Bessembinder, &quot;Do stocks outperform Treasury bills?&quot;, Journal of Financial Economics, <a href="https://doi.org/10.1016/j.jfineco.2018.05.003" title="2018" style="color: var(--accent); text-decoration: none;">2018</a></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Bessembinder, Chen, Choi and Wei, global follow-up, Financial Analysts Journal, <a href="https://doi.org/10.1080/0015198X.2023.2188870" title="2023" style="color: var(--accent); text-decoration: none;">2023</a></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Morningstar, Mind the Gap 2026 (Jeffrey Ptak): <a href="https://www.morningstar.com/content/cs-assets/v3/assets/blt9415ea4cc4157833/blt852a4301adc2f5db/US_Mind_the_Gap_2026.pdf" title="PDF" style="color: var(--accent); text-decoration: none;">PDF</a></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">J.P. Morgan Asset Management, Guide to Retirement, the cost of missing the best days: <a href="https://am.jpmorgan.com/content/dam/jpm-am-aem/global/en/insights/retirement-insights/guide-to-retirement-us.pdf" title="PDF" style="color: var(--accent); text-decoration: none;">PDF</a></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">UBS, Global Investment Returns Yearbook 2026, the 9.8% long-run US return: <a href="https://www.ubs.com/content/dam/assets/wm/static/cio/documents/giry2026-summary-public.pdf" title="summary" style="color: var(--accent); text-decoration: none;">summary</a></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Quoidbach, Gilbert and Wilson, &quot;The End of History Illusion,&quot; <a href="https://www.science.org/doi/10.1126/science.1229294" title="Science, 2013" style="color: var(--accent); text-decoration: none;">Science, 2013</a></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Whillans and co-authors, &quot;Buying time promotes happiness,&quot;<a href="https://www.pnas.org/doi/10.1073/pnas.1706541114" title=" PNAS, 2017" style="color: var(--accent); text-decoration: none;"> PNAS, 2017</a></p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="antibearthesis-21303697-22">Berkshire Hathaway shareholder letters</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><a href="https://www.berkshirehathaway.com/letters/1986.html" title="1986" style="color: var(--accent); text-decoration: none;">1986</a>, <a href="https://www.berkshirehathaway.com/letters/1989.html" title="1989" style="color: var(--accent); text-decoration: none;">1989</a>, <a href="https://www.berkshirehathaway.com/letters/1992.html" title="1992" style="color: var(--accent); text-decoration: none;">1992</a>, <a href="https://www.berkshirehathaway.com/letters/1993.html" title="1993" style="color: var(--accent); text-decoration: none;">1993</a></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><a href="https://www.berkshirehathaway.com/letters/2010ltr.pdf" title="2010" style="color: var(--accent); text-decoration: none;">2010</a> (the &quot;single zero&quot;), <a href="https://www.berkshirehathaway.com/letters/2013ltr.pdf" title="2013" style="color: var(--accent); text-decoration: none;">2013</a> (the 90/10 instruction), <a href="https://www.berkshirehathaway.com/letters/2017ltr.pdf" title="2017" style="color: var(--accent); text-decoration: none;">2017</a> (the hedge fund bet and the drawdown table), <a href="https://www.berkshirehathaway.com/letters/2022ltr.pdf" title="2022" style="color: var(--accent); text-decoration: none;">2022</a>, <a href="https://www.berkshirehathaway.com/letters/2025ltr.pdf" title="2025" style="color: var(--accent); text-decoration: none;">2025</a> (19.7% vs 10.5%)</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="antibearthesis-21303697-23">Buffett, Lynch and Marks, in their own words</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Buffett, &quot;Buy American. I Am.&quot;, The New York Times, Oct. 17, 2008: <a href="https://www.nytimes.com/2008/10/17/opinion/17buffett.html" title="article" style="color: var(--accent); text-decoration: none;">article</a></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Buffett&#39;s 1999 talk, published by Fortune: <a href="https://fortune.com/article/warren-buffett-on-stock-market/" title="article" style="color: var(--accent); text-decoration: none;">article</a></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">and the follow-up on the 22.6% expectation and bond yields: <a href="https://fortune.com/article/surprise-warren-buffett-turns-out-to-be-more-prescient-about-stocks-than-politics/" title="article" style="color: var(--accent); text-decoration: none;">article</a></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Peter Lynch, Frontline interview: <a href="https://www.pbs.org/wgbh/pages/frontline/shows/betting/pros/lynch.html" title="PBS" style="color: var(--accent); text-decoration: none;">PBS</a>; One Up on Wall Street, Millennium Edition introduction: <a href="https://catdir.loc.gov/catdir/enhancements/fy0641/00025839-s.html" title="Library of Congress" style="color: var(--accent); text-decoration: none;">Library of Congress</a></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Howard Marks, <a href="https://www.oaktreecapital.com/docs/default-source/memos/2014-09-03-risk-revisited.pdf" title="Risk Revisited" style="color: var(--accent); text-decoration: none;">Risk Revisited</a> and <a href="https://www.oaktreecapital.com/docs/default-source/memos/2014-04-08-dare-to-be-great-ii.pdf" title="Dare to Be Great II" style="color: var(--accent); text-decoration: none;">Dare to Be Great II</a></p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="antibearthesis-21303697-24">US tax rules</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><a href="https://www.irs.gov/taxtopics/tc505" title="IRS Topic 505, Interest expense" style="color: var(--accent); text-decoration: none;">IRS Topic 505, Interest expense</a></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><a href="https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-exceptions-to-tax-on-early-distributions" title="IRS, Exceptions to tax on early distributions" style="color: var(--accent); text-decoration: none;">IRS, Exceptions to tax on early distributions</a></p></section>
+  </div>
+      <footer class="tide-article-footer">
+      <p>作者：<a href="https://x.com/antibearthesis" rel="noopener">Noah</a></p>
+      <p><a href="https://x.com/antibearthesis/status/2130369758831034744" rel="noopener">X 原帖</a>　2026-12-09　38 分钟</p>
+    </footer>
+      </div>
+    </section>
+  </div>
+  <nav class="toc tide-pane-toc" id="tide-pane-toc" aria-label="On this page">
+      <a href="#antibearthesis-21303697-1" data-toc="1">1. Nobody can predict the market. Good.</a>
+      <a href="#antibearthesis-21303697-2" data-toc="1">2. Wealth is the number of months you can say no.</a>
+      <a href="#antibearthesis-21303697-3" data-toc="1">3. You only have to get rich once.</a>
+      <a href="#antibearthesis-21303697-4" data-toc="1">4. Who actually creates the money.</a>
+      <a href="#antibearthesis-21303697-5" data-toc="1">5. You can be right about the future and still lose money.</a>
+      <a href="#antibearthesis-21303697-6" data-toc="1">6. When the price falls, ask what changed.</a>
+      <a href="#antibearthesis-21303697-7" data-toc="1">7. The legends disagreed because they were talking to different people.</a>
+      <a href="#antibearthesis-21303697-8" data-toc="1">8. Wealth Day</a>
+      <a href="#antibearthesis-21303697-9" data-toc="2">The day at a glance</a>
+      <a href="#antibearthesis-21303697-10" data-toc="2">Block 0: Gather everything (15 minutes)</a>
+      <a href="#antibearthesis-21303697-11" data-toc="2">Block 1: Balance sheet and runway (45 minutes)</a>
+      <a href="#antibearthesis-21303697-12" data-toc="2">Block 2: Enough and months of freedom (45 minutes)</a>
+      <a href="#antibearthesis-21303697-13" data-toc="2">Block 3: The Zero Audit (45 minutes)</a>
+      <a href="#antibearthesis-21303697-14" data-toc="2">Block 4: Gap audit and the honest mirror (60 minutes)</a>
+      <a href="#antibearthesis-21303697-15" data-toc="2">Block 5: Portfolio blueprint (45 minutes)</a>
+      <a href="#antibearthesis-21303697-16" data-toc="2">Block 6: Decision cards (45 minutes)</a>
+      <a href="#antibearthesis-21303697-17" data-toc="2">Block 7: The Crash Letter and your rules (30 minutes)</a>
+      <a href="#antibearthesis-21303697-18" data-toc="2">Block 8: Your Operating Manual (20 minutes)</a>
+      <a href="#antibearthesis-21303697-19" data-toc="1">A single lifetime</a>
+      <a href="#antibearthesis-21303697-20" data-toc="1">Sources</a>
+      <a href="#antibearthesis-21303697-21" data-toc="2">Studies and data</a>
+      <a href="#antibearthesis-21303697-22" data-toc="2">Berkshire Hathaway shareholder letters</a>
+      <a href="#antibearthesis-21303697-23" data-toc="2">Buffett, Lynch and Marks, in their own words</a>
+      <a href="#antibearthesis-21303697-24" data-toc="2">US tax rules</a>
+    </nav>
+  <div class="tide-reader-panel" id="tide-reader-panel" hidden>
+  <div class="tide-reader-row">
+    <span class="tide-reader-label">背景</span>
+    <div class="tide-reader-choices">
+      <button type="button" data-reader-choice="theme" data-value="dark">夜间</button>
+      <button type="button" data-reader-choice="theme" data-value="light">日间</button>
+      <button type="button" data-reader-choice="theme" data-value="sepia">护眼</button>
+    </div>
+  </div>
+  <div class="tide-reader-row">
+    <span class="tide-reader-label">字色</span>
+    <div class="tide-reader-choices">
+      <button type="button" data-reader-choice="tone" data-value="normal">标准</button>
+      <button type="button" data-reader-choice="tone" data-value="soft">柔和</button>
+    </div>
+  </div>
+  <div class="tide-reader-row">
+    <span class="tide-reader-label">字号</span>
+    <div class="tide-reader-choices">
+      <button type="button" data-reader-choice="size" data-value="normal">正常</button>
+      <button type="button" data-reader-choice="size" data-value="large">大</button>
+      <button type="button" data-reader-choice="size" data-value="xlarge">特大</button>
+    </div>
+  </div>
+  <div class="tide-reader-row">
+    <span class="tide-reader-label">字体</span>
+    <div class="tide-reader-choices">
+      <button type="button" data-reader-choice="font" data-value="cormorant">Cormorant</button>
+      <button type="button" data-reader-choice="font" data-value="charter">Charter</button>
+      <button type="button" data-reader-choice="font" data-value="georgia">Georgia</button>
+    </div>
+  </div>
+</div>
+  <script id="tide-reader-script">
+(function () {
+  var root = document.documentElement;
+  // 四个维度 → (localStorage 键, <html> 上的属性)
+  var DIM = {
+    theme: ['theme', 'data-theme'],
+    size: ['fontSize', 'data-font-size'],
+    font: ['bodyFont', 'data-font-body'],
+    tone: ['textTone', 'data-text-tone']
+  };
+  // 正文字体：没选过时两个区各有各的默认（文章区 Charter，主站 Cormorant），
+  // 所以当前值要从计算样式里读，不能只看有没有存过。
+  var FONTS = ['cormorant', 'charter', 'georgia'];
+
+  function read(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function write(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) {}
+  }
+
+  function currentFont() {
+    var raw = '';
+    try {
+      raw = getComputedStyle(root).getPropertyValue('--font-body') || '';
+    } catch (e) {}
+    var first = raw.split(',')[0].replace(/["']/g, '').trim().toLowerCase();
+    for (var i = 0; i < FONTS.length; i++) {
+      if (first.indexOf(FONTS[i]) === 0) return FONTS[i];
+    }
+    return FONTS[0];
+  }
+
+  function current(kind) {
+    if (kind === 'font') return currentFont();
+    var attr = DIM[kind][1];
+    return root.getAttribute(attr) || (kind === 'theme' ? 'dark' : 'normal');
+  }
+
+  function apply(kind, value) {
+    var d = DIM[kind];
+    if (!d) return;
+    root.setAttribute(d[1], value);
+    write(d[0], value);
+    // 主站页脚有一行主题提示 —— 面板改了主题，那行字要跟上。
+    var label = document.getElementById('theme-label');
+    if (label && kind === 'theme') {
+      // 页脚那行字显示的是「当前是什么主题」—— 面板取代了原来的一键切换，
+      // 没有「点一下会变成什么」可说了。
+      label.textContent = value === 'dark' ? 'Dark Mode'
+        : value === 'light' ? 'Light Mode' : 'Sepia Mode';
+    }
+    mark();
+  }
+
+  // 把当前值标在对应的按钮上。
+  function mark() {
+    var buttons = document.querySelectorAll('[data-reader-choice]');
+    for (var i = 0; i < buttons.length; i++) {
+      var b = buttons[i];
+      var on = b.getAttribute('data-value') === current(b.getAttribute('data-reader-choice'));
+      if (on) b.classList.add('is-on');
+      else b.classList.remove('is-on');
+    }
+  }
+
+  function panel() { return document.getElementById('tide-reader-panel'); }
+
+  function place(btn) {
+    var p = panel();
+    if (!p || !btn) return;
+    var r = btn.getBoundingClientRect();
+    p.style.top = Math.round(r.bottom + 8) + 'px';
+    var left = Math.round(r.left);
+    var max = window.innerWidth - p.offsetWidth - 12;
+    p.style.left = Math.max(12, Math.min(left, max)) + 'px';
+  }
+
+  function open(btn) {
+    var p = panel();
+    if (!p) return;
+    p.hidden = false;
+    place(btn);
+    mark();
+  }
+
+  function close() {
+    var p = panel();
+    if (p) p.hidden = true;
+  }
+
+  function toggle(btn) {
+    var p = panel();
+    if (!p) return;
+    if (p.hidden) open(btn);
+    else close();
+  }
+
+  // 存过的选择要盖到 <html> 上 —— 主题与字号的主题脚本也会写同样的属性，
+  // 值是一样的（同一个键），所以谁先写都一样。
+  function restore() {
+    for (var kind in DIM) {
+      if (!Object.prototype.hasOwnProperty.call(DIM, kind)) continue;
+      var v = read(DIM[kind][0]);
+      if (v) root.setAttribute(DIM[kind][1], v);
+    }
+    mark();
+  }
+
+  document.addEventListener('click', function (ev) {
+    var choice = ev.target.closest ? ev.target.closest('[data-reader-choice]') : null;
+    if (choice) {
+      apply(choice.getAttribute('data-reader-choice'), choice.getAttribute('data-value'));
+      ev.preventDefault();
+      return;
+    }
+    var toggleBtn = ev.target.closest ? ev.target.closest('[data-reader-toggle]') : null;
+    if (toggleBtn) {
+      toggle(toggleBtn);
+      ev.preventDefault();
+      return;
+    }
+    var p = panel();
+    if (p && !p.hidden && !ev.target.closest('.tide-reader-panel')) close();
+  });
+
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') close();
+  });
+
+  window.addEventListener('resize', function () { close(); });
+
+  window.tideReader = { open: open, close: close, toggle: toggle, apply: apply };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', restore);
+  } else {
+    restore();
+  }
+})();
+</script>
+  <script>(function () {
+  function tideListPane() {
+    // 记住本页的真实地址（replaceState 会改 location.href）——后续点击的
+    // 相对链接按它解析，不再受已打开文章 URL 污染。
+    var pageUrl = location.href.split('#')[0];
+    var pane = document.getElementById('tide-pane');
+    var list = document.querySelector('.tide-sidebar');
+    if (!pane || !list) return;
+    // 目录高亮：两个页面共用一份实现。
+    if (window.tideTocSpy) window.tideTocSpy();
+    // 只在宽屏就地取回正文；窄屏点击仍是普通导航。
+    if (!window.matchMedia || !window.matchMedia('(min-width: 1100px)').matches) return;
+    var links = function () { return Array.prototype.slice.call(list.querySelectorAll('.tide-sidebar-nav a')); };
+    var clear = function () { while (pane.firstChild) pane.removeChild(pane.firstChild); };
+    var placeholder = function () {
+      var p = document.createElement('p');
+      p.className = 'tide-pane-placeholder';
+      p.textContent = '← 在左边选一篇文章';
+      return p;
+    };
+    var setActive = function (el) {
+      links().forEach(function (a) {
+        if (a === el) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    };
+    // 正文里的相对路径（封面 imgs/…）是按文章页 URL 写的；注入到另一个文档里
+    // 会解析到错误的地址 —— 404 就是封面不见的原因。注入前按文章自己的 URL
+    // 补全，与刷新直开文章页的表现一致。
+    var absolutize = function (source, articleUrl) {
+      Array.prototype.forEach.call(source.querySelectorAll('img[src]'), function (img) {
+        var src = img.getAttribute('src');
+        if (!src || /^[a-z]+:/i.test(src) || src[0] === '#' || src[0] === '/') return;
+        try {
+          img.setAttribute('src', new URL(src, articleUrl).href);
+        } catch (e) {}
+      });
+    };
+    // 文章页与列表页是同一套框架：文章页的 #tide-pane 里装的就是全文（连页脚
+    // 一起），这里整段搬过去 —— 点开看到的就是刷新后看到的，一个像素都不差。
+    // 跨文档搬节点用 importNode。
+    var show = function (doc, articleUrl) {
+      clear();
+      absolutize(doc.body, articleUrl);
+      var src = doc.getElementById('tide-pane');
+      if (src) {
+        Array.prototype.slice.call(src.childNodes).forEach(function (n) {
+          pane.appendChild(document.importNode(n, true));
+        });
+      }
+      // 大纲面板在 pane 外面，切文章时 clear() 清不到它 —— 自己清，防止叠加。
+      var tocHost = document.getElementById('tide-pane-toc');
+      if (tocHost) while (tocHost.firstChild) tocHost.removeChild(tocHost.firstChild);
+      var srcToc = doc.getElementById('tide-pane-toc');
+      if (srcToc && tocHost) {
+        Array.prototype.slice.call(srcToc.childNodes).forEach(function (n) {
+          tocHost.appendChild(document.importNode(n, true));
+        });
+      }
+      if (window.tideTocSpy) window.tideTocSpy();
+    };
+    var load = function (el) {
+      var url = el.getAttribute('href');
+      // 用脚本启动时的页面 URL 做基数：replaceState 会把文档 URL 改成已打开
+      // 的文章，后续点击的相对链接就解析错（/article/A/B/ → 404「没能加载」）。
+      var absUrl = new URL(url, pageUrl).href;
+      fetch(absUrl).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.text();
+      }).then(function (html) {
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        show(doc, absUrl);
+        history.replaceState(null, '', absUrl);
+      }).catch(function () {
+        clear();
+        pane.appendChild(placeholder());
+        var p = document.createElement('p');
+        p.textContent = '这篇文章没能加载出来。';
+        pane.appendChild(p);
+      });
+    };
+    list.addEventListener('click', function (ev) {
+      var a = ev.target.closest ? ev.target.closest('.tide-sidebar-nav a') : null;
+      if (!a) return;
+      ev.preventDefault();
+      setActive(a);
+      load(a);
+    });
+  }
+  document.addEventListener('DOMContentLoaded', tideListPane);
+})();</script>
+  <script>(function () {
+  function tideListDivider() {
+    var divider = document.getElementById('tide-divider');
+    var layout = document.querySelector('.tide-layout.two-column');
+    if (!divider || !layout) return;
+    if (!window.matchMedia || !window.matchMedia('(min-width: 1100px)').matches) return;
+    var MIN = 240, MAX_RATIO = 0.7, dragging = false, moved = false, startX = 0;
+    var clamp = function (px) {
+      var max = Math.round(layout.clientWidth * MAX_RATIO);
+      return Math.max(MIN, Math.min(max, px));
+    };
+    function onMove(ev) {
+      if (!dragging) return;
+      if (Math.abs(ev.clientX - startX) > 5) moved = true;
+      if (moved && !layout.classList.contains('collapsed')) {
+        var rect = layout.getBoundingClientRect();
+        layout.style.setProperty('--tide-col-left', clamp(ev.clientX - rect.left) + 'px');
+      }
+    }
+    function onUp() {
+      dragging = false;
+      document.body.style.cursor = '';
+      document.removeEventListener('mousemove', onMove);
+      document.removeEventListener('mouseup', onUp);
+      // 没拖动过就是点击：左栏整栏折叠/翻回，正文独占全宽。
+      if (!moved) layout.classList.toggle('collapsed');
+    }
+    divider.addEventListener('mousedown', function (ev) {
+      ev.preventDefault();
+      dragging = true; moved = false; startX = ev.clientX;
+      document.body.style.cursor = 'col-resize';
+      document.addEventListener('mousemove', onMove);
+      document.addEventListener('mouseup', onUp);
+    });
+  }
+  document.addEventListener('DOMContentLoaded', tideListDivider);
+})();</script>
+  <script>
+(function () {
+  var input = document.getElementById('tide-nav-search');
+  var nav = document.getElementById('tide-nav-index');
+  if (!input || !nav) return;
+  var groups = Array.prototype.slice.call(nav.querySelectorAll('.tide-nav-group'));
+  var empty = document.getElementById('tide-nav-empty');
+  var KEY = 'tide-nav-collapsed';
+
+  function readCollapsed() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(KEY) || '[]');
+      return Array.isArray(raw) ? raw : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function writeCollapsed() {
+    var ids = [];
+    groups.forEach(function (g) {
+      if (g.getAttribute('data-collapsed') === '1') ids.push(g.getAttribute('data-group'));
+    });
+    try { localStorage.setItem(KEY, JSON.stringify(ids)); } catch (e) {}
+  }
+
+  // 初始状态：读者收起过的组保持收起；当前文章所在的组永远展开
+  // （不然读者在文章页上找不到自己在哪一篇）。
+  var collapsed = readCollapsed();
+  groups.forEach(function (g) {
+    var id = g.getAttribute('data-group');
+    if (collapsed.indexOf(id) !== -1) g.setAttribute('data-collapsed', '1');
+    if (g.getAttribute('data-current') === '1') {
+      g.open = true;
+      return;
+    }
+    g.open = g.getAttribute('data-collapsed') !== '1';
+  });
+
+  // 折叠状态跟着 summary 的点击走。details 的 toggle 事件是异步派发的，
+  // 搜索也会改 open —— 所以这里读「点击之后」的 open，而不是监听 toggle。
+  nav.addEventListener('click', function (ev) {
+    var summary = ev.target && ev.target.closest ? ev.target.closest('summary') : null;
+    if (!summary) return;
+    var group = summary.parentElement;
+    if (!group || !group.classList.contains('tide-nav-group')) return;
+    setTimeout(function () {
+      if (group.open) group.removeAttribute('data-collapsed');
+      else group.setAttribute('data-collapsed', '1');
+      writeCollapsed();
+    }, 0);
+  });
+
+  input.addEventListener('input', function () {
+    var q = input.value.trim().toLowerCase();
+    var hits = 0;
+    groups.forEach(function (g) {
+      var author = (g.getAttribute('data-author') || '').toLowerCase();
+      var authorHit = q !== '' && author.indexOf(q) !== -1;
+      var links = Array.prototype.slice.call(g.querySelectorAll('a'));
+      var shown = 0;
+      links.forEach(function (a) {
+        var text = (a.textContent || '').toLowerCase();
+        var ok = q === '' || authorHit || text.indexOf(q) !== -1;
+        a.hidden = !ok;
+        if (ok) shown++;
+      });
+      if (q === '') {
+        g.hidden = false;
+        g.open = g.getAttribute('data-current') === '1' || g.getAttribute('data-collapsed') !== '1';
+      } else if (shown > 0) {
+        g.hidden = false;
+        g.open = true;   // 命中的组要展开，否则命中项藏在折起来的地方看不见
+      } else {
+        g.hidden = true;
+      }
+      hits += shown;
+    });
+    if (empty) empty.hidden = !(q !== '' && hits === 0);
+  });
+})();
+</script>
+</body>
+</html>

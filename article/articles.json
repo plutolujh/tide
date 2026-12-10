@@ -1,6 +1,22 @@
 {
   "articles": [
     {
+      "slug": "antibearthesis-21303697",
+      "title": "How to master the game of money",
+      "url": "https://blog.hao123456.cn/article/antibearthesis-21303697/",
+      "author": "Noah",
+      "authorUrl": "https://x.com/antibearthesis",
+      "translator": null,
+      "translatorUrl": null,
+      "source": "X",
+      "sourceUrl": "https://x.com/antibearthesis/status/2130369758831034744",
+      "published": "2026-12-09T02:31:45+08:00",
+      "excerpt": "One page, one day a year, and a lifetime to compound. There's a moment a lot of people know.",
+      "readingMinutes": 38,
+      "cover": "imgs/img-0.jpg",
+      "promo_cut": []
+    },
+    {
       "slug": "addyosmani-21301987",
       "title": "Good writing, with or without an agent",
       "url": "https://blog.hao123456.cn/article/addyosmani-21301987/",
