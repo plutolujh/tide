@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+      <title>如何掌控金钱这场游戏</title>
+    <meta name="description" content="一页纸，一年一天，而复利要用一辈子。很多人都经历过这样一幕。有人手里握着能左右你收入的人，要你去做一件你不想做的事，也许是你觉得不对的事。在回答之前，你飞快地算一笔账：如果我说不，我能撑多久？诚实的答案往往是：撑不了多久。于是你说：好。">
+    <meta name="author" content="Noah">
+    <link rel="canonical" href="https://blog.hao123456.cn/article/antibearthesis-zh-21303697/">
+    <meta property="og:title" content="如何掌控金钱这场游戏">
+    <meta property="og:description" content="一页纸，一年一天，而复利要用一辈子。很多人都经历过这样一幕。有人手里握着能左右你收入的人，要你去做一件你不想做的事，也许是你觉得不对的事。在回答之前，你飞快地算一笔账：如果我说不，我能撑多久？诚实的答案往往是：撑不了多久。于是你说：好。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://blog.hao123456.cn/article/antibearthesis-zh-21303697/">
+    <meta property="og:image" content="https://blog.hao123456.cn/article/antibearthesis-zh-21303697/imgs/img-0.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta http-equiv="Cache-Control" content="no-cache">
+    <link rel="stylesheet" href="/article/assets/tide-theme.css?v=43686371">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"如何掌控金钱这场游戏","description":"一页纸，一年一天，而复利要用一辈子。很多人都经历过这样一幕。有人手里握着能左右你收入的人，要你去做一件你不想做的事，也许是你觉得不对的事。在回答之前，你飞快地算一笔账：如果我说不，我能撑多久？诚实的答案往往是：撑不了多久。于是你说：好。","author":{"@type":"Person","name":"Noah","url":"https://x.com/antibearthesis"},"source":{"@type":"SocialMediaPosting","name":"X","url":"https://x.com/antibearthesis/status/2130369758831034744"},"datePublished":"2026-12-09T02:31:45+08:00","dateModified":"2026-12-09T02:31:45+08:00","mainEntityOfPage":"https://blog.hao123456.cn/article/antibearthesis-zh-21303697/","publisher":{"@type":"Organization","name":"潮汐 · Tides"},"image":"https://blog.hao123456.cn/article/antibearthesis-zh-21303697/imgs/img-0.jpg"}</script>
+    <script>(function () {
+  var root = document.documentElement;
+  var theme = localStorage.getItem('theme') || 'dark';
+  root.setAttribute('data-theme', theme);
+  root.setAttribute('data-font-size', localStorage.getItem('fontSize') || 'normal');
+  function label(t) { return t === 'light' ? '☾ 深色' : '☀ 浅色'; }
+  window.tideToggleTheme = function () {
+    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    var btn = document.getElementById('tide-theme-btn');
+    if (btn) btn.textContent = label(next);
+    return next;
+  };
+  document.addEventListener('DOMContentLoaded', function () {
+    var btn = document.getElementById('tide-theme-btn');
+    if (btn) btn.textContent = label(root.getAttribute('data-theme'));
+  });
+})();</script>
+    <style id="tide-reader-style">
+/* 阅读偏好面板 —— 主站与文章区共用 */
+.tide-reader-btn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  padding: 4px 10px;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+.tide-reader-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+.tide-reader-panel {
+  position: fixed;
+  z-index: 100;
+  min-width: 252px;
+  padding: 14px 16px 16px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 14px 44px rgba(0, 0, 0, 0.35);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.tide-reader-panel[hidden] { display: none; }
+.tide-reader-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.tide-reader-row:last-child { margin-bottom: 0; }
+.tide-reader-label {
+  flex: none;
+  width: 32px;
+  padding-top: 4px;
+  color: var(--text-tertiary);
+  letter-spacing: 0.12em;
+}
+.tide-reader-choices { display: flex; gap: 6px; flex-wrap: wrap; }
+.tide-reader-choices button {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 11px;
+  padding: 3px 8px;
+  transition: color var(--transition-fast), border-color var(--transition-fast),
+    background var(--transition-fast);
+}
+.tide-reader-choices button:hover { color: var(--accent); border-color: var(--accent); }
+.tide-reader-choices button.is-on {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+</style>
+    <script>(function () {
+  function init() {
+    if (window.tideTocObserver) {
+      window.tideTocObserver.disconnect();
+      window.tideTocObserver = null;
+    }
+    var links = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+    if (!links.length || !('IntersectionObserver' in window)) return;
+    var map = {};
+    links.forEach(function (a) {
+      var k = a.getAttribute('href').slice(1);
+      (map[k] = map[k] || []).push(a);
+    });
+    window.tideTocObserver = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        var group = map[entries[i].target.id];
+        if (!group || !entries[i].isIntersecting) continue;
+        document.querySelectorAll('.toc a[aria-current]').forEach(function (p) {
+          p.removeAttribute('aria-current');
+        });
+        group.forEach(function (a) { a.setAttribute('aria-current', 'true'); });
+      }
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    links.forEach(function (a) {
+      var el = document.getElementById(a.getAttribute('href').slice(1));
+      if (el) window.tideTocObserver.observe(el);
+    });
+  }
+  window.tideTocSpy = init;
+  document.addEventListener('DOMContentLoaded', init);
+})();</script>
+  </head>
+<body style="background: var(--bg-primary); font-family: Charter, 'Bitstream Charter', 'Songti SC', 'Source Han Serif SC', Georgia, serif; font-size: 17px; text-align: left;" class="tide-article-page">
+  <nav class="tide-topbar">
+      <a href="/">← 潮汐 · Tides</a>
+      <a href="/article/">文章</a>
+      <a href="/article/feed.xml">RSS</a>
+      <span class="tide-topbar-spacer"></span>
+      <button class="tide-reader-btn" type="button" data-reader-toggle>阅读</button>
+    </nav>
+  <div class="tide-layout two-column"><aside class="tide-sidebar">
+<nav class="tide-sidebar-nav" id="tide-nav-index" aria-label="文章索引">
+    <div class="tide-nav-tools">
+      <input type="search" id="tide-nav-search" class="tide-nav-search" placeholder="搜索标题或作者" aria-label="搜索文章标题或作者" autocomplete="off">
+      <p class="tide-nav-count">29 篇文章 · 16 位作者</p>
+    </div>
+      <details class="tide-nav-group" data-group="addyosmani" data-author="Addy Osmani">
+        <summary class="tide-sidebar-group-title">Addy Osmani<span class="tide-group-count">5</span></summary>
+        <a href="../addyosmani-21301987/">Good writing, with or without an agent</a>
+        <a href="../addyosmani-21280263/">Your Ambition is your Agent&#39;s Bottleneck.</a>
+        <a href="../addyosmani-21254922/">A practical guide to shipping with Claude Code</a>
+        <a href="../addyosmani-21225906/">How the Claude Code team thinks about verification</a>
+        <a href="../addyosmani-21146049/">How the Claude Code team does code review</a>
+      </details>
+      <details class="tide-nav-group" data-group="aihuman_37" data-author="三年七班班长">
+        <summary class="tide-sidebar-group-title">三年七班班长<span class="tide-group-count">1</span></summary>
+        <a href="../aihuman-37-21291444/">一周啃完一本书： 7 天深度阅读 SOP（附全套 Prompt ）</a>
+      </details>
+      <details class="tide-nav-group" data-group="anatolikopadze" data-author="Anatoli Kopadze">
+        <summary class="tide-sidebar-group-title">Anatoli Kopadze<span class="tide-group-count">1</span></summary>
+        <a href="../anatolikopadze-20578132/">Claude Can Do All of This. Most People Have No Idea.</a>
+      </details>
+      <details class="tide-nav-group" data-group="anthropic-com" data-author="Anthropic">
+        <summary class="tide-sidebar-group-title">Anthropic<span class="tide-group-count">2</span></summary>
+        <a href="../migrating-api-to-rust/">Migrating our Messages API to Rust</a>
+        <a href="../building-effective-agents/">Building effective AI agents</a>
+      </details>
+      <details class="tide-nav-group" data-group="antibearthesis" data-author="Noah" data-current="1">
+        <summary class="tide-sidebar-group-title">Noah<span class="tide-group-count">2</span></summary>
+        <a href="../antibearthesis-21303697/">How to master the game of money</a>
+        <a href="../antibearthesis-zh-21303697/" aria-current="true">如何掌控金钱这场游戏</a>
+      </details>
+      <details class="tide-nav-group" data-group="claude-com" data-author="Claude">
+        <summary class="tide-sidebar-group-title">Claude<span class="tide-group-count">2</span></summary>
+        <a href="../how-anthropics-engineers-turn-ideas-into-ai-agents/">How Anthropic&#39;s engineers turn ideas into AI agents</a>
+        <a href="../building-always-on-agents/">Building always-on agents</a>
+      </details>
+      <details class="tide-nav-group" data-group="gregisenberg" data-author="GREG ISENBERG">
+        <summary class="tide-sidebar-group-title">GREG ISENBERG<span class="tide-group-count">2</span></summary>
+        <a href="../gregisenberg-21285468/">How to get dangerously good with AI agents (Claude, Grok Bot, Gemini etc)</a>
+        <a href="../gregisenberg-20123165/">How to win in your 20s (this applies to anyone ANY age)</a>
+      </details>
+      <details class="tide-nav-group" data-group="hussainibarra" data-author="Hussain Ibarra">
+        <summary class="tide-sidebar-group-title">Hussain Ibarra<span class="tide-group-count">2</span></summary>
+        <a href="../hussainibarra-21274282/">How smart people will succeed in the next 10 years (do this to stay relevant)</a>
+        <a href="../hussainibarra-21223596/">How to become dangerously well-spoken (use these 5 strategies)</a>
+      </details>
+      <details class="tide-nav-group" data-group="lotte_verheyden" data-author="Lotte">
+        <summary class="tide-sidebar-group-title">Lotte<span class="tide-group-count">1</span></summary>
+        <a href="../lotte-verheyden-21277866/">How to evaluate an agent skill</a>
+      </details>
+      <details class="tide-nav-group" data-group="mscizzz" data-author="msclz">
+        <summary class="tide-sidebar-group-title">msclz<span class="tide-group-count">1</span></summary>
+        <a href="../mscizzz-21271387/">Learn Anything So Fast People Think You’re Cheating</a>
+      </details>
+      <details class="tide-nav-group" data-group="ogmayank" data-author="Mayank">
+        <summary class="tide-sidebar-group-title">Mayank<span class="tide-group-count">1</span></summary>
+        <a href="../ogmayank-21287253/">How to rewire your vrain to enjoy difficult things in 30 days (The 5 stage dopamine reset)</a>
+      </details>
+      <details class="tide-nav-group" data-group="re7_ai" data-author="睿奇Re7">
+        <summary class="tide-sidebar-group-title">睿奇Re7<span class="tide-group-count">1</span></summary>
+        <a href="../re7-ai-21291027/">从哑巴英语到雅思口语 7 分水平：Gemini 4 Live 每天 20 分钟的完整练法</a>
+      </details>
+      <details class="tide-nav-group" data-group="rwayne" data-author="Roland.W">
+        <summary class="tide-sidebar-group-title">Roland.W<span class="tide-group-count">2</span></summary>
+        <a href="../rwayne-21301654/">为什么 Anthropic 企业 Agent 实战手册是一份极好的 FDE 教材（含全文翻译）</a>
+        <a href="../rwayne-21295429/">垂直领域小模型，将成为主流</a>
+      </details>
+      <details class="tide-nav-group" data-group="satyanadella" data-author="Satya Nadella">
+        <summary class="tide-sidebar-group-title">Satya Nadella<span class="tide-group-count">1</span></summary>
+        <a href="../satyanadella-21296017/">The Two Frontiers of Intelligence</a>
+      </details>
+      <details class="tide-nav-group" data-group="thedankoe" data-author="Dan Koe">
+        <summary class="tide-sidebar-group-title">Dan Koe<span class="tide-group-count">4</span></summary>
+        <a href="../chrishkai-21280197/">如何变得自律到令人发指 － Dan Koe 中文翻译</a>
+        <a href="../leo-xiaolei-21177792/">【译文】2027 年最赚钱的 AI 创业方向 -- By Dan Koe</a>
+        <a href="../thedankoe-20107515/">How to fix your entire life in 1 day</a>
+        <a href="../thedankoe-20100421/">If you have multiple interests, do not waste the next 2-3 years</a>
+      </details>
+      <details class="tide-nav-group" data-group="trq212" data-author="Thariq">
+        <summary class="tide-sidebar-group-title">Thariq<span class="tide-group-count">1</span></summary>
+        <a href="../trq212-20528098/">Using Claude Code: The Unreasonable Effectiveness of HTML</a>
+      </details>
+    <p class="tide-nav-empty" id="tide-nav-empty" hidden>没有匹配的文章</p>
+    </nav>
+    </aside>
+    <div class="tide-divider" id="tide-divider" role="separator" aria-label="拖动调整左右栏比例"></div>
+    <section class="tide-pane" id="tide-pane" aria-live="polite">
+      <div class="tide-pane-body"><details class="toc-collapse">
+      <summary>本文目录</summary>
+      <nav class="toc">
+      <a href="#antibearthesis-zh-21303697-1" data-toc="1">1. 没人能预测市场。这不是坏事。</a>
+      <a href="#antibearthesis-zh-21303697-2" data-toc="1">2. 财富，就是你能说“不”的月数。</a>
+      <a href="#antibearthesis-zh-21303697-3" data-toc="1">3. 你只需要致富一次。</a>
+      <a href="#antibearthesis-zh-21303697-4" data-toc="1">4. 钱到底是谁创造的。</a>
+      <a href="#antibearthesis-zh-21303697-5" data-toc="1">5. 你可以判断对了未来，还是亏钱。</a>
+      <a href="#antibearthesis-zh-21303697-6" data-toc="1">6. 价格下跌时，问：什么变了？</a>
+      <a href="#antibearthesis-zh-21303697-7" data-toc="1">7. 传奇人物各说各话，因为他们是在对不同的人说话。</a>
+      <a href="#antibearthesis-zh-21303697-8" data-toc="1">8. 财富日</a>
+      <a href="#antibearthesis-zh-21303697-9" data-toc="2">一天的概览</a>
+      <a href="#antibearthesis-zh-21303697-10" data-toc="2">Block 0：把一切收齐（15 分钟）</a>
+      <a href="#antibearthesis-zh-21303697-11" data-toc="2">Block 1：资产负债表与现金跑道（45 分钟）</a>
+      <a href="#antibearthesis-zh-21303697-12" data-toc="2">Block 2：够用与自由月数（45 分钟）</a>
+      <a href="#antibearthesis-zh-21303697-13" data-toc="2">Block 3：归零审计（45 分钟）</a>
+      <a href="#antibearthesis-zh-21303697-14" data-toc="2">Block 4：差距审计与诚实之镜（60 分钟）</a>
+      <a href="#antibearthesis-zh-21303697-15" data-toc="2">Block 5：组合蓝图（45 分钟）</a>
+      <a href="#antibearthesis-zh-21303697-16" data-toc="2">Block 6：决策卡（45 分钟）</a>
+      <a href="#antibearthesis-zh-21303697-17" data-toc="2">Block 7：暴跌信与你的规则（30 分钟）</a>
+      <a href="#antibearthesis-zh-21303697-18" data-toc="2">Block 8：你的操作手册（20 分钟）</a>
+      <a href="#antibearthesis-zh-21303697-19" data-toc="1">一生只有一次</a>
+      <a href="#antibearthesis-zh-21303697-20" data-toc="1">资料来源</a>
+      <a href="#antibearthesis-zh-21303697-21" data-toc="2">研究与数据</a>
+      <a href="#antibearthesis-zh-21303697-22" data-toc="2">伯克希尔·哈撒韦股东信</a>
+      <a href="#antibearthesis-zh-21303697-23" data-toc="2">巴菲特、林奇与马克斯：他们自己的话</a>
+      <a href="#antibearthesis-zh-21303697-24" data-toc="2">美国税务规则</a>
+      </nav>
+    </details>
+  <div id="output">
+<h1 class="x-doc-title" style="font-size: 34px; font-weight: 800; line-height: 1.25; margin: 0 0 0.8em; text-align: left; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;">如何掌控金钱这场游戏</h1>
+<p class="x-byline" style="margin: 0 0 1.4em; font-size: 14px; color: var(--text-tertiary); line-height: 1.7;"><a href="https://x.com/antibearthesis" style="color: var(--text-primary); text-decoration: none; font-weight: 600;">Noah @antibearthesis</a> &nbsp;·&nbsp; <a href="https://x.com/antibearthesis/status/2130369758831034744" style="color: var(--text-tertiary); text-decoration: none;">https://x.com/antibearthesis/status/2130369758831034744</a></p>
+<section class="x-cover" style="margin: 0 0 1.5em; text-align: center;">
+  <img src="imgs/img-0.jpg" alt="" style="max-width: 100%; border-radius: 4px;"/>
+</section>
+<section class="container" style="font-family: Charter, 'Bitstream Charter', 'Songti SC', 'Source Han Serif SC', Georgia, serif; font-size: 17px; line-height: 1.75; text-align: left;"><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary); margin-top: 0 !important;">一页纸，一年一天，而复利要用一辈子。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">很多人都经历过这样一幕。有人手里握着能左右你收入的人，要你去做一件你不想做的事，也许是你觉得不对的事。在回答之前，你飞快地算一笔账：如果我说不，我能撑多久？诚实的答案往往是：撑不了多久。于是你说：好。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">这一幕，就是永远不学理财真正的代价。它很少以一次惨烈的亏损出现。它更常长成一句你并不情愿的“是”，一份你多待了几年才肯离开的工作，一个关于你自己人生的决定——而做决定的人不是你。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">我 18 岁开始投资。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">不是因为我想成为职业投资人，也不是因为我迷恋财务报表。我开始投资，只是因为我想要自己掌控这一生用来做什么。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">我当时有两套方案。方案 A 是自己做点东西，或者最终做到一家公司的 CEO。我知道胜算未必站在我这边。方案 B 更简单：做份普通的工作，尽可能把收入拿去投资，攒够财富，让自己比大多数人早退休几十年。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">我不知道哪套方案会成。但我知道，我不想接下来的 45 年，只是因为负担不起“不干”，就一直在做一份工作。投资，是我给自己想要的人生多一次机会的方式。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">方案 B 是没人会教你的那一套。你可以读完十六年书，算得出三角形的面积，却从来没人给你讲过，一份工资是怎么变成自由的。于是默认选项接管了一切。你挣钱，花掉差不多挣到的那些钱，然后告诉自己，投资的事以后再说。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">“以后”是一个真实存在的地点。很多人在那里停下脚步。那是你终于打开计算器，输入自己的年龄和积蓄，看到那些被你跳过的年份本来能做到什么的那个夜晚。到那里的人不少，早到那里的不多。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">这篇文章讲的是怎么搭出第二套方案——不管你是从 $100 开始，还是在管理 $1 million。结尾会讲<strong style="color: var(--accent); font-weight: bold; font-size: inherit;">财富日（Wealth Day）</strong>：一天的工作量，一年重复一次，最后留下一张名叫<strong style="color: var(--accent); font-weight: bold; font-size: inherit;">操作手册（Operating Manual）</strong>的纸。那一页会告诉未来的你：市场上涨时该做什么，崩盘时该做什么，以及当你想干蠢事时该做什么。这篇文章大约需要 30 分钟读完。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">我不会告诉你市场下一步怎么走。我做不到，过去半个世纪最出色的投资人也做不到。他们有的东西更平淡，却有用得多：一套能扛过自身错误的操作方式，所以当罕见的大机会出现时，他们还站在场上。而这一切底下，压着一个关于股市的事实，听起来像是编出来的。我们后面会讲到。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">先给一个定义。本文所说的“富有”，指的是拥有自己的时间：有足够的钱说“不”，并且知道自己什么时候已经<strong style="color: var(--accent); font-weight: bold; font-size: inherit;">够用（Enough）</strong>。这里没有任何东西能保证你会走到那一步，任何诚实的体系也都不会许下这种承诺。这套体系要做的，是拦住那些通常会夺走财富的东西：破产、恐慌、买贵，以及从不开始。</p><h1 class="h1" data-heading="true" style="display: table; padding: 0 1em; border-bottom: 2px solid var(--accent); margin: 2em auto 1em; color: var(--text-primary); font-size: 30px; font-weight: 800; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="antibearthesis-zh-21303697-1">1. 没人能预测市场。这不是坏事。</h1><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">2008 年 10 月，金融体系一片恐慌，沃伦·巴菲特在《纽约时报》上写了一篇评论文章，说他正在买入美股。同一篇里他还写道：“I haven&#39;t the faintest idea as to whether stocks will be higher or lower a month — or a year — from now.”（“我完全不知道从现在起一个月——或者一年——股票会更高还是更低。”）</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">他还是买了，没有任何预测。他已经认定这些公司比它们的价格更值钱，下个月的涨跌根本不在考虑之列。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">那些以此为业的人，表现也好不到哪儿去。2008 年，巴菲特与一家对冲基金公司打赌：一只普通的标普 500 指数基金——就是单纯持有该指数中 500 家美国大公司的那只基金——十年内的收益会跑赢五个由专业人士挑选的对冲基金组合。到 2017 年底，这只指数基金涨了 125.8%，相当于每年 8.5%。那五个专业组合的年均收益在 0.3% 到 6.5% 之间。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">巴菲特本人的战绩是靠挑个股做出来的。预测市场和看懂一家企业，是两种不同的能力。前一种可能根本不存在任何可靠的形式。后一种稀缺、难，但它真实存在。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">如果过去半个世纪最优秀的投资人都没能预判出下一场崩盘，那么喊出崩盘从来就不是这份工作的内容。你一直在担心的，是一项没人掌握过的技能上的失败。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">所以先把预测放下。真正的起点更小，也更私人：钱是为了什么？</p><h1 class="h1" data-heading="true" style="display: table; padding: 0 1em; border-bottom: 2px solid var(--accent); margin: 2em auto 1em; color: var(--text-primary); font-size: 30px; font-weight: 800; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="antibearthesis-zh-21303697-2">2. 财富，就是你能说“不”的月数。</h1><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">库尔特·冯内古特曾经写过一场聚会：他与《第二十二条军规》的作者约瑟夫·赫勒，应邀去一位亿万富翁家做客。赫勒说，他有一样东西是主人永远不可能拥有的：“The knowledge that I&#39;ve got enough.”（“我知道自己已经够了。”）冯内古特于 2005 年把这几句话写成一首短诗，发表在《纽约客》上。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">大多数人把它当成一句关于感恩的话分享。以投资者的眼光读，它是终点线。没有这条线，每一场赌注都能找到理由：更高的杠杆，更热的股票，再在这份正在磨损你的工作上多干一年。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">另一半是：财富到底为了什么。摩根·豪泽尔（Morgan Housel）提出过，钱能买到的最有价值的东西，是对你自己时间的掌控；而关于人们花钱把时间买回来的研究，指向的也是同一件事。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">所以，用<strong style="color: var(--accent); font-weight: bold; font-size: inherit;">自由月数（months of freedom）</strong>来衡量财富：如果你没有工资，也能照现在的样子生活，你还能撑多少个月。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">自由月数 = 可以快速动用的钱 ÷ 你每月实际花的钱</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">一个假设中的家庭有 $15,000 存款，每月花 $3,000，那就是五个月。五个月，够你辞掉一份糟糕的工作，扛过一轮裁员，或者照顾一个人，而不必去问任何人批准。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">用你真正花掉的钱，而不是你希望自己过的那种预算。这个单位会让一件事变得显而易见。把开支砍到 $2,700，同样的 $15,000 能撑大约 5.6 个月，而不再花掉的那 $300 也会每个月一起积起来。加薪是慢慢给你添月数，降低生活成本则是添两次。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">于是，<strong style="color: var(--accent); font-weight: bold; font-size: inherit;">够用</strong>，就是你想要拥有的那段自由，以今天的钱计算的月数或年数。它不封顶你的野心。它告诉你，哪些风险你不必再冒了。你会把它写在财富日的 Block 2 里。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">你只有一生的时间用来积累这些“月”，而有一种错误能把它们全部收回去。</p><h1 class="h1" data-heading="true" style="display: table; padding: 0 1em; border-bottom: 2px solid var(--accent); margin: 2em auto 1em; color: var(--text-primary); font-size: 30px; font-weight: 800; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="antibearthesis-zh-21303697-3">3. 你只需要致富一次。</h1><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">巴菲特曾经把这件事的算术讲得很直白：一串收益，不管多漂亮，乘上一个零就是零。查理·芒格的版本更短：“Don&#39;t count on getting rich twice.”（“别指望致富两次。”）</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">“归零”听起来像是发生在别人身上的事。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">可算术不同意。亏掉 50%，你需要涨 100% 才能回到原点。第一年涨 50%，第二年跌 50%，结果是亏了 25%，而不是打平。坑挖得越深，它吞掉你有限年头的部分就越多。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><img src="imgs/img-1.jpg" data-local-path="/var/folders/kp/449qmb2n5vv5gyj2tk0yrd_h0000gn/T/markdown-to-html-0NZOSk/remote_79a7ebad.jpg" alt="" style="display: block; width: 100%; margin: 1.5em auto;"></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">深坑是常态。曾管理富达麦哲伦基金（Magellan fund）的彼得·林奇统计过，美国市场在 95 年里出现过 53 次跌幅达到或超过 10% 的下跌，其中 15 次跌幅在 25% 或更糟。伯克希尔·哈撒韦（Berkshire Hathaway）从 1965 年到 2025 年以每年 19.7% 复利增长，同期标普 500 指数含股息为 10.5%，而它的股价仍有三次跌掉大约一半或更多，再加上 1987 年 10 月的 37.1%。巴菲特称，这些下跌是他反对借钱买股票最有力的论据。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">有些坑要挖很久。1929 年之后，道琼斯指数（the Dow）从 381.17 跌到 41.22，直到 1954 年 11 月才重回旧高。若把股息和消费价格下跌都算进去，一位投资者要到 1936 年末才回本——这算不错，但仍然是大约七年。日本的日经指数（Nikkei）则花了 34 年才爬回 1989 年的高点之上。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">有个老说法：六英尺高的人，趟一条平均五英尺深的小溪，却淹死了。平均值描述的是那条溪。你要活下来，靠的是最深的那一点。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">我知道那种深处是什么滋味。2025 年 4 月，在关税驱动的科技股抛售中，我的组合在两周内跌了大约 60%。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">当你的组合正在创新高时，谈长期信念很容易。当你的钱有一半以上在十四天里从屏幕上消失，那是完全不同的体验。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">那很痛。但我一次都没卖，也从未对我的投资失去信念。那次经历教给我的东西，是任何一本投资书都教不了这么透的：在头脑里理解波动率，和用自己的钱亲身经历波动率，是完全不同的两件事。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">这不意味着扛过每一次下跌都是对的决定。有时市场是在告诉你某家公司出了重要的事。信念如果不含重新审视自己假设的意愿，就只是固执。但如果你的投资逻辑还站得住，单凭股价下跌，还不足以把它摧毁。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">这是我的经历，不是建议你去打理一个能跌这么深的组合。而且，只有在没有任何东西逼你出手时，扛住下跌才算一个选择：没有强制平仓（margin call），没有等着用钱的账单，没有期限。如果由别的东西决定你何时卖出，信念救不了你。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">那些常见的归零方式，避开它们并不需要任何预测。借钱去投资。买你并没有完全搞懂的期权或杠杆产品。在一家公司上押得太重，尤其是那家给你发工资的公司。两年后要用的钱却放在股票里。没有现金缓冲，于是一次裁员就逼你在底部割肉。避开它们只需要事先决定好，而 Block 3 里的归零审计（Zero Audit）会带你把每一条过一遍。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">保持安全会获得第二份回报。2008 年雷曼兄弟倒闭后的 25 天恐慌期里，伯克希尔投入了 $15.6 billion 干活，这些钱正是它此前拒绝加杠杆才攒下的。安全，才是为进攻付账的东西。牛市里看起来懒散的那笔现金，往往是崩盘时你唯一能拿出去抄底的钱。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">活下来，你才站上起跑线。之后发生什么，取决于金融史上最奇怪的一个发现之一。</p><h1 class="h1" data-heading="true" style="display: table; padding: 0 1em; border-bottom: 2px solid var(--accent); margin: 2em auto 1em; color: var(--text-primary); font-size: 30px; font-weight: 800; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="antibearthesis-zh-21303697-4">4. 钱到底是谁创造的。</h1><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">2018 年，金融学教授 Hendrik Bessembinder 发表了一篇论文，题目听起来简单得不像需要问：“Do stocks outperform Treasury bills?”（“股票的表现能跑赢短期国债（Treasury bills）吗？”）他把美国主要数据库里 1926 年到 2016 年的每一只普通股都查了个遍。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">结果多半是不能。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">那些股票里，大多数终其一生给到的回报还不如一个月的短期国债——那是最无聊、最接近现金的投资。以这些短期国债为标尺，美国股市在那段时间里创造的全部净财富，都来自表现最好的 4% 的公司。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><img src="imgs/img-2.png" data-local-path="/var/folders/kp/449qmb2n5vv5gyj2tk0yrd_h0000gn/T/markdown-to-html-0NZOSk/remote_f5ada280.png" alt="" style="display: block; width: 100%; margin: 1.5em auto;"></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">4%。随手挑一只股票，拿到它从市场消失为止，历史告诉你，你跑输现金的概率比跑赢更大。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">听起来像是在跟股票过不去。再往里看，它其实了结了投资史上最古老的那场争论，因为它说明了为什么两边都没错。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">如果极少一部分公司创造了全部财富，而你又没法提前可靠地分辨出是哪几家，那理性的做法就是把全部都买下来。一只宽基、低成本的指数基金能保证你持有它所跟踪股票里的那些巨头，不管最后巨头是谁。Vanguard（先锋集团）创始人 Jack Bogle 用一生在为普通投资者论证这件事。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">同一个事实，也是精心选股最好的论据。如果财富真那么集中，你不需要经常选对。你需要找到少数几家出类拔萃的公司，然后持有足够久，久到足以改变结果。Lynch 常说，少数几只股票涨十倍，就够一个人受用一辈子。Buffett 在 2022 年的信里回顾近六十年的投资生涯，数出 “about a dozen truly good decisions – that would be about one every five years.”（“大约十二次真正好的决策——差不多每五年一次。”）</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">这也不是美国人特有的毛病。2023 年 Bessembinder 与另外三位共同作者的后续研究，覆盖了 1990 年到 2020 年全球 64,000 多只股票，发现的形状一模一样：大约 2.4% 的公司贡献了全部的净财富。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">有一点得提醒，因为这里最容易让人上头。这项研究描述的是过去。它并不能说明谁能提前看出下一个 4% 是谁，而第 1 章里那个对冲基金（hedge fund）的赌局已经提醒过你：这件事对专业选手来说都很难。集中度解释了为什么赢家重要。它没有告诉你赢家会是谁。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">连日历都是偏的。J.P. Morgan 算过：2006 年到 2025 年，$10,000 投在标普 500 指数里会涨到 $80,619；但要是错过了其中最好的 10 天，就只剩 $35,866。而其中有 6 天，就落在最糟的 10 天前后两周之内。躲开最糟的那些天收益还会更高——要是有人能提前分辨出这两者，这倒真算一句好建议。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">少数几家公司造出了这个市场的财富。你的财富，多半会落在少数几个决定上。对指数投资者来说，那是：开始、持续投入、拿住。对选股的人来说，那是那些你早早认出、仓位给得合理、并且拒绝太早卖出的少数公司。Block 4 会帮你弄清楚你是哪一种。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">而早点认出它们，比看上去难。</p><h1 class="h1" data-heading="true" style="display: table; padding: 0 1em; border-bottom: 2px solid var(--accent); margin: 2em auto 1em; color: var(--text-primary); font-size: 30px; font-weight: 800; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="antibearthesis-zh-21303697-5">5. 你可以判断对了未来，还是亏钱。</h1><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">1999 年，互联网泡沫的顶点，Buffett 做了一场后来由 Fortune 刊出的演讲。场上的每个人都相信互联网会改变世界，他们是对的。他把话题引向两项更早、同样改变了世界的技术。汽车重塑了美国的生活，可汽车厂商消失了数百家。1919 年起二十年间大约 300 家飞机制造商里，只活下来寥寥几家。而截至 1992 年，美国所有航空公司加起来赚到的钱，用他的话说是 “zero. Absolutely zero.”（“零。绝对地零。”）</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">他的意思是：改变世界和给股东赚钱，是两件不同的成就。真正要紧的是，某家公司有没有竞争优势，以及这个优势还能维持多久。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">光有增长不给你付钱。只有当公司投下去的每一个新美元都能挣到像样的回报，增长才算数。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">然后还有你付出的价格。1964 年 12 月 31 日，道琼斯指数（Dow）收在 874.12。1981 年 12 月 31 日，收在 875.00。这 17 年里，经济的名义产出增长了 370%。企业卖出了多得多的东西，股东在股价上却几乎原地不动，主要是因为长期政府债券收益率从大约 4% 涨到了超过 15%。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">1999 年顶点时，经验不足五年的投资者在一项调查中说，他们预期未来十年每年 22.6%。Buffett 预测的是未来 17 年每年约 6%。到 2016 年，自 1999 年 11 月以来道琼斯指数的年化回报约为 5.9%（未计成本），所以这只是个大致的对应。22.6% 与现实之间的那个差距，才是值得记住的部分。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">公司 X：一家好公司，坏价格（虚构例子）</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">公司 X 的市值是 $200 billion，每年赚 $4 billion，也就是 50 倍市盈率。假设你想要每年 10%，连着 10 年。为了简单起见，忽略股息和股本变动。这里每一个数字都是为了便于说明而挑的假设，不是预测。</p><ul class="ul" style="list-style: circle; padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• 要做到这一点，10 年后公司 X 必须值大约 $518.7 billion（$200 billion × 1.1^10）。</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• 假设 10 年后投资者只肯付一个更平常的 20 倍市盈率。那它得赚大约 $25.9 billion，大概是今天利润的 6.5 倍。</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• 这需要盈利每年增长大约 20.6%，持续十年。</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• 现在假设你判断对了：它确实是一家好公司，盈利以很健康的每年 12% 增长到大约 $12.4 billion。如果市盈率滑落到 20，这家公司大约值 $248.5 billion。你的回报：每年大约 2.2%。</li></ul><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">预测对了。投资却亏了。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><img src="imgs/img-3.png" data-local-path="/var/folders/kp/449qmb2n5vv5gyj2tk0yrd_h0000gn/T/markdown-to-html-0NZOSk/remote_a42daabc.png" alt="" style="display: block; width: 100%; margin: 1.5em auto;"></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">这正是选股高手赚取优势的地方。Buffett 在 1989 年总结自己那场转变：以合理的价格买一家好公司，胜过以好价格买一家还不错的公司。这门本事，是同时判断三件事：优势能不能持续、增长挣的是否多于它的成本、价格是不是已经把这一切都算进去了。能把这件事做好的人，一生哪怕只做对几次，也是有价值的。在 Block 6，你会把自己持有的每一只股票都过一遍同样的测试。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">你可以判断对了未来，还是亏钱。价格先替你对未来押了注。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">而一家以合理价格买下来的好生意，你还得拿住，穿过那些看起来像是专门为了把你震出去而设计的时段。</p><h1 class="h1" data-heading="true" style="display: table; padding: 0 1em; border-bottom: 2px solid var(--accent); margin: 2em auto 1em; color: var(--text-primary); font-size: 30px; font-weight: 800; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="antibearthesis-zh-21303697-6">6. 价格下跌时，问：什么变了？</h1><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">投资者真正该怕的是永久性损失（permanent loss），不是起起落落——橡树资本（Oaktree Capital）联合创始人 Howard Marks 早就这么论证过。一只跌了 40% 后来又涨回来的股票，赔掉的是你的时间，不是本金，只要你没有卖。但不是每次下跌都会回来。有时候价格下跌，是市场注意到了真实的东西：客户流失、利润率收窄、竞争优势被磨掉。那时候这轮下跌就是信息，而你决策卡上的改变主意条款（Change-my-mind clause）就是为这一刻准备的。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">生意没事的时候，风险就转到了持有它的人身上。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Morningstar 经常比较基金自己赚到的回报，和基金投资者实际拿到的回报——后者取决于人们什么时候买、什么时候卖。在截至 2025 年的 10 年里，这些基金整体年化回报 9.9%。投进它们的每一美元平均只赚了 8.7%。Morningstar 估算，这个差距背后的择时效应大约值 $3.8 trillion。其中一部分来自完全合理的习惯，比如把每份工资里的一部分拿去买，或者做再平衡；Morningstar 也提醒，别把这读成 “dumb money”（“傻钱”）的故事。但留意它在哪儿变大：在波动最大的那五分之一基金里，投资者年化赚 5.8%，而基金本身回报 8.0%。在最平静的那五分之一里：11.2% 对 11.6%。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><img src="imgs/img-4.png" data-local-path="/var/folders/kp/449qmb2n5vv5gyj2tk0yrd_h0000gn/T/markdown-to-html-0NZOSk/remote_dcc6dc95.png" alt="" style="display: block; width: 100%; margin: 1.5em auto;"></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">波动率（volatility）不是风险。它只是扣下扳机的那一下。永久性损失发生在一次暂时的下跌，撞上一个坐不住的人时。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">“下次我要更勇敢一点”是个靠不住的计划，因为在崩盘时做决定的那个人，并不是此刻正在读这段话的冷静的你。真正管用的做法，是把这个决定从他们手里拿走。Brigitte Madrian 和 Dennis Shea 研究过一家大公司，它把 401(k) 计划从自愿加入改成了自动加入。新员工的参与率从 37.4% 跳到了 85.9%。没有谁变得更自律。变的是默认值。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">更深一层的理由，在 2013 年 Science 上的一项研究里，受访者超过 19,000 人，年龄从 18 岁到 68 岁。它发现，人们很愿意承认过去十年自己变了很多，却预期未来十年自己几乎不会变。研究者把这叫作历史终局幻觉（the end of history illusion）。你将要到来的未来，会有不同的恐惧、不同的诱惑，以及对时事新闻的不同解读。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">把你的规则写给一个陌生人。在崩盘里，那个陌生人就是你。Block 7 里的暴跌信（Crash Letter），正是写给这个人的。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">不过，是谁的规则呢？投资界的传奇人物给出的建议差别很大，而他们全都是对的。</p><h1 class="h1" data-heading="true" style="display: table; padding: 0 1em; border-bottom: 2px solid var(--accent); margin: 2em auto 1em; color: var(--text-primary); font-size: 30px; font-weight: 800; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="antibearthesis-zh-21303697-7">7. 传奇人物各说各话，因为他们是在对不同的人说话。</h1><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">巴菲特从他的老师本杰明·格雷厄姆式的统计学便宜货，转向集中持有他所谓的“优秀公司”。可他又花了几十年时间告诉大多数人去买低成本指数基金，并且在 2013 年的股东信里公开了当年他为妻子的信托写下的指示：“Put 10% of the cash in short-term government bonds and 90% in a very low-cost S&amp;P 500 index fund.”（“把现金的 10% 放进短期国债，90% 放进一只成本极低的标普 500 指数基金。”）</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">他在 1993 年的信里化解了这个表面上的矛盾。他的理由是：无法评估企业的投资者，光靠定期买指数基金就能胜过大多数职业基金经理——“when &#39;dumb&#39; money acknowledges its limitations, it ceases to be dumb.”（当“傻钱”承认自己的局限，它就不再傻了。）而那些能找出五到十家自己理解、定价也合理的公司的投资者，则根本不需要常规意义上的分散。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">建议要看你听的是谁；你站在哪里，往往连自己都看不清，哪怕对最厉害的人也是如此。林奇后来承认，1997 年他错过了亚马逊，尽管那家公司的生意一眼就能看懂——因为他不够灵活，看不出它换了一种形态后的机会。巴菲特在 1992 年的信里给出的检验标准是：你对自己不懂的东西，界定得有多诚实。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">所以这篇文章不会告诉你要么选股，要么买指数。至少有三种诚实的投资方式，而每一种都是针对某类人的理性答案：</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">指数构建者（Index Builder）通过低成本基金持有整个市场，把心力放在收入、储蓄和坚持到底上。这就是那个“一无所知”型投资者——他拒绝在这件事上犯傻。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">核心＋信念型（Core-and-Conviction）投资者把大部分钱放在那只指数核心仓位里，外加一小块有限的信念仓（conviction sleeve），放几家公司他们认真研究过的生意，仓位大小要保证——判断错了也能活得下去。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">商业分析师（Business Analyst）能讲清每一只持仓的商业逻辑和竞争优势，而且过去几年拿出来的业绩经得起和指数的对比。这就是“略知一二”型投资者，他可能有意持有五到十家公司。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">这三种之间没有高下之分。最贵的错误，是做着一种人，却以为自己是另一种。Block 4 的自我测试能帮你想清楚，你今天是哪一种。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">不管你是哪一种，都会面对同样的考验：你身边所有人听起来都很笃定。你不可能一边表现得和所有人一样，一边拿到不寻常的结果——这是霍华德·马克斯在备忘录里反复说过的。而与众不同的代价，就是看起来是错的，有时候错上好几年。只有当你的仓位是照着这个前提来定大小，这种错才扛得住。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">巴菲特那句“别人贪婪时恐惧”的名言，用作计划远比用作情绪管用。市场往往在消息出来之前很久就转向了。正如他在 2008 年写的：“if you wait for the robins, spring will be over.”（“要是等燕子来了，春天就过去了。”）那一刻唯一可靠的行动方式，是早就决定好你要买什么、买多少、什么价位买。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">独立还意味着，为了正确的理由改变你的想法。2020 年，伯克希尔卖掉了它持有的四家美国主要航空公司的全部股份，理由是世界对航空业的改变，是他们当时还看不清的。今天人们仍在争论这笔卖出是否明智。而给出的理由，是生意变了，不是股价跌了。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">两半说的都是同一件事：事先决定——当所有人都在恐慌时你要做什么，以及关于一家公司的哪些事实会证明你是错的。这份工作是在纸上、在一个安静的日子里完成的，在你需要它之前。财富日就是那一天。</p><h1 class="h1" data-heading="true" style="display: table; padding: 0 1em; border-bottom: 2px solid var(--accent); margin: 2em auto 1em; color: var(--text-primary); font-size: 30px; font-weight: 800; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="antibearthesis-zh-21303697-8">8. 财富日</h1><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">财富日大约是六小时实打实的工作，中途有休息；先做一次，然后余生每一年做一次。你带走的只有一样东西：你的操作手册（Operating Manual），一页纸，未来的你照着做就行，不必靠勇气撑着。这一节请单独收藏——你以后会反复回来翻它。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><img src="imgs/img-5.jpg" data-local-path="/var/folders/kp/449qmb2n5vv5gyj2tk0yrd_h0000gn/T/markdown-to-html-0NZOSk/remote_175f6fe4.jpg" alt="" style="display: block; width: 100%; margin: 1.5em auto;"></p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="antibearthesis-zh-21303697-9">一天的概览</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Block 0. 把一切收齐（15 分钟）→ 每一笔余额、每一笔债务、每一张账单，集中到一处</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Block 1. 资产负债表与现金跑道（45 分钟）→ 净资产、现金跑道、储蓄率</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Block 2. 够用与自由月数（45 分钟）→ 你的够用宣言</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Block 3. 归零审计（45 分钟）→ 可能让你归零的风险，以及对应的补救办法</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Block 4. 差距审计（Gap audit）与诚实之镜（the honest mirror）（60 分钟）→ 你是哪种投资者</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Block 5. 组合蓝图（45 分钟）→ 你的分层、限额和自动定投</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Block 6. 决策卡（Decision cards）（45 分钟）→ 每只股票一张卡，以及 “No card, no buy”（没有决策卡就不买）</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Block 7. 暴跌信与规则（30 分钟）→ 你选定的回撤到来时打开的那封信</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Block 8. 操作手册（20 分钟）→ 那一页纸</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">先把日期定下来。选一个本来就让你想到时间的日子，比如你的生日。开始之前，先把明年的日期填进日历。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">三条基本规则。用同一本笔记本，或者同一个文档。要诚实，因为不会有别人看到它。还有，今天不要动交易：如果你决定买入、卖出或者挪钱，把它写下来，明天再执行，那时候脉搏更稳。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">每个 Block 都适用于只从 $100 开始的人；大部分 Block 结尾还有一条给老手的短提示。下面出现的每一个数字（现金缓冲、限额、等待期、检验线）都是一个示例设定，不是法律，也不是谁有权替你定的规矩。每一条都附上了理由，好让你改动它。把你选的设定和为什么这么选，写下来。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">为了让这些具体起来，我们跟着 Alex 走——他是为这个例子虚构出来的一位投资者。Alex 32 岁，月到手 $4,200。Alex 所有的花销，从房租和车贷，到买菜、外卖和订阅，平均每月 $3,000。Alex 在活期和储蓄账户里有 $9,000，在一个 401(k) 目标日期基金里有 $42,000，在一个券商账户里有 $6,500 的三只股票，其中最大的一只值 $4,000。Alex 信用卡欠款 $3,200，利率 24%，车贷欠 $11,000。这辆车本身现在大约能卖 $13,000，我们把这个假设的转手价值算作一项资产。</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="antibearthesis-zh-21303697-10">Block 0：把一切收齐（15 分钟）</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">把每一笔余额、每一笔债务连同它的利率、你最近三个月的开销，以及已经在自动运行的投资，全部收集起来。如果你是刚开始，也许一张便利贴就装得下。习惯比数量重要。</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="antibearthesis-zh-21303697-11">Block 1：资产负债表与现金跑道（45 分钟）</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">写下三个数字。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">净资产 = 你拥有的全部 − 你欠下的全部。车按今天能卖的价格算，不是你当初付的价格。Alex：$9,000 + $42,000 + $6,500 + $13,000（车，假设的转手价值）− $3,200 − $11,000 = $56,300。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">现金跑道（Runway）= 一周内能拿到的现金 ÷ 你一个月实际花的钱。Alex：$9,000 ÷ $3,000 = 3.0 个月。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">储蓄率 = （到手收入 − 你实际花掉的总和）÷ 到手收入。Alex：($4,200 − $3,000) ÷ $4,200 ≈ 28.6%，也就是每月 $1,200。每一块花出去的钱都要算，不只是账单。到手收入是扣掉 401(k) 之类税前缴款之后的数字，所以那些缴款属于额外的储蓄，不算在这个比例里；Alex 的就不在这 28.6% 里。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">然后用书面回答两个问题。哪个数字让你吃了一惊？如果你的收入明天就断了，你最先得卖掉什么？</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">老手提示：把你的资金分成三种——周转的钱、锁定的钱、生活开销的钱，并写下来，其中有多少只靠一份收入、一家雇主的饭碗，或者一项资产撑着。</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="antibearthesis-zh-21303697-12">Block 2：够用与自由月数（45 分钟）</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">自由月数 = （现金 + 你几天内就能卖掉的应税投资）÷ 每月开销。Alex：($9,000 + $6,500) ÷ $3,000 ≈ 5.2 个月，另外还有大约 14 个月锁在 401(k) 里——想提前取出来，得交所得税，而且多数情况下还要交 10% 的罚金。也有例外，包括残疾、某些医疗支出，以及你在满 55 岁那年或之后离开雇主（“55 岁规则”）；美国国税局（IRS）在这里列了清单。投资要谨慎计算：你要用钱的那天，它们可能正跌着，而一卖还可能触发税负。这就是 Block 1 里的跑道只算现金的原因。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><img src="imgs/img-6.png" data-local-path="/var/folders/kp/449qmb2n5vv5gyj2tk0yrd_h0000gn/T/markdown-to-html-0NZOSk/remote_699e2bc1.png" alt="" style="display: block; width: 100%; margin: 1.5em auto;"></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">够用 = 年度开销 × 你想要的自由年数。Alex 选了十年：$36,000 × 10 = $360,000（按今天的美元算）。这是一个目标，不是一条退休公式，也完全没有告诉你每年可以安全取走多少钱。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">回答三个问题。有了这个“够用”，你会停止做什么、开始做什么？哪些开销买来了时间，哪些主要买的是身份地位？多少钱会诱惑你去赌一把、赌到可能把自己归零？最后那个答案告诉你，你的护栏该在哪里修得最结实。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">然后写下你的够用宣言：</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">对我来说，够用是 ___ 个月／年的自由，按今天的美元算大约需要 $___，这样我就可以 ___。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">老手提示：如果你已经越过“够用”了，这件工作的性质就从增长变成了不亏。写下来，那意味着你还在承担的风险应该是什么样。</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="antibearthesis-zh-21303697-13">Block 3：归零审计（45 分钟）</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">逐条标“是”或“否”。第 3 章解释了每一条为什么重要。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">你并不完全理解的杠杆或产品：保证金（margin）、期权、杠杆基金。伯克希尔自己就有三次跌掉大约一半或更多；借来的钱能把这种跌幅变成永久性的。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">高息负债。示例设定：任何利率明显高于你能合理预期的股票回报的负债。信用卡几乎都算在内。还掉一张 24% 的卡，每年稳稳地省下 24%；而且在美国，个人信用卡的利息通常不能抵税（经营性用途的例外情况可能不同，见 IRS Topic 505），所以这是税后 24%。1900 年到 2025 年，美国股票的年化回报是 9.8%，这是通胀和税之前的数字：一个历史平均值，不是承诺。稳稳的 24%，胜过不确定的个位数。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">现金跑道低于目标。示例设定：收入稳定时，3 个月的开销；收入有波动，或家里靠一个人挣钱时，6 个月。这层缓冲应该比一次现实的求职过程撑得更久，这样被裁也永远不会逼你卖东西。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">大约 5 年内要用的钱，不该放在股票里。五年只是一个示例；第 3 章展示过修复期可能有多长。如果你的期限是硬的，那就该更保守，而不是更激进。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">任何一只单只个股或单项资产，超过你可投资资金的约 10%，或者在你的雇主、你的行业里压了大仓位。到 10% 的时候，就算全损，损失也大致相当于一次普通的市场回调。再往上加，是有些老手投资者故意做的选择。如果你这么做，把理由写下来，并且确认这只持仓归零你也能扛住。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">一件会逼你在底部卖出的事：失业、一张大额账单、一笔到期的贷款。把它点名。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">然后做那个 50% 的检验：把你投进去的钱乘以 0.5。Alex：$48,500 × 0.5 = $24,250。你能眼睁睁看着这事发生而不卖吗？把它当作压力测试，不是预测。如果诚实的答案是不，那就去改设定（更多跑道、股票少放、集中的赌注少下），而不是向自己保证你会有更多勇气。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Alex 的审计查出两个问题：那张 24% 的卡，和太薄的跑道。用现金还掉 $3,200 的卡之后，还剩 $5,800，大约 1.9 个月。Alex 把目标定在 4 个月（$12,000），比 3 个月那个示例稍微多一点余量，然后把每月 $1,200 的储蓄全部打进现金账户，直到攒够——大约需要五个月。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">新手路线：没有高息负债，有一点点正在变厚的现金缓冲，也没有杠杆。哪怕只有 $100，单凭这一条就算是一次扎实的归零审计。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">老手提示：把你可能变成被迫卖出者（forced seller）的每一条路径都列出来，包括强制平仓、税单和生意上的义务，并决定你想在手边留多少干火药（dry powder），迎接一场暴跌。</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="antibearthesis-zh-21303697-14">Block 4：差距审计与诚实之镜（60 分钟）</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">这是这一天里最难熬的一个小时，也是最值钱的一个小时。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">差距。公平的比较要用你自己的现金流来做。把过去三到五年每一笔存入和取出都列出来，标上日期，然后问自己：如果恰好是这些钱、恰好在这些日子投进了一只宽基指数基金，现在值多少？你的券商账户提供的个人（金额加权）收益率衡量的是你这一侧。指数那一侧，可以用一个支持基准的组合追踪工具，或者一个带 XIRR 函数的表格，跑出同样的现金流。把你的结果和指数公布的收益率直接对比并不公平，因为指数从来不会在你存入或取出的时候跟着加减钱。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Alex 的虚构数据：Alex 的账户年化 6.1%，而同样这些钱、在同样的日子投进一只宽基指数基金，年化会到 9.4%。差 3.3 个点，在 $48,500 上大约相当于每年 $1,600。拉长到几十年，它会复利放大：按稳定的 9.4% 算，$10,000 在 30 年后约变成 $148,000；按稳定的 6.1% 算，约变成 $59,000。（真实收益率从来不会纹丝不动，这里也没有计入税和费用。）Morningstar 测得的平均差距是每年 1.2 个点，不是 3.3。你自己的差距可能更小，可能是零，甚至可能是正的。审计要做的事，就是把它查清楚。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">镜子。把这当成一次反思练习，而不是一场经过验证的投资能力测试。这六个问题是提示你跟自己诚实对话的引子，不是什么科学仪器，分数只是用来整理答案的一种方式。每题打 0、1 或 2 分。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">在至少三年里、扣除成本之后，你自己挑的股票有没有跑赢一个可比指数上的同样投入？（否或不知道 = 0，基本持平 = 1，明显跑赢 = 2）</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">上一次市场大跌时你做了什么？（恐慌卖出 = 0，僵住或根本没投 = 1，按计划行事或有买入 = 2）</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">每周花多少小时研究的是企业，而不是价格？（少于 1 小时 = 0，1–4 小时 = 1，5 小时及以上 = 2）</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">你能为手里每一个持仓写出一句话的卖出理由吗？（一个都写不出 = 0，部分能写 = 1，全都能写 = 2）</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">你能讲清楚你拥有的每家公司是怎么赚钱的，以及什么在保护它的盈利吗？（不能 = 0，部分能 = 1，全部能 = 2）</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">你多久看一次价格？（一天好几次 = 0，每天 = 1，每周或更少 = 2）</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">分数区间的示例：0–5 分是指数构建者（Index Builder），6–9 分是核心＋信念型（Core-and-Conviction），10–12 分是商业分析师（Business Analyst）。它们是起点，不是判决。如果你打了 9 分，却清楚自己上次崩盘时把什么都卖了，那就在行为证明你变强之前，先当那个更谨慎的类型。你的分数可以跟着你的战绩一起往上涨。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">老手提示：把金额加权收益率和时间加权收益率放在一起比较，看看你的择时是在帮倒忙还是在帮忙；算一算你一生的收益里有多少来自你最好的三个决定；再写下来你犯过的三个最大错误，以及每个错误花了多久才修好。</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="antibearthesis-zh-21303697-15">Block 5：组合蓝图（45 分钟）</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">按顺序填满四层：</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">现金跑道（Runway）：为你在 Block 3 里选定的那些月份准备的现金。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">核心仓位（Core）：一只低成本、充分分散的指数基金，这一层确保你最终持有了它内部那些真正重要的成分。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">信念仓（Conviction sleeve）：你研究过的个别公司，前提是你的镜面分（mirror score）撑得住。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">干火药（Dry powder）：可选的现金或短期债券，留给大跌时用。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">这一层的示例设置：指数构建者不持有信念仓。核心＋信念型投资者可能把它限制在可投资金额的 10–20% 以内，单个标的不超过约 5%，这样即使整个信念仓归零，看起来也只是一次糟糕的市场行情，而不是改变人生的损失。商业分析师自己写下上限，把理由写在旁边，并且落在归零审计（Zero Audit）的限制之内。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">然后把一笔核心仓的定投自动化：发工资那天自动扣款。如果你要做再平衡，就放在财富日做，而不是在新闻让你紧张的时候做。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Alex 打了 7 分，所以 Alex 属于核心＋信念型，选了 15% 的信念仓：$48,500 中的 $7,275。$6,500 的股票仓位放得下。但按单个标的 5% 的上限算，就是 $2,425，$4,000 那只超了。Alex 停止继续加仓，并打算在下一次财富日减仓，除非它的决策卡能为更高的额度给出充分理由。等现金跑道达到四个月，那每月 $1,200 就自动分流：$1,000 进指数核心，$200 进信念仓。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">新手路径：一层不断变厚的现金缓冲，加上每月自动投入一只宽基指数基金，哪怕一次只有 $25 或 $50。作为参照点，想一想第 7 章里的 90/10 分法。你不必照抄，它只是说明一个认真的计划可以有多简单。</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="antibearthesis-zh-21303697-16">Block 6：决策卡（45 分钟）</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">你持有的、或者想要持有的每一只个股，都有一张用大白话写的决策卡：</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">故事：为什么是这家公司，两句话讲完。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">世界：要让这门生意成立，世界必须是什么样。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">生意：它创造的价值由谁收走，什么在保护它，以及它的增长是否赚得比成本更多。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">价格：当前价格已经假定了什么。用第 5 章的公司 X 方法。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">赔率分布（Skew）：你判断对了会怎样，判断错了会怎样。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">改变主意条款（Change-my-mind clause）：一个关于这家公司的事实——而不是股价的波动——会让你决定卖出。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">仓位：买多少，以及为什么是这个数。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">如果一只以 50 倍市盈率买入的股票，需要大约 20% 的盈利增长持续十年，才能在 20× 退出倍数下给你每年 10% 的回报（公司 X 的数字），那不管这家公司多好，你付的价钱都已经包含了一份非常乐观的预测。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">让这些卡真正管用的规则：没有决策卡就不买（No card, no buy）。如果你没法用大白话把它填满，这笔钱就进核心仓位。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">新手路径：给你自己在用的某家公司的产品写一张练习卡，下注金额 $0。就连那句“买你所了解的东西”联系最紧的那位投资人林奇也提醒过：喜欢一家店，是去研究这家公司的理由，不是持有它股票的理由。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">老手提示：做一次逆向现金流折现（reverse discounted cash flow），看看每个价格隐含着什么样的增长；把你的假设放到基准率（base rates）面前检验；然后给去年的决策卡打个分。你当时判断对，是因为你写下来的那些理由吗？</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="antibearthesis-zh-21303697-17">Block 7：暴跌信与你的规则（30 分钟）</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">写一封给自己的一封信，在你的组合下跌 30% 时打开。−30% 这个触发点只是个示例；自己挑一个真的会吓到你的位置。现在就写，趁你还冷静，因为将来读这封信的人不会冷静。可以这样写：</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">“此刻你很害怕。当时你冷静的时候，你已经知道这件事：___”</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">“这就是我持有这些股票的原因。”把你的决策卡附上。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">“你还剩 ___ 个月的现金跑道。”</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">“你早就知道这种事可能发生。伯克希尔·哈撒韦大致腰斩过三次。错过最好的 10 个交易日，会让 20 年的回报少掉一半以上，而其中大多数都紧挨着最糟的那几个交易日。”</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">“如果价格跌 30%，我会 ___”</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">“在卖掉任何东西之前，我会打电话给 ___，然后等 ___ 天。”七天是个示例。重点是留出一段足够长的空档，让恐慌消退，也让你有机会重读自己的决策卡。例外情况也写下来：欺诈或财务造假的证据、真实而急迫的现金需求，或者公司生意的实质性变化让你的判断前提被打破。这些是现在就动手的理由，不是等待的理由。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">“我唯一会卖出的理由是：___”</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">在它下面写下你的规则。比如：下跌时不出售核心仓位，除非等满了等待期并重读了这封信，除非出现上面那些理由；不在信念仓之外新建仓位，没有决策卡就不建；价格按固定时间表查看。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">老手提示：把“别人恐惧时贪婪”变成一张委托单：列出你很想持有的公司、你愿意付的价格，以及买多少。等那一刻真的来临时，你只是在执行，而不是在犹豫。</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="antibearthesis-zh-21303697-18">Block 8：你的操作手册（20 分钟）</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">把所有的东西都写在一页纸上。下面是 Alex 的，接着是一张空白的，给你自己用。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">操作手册（示例：Alex，虚构人物）</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">够用宣言（Enough sentence）：对我来说，够用是 10 年的自由，按今天的购买力大约要 $360,000，这样我就可以选择自己的工作。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">储蓄率：到手收入的 28.6%，所有开销都算进去（每月 $1,200），401(k) 的缴款另算。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">现金跑道：目标 4 个月（$12,000）。今天还剩 1.9 个月，还完信用卡之后。储蓄先进现金，直到攒够目标为止。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">归零审计规则：不用杠杆、期权和杠杆基金。没有高息负债。单只股票不超过可投资金额的 10%。5 年内要用的钱不进股票。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">投资者类型：核心＋信念型（镜面分 7）。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">分层：现金跑道，然后是指数核心（401(k) 目标日期基金加一只宽基指数基金），然后是最高 15% 的信念仓。暂时还没有干火药。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">自动化：现金跑道一旦填满，每月 $1,000 进核心、$200 进信念仓，发工资当天执行。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">上限：信念仓 15%（今天 $7,275）；单个标的 5%（今天 $2,425）。$4,000 那只仓位下一个财富日减仓，除非它的决策卡给出更多理由。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">没有决策卡就不买。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">暴跌信：−30% 时打开。放在书桌抽屉里。给一位可信的朋友打电话，然后等 7 天再卖，除非有欺诈、急需用钱或判断前提被打破。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">下一个财富日：明年同一天。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">我的操作手册</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">够用宣言：对我来说，够用是 ___ 个月（或年）的自由，按今天的购买力大约要 $___，这样我就可以 ___。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">储蓄率：到手收入的 ___%，所有开销都算进去。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">现金跑道：目标 ___ 个月（$___）。今天 ___ 个月。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">归零审计规则：___</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">投资者类型：___（镜面分 ___）</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">分层：现金跑道 ___ / 核心 ___ / 信念仓最高 ___% / 干火药 ___</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">自动化：每月 $___ 投入 ___，于 ___</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">上限：信念仓 ___%；单个标的 ___%</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">没有决策卡就不买。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">暴跌信：−<em style="font-style: italic; font-size: inherit;"></em>。打电话给 <em style="font-style: italic; font-size: inherit;"></em></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">下一个财富日：___</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><img src="imgs/img-7.jpg" data-local-path="/var/folders/kp/449qmb2n5vv5gyj2tk0yrd_h0000gn/T/markdown-to-html-0NZOSk/remote_c8359460.jpg" alt="" style="display: block; width: 100%; margin: 1.5em auto;"></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><a href="https://drive.google.com/file/d/1xnMDotHGxksiY8oJuTWr65xC1KRR8RPf/view?usp=sharing" title="下载免费的可打印操作手册（PDF）。" style="color: var(--accent); text-decoration: none;">下载免费的可打印操作手册（PDF）。</a></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">把它打印出来，或者贴在你能看见的地方。明年，先从给今年打个分开始：你做了哪些真实的决定，结果如何？（还记得第 4 章里那十几个好决定吗。安稳的一年是常态。）哪些错误你修好了，又修得多快？差距缩小了吗？哪些改变主意条款被触发了，你动手了吗？而你自己又有了什么变化？你的够用、你的工作、你的家人、你承受风险的能力都会漂移，手册也该跟着它们一起漂移。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">你刚刚做出了大多数投资者一辈子都没写下来的东西。让它跑起来，一年后再来。</p><h1 class="h1" data-heading="true" style="display: table; padding: 0 1em; border-bottom: 2px solid var(--accent); margin: 2em auto 1em; color: var(--text-primary); font-size: 30px; font-weight: 800; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="antibearthesis-zh-21303697-19">一生只有一次</h1><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">回到开头的那一刻：你在回答之前的那次快速计算，以及它留下的余地有多小。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">当我想到富有，我想到的不是券商账户上的一个数字。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">我想到的是走进一家杂货店，不用担心东西多少钱。我想到的是想飞哪儿就订一张机票，飞到世界任何地方。我想到的是早上醒来，自己决定今天要做什么。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">我想充分地活过这一生，不让钱一直替我决定我能做什么、不能做什么。我不想用一辈子去攒钱，最后忘了当初为什么要开始攒。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">对我来说，积累财富的终极目的，是把我的人生的所有权拿回来。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">操作手册就是为了这个。你刚刚做完了大多数人拖了几十年才做的事。够用有了具体的数字。那些可能把你打回归零的少数几件事，有名字，也有对应的修法。你对自己今天是哪一类投资者保持了诚实，而那个害怕的你，已经有一封信在等着。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">这一切都预测不了什么，也不需要预测。你无法预测那少数几个让你致富的时刻。你只能确保它们到来的时候，你还在。</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">一生只有一次可以复利的机会。每年给它一天。</p><h1 class="h1" data-heading="true" style="display: table; padding: 0 1em; border-bottom: 2px solid var(--accent); margin: 2em auto 1em; color: var(--text-primary); font-size: 30px; font-weight: 800; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="antibearthesis-zh-21303697-20">资料来源</h1><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">主要研究与数据的第一手来源。Alex 和公司 X 都是虚构的例子，那些个人化的段落来自我自己的经历。</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="antibearthesis-zh-21303697-21">研究与数据</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Hendrik Bessembinder, “Do stocks outperform Treasury bills?”, Journal of Financial Economics, <a href="https://doi.org/10.1016/j.jfineco.2018.05.003" title="2018" style="color: var(--accent); text-decoration: none;">2018</a></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Bessembinder, Chen, Choi and Wei, global follow-up, Financial Analysts Journal, <a href="https://doi.org/10.1080/0015198X.2023.2188870" title="2023" style="color: var(--accent); text-decoration: none;">2023</a></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Morningstar, Mind the Gap 2026 (Jeffrey Ptak): <a href="https://www.morningstar.com/content/cs-assets/v3/assets/blt9415ea4cc4157833/blt852a4301adc2f5db/US_Mind_the_Gap_2026.pdf" title="PDF" style="color: var(--accent); text-decoration: none;">PDF</a></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">J.P. Morgan Asset Management, Guide to Retirement, the cost of missing the best days: <a href="https://am.jpmorgan.com/content/dam/jpm-am-aem/global/en/insights/retirement-insights/guide-to-retirement-us.pdf" title="PDF" style="color: var(--accent); text-decoration: none;">PDF</a></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">UBS, Global Investment Returns Yearbook 2026, the 9.8% long-run US return: <a href="https://www.ubs.com/content/dam/assets/wm/static/cio/documents/giry2026-summary-public.pdf" title="summary" style="color: var(--accent); text-decoration: none;">summary</a></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Quoidbach, Gilbert and Wilson, “The End of History Illusion,” <a href="https://www.science.org/doi/10.1126/science.1229294" title="Science, 2013" style="color: var(--accent); text-decoration: none;">Science, 2013</a></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Whillans and co-authors, “Buying time promotes happiness,”<a href="https://www.pnas.org/doi/10.1073/pnas.1706541114" title=" PNAS, 2017" style="color: var(--accent); text-decoration: none;"> PNAS, 2017</a></p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="antibearthesis-zh-21303697-22">伯克希尔·哈撒韦股东信</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><a href="https://www.berkshirehathaway.com/letters/1986.html" title="1986" style="color: var(--accent); text-decoration: none;">1986</a>、<a href="https://www.berkshirehathaway.com/letters/1989.html" title="1989" style="color: var(--accent); text-decoration: none;">1989</a>、<a href="https://www.berkshirehathaway.com/letters/1992.html" title="1992" style="color: var(--accent); text-decoration: none;">1992</a>、<a href="https://www.berkshirehathaway.com/letters/1993.html" title="1993" style="color: var(--accent); text-decoration: none;">1993</a></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><a href="https://www.berkshirehathaway.com/letters/2010ltr.pdf" title="2010" style="color: var(--accent); text-decoration: none;">2010</a>（那个“单独的零”）、<a href="https://www.berkshirehathaway.com/letters/2013ltr.pdf" title="2013" style="color: var(--accent); text-decoration: none;">2013</a>（90/10 的指令）、<a href="https://www.berkshirehathaway.com/letters/2017ltr.pdf" title="2017" style="color: var(--accent); text-decoration: none;">2017</a>（对冲基金那笔押注和回撤表）、<a href="https://www.berkshirehathaway.com/letters/2022ltr.pdf" title="2022" style="color: var(--accent); text-decoration: none;">2022</a>、<a href="https://www.berkshirehathaway.com/letters/2025ltr.pdf" title="2025" style="color: var(--accent); text-decoration: none;">2025</a>（19.7% vs 10.5%）</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="antibearthesis-zh-21303697-23">巴菲特、林奇与马克斯：他们自己的话</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Buffett, “Buy American. I Am.”, The New York Times, Oct. 17, 2008: <a href="https://www.nytimes.com/2008/10/17/opinion/17buffett.html" title="article" style="color: var(--accent); text-decoration: none;">article</a></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Buffett 1999 年的那场演讲，由 Fortune 发表：<a href="https://fortune.com/article/warren-buffett-on-stock-market/" title="article" style="color: var(--accent); text-decoration: none;">article</a></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">以及那篇关于 22.6% 预期与债券收益率的后续报道：<a href="https://fortune.com/article/surprise-warren-buffett-turns-out-to-be-more-prescient-about-stocks-than-politics/" title="article" style="color: var(--accent); text-decoration: none;">article</a></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Peter Lynch, Frontline 采访：<a href="https://www.pbs.org/wgbh/pages/frontline/shows/betting/pros/lynch.html" title="PBS" style="color: var(--accent); text-decoration: none;">PBS</a>；One Up on Wall Street，Millennium Edition 序言：<a href="https://catdir.loc.gov/catdir/enhancements/fy0641/00025839-s.html" title="Library of Congress" style="color: var(--accent); text-decoration: none;">Library of Congress</a></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Howard Marks, <a href="https://www.oaktreecapital.com/docs/default-source/memos/2014-09-03-risk-revisited.pdf" title="Risk Revisited" style="color: var(--accent); text-decoration: none;">Risk Revisited</a> 与 <a href="https://www.oaktreecapital.com/docs/default-source/memos/2014-04-08-dare-to-be-great-ii.pdf" title="Dare to Be Great II" style="color: var(--accent); text-decoration: none;">Dare to Be Great II</a></p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="antibearthesis-zh-21303697-24">美国税务规则</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><a href="https://www.irs.gov/taxtopics/tc505" title="IRS Topic 505, Interest expense" style="color: var(--accent); text-decoration: none;">IRS Topic 505, Interest expense</a></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><a href="https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-exceptions-to-tax-on-early-distributions" title="IRS, Exceptions to tax on early distributions" style="color: var(--accent); text-decoration: none;">IRS, Exceptions to tax on early distributions</a></p></section>
+  </div>
+      <footer class="tide-article-footer">
+      <p>作者：<a href="https://x.com/antibearthesis" rel="noopener">Noah</a></p>
+      <p><a href="https://x.com/antibearthesis/status/2130369758831034744" rel="noopener">X 原帖</a>　2026-12-09　35 分钟</p>
+    </footer>
+      </div>
+    </section>
+  </div>
+  <nav class="toc tide-pane-toc" id="tide-pane-toc" aria-label="On this page">
+      <a href="#antibearthesis-zh-21303697-1" data-toc="1">1. 没人能预测市场。这不是坏事。</a>
+      <a href="#antibearthesis-zh-21303697-2" data-toc="1">2. 财富，就是你能说“不”的月数。</a>
+      <a href="#antibearthesis-zh-21303697-3" data-toc="1">3. 你只需要致富一次。</a>
+      <a href="#antibearthesis-zh-21303697-4" data-toc="1">4. 钱到底是谁创造的。</a>
+      <a href="#antibearthesis-zh-21303697-5" data-toc="1">5. 你可以判断对了未来，还是亏钱。</a>
+      <a href="#antibearthesis-zh-21303697-6" data-toc="1">6. 价格下跌时，问：什么变了？</a>
+      <a href="#antibearthesis-zh-21303697-7" data-toc="1">7. 传奇人物各说各话，因为他们是在对不同的人说话。</a>
+      <a href="#antibearthesis-zh-21303697-8" data-toc="1">8. 财富日</a>
+      <a href="#antibearthesis-zh-21303697-9" data-toc="2">一天的概览</a>
+      <a href="#antibearthesis-zh-21303697-10" data-toc="2">Block 0：把一切收齐（15 分钟）</a>
+      <a href="#antibearthesis-zh-21303697-11" data-toc="2">Block 1：资产负债表与现金跑道（45 分钟）</a>
+      <a href="#antibearthesis-zh-21303697-12" data-toc="2">Block 2：够用与自由月数（45 分钟）</a>
+      <a href="#antibearthesis-zh-21303697-13" data-toc="2">Block 3：归零审计（45 分钟）</a>
+      <a href="#antibearthesis-zh-21303697-14" data-toc="2">Block 4：差距审计与诚实之镜（60 分钟）</a>
+      <a href="#antibearthesis-zh-21303697-15" data-toc="2">Block 5：组合蓝图（45 分钟）</a>
+      <a href="#antibearthesis-zh-21303697-16" data-toc="2">Block 6：决策卡（45 分钟）</a>
+      <a href="#antibearthesis-zh-21303697-17" data-toc="2">Block 7：暴跌信与你的规则（30 分钟）</a>
+      <a href="#antibearthesis-zh-21303697-18" data-toc="2">Block 8：你的操作手册（20 分钟）</a>
+      <a href="#antibearthesis-zh-21303697-19" data-toc="1">一生只有一次</a>
+      <a href="#antibearthesis-zh-21303697-20" data-toc="1">资料来源</a>
+      <a href="#antibearthesis-zh-21303697-21" data-toc="2">研究与数据</a>
+      <a href="#antibearthesis-zh-21303697-22" data-toc="2">伯克希尔·哈撒韦股东信</a>
+      <a href="#antibearthesis-zh-21303697-23" data-toc="2">巴菲特、林奇与马克斯：他们自己的话</a>
+      <a href="#antibearthesis-zh-21303697-24" data-toc="2">美国税务规则</a>
+    </nav>
+  <div class="tide-reader-panel" id="tide-reader-panel" hidden>
+  <div class="tide-reader-row">
+    <span class="tide-reader-label">背景</span>
+    <div class="tide-reader-choices">
+      <button type="button" data-reader-choice="theme" data-value="dark">夜间</button>
+      <button type="button" data-reader-choice="theme" data-value="light">日间</button>
+      <button type="button" data-reader-choice="theme" data-value="sepia">护眼</button>
+    </div>
+  </div>
+  <div class="tide-reader-row">
+    <span class="tide-reader-label">字色</span>
+    <div class="tide-reader-choices">
+      <button type="button" data-reader-choice="tone" data-value="normal">标准</button>
+      <button type="button" data-reader-choice="tone" data-value="soft">柔和</button>
+    </div>
+  </div>
+  <div class="tide-reader-row">
+    <span class="tide-reader-label">字号</span>
+    <div class="tide-reader-choices">
+      <button type="button" data-reader-choice="size" data-value="normal">正常</button>
+      <button type="button" data-reader-choice="size" data-value="large">大</button>
+      <button type="button" data-reader-choice="size" data-value="xlarge">特大</button>
+    </div>
+  </div>
+  <div class="tide-reader-row">
+    <span class="tide-reader-label">字体</span>
+    <div class="tide-reader-choices">
+      <button type="button" data-reader-choice="font" data-value="cormorant">Cormorant</button>
+      <button type="button" data-reader-choice="font" data-value="charter">Charter</button>
+      <button type="button" data-reader-choice="font" data-value="georgia">Georgia</button>
+    </div>
+  </div>
+</div>
+  <script id="tide-reader-script">
+(function () {
+  var root = document.documentElement;
+  // 四个维度 → (localStorage 键, <html> 上的属性)
+  var DIM = {
+    theme: ['theme', 'data-theme'],
+    size: ['fontSize', 'data-font-size'],
+    font: ['bodyFont', 'data-font-body'],
+    tone: ['textTone', 'data-text-tone']
+  };
+  // 正文字体：没选过时两个区各有各的默认（文章区 Charter，主站 Cormorant），
+  // 所以当前值要从计算样式里读，不能只看有没有存过。
+  var FONTS = ['cormorant', 'charter', 'georgia'];
+
+  function read(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function write(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) {}
+  }
+
+  function currentFont() {
+    var raw = '';
+    try {
+      raw = getComputedStyle(root).getPropertyValue('--font-body') || '';
+    } catch (e) {}
+    var first = raw.split(',')[0].replace(/["']/g, '').trim().toLowerCase();
+    for (var i = 0; i < FONTS.length; i++) {
+      if (first.indexOf(FONTS[i]) === 0) return FONTS[i];
+    }
+    return FONTS[0];
+  }
+
+  function current(kind) {
+    if (kind === 'font') return currentFont();
+    var attr = DIM[kind][1];
+    return root.getAttribute(attr) || (kind === 'theme' ? 'dark' : 'normal');
+  }
+
+  function apply(kind, value) {
+    var d = DIM[kind];
+    if (!d) return;
+    root.setAttribute(d[1], value);
+    write(d[0], value);
+    // 主站页脚有一行主题提示 —— 面板改了主题，那行字要跟上。
+    var label = document.getElementById('theme-label');
+    if (label && kind === 'theme') {
+      // 页脚那行字显示的是「当前是什么主题」—— 面板取代了原来的一键切换，
+      // 没有「点一下会变成什么」可说了。
+      label.textContent = value === 'dark' ? 'Dark Mode'
+        : value === 'light' ? 'Light Mode' : 'Sepia Mode';
+    }
+    mark();
+  }
+
+  // 把当前值标在对应的按钮上。
+  function mark() {
+    var buttons = document.querySelectorAll('[data-reader-choice]');
+    for (var i = 0; i < buttons.length; i++) {
+      var b = buttons[i];
+      var on = b.getAttribute('data-value') === current(b.getAttribute('data-reader-choice'));
+      if (on) b.classList.add('is-on');
+      else b.classList.remove('is-on');
+    }
+  }
+
+  function panel() { return document.getElementById('tide-reader-panel'); }
+
+  function place(btn) {
+    var p = panel();
+    if (!p || !btn) return;
+    var r = btn.getBoundingClientRect();
+    p.style.top = Math.round(r.bottom + 8) + 'px';
+    var left = Math.round(r.left);
+    var max = window.innerWidth - p.offsetWidth - 12;
+    p.style.left = Math.max(12, Math.min(left, max)) + 'px';
+  }
+
+  function open(btn) {
+    var p = panel();
+    if (!p) return;
+    p.hidden = false;
+    place(btn);
+    mark();
+  }
+
+  function close() {
+    var p = panel();
+    if (p) p.hidden = true;
+  }
+
+  function toggle(btn) {
+    var p = panel();
+    if (!p) return;
+    if (p.hidden) open(btn);
+    else close();
+  }
+
+  // 存过的选择要盖到 <html> 上 —— 主题与字号的主题脚本也会写同样的属性，
+  // 值是一样的（同一个键），所以谁先写都一样。
+  function restore() {
+    for (var kind in DIM) {
+      if (!Object.prototype.hasOwnProperty.call(DIM, kind)) continue;
+      var v = read(DIM[kind][0]);
+      if (v) root.setAttribute(DIM[kind][1], v);
+    }
+    mark();
+  }
+
+  document.addEventListener('click', function (ev) {
+    var choice = ev.target.closest ? ev.target.closest('[data-reader-choice]') : null;
+    if (choice) {
+      apply(choice.getAttribute('data-reader-choice'), choice.getAttribute('data-value'));
+      ev.preventDefault();
+      return;
+    }
+    var toggleBtn = ev.target.closest ? ev.target.closest('[data-reader-toggle]') : null;
+    if (toggleBtn) {
+      toggle(toggleBtn);
+      ev.preventDefault();
+      return;
+    }
+    var p = panel();
+    if (p && !p.hidden && !ev.target.closest('.tide-reader-panel')) close();
+  });
+
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') close();
+  });
+
+  window.addEventListener('resize', function () { close(); });
+
+  window.tideReader = { open: open, close: close, toggle: toggle, apply: apply };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', restore);
+  } else {
+    restore();
+  }
+})();
+</script>
+  <script>(function () {
+  function tideListPane() {
+    // 记住本页的真实地址（replaceState 会改 location.href）——后续点击的
+    // 相对链接按它解析，不再受已打开文章 URL 污染。
+    var pageUrl = location.href.split('#')[0];
+    var pane = document.getElementById('tide-pane');
+    var list = document.querySelector('.tide-sidebar');
+    if (!pane || !list) return;
+    // 目录高亮：两个页面共用一份实现。
+    if (window.tideTocSpy) window.tideTocSpy();
+    // 只在宽屏就地取回正文；窄屏点击仍是普通导航。
+    if (!window.matchMedia || !window.matchMedia('(min-width: 1100px)').matches) return;
+    var links = function () { return Array.prototype.slice.call(list.querySelectorAll('.tide-sidebar-nav a')); };
+    var clear = function () { while (pane.firstChild) pane.removeChild(pane.firstChild); };
+    var placeholder = function () {
+      var p = document.createElement('p');
+      p.className = 'tide-pane-placeholder';
+      p.textContent = '← 在左边选一篇文章';
+      return p;
+    };
+    var setActive = function (el) {
+      links().forEach(function (a) {
+        if (a === el) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    };
+    // 正文里的相对路径（封面 imgs/…）是按文章页 URL 写的；注入到另一个文档里
+    // 会解析到错误的地址 —— 404 就是封面不见的原因。注入前按文章自己的 URL
+    // 补全，与刷新直开文章页的表现一致。
+    var absolutize = function (source, articleUrl) {
+      Array.prototype.forEach.call(source.querySelectorAll('img[src]'), function (img) {
+        var src = img.getAttribute('src');
+        if (!src || /^[a-z]+:/i.test(src) || src[0] === '#' || src[0] === '/') return;
+        try {
+          img.setAttribute('src', new URL(src, articleUrl).href);
+        } catch (e) {}
+      });
+    };
+    // 文章页与列表页是同一套框架：文章页的 #tide-pane 里装的就是全文（连页脚
+    // 一起），这里整段搬过去 —— 点开看到的就是刷新后看到的，一个像素都不差。
+    // 跨文档搬节点用 importNode。
+    var show = function (doc, articleUrl) {
+      clear();
+      absolutize(doc.body, articleUrl);
+      var src = doc.getElementById('tide-pane');
+      if (src) {
+        Array.prototype.slice.call(src.childNodes).forEach(function (n) {
+          pane.appendChild(document.importNode(n, true));
+        });
+      }
+      // 大纲面板在 pane 外面，切文章时 clear() 清不到它 —— 自己清，防止叠加。
+      var tocHost = document.getElementById('tide-pane-toc');
+      if (tocHost) while (tocHost.firstChild) tocHost.removeChild(tocHost.firstChild);
+      var srcToc = doc.getElementById('tide-pane-toc');
+      if (srcToc && tocHost) {
+        Array.prototype.slice.call(srcToc.childNodes).forEach(function (n) {
+          tocHost.appendChild(document.importNode(n, true));
+        });
+      }
+      if (window.tideTocSpy) window.tideTocSpy();
+    };
+    var load = function (el) {
+      var url = el.getAttribute('href');
+      // 用脚本启动时的页面 URL 做基数：replaceState 会把文档 URL 改成已打开
+      // 的文章，后续点击的相对链接就解析错（/article/A/B/ → 404「没能加载」）。
+      var absUrl = new URL(url, pageUrl).href;
+      fetch(absUrl).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.text();
+      }).then(function (html) {
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        show(doc, absUrl);
+        history.replaceState(null, '', absUrl);
+      }).catch(function () {
+        clear();
+        pane.appendChild(placeholder());
+        var p = document.createElement('p');
+        p.textContent = '这篇文章没能加载出来。';
+        pane.appendChild(p);
+      });
+    };
+    list.addEventListener('click', function (ev) {
+      var a = ev.target.closest ? ev.target.closest('.tide-sidebar-nav a') : null;
+      if (!a) return;
+      ev.preventDefault();
+      setActive(a);
+      load(a);
+    });
+  }
+  document.addEventListener('DOMContentLoaded', tideListPane);
+})();</script>
+  <script>(function () {
+  function tideListDivider() {
+    var divider = document.getElementById('tide-divider');
+    var layout = document.querySelector('.tide-layout.two-column');
+    if (!divider || !layout) return;
+    if (!window.matchMedia || !window.matchMedia('(min-width: 1100px)').matches) return;
+    var MIN = 240, MAX_RATIO = 0.7, dragging = false, moved = false, startX = 0;
+    var clamp = function (px) {
+      var max = Math.round(layout.clientWidth * MAX_RATIO);
+      return Math.max(MIN, Math.min(max, px));
+    };
+    function onMove(ev) {
+      if (!dragging) return;
+      if (Math.abs(ev.clientX - startX) > 5) moved = true;
+      if (moved && !layout.classList.contains('collapsed')) {
+        var rect = layout.getBoundingClientRect();
+        layout.style.setProperty('--tide-col-left', clamp(ev.clientX - rect.left) + 'px');
+      }
+    }
+    function onUp() {
+      dragging = false;
+      document.body.style.cursor = '';
+      document.removeEventListener('mousemove', onMove);
+      document.removeEventListener('mouseup', onUp);
+      // 没拖动过就是点击：左栏整栏折叠/翻回，正文独占全宽。
+      if (!moved) layout.classList.toggle('collapsed');
+    }
+    divider.addEventListener('mousedown', function (ev) {
+      ev.preventDefault();
+      dragging = true; moved = false; startX = ev.clientX;
+      document.body.style.cursor = 'col-resize';
+      document.addEventListener('mousemove', onMove);
+      document.addEventListener('mouseup', onUp);
+    });
+  }
+  document.addEventListener('DOMContentLoaded', tideListDivider);
+})();</script>
+  <script>
+(function () {
+  var input = document.getElementById('tide-nav-search');
+  var nav = document.getElementById('tide-nav-index');
+  if (!input || !nav) return;
+  var groups = Array.prototype.slice.call(nav.querySelectorAll('.tide-nav-group'));
+  var empty = document.getElementById('tide-nav-empty');
+  var KEY = 'tide-nav-collapsed';
+
+  function readCollapsed() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(KEY) || '[]');
+      return Array.isArray(raw) ? raw : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function writeCollapsed() {
+    var ids = [];
+    groups.forEach(function (g) {
+      if (g.getAttribute('data-collapsed') === '1') ids.push(g.getAttribute('data-group'));
+    });
+    try { localStorage.setItem(KEY, JSON.stringify(ids)); } catch (e) {}
+  }
+
+  // 初始状态：读者收起过的组保持收起；当前文章所在的组永远展开
+  // （不然读者在文章页上找不到自己在哪一篇）。
+  var collapsed = readCollapsed();
+  groups.forEach(function (g) {
+    var id = g.getAttribute('data-group');
+    if (collapsed.indexOf(id) !== -1) g.setAttribute('data-collapsed', '1');
+    if (g.getAttribute('data-current') === '1') {
+      g.open = true;
+      return;
+    }
+    g.open = g.getAttribute('data-collapsed') !== '1';
+  });
+
+  // 折叠状态跟着 summary 的点击走。details 的 toggle 事件是异步派发的，
+  // 搜索也会改 open —— 所以这里读「点击之后」的 open，而不是监听 toggle。
+  nav.addEventListener('click', function (ev) {
+    var summary = ev.target && ev.target.closest ? ev.target.closest('summary') : null;
+    if (!summary) return;
+    var group = summary.parentElement;
+    if (!group || !group.classList.contains('tide-nav-group')) return;
+    setTimeout(function () {
+      if (group.open) group.removeAttribute('data-collapsed');
+      else group.setAttribute('data-collapsed', '1');
+      writeCollapsed();
+    }, 0);
+  });
+
+  input.addEventListener('input', function () {
+    var q = input.value.trim().toLowerCase();
+    var hits = 0;
+    groups.forEach(function (g) {
+      var author = (g.getAttribute('data-author') || '').toLowerCase();
+      var authorHit = q !== '' && author.indexOf(q) !== -1;
+      var links = Array.prototype.slice.call(g.querySelectorAll('a'));
+      var shown = 0;
+      links.forEach(function (a) {
+        var text = (a.textContent || '').toLowerCase();
+        var ok = q === '' || authorHit || text.indexOf(q) !== -1;
+        a.hidden = !ok;
+        if (ok) shown++;
+      });
+      if (q === '') {
+        g.hidden = false;
+        g.open = g.getAttribute('data-current') === '1' || g.getAttribute('data-collapsed') !== '1';
+      } else if (shown > 0) {
+        g.hidden = false;
+        g.open = true;   // 命中的组要展开，否则命中项藏在折起来的地方看不见
+      } else {
+        g.hidden = true;
+      }
+      hits += shown;
+    });
+    if (empty) empty.hidden = !(q !== '' && hits === 0);
+  });
+})();
+</script>
+</body>
+</html>
