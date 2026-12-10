@@ -145,16 +145,14 @@ test("every page agrees with the manifest about its own metadata", () => {
       `${a.slug} 的 canonical 和清单对不上`
     );
     assert.ok(
-      // 页面会把标题/摘要里的 ' 转成 &#39; —— 比较前先转义。
-      page.includes(
-        `<meta property="og:title" content="${a.title.replace(/'/g, "&#39;")}">`
-      ), a.slug
+      // 页面会把标题里的特殊字符转义（& < > ' "）—— 比较前先用同一个
+      // escapeHtml 转义，否则含 & < > 的标题会误报（FTDA 那篇的 byline 就有 &）。
+      page.includes(`<meta property="og:title" content="${escapeHtml(a.title)}">`),
+      `${a.slug} 的标题和清单对不上`
     );
     assert.ok(
-      // 页面会把 excerpt 里的 ' 转成 &#39; —— 比较前先转义。
-      page.includes(
-        `<meta name="description" content="${a.excerpt.replace(/'/g, "&#39;")}">`
-      ),
+      // 同上：摘要也按页面的转义方式比较（& < > ' " 都转）。
+      page.includes(`<meta name="description" content="${escapeHtml(a.excerpt)}">`),
       `${a.slug} 的摘要和清单对不上`
     );
   }

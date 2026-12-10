@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+      <title>The New Triad: Technologies That Will Define the 21st Century</title>
+    <meta name="description" content="By Sandy Kaul, Head of Digital Assets &amp; Innovation, Franklin Templeton Crypto. AI. Quantum.">
+    <meta name="author" content="Franklin Templeton Digital Assets">
+    <link rel="canonical" href="https://blog.hao123456.cn/article/ftda-us-21306630/">
+    <meta property="og:title" content="The New Triad: Technologies That Will Define the 21st Century">
+    <meta property="og:description" content="By Sandy Kaul, Head of Digital Assets &amp; Innovation, Franklin Templeton Crypto. AI. Quantum.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://blog.hao123456.cn/article/ftda-us-21306630/">
+    <meta property="og:image" content="https://blog.hao123456.cn/article/ftda-us-21306630/imgs/img-0.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta http-equiv="Cache-Control" content="no-cache">
+    <link rel="stylesheet" href="/article/assets/tide-theme.css?v=43686371">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The New Triad: Technologies That Will Define the 21st Century","description":"By Sandy Kaul, Head of Digital Assets & Innovation, Franklin Templeton Crypto. AI. Quantum.","author":{"@type":"Person","name":"Franklin Templeton Digital Assets","url":"https://x.com/FTDA_US"},"source":{"@type":"SocialMediaPosting","name":"X","url":"https://x.com/FTDA_US/status/2130663026713911667"},"datePublished":"2026-12-09T21:57:06+08:00","dateModified":"2026-12-09T21:57:06+08:00","mainEntityOfPage":"https://blog.hao123456.cn/article/ftda-us-21306630/","publisher":{"@type":"Organization","name":"潮汐 · Tides"},"image":"https://blog.hao123456.cn/article/ftda-us-21306630/imgs/img-0.jpg"}</script>
+    <script>(function () {
+  var root = document.documentElement;
+  var theme = localStorage.getItem('theme') || 'dark';
+  root.setAttribute('data-theme', theme);
+  root.setAttribute('data-font-size', localStorage.getItem('fontSize') || 'normal');
+  function label(t) { return t === 'light' ? '☾ 深色' : '☀ 浅色'; }
+  window.tideToggleTheme = function () {
+    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    var btn = document.getElementById('tide-theme-btn');
+    if (btn) btn.textContent = label(next);
+    return next;
+  };
+  document.addEventListener('DOMContentLoaded', function () {
+    var btn = document.getElementById('tide-theme-btn');
+    if (btn) btn.textContent = label(root.getAttribute('data-theme'));
+  });
+})();</script>
+    <style id="tide-reader-style">
+/* 阅读偏好面板 —— 主站与文章区共用 */
+.tide-reader-btn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  padding: 4px 10px;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+.tide-reader-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+.tide-reader-panel {
+  position: fixed;
+  z-index: 100;
+  min-width: 252px;
+  padding: 14px 16px 16px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 14px 44px rgba(0, 0, 0, 0.35);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.tide-reader-panel[hidden] { display: none; }
+.tide-reader-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.tide-reader-row:last-child { margin-bottom: 0; }
+.tide-reader-label {
+  flex: none;
+  width: 32px;
+  padding-top: 4px;
+  color: var(--text-tertiary);
+  letter-spacing: 0.12em;
+}
+.tide-reader-choices { display: flex; gap: 6px; flex-wrap: wrap; }
+.tide-reader-choices button {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 11px;
+  padding: 3px 8px;
+  transition: color var(--transition-fast), border-color var(--transition-fast),
+    background var(--transition-fast);
+}
+.tide-reader-choices button:hover { color: var(--accent); border-color: var(--accent); }
+.tide-reader-choices button.is-on {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+</style>
+    <script>(function () {
+  function init() {
+    if (window.tideTocObserver) {
+      window.tideTocObserver.disconnect();
+      window.tideTocObserver = null;
+    }
+    var links = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+    if (!links.length || !('IntersectionObserver' in window)) return;
+    var map = {};
+    links.forEach(function (a) {
+      var k = a.getAttribute('href').slice(1);
+      (map[k] = map[k] || []).push(a);
+    });
+    window.tideTocObserver = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        var group = map[entries[i].target.id];
+        if (!group || !entries[i].isIntersecting) continue;
+        document.querySelectorAll('.toc a[aria-current]').forEach(function (p) {
+          p.removeAttribute('aria-current');
+        });
+        group.forEach(function (a) { a.setAttribute('aria-current', 'true'); });
+      }
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    links.forEach(function (a) {
+      var el = document.getElementById(a.getAttribute('href').slice(1));
+      if (el) window.tideTocObserver.observe(el);
+    });
+  }
+  window.tideTocSpy = init;
+  document.addEventListener('DOMContentLoaded', init);
+})();</script>
+  </head>
+<body style="background: var(--bg-primary); font-family: Charter, 'Bitstream Charter', 'Songti SC', 'Source Han Serif SC', Georgia, serif; font-size: 17px; text-align: left;" class="tide-article-page">
+  <nav class="tide-topbar">
+      <a href="/">← 潮汐 · Tides</a>
+      <a href="/article/">文章</a>
+      <a href="/article/feed.xml">RSS</a>
+      <span class="tide-topbar-spacer"></span>
+      <button class="tide-reader-btn" type="button" data-reader-toggle>阅读</button>
+    </nav>
+  <div class="tide-layout two-column"><aside class="tide-sidebar">
+<nav class="tide-sidebar-nav" id="tide-nav-index" aria-label="文章索引">
+    <div class="tide-nav-tools">
+      <input type="search" id="tide-nav-search" class="tide-nav-search" placeholder="搜索标题或作者" aria-label="搜索文章标题或作者" autocomplete="off">
+      <p class="tide-nav-count">30 篇文章 · 17 位作者</p>
+    </div>
+      <details class="tide-nav-group" data-group="addyosmani" data-author="Addy Osmani">
+        <summary class="tide-sidebar-group-title">Addy Osmani<span class="tide-group-count">5</span></summary>
+        <a href="../addyosmani-21301987/">Good writing, with or without an agent</a>
+        <a href="../addyosmani-21280263/">Your Ambition is your Agent&#39;s Bottleneck.</a>
+        <a href="../addyosmani-21254922/">A practical guide to shipping with Claude Code</a>
+        <a href="../addyosmani-21225906/">How the Claude Code team thinks about verification</a>
+        <a href="../addyosmani-21146049/">How the Claude Code team does code review</a>
+      </details>
+      <details class="tide-nav-group" data-group="aihuman_37" data-author="三年七班班长">
+        <summary class="tide-sidebar-group-title">三年七班班长<span class="tide-group-count">1</span></summary>
+        <a href="../aihuman-37-21291444/">一周啃完一本书： 7 天深度阅读 SOP（附全套 Prompt ）</a>
+      </details>
+      <details class="tide-nav-group" data-group="anatolikopadze" data-author="Anatoli Kopadze">
+        <summary class="tide-sidebar-group-title">Anatoli Kopadze<span class="tide-group-count">1</span></summary>
+        <a href="../anatolikopadze-20578132/">Claude Can Do All of This. Most People Have No Idea.</a>
+      </details>
+      <details class="tide-nav-group" data-group="anthropic-com" data-author="Anthropic">
+        <summary class="tide-sidebar-group-title">Anthropic<span class="tide-group-count">2</span></summary>
+        <a href="../migrating-api-to-rust/">Migrating our Messages API to Rust</a>
+        <a href="../building-effective-agents/">Building effective AI agents</a>
+      </details>
+      <details class="tide-nav-group" data-group="antibearthesis" data-author="Noah">
+        <summary class="tide-sidebar-group-title">Noah<span class="tide-group-count">2</span></summary>
+        <a href="../antibearthesis-21303697/">How to master the game of money</a>
+        <a href="../antibearthesis-zh-21303697/">如何掌控金钱这场游戏</a>
+      </details>
+      <details class="tide-nav-group" data-group="claude-com" data-author="Claude">
+        <summary class="tide-sidebar-group-title">Claude<span class="tide-group-count">2</span></summary>
+        <a href="../how-anthropics-engineers-turn-ideas-into-ai-agents/">How Anthropic&#39;s engineers turn ideas into AI agents</a>
+        <a href="../building-always-on-agents/">Building always-on agents</a>
+      </details>
+      <details class="tide-nav-group" data-group="ftda_us" data-author="Franklin Templeton Digital Assets" data-current="1">
+        <summary class="tide-sidebar-group-title">Franklin Templeton Digital Assets<span class="tide-group-count">1</span></summary>
+        <a href="../ftda-us-21306630/" aria-current="true">The New Triad: Technologies That Will Define the 21st Century</a>
+      </details>
+      <details class="tide-nav-group" data-group="gregisenberg" data-author="GREG ISENBERG">
+        <summary class="tide-sidebar-group-title">GREG ISENBERG<span class="tide-group-count">2</span></summary>
+        <a href="../gregisenberg-21285468/">How to get dangerously good with AI agents (Claude, Grok Bot, Gemini etc)</a>
+        <a href="../gregisenberg-20123165/">How to win in your 20s (this applies to anyone ANY age)</a>
+      </details>
+      <details class="tide-nav-group" data-group="hussainibarra" data-author="Hussain Ibarra">
+        <summary class="tide-sidebar-group-title">Hussain Ibarra<span class="tide-group-count">2</span></summary>
+        <a href="../hussainibarra-21274282/">How smart people will succeed in the next 10 years (do this to stay relevant)</a>
+        <a href="../hussainibarra-21223596/">How to become dangerously well-spoken (use these 5 strategies)</a>
+      </details>
+      <details class="tide-nav-group" data-group="lotte_verheyden" data-author="Lotte">
+        <summary class="tide-sidebar-group-title">Lotte<span class="tide-group-count">1</span></summary>
+        <a href="../lotte-verheyden-21277866/">How to evaluate an agent skill</a>
+      </details>
+      <details class="tide-nav-group" data-group="mscizzz" data-author="msclz">
+        <summary class="tide-sidebar-group-title">msclz<span class="tide-group-count">1</span></summary>
+        <a href="../mscizzz-21271387/">Learn Anything So Fast People Think You’re Cheating</a>
+      </details>
+      <details class="tide-nav-group" data-group="ogmayank" data-author="Mayank">
+        <summary class="tide-sidebar-group-title">Mayank<span class="tide-group-count">1</span></summary>
+        <a href="../ogmayank-21287253/">How to rewire your vrain to enjoy difficult things in 30 days (The 5 stage dopamine reset)</a>
+      </details>
+      <details class="tide-nav-group" data-group="re7_ai" data-author="睿奇Re7">
+        <summary class="tide-sidebar-group-title">睿奇Re7<span class="tide-group-count">1</span></summary>
+        <a href="../re7-ai-21291027/">从哑巴英语到雅思口语 7 分水平：Gemini 4 Live 每天 20 分钟的完整练法</a>
+      </details>
+      <details class="tide-nav-group" data-group="rwayne" data-author="Roland.W">
+        <summary class="tide-sidebar-group-title">Roland.W<span class="tide-group-count">2</span></summary>
+        <a href="../rwayne-21301654/">为什么 Anthropic 企业 Agent 实战手册是一份极好的 FDE 教材（含全文翻译）</a>
+        <a href="../rwayne-21295429/">垂直领域小模型，将成为主流</a>
+      </details>
+      <details class="tide-nav-group" data-group="satyanadella" data-author="Satya Nadella">
+        <summary class="tide-sidebar-group-title">Satya Nadella<span class="tide-group-count">1</span></summary>
+        <a href="../satyanadella-21296017/">The Two Frontiers of Intelligence</a>
+      </details>
+      <details class="tide-nav-group" data-group="thedankoe" data-author="Dan Koe">
+        <summary class="tide-sidebar-group-title">Dan Koe<span class="tide-group-count">4</span></summary>
+        <a href="../chrishkai-21280197/">如何变得自律到令人发指 － Dan Koe 中文翻译</a>
+        <a href="../leo-xiaolei-21177792/">【译文】2027 年最赚钱的 AI 创业方向 -- By Dan Koe</a>
+        <a href="../thedankoe-20107515/">How to fix your entire life in 1 day</a>
+        <a href="../thedankoe-20100421/">If you have multiple interests, do not waste the next 2-3 years</a>
+      </details>
+      <details class="tide-nav-group" data-group="trq212" data-author="Thariq">
+        <summary class="tide-sidebar-group-title">Thariq<span class="tide-group-count">1</span></summary>
+        <a href="../trq212-20528098/">Using Claude Code: The Unreasonable Effectiveness of HTML</a>
+      </details>
+    <p class="tide-nav-empty" id="tide-nav-empty" hidden>没有匹配的文章</p>
+    </nav>
+    </aside>
+    <div class="tide-divider" id="tide-divider" role="separator" aria-label="拖动调整左右栏比例"></div>
+    <section class="tide-pane" id="tide-pane" aria-live="polite">
+      <div class="tide-pane-body"><details class="toc-collapse">
+      <summary>本文目录</summary>
+      <nav class="toc">
+      <a href="#ftda-us-21306630-1" data-toc="2">The 20th Century Innovation Drivers</a>
+      <a href="#ftda-us-21306630-2" data-toc="2">How the Merging of These Technologies Transformed Society</a>
+      <a href="#ftda-us-21306630-3" data-toc="2">The Next Triad of Technology Drivers – AI, Crypto Technologies &amp; Quantum Computing</a>
+      <a href="#ftda-us-21306630-4" data-toc="2">How the New Triad of 21st Century Technologies Could Change Society</a>
+      <a href="#ftda-us-21306630-5" data-toc="2">Conclusion</a>
+      </nav>
+    </details>
+  <div id="output">
+<h1 class="x-doc-title" style="font-size: 34px; font-weight: 800; line-height: 1.25; margin: 0 0 0.8em; text-align: left; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;">The New Triad: Technologies That Will Define the 21st Century</h1>
+<p class="x-byline" style="margin: 0 0 1.4em; font-size: 14px; color: var(--text-tertiary); line-height: 1.7;"><a href="https://x.com/FTDA_US" style="color: var(--text-primary); text-decoration: none; font-weight: 600;">Franklin Templeton Digital Assets @FTDA_US</a> &nbsp;·&nbsp; <a href="https://x.com/FTDA_US/status/2130663026713911667" style="color: var(--text-tertiary); text-decoration: none;">https://x.com/FTDA_US/status/2130663026713911667</a></p>
+<section class="x-cover" style="margin: 0 0 1.5em; text-align: center;">
+  <img src="imgs/img-0.jpg" alt="" style="max-width: 100%; border-radius: 4px;"/>
+</section>
+<section class="container" style="font-family: Charter, 'Bitstream Charter', 'Songti SC', 'Source Han Serif SC', Georgia, serif; font-size: 17px; line-height: 1.75; text-align: left;"><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary); margin-top: 0 !important;">By Sandy Kaul, Head of Digital Assets &amp; Innovation, Franklin Templeton</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Crypto. AI. Quantum. The next decade belongs to all three. This new tech triad is poised to reshape commerce and society.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">New technologies have been introduced and utilized throughout human history to drive innovation, but when a cluster of such technologies emerge simultaneously and are used synergistically, there is often a far more profound transformation that occurs to reform society and how it operates. We have been living through such a period for the past 50+ years, and increasingly, it appears that a new epoch driven by a new set of technologies is now at hand.</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="ftda-us-21306630-1">The 20th Century Innovation Drivers</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Three technologies conceived and progressed throughout the 20th Century have driven innovation and provided the foundation for new business models that shape today’s world.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Computing<br>Computing has grown in power throughout the decades and declined in cost, making it a utility that allows for the automation of complex tasks and the vehicle for processing vast amounts of data at high speeds. The modern computing era began when microchips were introduced in 1958, allowing for a rapid miniaturization in the size of computers, shrinking them from a full factory floor to the size of a room to a desktop and eventually to today’s mobiles and smart phones.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">In parallel, the way in which computers operate has become increasingly efficient. From machines that could only run single programs one-at-a-time, designs progressed to creating many “virtual” machines within the same physical unit each able to run multiple programs. Additional innovations in computer design enabled remote access to these virtual machines, decentralized the databases and hardware on which they ran, and created services that allowed users to build and utilize offerings on shared infrastructure via the cloud.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Networking<br>Attempts to link computers installed at radar bases across the U.S. to improve the military’s response to potential nuclear threats in the Cold War period expanded rapidly to other sectors in the following years. Initially, computers from top universities being funded by the military were connected so that they could share their research and findings, and then a growing set of commercial computers from defense companies helping to supply and develop the next generations of weapons were brought online and eventually linkages were established between commercial enterprises to foster supply-demand pipelines and distribution relationships more broadly.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Protocols were developed to make sending information between these computers more effective and to provide standards to allow these networks to interoperate. Eventually these offerings became a network of networks or more commonly known as the internet. More protocols introduced in the 1990s created an information layer on top of the computer networks that could serve up pages, thus allowing the internet to become the web.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Over the following years, access and utilization of the internet and web grew exponentially, accelerated by adoption of wireless technologies and an explosion in the numbers of connected devices. As use grew, the value and importance of this channel increased. Metcalfe’s law describes how the value or influence of a communications network grows roughly in proportion to the square of the number of connected users or devices. Doubling of a network’s size does more than double its potential connections, it roughly quadruples the nodes. This pattern describes how thoroughly the internet and web have become the enablers of modern life.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Cryptography<br>Advances in cryptography begun in World War II were kept confidential and used exclusively by the military until the 1970s. At that time, the National Bureau of Standards (now NIST) launched the Data Encryption Standard (DES) for sensitive, unclassified computer data. This algorithmic form of symmetric encryption relied on a single, 56-bit or 64-bit secret key for fast bulk data scrambling.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">This was followed by the introduction of public-key cryptography, also known as asymmetric encryption, that required separate secure keys to encrypt and decrypt data and allowed users to send that information over public networks without a protected channel. Advances in computing power had made earlier forms of cryptography too easy to break and more sophisticated cryptanalysis techniques had been created. Longer encryption keys up to 256-bits were introduced and embedded into web protocols. This allowed for payment and credit card information to be encoded and sent via public networks, helping to augment the information layer of the internet with a growing transactional layer.</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="ftda-us-21306630-2">How the Merging of These Technologies Transformed Society</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Together, computing, networking, and cryptography were used in combination to support a complete re-imagining of how society operated. Transaction rails were initially owned exclusively by enterprises and available only to agents of those organizations. This helped increase the volume of transactions but did not fundamentally alter the dynamics of commerce.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Advances in the airline industry illustrate this point. In 1960, someone wanting to book an airline reservation needed to work directly with an agent. It took about 45 minutes to record a booking as the agent had to transcribe the details and deliver the information to a programming group that would create a punch card and insert the job into a processing queue.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The introduction of the SABRE system in 1964 completely transformed that performance, resulting in a surge in air travel as the network of connected terminals allowed agents to enter details directly via a terminal. The result was an exponential increase in reservations from 1 booking each 45 minutes to about 1 every 3 seconds. [1]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The emergence of the internet and then the web changed these dynamics. Instead of one employee using an institution’s system to perform a task for the enterprise’s clients (one-to-many), customers could directly access those systems via the web to perform their own transactions (many-to-one). This began to democratize access to the world’s transaction rails.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Advances in securities trading illustrate the progression. Instead of clients needing to go through a broker at a brokerage firm to enter an order, increasingly they could enter such orders directly into the brokerage firm’s system.</p><blockquote class="blockquote" style="margin-top: 0; margin-right: 0; margin-left: 0; font-style: normal; padding: 1em; border-left: 4px solid var(--accent); border-radius: 6px; color: var(--text-primary); background: var(--bg-secondary); margin-bottom: 1em;"><p class="p" style="display: block; font-size: 1em; letter-spacing: 0.02em; color: var(--text-primary); margin: 0;">By mid-1999, there were four million Americans with active online stock trading accounts, representing 25% of all retail stock trades and approximately 15% of the volume on the New York Stock Exchange. [2]</p></blockquote><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The ability for customers to initiate and manage their own actions rather than relying on the professionals that staffed companies and institutions changed expectations about service and delivery. The “experience” a company delivered became nearly as important as their offerings and customer service.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The introduction of the smart phone in the late 2010s allowed for activities to occur anytime, anywhere. Developers began building cryptographically secured apps that allowed users to not only access a company’s platform and initiate their own actions, but to upload and contribute their own resources.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The amounts of data being uploaded to apps on the web, including geo-location data tied to a user’s physical location, exploded as entirely new service models such as ride-sharing emerged and as users took advantage of the cameras and recording devices on their phones to drive explosive growth in social media.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">App marketplaces also developed to connect suppliers and customers, allowing multiple providers and multiple users to engage simultaneously, often without the direct involvement of an agent or representative of the company. The company’s “platform” became a piece of shared infrastructure for these buyers and sellers with the data collected via platform interactions becoming a key resource for sponsors to understand and shape user behaviors.</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="ftda-us-21306630-3">The Next Triad of Technology Drivers – AI, Crypto Technologies &amp; Quantum Computing</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Opportunities and concerns related to data have provided the impetus for development of the next triad of technologies that are likely to become the 21st Century’s innovation drivers—artificial intelligence, crypto technologies, and quantum computing.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Growth in global internet traffic and devices connected to the internet has resulted in a data bonanza in recent years. In 2010, the estimated volume of data moving over the internet was 2 zettabytes. By 2020 that figure had increased to 72 zettabytes and by 2025, the figure had jumped to 181 zettabytes. [3] Each zettabyte equals 1 trillion gigabytes. Cloud computing, streaming, e-commerce, enterprise transactions, internet-of-things (IoT) sensors, and user-generated content all have contributed to such growth.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Only a small portion of this data is structured, tagged, and curated. The majority is at best semi-structured and in many instances completely unstructured. Companies and institutions realized that data previously thrown away, data produced as a by-product (data exhaust) and data kept in static archives could all prove valuable to understanding customer behaviors.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Artificial Intelligence<br>Google released a revolutionary method of reversing the way that data was utilized by systems to access this broad pool of unstructured data in 2003. Rather than sending a request to extract data from a database to run an inquiry, Google figured out how to send the inquiry to the data—allowing for data to be utilized regardless of its format.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">This approach and the ability for computations to be run across an ever-larger set of data, was often referred to as “big data”. Big data techniques were instrumental to the development of artificial intelligence (AI).</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Deep learning was the first innovation on this path. Basically, processors examine a set of data to find results and then keep finding results and then using those results to iteratively look for more patterns in the data. The launch in 2009 of a massive visual dataset of labeled images called ImageNet and ongoing advances in the ability to process such data affordably were instrumental in helping to train deep learning algorithms. By the early-2010s, these innovations allowed for the development of the 1st wave of artificial intelligence tools – natural language processing, machine learning, predictive analytics and interactive voice.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The first wave of AI tools classified and analyzed existing data to obtain results. In 2014, scientists created generative adversarial networks (GANs) to teach deep learning networks how to create new data based on the training set. User prompts determine the types of new data to be created and results become increasingly refined as more prompts are provided and results refined. By 2022, these advances resulted in the 2nd wave of artificial intelligence tools—generative AI. These offerings can produce text, images, audio, music or video and include popular offerings like ChatGPT and Claude.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Generative AI is designed to create a specific type of output and only in response to a prompt. Another branch of AI has subsequently been developed to connect models to tools, memory and APIs to execute multi-step tasks.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">These 3rd generation AI tools have agency to act based on their programming and are referred to as agentic AI. Agents can plan, make decisions, and take actions in digital or physical environments to achieve goals with minimal human supervision. AI agents gather context from inputs, data, or APIs and break high level goals into achievable steps. They are goal-oriented and use reasoning models to choose how to approach a task, check the outcomes as they progress, adjust their plan, and orchestrate an entire series of actions until a task is complete. Agents can work individually or as a team of specialized performers.</p><blockquote class="blockquote" style="margin-top: 0; margin-right: 0; margin-left: 0; font-style: normal; padding: 1em; border-left: 4px solid var(--accent); border-radius: 6px; color: var(--text-primary); background: var(--bg-secondary); margin-bottom: 1em;"><p class="p" style="display: block; font-size: 1em; letter-spacing: 0.02em; color: var(--text-primary); margin: 0;">Agents are now writing, testing, reviewing and fixing code. They are running workflows, updating records, monitoring systems, performing analysis, synthesizing findings, and managing follow-up actions. Most importantly, agents have their own unique identifiers, can be permissioned to access a user’s accounts, and can set up and manage their own digital wallets to make and collect payments.</p></blockquote><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Use cases are multiplying at the enterprise and at the individual level. For individuals, agents are beginning to take on more responsibility for managing an individual’s life.  Meta released their AI companion app Muse in early September 2026. By October 20th, roughly 40 days after its release, it had reached 10.9 million downloads. [4] Instinct ai, a non-traditional agent with only 14 people on staff, has also grown their text and voice-based offering at an explosive pace, signing on over 100,000 users since the invite-only launch in August 2026 and registering in excess of $1 billion in annualized transaction volume while still operating with a waitlist.[5]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">At an enterprise level, agentic AI is changing the entire economic model around how web-based services operate. Previously, users were charged intermittently to access and utilize cloud-based infrastructure based on their monitored, cumulative use of the platform’s resources. Now, each interaction can be assessed and charged for individually from making an API-call to utilizing a specific bit of data. This is creating a new ecosystem of “micropayments” where agents purchase and pay for interactions as they go.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">AI agents are thus providing the “intelligence” layer upon which 21st Century technologies are being built. A new set of rails for recording and managing transactions that can facilitate the speed and volume of these machine interactions is required, however, to realize the full potential of this “smart” automation.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Crypto Technologies</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Although many people associate crypto with Bitcoin, the original cryptocurrency, the ecosystem has evolved significantly since 2009, and it is the broader set of crypto technologies that are likely to drive innovation in coming years. Cryptographically protected wallets, decentralized blockchains with embedded virtual machines that can set up and execute smart contracts, and oracle networks that can deliver off-chain data directly into smart contracts are the foundation for a growing set of decentralized applications that are redefining models for customer engagement across segments as diverse as financing to gaming to resource sharing.</p><blockquote class="blockquote" style="margin-top: 0; margin-right: 0; margin-left: 0; font-style: normal; padding: 1em; border-left: 4px solid var(--accent); border-radius: 6px; color: var(--text-primary); background: var(--bg-secondary); margin-bottom: 1em;"><p class="p" style="display: block; font-size: 1em; letter-spacing: 0.02em; color: var(--text-primary); margin: 0;">Crypto technologies also trace their roots back to the explosion of data being created by the internet. As early as the late 1980s, a group of computer scientists were becoming increasingly concerned about the ability of companies and institutions to utilize the internet to gather, access, and manipulate data on individuals. They believed that individuals had a right to privacy, which they distinguished from secrecy. Privacy, they posited, was the ability to selectively reveal oneself to the world whereas secrecy was hiding information so that nobody could access it.</p></blockquote><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">They developed the foundational crypto technologies to enable private transactions to take place in a public, digital environment. Records are kept of each transaction, but in a pseudonymous manner. Transaction details are stored in a cryptographically protected wallet (storage container) observable via a public internet address (public key) on a blockchain ledger (record-keeping system), but identifying information about the counterparties to the transaction is kept private. Transactors only identify themselves when they “sign” their transaction by using their private key to affirm its legitimacy.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Blockchain ledgers are decentralized and run by a set of independent node operators that verify transactions for a fee. Records are transmitted in a decentralized manner to all nodes in a blockchain network and the entire transaction history is updated every time a new block of transactions is added to the chain. Each verifier holds identical copies of the ledger, from the first genesis trade to the most recent transaction, and all that data can be explored by anyone with internet access via a blockchain explorer.  For example, the Ethereum blockchain has ~10,000 nodes on its network each of which has a full copy of its ledger. [6]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The public nature of blockchain records, redundancy of the ledger being distributed across multiple holders, and ease by which any participant can reconstruct the entirety of the transaction history makes blockchain record-keeping a completely new proposition. In essence, blockchains provide a single ledger solution for all participants to collectively share and allow for all counterparties to a transaction to view the same record at the same time to affirm its legitimacy.</p><blockquote class="blockquote" style="margin-top: 0; margin-right: 0; margin-left: 0; font-style: normal; padding: 1em; border-left: 4px solid var(--accent); border-radius: 6px; color: var(--text-primary); background: var(--bg-secondary); margin-bottom: 1em;"><p class="p" style="display: block; font-size: 1em; letter-spacing: 0.02em; color: var(--text-primary); margin: 0;">Beyond their record-keeping approach, many blockchains provide another critical function. Leading providers have built a virtual computer on top of their ledger, able to create and run programs based on user interactions. They have simplified how this occurs by creating “smart contract” templates that allow for standardized inputs, instructions, and data triggers.</p></blockquote><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Each time a user interacts with an app deployed on a blockchain, the interaction results in the creation of a smart contract. These contracts are very simple. If a certain set of data conditions are met, the counterparties to the transaction agree that one will provide a good or a service and the other will pay them a designated amount.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Ride sharing provides a great example. Today, when someone book a ride with Uber, the company manages both sides of the transaction, taking fees from both the driver and the requestor.  A decentralized ride-sharing app such as TADA takes a different approach.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">A smart contract is set-up directly between the rider that puts in the request and the driver that accepts the job. A new type of data provider called an oracle network is contracted to deliver the required data to confirm the initiation and completion of the smart contract terms. In this case, the oracle network would provide geo-location data that proves that the rider was picked up and dropped off at the designated addresses. Once the drop-off is confirmed, the smart contract is closed out by submitting a transaction that withdraws the cost of the ride from the requestor’s wallet and deposits those funds directly into the driver’s wallet.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Each of these interactions, from 1) the setup of the smart contract terms to 2) the purchase of the oracle network data to 3) the receipt and processing of the geo-location data to 4) the close out of the ride share contract, to 5) the submission of the transaction and 6) immediate exchange of payment from the rider’s into the driver’s wallet, is automatically performed by the blockchain’s virtual computer. This is possible because the smart contract templates are standardized to be interoperable and composable. The ride sharing app smart contract can be programmed to interact directly with the oracle network smart contract, and both smart contracts can be recognized, recorded, administered, and closed out by the blockchain’s virtual computer.</p><blockquote class="blockquote" style="margin-top: 0; margin-right: 0; margin-left: 0; font-style: normal; padding: 1em; border-left: 4px solid var(--accent); border-radius: 6px; color: var(--text-primary); background: var(--bg-secondary); margin-bottom: 1em;"><p class="p" style="display: block; font-size: 1em; letter-spacing: 0.02em; color: var(--text-primary); margin: 0;">Moreover, these smart contracts can be embedded into new wrappers called “tokens”. A single token can house many smart contracts, each of which will automatically execute its intended function without human intervention. For example, Franklin Templeton’s Benji Technology Suite uses one smart contract to check the KYC/AML status of a potential purchaser, another smart contract to issue tokens to the purchaser upon the receipt of funds, a third smart contract to calculate the yield to be paid to the token holder each day, and a fourth smart contract to generate a transaction to pay the yield to the token holder.</p></blockquote><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Collectively, this example of capabilities offered by crypto technologies is likely to become the “rails” of the new 21st Century commercial system. Individuals, institutions, app developers, and AI agents can all use these rails to create secure transactions that will be automatically programmed and self-executed by smart contracts and recorded on a shared ledger that updates in near real-time and ensures transaction finality.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Quantum Computing</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The final of the new technologies to round out the 21st Century triad relates to how “compute” takes place. Computers translate programs into a numerical language called Binary Code in order to run its operations. That code is comprised of a series of 0’s and 1’s that are grouped in different ways to represent symbols or patterns. Such symbols or patterns are called bits. All computers we utilize today rely on bits and every bit is strictly defined as either 0 or 1.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Quantum computing seeks to create a more flexible way of encoding data. A new type of quantum bit or qubit can exist as a combination of 0 and 1 at the same time. This is possible because of a quantum phenomenon called superposition. Basically, this means that until something is measured it can exist in an uncertain state. Once a program measures a qubit, it becomes either a 1 or a 0, but until that moment it can be both at once.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">This helps quantum computing solve more complex programs because of another quantum property called entanglement. Qubits can be linked together so that their states are strongly correlated. Measuring one qubit will cause that qubit to settle into being either a 0 or a 1, but because of entanglement, it can give you information on other qubits that are still in an undefined state.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Rather than using microprocessor chips to program bits as today’s computers do, quantum computers use atoms or molecules to encode qubits. This allows for an exponential increase in compute ability. Two classical bits can only have one of four possible states-00, 01, 10, 11. Two qubits have all four possible states existing simultaneously because of superposition. The more qubits, the more combinations as three qubits provide 8 possible states, four qubits 16 states, etc.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Inquiries can be run simultaneously on all the qubit combinations. The more qubits that are created, the more processing power is achieved. This will allow for parallel processing at a scale that has never been possible in the past, allowing for new types of inquiries that are beyond the capacity of today’s computers. Getting to this point, however, will take time. There are still ongoing challenges with how to stabilize the atomic and molecular level qubits and run the inquiries in a reliable manner that can make use of quantum computers practical.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Concerns about what may happen when quantum computers reach a point of commercial deployment are widespread, however. The threat drawing the most focus is how these capabilities might be used to degrade the algorithmic encryption techniques that protect today’s offerings, including the cryptographic wallets held on blockchains. Many in the industry refer to this worrisome milestone as “Q-Day” and though there is no precise estimates on when this might occur, fears about encryption are already on the rise.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Today’s public key encryption systems rely on math problems that are difficult for current computers to break. Shor’s algorithm has demonstrated that quantum calculations can solve discrete logarithms and integer factorization exponentially faster than classical computers. Given a powerful enough quantum machine, it can derive the private key from a visible public key. This is a major concern for cryptographically protected wallets where often a public key remains detectable after a wallet has affected a transaction.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Recent activities in the crypto space underscored how such fears about encryption can balloon quickly. Indications that two independent frontier AI models may have found ways of breaking 256-bit encryption ignited a major sell-off in cryptocurrency markets, even though it was made clear that no wallet or its keys had been impacted and that the amount of compute power that would be required to break the encryption was presently prohibitive.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Nonetheless, the findings accelerated suggested timelines for upgrading encryption algorithms, including a call to immediately begin the transition to a new type of cryptography. Post-quantum cryptography (PQC) is designed around math problems that will be much harder for quantum machines to attack. Several approaches are being explored in this regard. The benefit of these approaches is that PQC can run on conventional computers starting now and help to harden networks before the quantum machines are ready.</p><blockquote class="blockquote" style="margin-top: 0; margin-right: 0; margin-left: 0; font-style: normal; padding: 1em; border-left: 4px solid var(--accent); border-radius: 6px; color: var(--text-primary); background: var(--bg-secondary); margin-bottom: 1em;"><p class="p" style="display: block; font-size: 1em; letter-spacing: 0.02em; color: var(--text-primary); margin: 0;">Adoption of more complex encryption keys and PQC technology illustrate how developers are preparing for a quantum computing future by deploying new security protocols to protect the emerging ecosystem being built with AI and crypto technologies today.</p></blockquote><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Though this may take some time, the hardening of the shared AI and crypto infrastructure is likely to provide a solid foundation on top of which the increased processing power of quantum computing, when it is ready for commercial deployment, can drive rapid expansions in uptake and decreases in cost, helping to fulfill a growing share of the world’s transactional demands.</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="ftda-us-21306630-4">How the New Triad of 21st Century Technologies Could Change Society</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Use of these new technologies is already driving innovation and as the emerging models mature, additional shifts in how society operates are likely to occur. Today’s platform economy now dominates commerce, but signs of a new engagement model are already becoming evident.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Many-to-Many Becomes Peer-to-Peer</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Platform-based business models rely on a sponsoring entity that sits at the center of all interactions. Travelers listing their homes or booking on Airbnb must utilize the corporate Airbnb entity to manage access, collect and distribute payments, monitor comments, and handle disputes. This is true of all social media offerings, commercial marketplaces, ride-sharing apps, streaming services, and the entirety of platform economy leaders.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The data these platforms collect has become the fuel for them to analyze and influence the use of their services and shape customer perceptions. They view data created via use of their platform as proprietary and either charge the users to access the information or sell it to others at a profit. Platform providers can block users and cut off access to their networks. They can change pricing models and end access to certain services at will. Users drive the success of these platforms, but the platform owners retain the power to dictate how the ecosystem operates, and many of the decisions they make will be to satisfy their shareholders.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The more successful a platform business becomes, the more tension there is between shareholders and users. While these offerings support a many-to-many approach and allow businesses and individuals to be both suppliers and consumers, the cost to the users is their willingness to abide by the platform provider’s rules, give up rights to the data their interactions generate, and pay the fees that they charge for access and services.</p><blockquote class="blockquote" style="margin-top: 0; margin-right: 0; margin-left: 0; font-style: normal; padding: 1em; border-left: 4px solid var(--accent); border-radius: 6px; color: var(--text-primary); background: var(--bg-secondary); margin-bottom: 1em;"><p class="p" style="display: block; font-size: 1em; letter-spacing: 0.02em; color: var(--text-primary); margin: 0;">Providers of the new crypto technologies are taking a different approach. Rather than building a company, they are building networks. These offerings are run not by management teams, but by foundations. To use the networks, builders or consumers must purchase the utility token issued by the network.</p></blockquote><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">If a customer wants to use an app such as Compound a decentralized financial protocol on the Ethereum network, they must buy and pay with ether ($COMP) to record their transaction. Owning COMP or other cryptocurrency tokens entitle the holder to propose and vote on protocol changes that influence the business strategy and direction of the network.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Users are the owners of the network in this model. Any user can put forward a suggestion on how to improve the network or influence its direction. Accepted propositions are voted upon and typically require 51% approval of voting members to pass although some changes require a supermajority. The most incentivized users are the ones most likely to vote and thus influence the business direction of the network. It is an approach that relies on direct participation and agreement amongst peers.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Incentivizing users by increasing their ownership is an important tactic to build the network. Foundations give out grants to developers to deploy applications on the network, pay bug bounties for them to discover and address any security risks or flaws, and offer rewards for those that perform services that advance the network interests such as choosing to be a network node and verify transactions.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Most importantly, the data being created by use of the network is freely available to all users and is distributed to every node on the network free of charge. Anyone with internet access can use the network, purchase the network cryptocurrency, be eligible to join and vote in the foundation, and earn rewards that extend their ownership. It is a completely new peer-to-peer model of engagement.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Peer-to-Peer Alongside Machine-to-Machine</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Another engagement model is also emerging in parallel to peer-to-peer. AI agents are building a new machine-to-machine ecosystem. AI agents have their own unique identities. They are programmed to fulfill multi-task actions, and they can set up and manage their own programmable wallets to achieve that goal. This allows them to initiate and receive payments without human intervention.</p><blockquote class="blockquote" style="margin-top: 0; margin-right: 0; margin-left: 0; font-style: normal; padding: 1em; border-left: 4px solid var(--accent); border-radius: 6px; color: var(--text-primary); background: var(--bg-secondary); margin-bottom: 1em;"><p class="p" style="display: block; font-size: 1em; letter-spacing: 0.02em; color: var(--text-primary); margin: 0;">Estimates are that the machine-to-machine payments market will grow from $7.84 billion in 2025 to $52.62 billion by 2030—a +46.3% CAGR. [7]</p></blockquote><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Traditional payment processors lack the architectural foundation to support this growth. While rapid payment networks such as VisaNet can handle ~1,700 to 8,500 transactions per second, these transactions are for authorization only. The dispersal of funds still relies on traditional banking rails with cutoff times and non-24/7 windows and can thus take 1-3 business days for merchants to receive payment.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Comparatively, Solana, one of the higher throughput blockchains handles ~400 transactions per second and typically surges to more than 2,000 transactions per second during periods of peak demand, but each transaction is final and payment is made immediately upon verification. [8] New protocols such as the x402 are designed to facilitate these blockchain-based payments and enable near-zero fees and near-instant settlement with preconfirmation times as low as 200 milliseconds. [9]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">This low friction, low-cost performance is critical for the emerging AI-agent micropayment industry where average payments are only a few cents, with an average transaction of $0.31 and many per-call transactions in the $0.001 to $0.10 range. [9] This tiny amount is often less than the typical credit card or payment network processing fee. As a result, the new machine-to-machine ecosystem is being built using programmable wallets on blockchain rails and relies on stablecoins and cryptocurrencies as forms of remuneration.</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="ftda-us-21306630-5">Conclusion</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Adoption of key 20th Century technologies evolved over decades and resulted in iterative advances in the capabilities, access, and services they support. Individuals, businesses, and institutions utilized these foundational offerings to innovate. Wave after wave of new enterprises emerged, each pushing boundaries to redefine engagement and the ways that society operated.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Continued advances are now bringing forth a new set of technologies that progress far beyond earlier generations.</p><ul class="ul" style="list-style: circle; padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Artificial intelligence is not just a tool that makes human interactions faster or more effective but is becoming a self-executing force that can plan, initiate, manage and fulfill activities on its own.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Crypto technologies are not just enhanced databases, software, and operating systems, but instead offer a decentralized, open-access method for building apps and transacting that breaks down the barrier between owners and users of networks.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Quantum computing is not just an extrapolation of the trend toward growing computational power, but an exponential leap and change in approach that will enable exploration of problems at a size and of a complexity that has never been contemplated.</li></ul><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Already, the early innovators leveraging these technologies are creating businesses that rely on either peer-to-peer or machine-to-machine engagement models that challenge the economics of today’s commerce.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">How these abilities may change society is just beginning to be understood, but several signposts are emerging. New businesses are being built on the premise of 24/7/365 access, instant settlement, shared ownership, user incentivization, and intelligent automation that requires little to no human intervention. Anticipating how these characteristics will alter behavior and identifying early leaders will help to define the next wave of innovation for the 21st Century.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Sources:</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">[1] SABRE Airline Reservation System - Engineering and Technology History, ethw<br>[2] Online Trading: An Internet Revolution, 1999, MIT<br>[3] Data Statistics (2026) How much data is there in the world?<br>[4] Meta&#39;s Muse hits 10M US downloads in 40 days, a milestone reached by only 11 other apps, TechCrunch<br>[5] This AI startup has only 14 employees - and a fresh $10 billion valuation , Morningstar<br>[6] Crypto number of validators by project, Token Terminal<br>[7] 45 Agent-to-Agent Payment Stats for 2026, Nevermined<br>[8] Visa Crypto Thought Leadership – A deep dive on Solana | Visa<br>[9] 35 AI Micropayment Infrastructure Statistics, Nevermined<br>[10] ibid</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">What are the risks?</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">All investments involve risks, including possible loss of principal.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Blockchain and cryptocurrency investmentsare subject to various risks, including inability to develop digital asset applications or to capitalize on those applications, theft, loss, or destruction of cryptographic keys, the possibility that digital asset technologies may never be fully implemented, cybersecurity risk, conflicting intellectual property claims, and inconsistent and changing regulations. Speculative trading in bitcoins and other forms of cryptocurrencies, many of which have exhibited extreme price volatility, carries significant risk; an investor can lose the entire amount of their investment. Blockchain technology is a new and relatively untested technology and may never be implemented to a scale that provides identifiable benefits. If a cryptocurrency is deemed a security, it may be deemed to violate federal securities laws. There may be a limited or no secondary market for cryptocurrencies.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Stablecoins represent a new and rapidly evolving technological development which may be subject to regulatory uncertainty, competitive pressures, security risk, limited performance history and potential volatility. There may be risks associated with the issuance, redemption, transfer, custody, and record keeping of tokens maintained and recorded primarily on a blockchain.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Digital assets are subject to risks relating to immature and rapidly developing technology, security vulnerabilities of this technology, (such as theft, loss, or destruction of cryptographic keys), conflicting intellectual property claims, credit risk of digital asset exchanges, regulatory uncertainty, high volatility in their value/price, unclear acceptance by users and global marketplaces, and manipulation or fraud. Portfolio managers, service providers to the portfolios and other market participants increasingly depend on complex information technology and communications systems to conduct business functions. These systems are subject to a number of different threats or risks that could adversely affect the portfolio and their investors, despite the efforts of the portfolio managers and service providers to adopt technologies, processes and practices intended to mitigate these risks and protect the security of their computer systems, software, networks and other technology assets, as well as the confidentiality, integrity and availability of information belonging to the portfolios and their investors.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Important legal information</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Discussions may be theoretical in nature and concepts discussed may not come to pass. This material is intended to be of general interest only and should not be construed as individual investment advice or a recommendation or solicitation to buy, sell or hold any security or to adopt any investment strategy. It does not constitute legal or tax advice. This material may not be reproduced, distributed or published without prior written permission from Franklin Templeton.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The views expressed are those of the investment manager and the comments, opinions and analyses are rendered as at publication date and may change without notice. The underlying assumptions and these views are subject to change based on market and other conditions and may differ from other portfolio managers or of the firm as a whole. The information provided in this material is not intended as a complete analysis of every material fact regarding any country, region or market. There is no assurance that any prediction, projection or forecast on the economy, stock market, bond market or the economic trends of the markets will be realized. The value of investments and the income from them can go down as well as up and you may not get back the full amount that you invested. Past performance is not necessarily indicative nor a guarantee of future performance. All investments involve risks, including possible loss of principal.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Any research and analysis contained in this material has been procured by Franklin Templeton for its own purposes and may be acted upon in that connection and, as such, is provided to you incidentally. Data from third party sources may have been used in the preparation of this material and Franklin Templeton (&quot;FT&quot;) has not independently verified, validated or audited such data. Although information has been obtained from sources that Franklin Templeton believes to be reliable, no guarantee can be given as to its accuracy and such information may be incomplete or condensed and may be subject to change at any time without notice. The mention of any individual securities should neither constitute nor be construed as a recommendation to purchase, hold or sell any securities, and the information provided regarding such individual securities (if any) is not a sufficient basis upon which to make an investment decision. FT accepts no liability whatsoever for any loss arising from use of this information and reliance upon the comments, opinions and analyses in the material is at the sole discretion of the user.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Products, services and information may not be available in all jurisdictions and are offered outside the U.S. by other FT affiliates and/or their distributors as local laws and regulation permits. Please consult your own financial professional or Franklin Templeton institutional contact for further information on availability of products and services in your jurisdiction.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Access your local website at <a href="http://www.franklinresources.com/all-sites" title="www.franklinresources.com/all-sites" style="color: var(--accent); text-decoration: none;">www.franklinresources.com/all-sites</a>.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Copyright © 2026 Franklin Templeton. All rights reserved.</p></section>
+  </div>
+      <footer class="tide-article-footer">
+      <p>作者：<a href="https://x.com/FTDA_US" rel="noopener">Franklin Templeton Digital Assets</a></p>
+      <p><a href="https://x.com/FTDA_US/status/2130663026713911667" rel="noopener">X 原帖</a>　2026-12-09　31 分钟</p>
+    </footer>
+      </div>
+    </section>
+  </div>
+  <nav class="toc tide-pane-toc" id="tide-pane-toc" aria-label="On this page">
+      <a href="#ftda-us-21306630-1" data-toc="2">The 20th Century Innovation Drivers</a>
+      <a href="#ftda-us-21306630-2" data-toc="2">How the Merging of These Technologies Transformed Society</a>
+      <a href="#ftda-us-21306630-3" data-toc="2">The Next Triad of Technology Drivers – AI, Crypto Technologies &amp; Quantum Computing</a>
+      <a href="#ftda-us-21306630-4" data-toc="2">How the New Triad of 21st Century Technologies Could Change Society</a>
+      <a href="#ftda-us-21306630-5" data-toc="2">Conclusion</a>
+    </nav>
+  <div class="tide-reader-panel" id="tide-reader-panel" hidden>
+  <div class="tide-reader-row">
+    <span class="tide-reader-label">背景</span>
+    <div class="tide-reader-choices">
+      <button type="button" data-reader-choice="theme" data-value="dark">夜间</button>
+      <button type="button" data-reader-choice="theme" data-value="light">日间</button>
+      <button type="button" data-reader-choice="theme" data-value="sepia">护眼</button>
+    </div>
+  </div>
+  <div class="tide-reader-row">
+    <span class="tide-reader-label">字色</span>
+    <div class="tide-reader-choices">
+      <button type="button" data-reader-choice="tone" data-value="normal">标准</button>
+      <button type="button" data-reader-choice="tone" data-value="soft">柔和</button>
+    </div>
+  </div>
+  <div class="tide-reader-row">
+    <span class="tide-reader-label">字号</span>
+    <div class="tide-reader-choices">
+      <button type="button" data-reader-choice="size" data-value="normal">正常</button>
+      <button type="button" data-reader-choice="size" data-value="large">大</button>
+      <button type="button" data-reader-choice="size" data-value="xlarge">特大</button>
+    </div>
+  </div>
+  <div class="tide-reader-row">
+    <span class="tide-reader-label">字体</span>
+    <div class="tide-reader-choices">
+      <button type="button" data-reader-choice="font" data-value="cormorant">Cormorant</button>
+      <button type="button" data-reader-choice="font" data-value="charter">Charter</button>
+      <button type="button" data-reader-choice="font" data-value="georgia">Georgia</button>
+    </div>
+  </div>
+</div>
+  <script id="tide-reader-script">
+(function () {
+  var root = document.documentElement;
+  // 四个维度 → (localStorage 键, <html> 上的属性)
+  var DIM = {
+    theme: ['theme', 'data-theme'],
+    size: ['fontSize', 'data-font-size'],
+    font: ['bodyFont', 'data-font-body'],
+    tone: ['textTone', 'data-text-tone']
+  };
+  // 正文字体：没选过时两个区各有各的默认（文章区 Charter，主站 Cormorant），
+  // 所以当前值要从计算样式里读，不能只看有没有存过。
+  var FONTS = ['cormorant', 'charter', 'georgia'];
+
+  function read(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function write(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) {}
+  }
+
+  function currentFont() {
+    var raw = '';
+    try {
+      raw = getComputedStyle(root).getPropertyValue('--font-body') || '';
+    } catch (e) {}
+    var first = raw.split(',')[0].replace(/["']/g, '').trim().toLowerCase();
+    for (var i = 0; i < FONTS.length; i++) {
+      if (first.indexOf(FONTS[i]) === 0) return FONTS[i];
+    }
+    return FONTS[0];
+  }
+
+  function current(kind) {
+    if (kind === 'font') return currentFont();
+    var attr = DIM[kind][1];
+    return root.getAttribute(attr) || (kind === 'theme' ? 'dark' : 'normal');
+  }
+
+  function apply(kind, value) {
+    var d = DIM[kind];
+    if (!d) return;
+    root.setAttribute(d[1], value);
+    write(d[0], value);
+    // 主站页脚有一行主题提示 —— 面板改了主题，那行字要跟上。
+    var label = document.getElementById('theme-label');
+    if (label && kind === 'theme') {
+      // 页脚那行字显示的是「当前是什么主题」—— 面板取代了原来的一键切换，
+      // 没有「点一下会变成什么」可说了。
+      label.textContent = value === 'dark' ? 'Dark Mode'
+        : value === 'light' ? 'Light Mode' : 'Sepia Mode';
+    }
+    mark();
+  }
+
+  // 把当前值标在对应的按钮上。
+  function mark() {
+    var buttons = document.querySelectorAll('[data-reader-choice]');
+    for (var i = 0; i < buttons.length; i++) {
+      var b = buttons[i];
+      var on = b.getAttribute('data-value') === current(b.getAttribute('data-reader-choice'));
+      if (on) b.classList.add('is-on');
+      else b.classList.remove('is-on');
+    }
+  }
+
+  function panel() { return document.getElementById('tide-reader-panel'); }
+
+  function place(btn) {
+    var p = panel();
+    if (!p || !btn) return;
+    var r = btn.getBoundingClientRect();
+    p.style.top = Math.round(r.bottom + 8) + 'px';
+    var left = Math.round(r.left);
+    var max = window.innerWidth - p.offsetWidth - 12;
+    p.style.left = Math.max(12, Math.min(left, max)) + 'px';
+  }
+
+  function open(btn) {
+    var p = panel();
+    if (!p) return;
+    p.hidden = false;
+    place(btn);
+    mark();
+  }
+
+  function close() {
+    var p = panel();
+    if (p) p.hidden = true;
+  }
+
+  function toggle(btn) {
+    var p = panel();
+    if (!p) return;
+    if (p.hidden) open(btn);
+    else close();
+  }
+
+  // 存过的选择要盖到 <html> 上 —— 主题与字号的主题脚本也会写同样的属性，
+  // 值是一样的（同一个键），所以谁先写都一样。
+  function restore() {
+    for (var kind in DIM) {
+      if (!Object.prototype.hasOwnProperty.call(DIM, kind)) continue;
+      var v = read(DIM[kind][0]);
+      if (v) root.setAttribute(DIM[kind][1], v);
+    }
+    mark();
+  }
+
+  document.addEventListener('click', function (ev) {
+    var choice = ev.target.closest ? ev.target.closest('[data-reader-choice]') : null;
+    if (choice) {
+      apply(choice.getAttribute('data-reader-choice'), choice.getAttribute('data-value'));
+      ev.preventDefault();
+      return;
+    }
+    var toggleBtn = ev.target.closest ? ev.target.closest('[data-reader-toggle]') : null;
+    if (toggleBtn) {
+      toggle(toggleBtn);
+      ev.preventDefault();
+      return;
+    }
+    var p = panel();
+    if (p && !p.hidden && !ev.target.closest('.tide-reader-panel')) close();
+  });
+
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') close();
+  });
+
+  window.addEventListener('resize', function () { close(); });
+
+  window.tideReader = { open: open, close: close, toggle: toggle, apply: apply };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', restore);
+  } else {
+    restore();
+  }
+})();
+</script>
+  <script>(function () {
+  function tideListPane() {
+    // 记住本页的真实地址（replaceState 会改 location.href）——后续点击的
+    // 相对链接按它解析，不再受已打开文章 URL 污染。
+    var pageUrl = location.href.split('#')[0];
+    var pane = document.getElementById('tide-pane');
+    var list = document.querySelector('.tide-sidebar');
+    if (!pane || !list) return;
+    // 目录高亮：两个页面共用一份实现。
+    if (window.tideTocSpy) window.tideTocSpy();
+    // 只在宽屏就地取回正文；窄屏点击仍是普通导航。
+    if (!window.matchMedia || !window.matchMedia('(min-width: 1100px)').matches) return;
+    var links = function () { return Array.prototype.slice.call(list.querySelectorAll('.tide-sidebar-nav a')); };
+    var clear = function () { while (pane.firstChild) pane.removeChild(pane.firstChild); };
+    var placeholder = function () {
+      var p = document.createElement('p');
+      p.className = 'tide-pane-placeholder';
+      p.textContent = '← 在左边选一篇文章';
+      return p;
+    };
+    var setActive = function (el) {
+      links().forEach(function (a) {
+        if (a === el) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    };
+    // 正文里的相对路径（封面 imgs/…）是按文章页 URL 写的；注入到另一个文档里
+    // 会解析到错误的地址 —— 404 就是封面不见的原因。注入前按文章自己的 URL
+    // 补全，与刷新直开文章页的表现一致。
+    var absolutize = function (source, articleUrl) {
+      Array.prototype.forEach.call(source.querySelectorAll('img[src]'), function (img) {
+        var src = img.getAttribute('src');
+        if (!src || /^[a-z]+:/i.test(src) || src[0] === '#' || src[0] === '/') return;
+        try {
+          img.setAttribute('src', new URL(src, articleUrl).href);
+        } catch (e) {}
+      });
+    };
+    // 文章页与列表页是同一套框架：文章页的 #tide-pane 里装的就是全文（连页脚
+    // 一起），这里整段搬过去 —— 点开看到的就是刷新后看到的，一个像素都不差。
+    // 跨文档搬节点用 importNode。
+    var show = function (doc, articleUrl) {
+      clear();
+      absolutize(doc.body, articleUrl);
+      var src = doc.getElementById('tide-pane');
+      if (src) {
+        Array.prototype.slice.call(src.childNodes).forEach(function (n) {
+          pane.appendChild(document.importNode(n, true));
+        });
+      }
+      // 大纲面板在 pane 外面，切文章时 clear() 清不到它 —— 自己清，防止叠加。
+      var tocHost = document.getElementById('tide-pane-toc');
+      if (tocHost) while (tocHost.firstChild) tocHost.removeChild(tocHost.firstChild);
+      var srcToc = doc.getElementById('tide-pane-toc');
+      if (srcToc && tocHost) {
+        Array.prototype.slice.call(srcToc.childNodes).forEach(function (n) {
+          tocHost.appendChild(document.importNode(n, true));
+        });
+      }
+      if (window.tideTocSpy) window.tideTocSpy();
+    };
+    var load = function (el) {
+      var url = el.getAttribute('href');
+      // 用脚本启动时的页面 URL 做基数：replaceState 会把文档 URL 改成已打开
+      // 的文章，后续点击的相对链接就解析错（/article/A/B/ → 404「没能加载」）。
+      var absUrl = new URL(url, pageUrl).href;
+      fetch(absUrl).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.text();
+      }).then(function (html) {
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        show(doc, absUrl);
+        history.replaceState(null, '', absUrl);
+      }).catch(function () {
+        clear();
+        pane.appendChild(placeholder());
+        var p = document.createElement('p');
+        p.textContent = '这篇文章没能加载出来。';
+        pane.appendChild(p);
+      });
+    };
+    list.addEventListener('click', function (ev) {
+      var a = ev.target.closest ? ev.target.closest('.tide-sidebar-nav a') : null;
+      if (!a) return;
+      ev.preventDefault();
+      setActive(a);
+      load(a);
+    });
+  }
+  document.addEventListener('DOMContentLoaded', tideListPane);
+})();</script>
+  <script>(function () {
+  function tideListDivider() {
+    var divider = document.getElementById('tide-divider');
+    var layout = document.querySelector('.tide-layout.two-column');
+    if (!divider || !layout) return;
+    if (!window.matchMedia || !window.matchMedia('(min-width: 1100px)').matches) return;
+    var MIN = 240, MAX_RATIO = 0.7, dragging = false, moved = false, startX = 0;
+    var clamp = function (px) {
+      var max = Math.round(layout.clientWidth * MAX_RATIO);
+      return Math.max(MIN, Math.min(max, px));
+    };
+    function onMove(ev) {
+      if (!dragging) return;
+      if (Math.abs(ev.clientX - startX) > 5) moved = true;
+      if (moved && !layout.classList.contains('collapsed')) {
+        var rect = layout.getBoundingClientRect();
+        layout.style.setProperty('--tide-col-left', clamp(ev.clientX - rect.left) + 'px');
+      }
+    }
+    function onUp() {
+      dragging = false;
+      document.body.style.cursor = '';
+      document.removeEventListener('mousemove', onMove);
+      document.removeEventListener('mouseup', onUp);
+      // 没拖动过就是点击：左栏整栏折叠/翻回，正文独占全宽。
+      if (!moved) layout.classList.toggle('collapsed');
+    }
+    divider.addEventListener('mousedown', function (ev) {
+      ev.preventDefault();
+      dragging = true; moved = false; startX = ev.clientX;
+      document.body.style.cursor = 'col-resize';
+      document.addEventListener('mousemove', onMove);
+      document.addEventListener('mouseup', onUp);
+    });
+  }
+  document.addEventListener('DOMContentLoaded', tideListDivider);
+})();</script>
+  <script>
+(function () {
+  var input = document.getElementById('tide-nav-search');
+  var nav = document.getElementById('tide-nav-index');
+  if (!input || !nav) return;
+  var groups = Array.prototype.slice.call(nav.querySelectorAll('.tide-nav-group'));
+  var empty = document.getElementById('tide-nav-empty');
+  var KEY = 'tide-nav-collapsed';
+
+  function readCollapsed() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(KEY) || '[]');
+      return Array.isArray(raw) ? raw : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function writeCollapsed() {
+    var ids = [];
+    groups.forEach(function (g) {
+      if (g.getAttribute('data-collapsed') === '1') ids.push(g.getAttribute('data-group'));
+    });
+    try { localStorage.setItem(KEY, JSON.stringify(ids)); } catch (e) {}
+  }
+
+  // 初始状态：读者收起过的组保持收起；当前文章所在的组永远展开
+  // （不然读者在文章页上找不到自己在哪一篇）。
+  var collapsed = readCollapsed();
+  groups.forEach(function (g) {
+    var id = g.getAttribute('data-group');
+    if (collapsed.indexOf(id) !== -1) g.setAttribute('data-collapsed', '1');
+    if (g.getAttribute('data-current') === '1') {
+      g.open = true;
+      return;
+    }
+    g.open = g.getAttribute('data-collapsed') !== '1';
+  });
+
+  // 折叠状态跟着 summary 的点击走。details 的 toggle 事件是异步派发的，
+  // 搜索也会改 open —— 所以这里读「点击之后」的 open，而不是监听 toggle。
+  nav.addEventListener('click', function (ev) {
+    var summary = ev.target && ev.target.closest ? ev.target.closest('summary') : null;
+    if (!summary) return;
+    var group = summary.parentElement;
+    if (!group || !group.classList.contains('tide-nav-group')) return;
+    setTimeout(function () {
+      if (group.open) group.removeAttribute('data-collapsed');
+      else group.setAttribute('data-collapsed', '1');
+      writeCollapsed();
+    }, 0);
+  });
+
+  input.addEventListener('input', function () {
+    var q = input.value.trim().toLowerCase();
+    var hits = 0;
+    groups.forEach(function (g) {
+      var author = (g.getAttribute('data-author') || '').toLowerCase();
+      var authorHit = q !== '' && author.indexOf(q) !== -1;
+      var links = Array.prototype.slice.call(g.querySelectorAll('a'));
+      var shown = 0;
+      links.forEach(function (a) {
+        var text = (a.textContent || '').toLowerCase();
+        var ok = q === '' || authorHit || text.indexOf(q) !== -1;
+        a.hidden = !ok;
+        if (ok) shown++;
+      });
+      if (q === '') {
+        g.hidden = false;
+        g.open = g.getAttribute('data-current') === '1' || g.getAttribute('data-collapsed') !== '1';
+      } else if (shown > 0) {
+        g.hidden = false;
+        g.open = true;   // 命中的组要展开，否则命中项藏在折起来的地方看不见
+      } else {
+        g.hidden = true;
+      }
+      hits += shown;
+    });
+    if (empty) empty.hidden = !(q !== '' && hits === 0);
+  });
+})();
+</script>
+</body>
+</html>

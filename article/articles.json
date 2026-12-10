@@ -1,6 +1,22 @@
 {
   "articles": [
     {
+      "slug": "ftda-us-21306630",
+      "title": "The New Triad: Technologies That Will Define the 21st Century",
+      "url": "https://blog.hao123456.cn/article/ftda-us-21306630/",
+      "author": "Franklin Templeton Digital Assets",
+      "authorUrl": "https://x.com/FTDA_US",
+      "translator": null,
+      "translatorUrl": null,
+      "source": "X",
+      "sourceUrl": "https://x.com/FTDA_US/status/2130663026713911667",
+      "published": "2026-12-09T21:57:06+08:00",
+      "excerpt": "By Sandy Kaul, Head of Digital Assets & Innovation, Franklin Templeton Crypto. AI. Quantum.",
+      "readingMinutes": 31,
+      "cover": "imgs/img-0.jpg",
+      "promo_cut": []
+    },
+    {
       "slug": "antibearthesis-21303697",
       "title": "How to master the game of money",
       "url": "https://blog.hao123456.cn/article/antibearthesis-21303697/",
