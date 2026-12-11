@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+      <title>How to articulate yourself intelligently</title>
+    <meta name="description" content="When I was young, I was always drawn to people who sounded intelligent.">
+    <meta name="author" content="DAN KOE">
+    <link rel="canonical" href="https://blog.hao123456.cn/article/thedankoe-20118273/">
+    <meta property="og:title" content="How to articulate yourself intelligently">
+    <meta property="og:description" content="When I was young, I was always drawn to people who sounded intelligent.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://blog.hao123456.cn/article/thedankoe-20118273/">
+    <meta property="og:image" content="https://blog.hao123456.cn/article/thedankoe-20118273/imgs/img-0.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta http-equiv="Cache-Control" content="no-cache">
+    <link rel="stylesheet" href="/article/assets/tide-theme.css?v=43686371">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to articulate yourself intelligently","description":"When I was young, I was always drawn to people who sounded intelligent.","author":{"@type":"Person","name":"DAN KOE","url":"https://x.com/thedankoe"},"source":{"@type":"SocialMediaPosting","name":"X","url":"https://x.com/thedankoe/status/2011827303962329458"},"datePublished":"2026-01-15T23:46:21+08:00","dateModified":"2026-01-15T23:46:21+08:00","mainEntityOfPage":"https://blog.hao123456.cn/article/thedankoe-20118273/","publisher":{"@type":"Organization","name":"潮汐 · Tides"},"image":"https://blog.hao123456.cn/article/thedankoe-20118273/imgs/img-0.jpg"}</script>
+    <script>(function () {
+  var root = document.documentElement;
+  var theme = localStorage.getItem('theme') || 'dark';
+  root.setAttribute('data-theme', theme);
+  root.setAttribute('data-font-size', localStorage.getItem('fontSize') || 'normal');
+  function label(t) { return t === 'light' ? '☾ 深色' : '☀ 浅色'; }
+  window.tideToggleTheme = function () {
+    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    var btn = document.getElementById('tide-theme-btn');
+    if (btn) btn.textContent = label(next);
+    return next;
+  };
+  document.addEventListener('DOMContentLoaded', function () {
+    var btn = document.getElementById('tide-theme-btn');
+    if (btn) btn.textContent = label(root.getAttribute('data-theme'));
+  });
+})();</script>
+    <style id="tide-reader-style">
+/* 阅读偏好面板 —— 主站与文章区共用 */
+.tide-reader-btn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  padding: 4px 10px;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+.tide-reader-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+.tide-reader-panel {
+  position: fixed;
+  z-index: 100;
+  min-width: 252px;
+  padding: 14px 16px 16px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 14px 44px rgba(0, 0, 0, 0.35);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.tide-reader-panel[hidden] { display: none; }
+.tide-reader-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.tide-reader-row:last-child { margin-bottom: 0; }
+.tide-reader-label {
+  flex: none;
+  width: 32px;
+  padding-top: 4px;
+  color: var(--text-tertiary);
+  letter-spacing: 0.12em;
+}
+.tide-reader-choices { display: flex; gap: 6px; flex-wrap: wrap; }
+.tide-reader-choices button {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 11px;
+  padding: 3px 8px;
+  transition: color var(--transition-fast), border-color var(--transition-fast),
+    background var(--transition-fast);
+}
+.tide-reader-choices button:hover { color: var(--accent); border-color: var(--accent); }
+.tide-reader-choices button.is-on {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+</style>
+    <script>(function () {
+  function init() {
+    if (window.tideTocObserver) {
+      window.tideTocObserver.disconnect();
+      window.tideTocObserver = null;
+    }
+    var links = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+    if (!links.length || !('IntersectionObserver' in window)) return;
+    var map = {};
+    links.forEach(function (a) {
+      var k = a.getAttribute('href').slice(1);
+      (map[k] = map[k] || []).push(a);
+    });
+    window.tideTocObserver = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        var group = map[entries[i].target.id];
+        if (!group || !entries[i].isIntersecting) continue;
+        document.querySelectorAll('.toc a[aria-current]').forEach(function (p) {
+          p.removeAttribute('aria-current');
+        });
+        group.forEach(function (a) { a.setAttribute('aria-current', 'true'); });
+      }
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    links.forEach(function (a) {
+      var el = document.getElementById(a.getAttribute('href').slice(1));
+      if (el) window.tideTocObserver.observe(el);
+    });
+  }
+  window.tideTocSpy = init;
+  document.addEventListener('DOMContentLoaded', init);
+})();</script>
+  </head>
+<body style="background: var(--bg-primary); font-family: Charter, 'Bitstream Charter', 'Songti SC', 'Source Han Serif SC', Georgia, serif; font-size: 17px; text-align: left;" class="tide-article-page">
+  <nav class="tide-topbar">
+      <a href="/">← 潮汐 · Tides</a>
+      <a href="/article/">文章</a>
+      <a href="/article/feed.xml">RSS</a>
+      <span class="tide-topbar-spacer"></span>
+      <button class="tide-reader-btn" type="button" data-reader-toggle>阅读</button>
+    </nav>
+  <div class="tide-layout two-column"><aside class="tide-sidebar">
+<nav class="tide-sidebar-nav" id="tide-nav-index" aria-label="文章索引">
+    <div class="tide-nav-tools">
+      <input type="search" id="tide-nav-search" class="tide-nav-search" placeholder="搜索标题或作者" aria-label="搜索文章标题或作者" autocomplete="off">
+      <p class="tide-nav-count">32 篇文章 · 18 位作者</p>
+    </div>
+      <details class="tide-nav-group" data-group="addyosmani" data-author="Addy Osmani">
+        <summary class="tide-sidebar-group-title">Addy Osmani<span class="tide-group-count">5</span></summary>
+        <a href="../addyosmani-21301987/">Good writing, with or without an agent</a>
+        <a href="../addyosmani-21280263/">Your Ambition is your Agent&#39;s Bottleneck.</a>
+        <a href="../addyosmani-21254922/">A practical guide to shipping with Claude Code</a>
+        <a href="../addyosmani-21225906/">How the Claude Code team thinks about verification</a>
+        <a href="../addyosmani-21146049/">How the Claude Code team does code review</a>
+      </details>
+      <details class="tide-nav-group" data-group="aihuman_37" data-author="三年七班班长">
+        <summary class="tide-sidebar-group-title">三年七班班长<span class="tide-group-count">1</span></summary>
+        <a href="../aihuman-37-21291444/">一周啃完一本书： 7 天深度阅读 SOP（附全套 Prompt ）</a>
+      </details>
+      <details class="tide-nav-group" data-group="anatolikopadze" data-author="Anatoli Kopadze">
+        <summary class="tide-sidebar-group-title">Anatoli Kopadze<span class="tide-group-count">1</span></summary>
+        <a href="../anatolikopadze-20578132/">Claude Can Do All of This. Most People Have No Idea.</a>
+      </details>
+      <details class="tide-nav-group" data-group="anthropic-com" data-author="Anthropic">
+        <summary class="tide-sidebar-group-title">Anthropic<span class="tide-group-count">2</span></summary>
+        <a href="../migrating-api-to-rust/">Migrating our Messages API to Rust</a>
+        <a href="../building-effective-agents/">Building effective AI agents</a>
+      </details>
+      <details class="tide-nav-group" data-group="antibearthesis" data-author="Noah">
+        <summary class="tide-sidebar-group-title">Noah<span class="tide-group-count">2</span></summary>
+        <a href="../antibearthesis-21303697/">How to master the game of money</a>
+        <a href="../antibearthesis-zh-21303697/">如何掌控金钱这场游戏</a>
+      </details>
+      <details class="tide-nav-group" data-group="birmeya" data-author="meya.">
+        <summary class="tide-sidebar-group-title">meya.<span class="tide-group-count">1</span></summary>
+        <a href="../birmeya-21307263/">Claude Second Brain: Folder Workflow &amp; Proof (Complete Guide)</a>
+      </details>
+      <details class="tide-nav-group" data-group="claude-com" data-author="Claude">
+        <summary class="tide-sidebar-group-title">Claude<span class="tide-group-count">2</span></summary>
+        <a href="../how-anthropics-engineers-turn-ideas-into-ai-agents/">How Anthropic&#39;s engineers turn ideas into AI agents</a>
+        <a href="../building-always-on-agents/">Building always-on agents</a>
+      </details>
+      <details class="tide-nav-group" data-group="ftda_us" data-author="Franklin Templeton Digital Assets">
+        <summary class="tide-sidebar-group-title">Franklin Templeton Digital Assets<span class="tide-group-count">1</span></summary>
+        <a href="../ftda-us-21306630/">The New Triad: Technologies That Will Define the 21st Century</a>
+      </details>
+      <details class="tide-nav-group" data-group="gregisenberg" data-author="GREG ISENBERG">
+        <summary class="tide-sidebar-group-title">GREG ISENBERG<span class="tide-group-count">2</span></summary>
+        <a href="../gregisenberg-21285468/">How to get dangerously good with AI agents (Claude, Grok Bot, Gemini etc)</a>
+        <a href="../gregisenberg-20123165/">How to win in your 20s (this applies to anyone ANY age)</a>
+      </details>
+      <details class="tide-nav-group" data-group="hussainibarra" data-author="Hussain Ibarra">
+        <summary class="tide-sidebar-group-title">Hussain Ibarra<span class="tide-group-count">2</span></summary>
+        <a href="../hussainibarra-21274282/">How smart people will succeed in the next 10 years (do this to stay relevant)</a>
+        <a href="../hussainibarra-21223596/">How to become dangerously well-spoken (use these 5 strategies)</a>
+      </details>
+      <details class="tide-nav-group" data-group="lotte_verheyden" data-author="Lotte">
+        <summary class="tide-sidebar-group-title">Lotte<span class="tide-group-count">1</span></summary>
+        <a href="../lotte-verheyden-21277866/">How to evaluate an agent skill</a>
+      </details>
+      <details class="tide-nav-group" data-group="mscizzz" data-author="msclz">
+        <summary class="tide-sidebar-group-title">msclz<span class="tide-group-count">1</span></summary>
+        <a href="../mscizzz-21271387/">Learn Anything So Fast People Think You’re Cheating</a>
+      </details>
+      <details class="tide-nav-group" data-group="ogmayank" data-author="Mayank">
+        <summary class="tide-sidebar-group-title">Mayank<span class="tide-group-count">1</span></summary>
+        <a href="../ogmayank-21287253/">How to rewire your vrain to enjoy difficult things in 30 days (The 5 stage dopamine reset)</a>
+      </details>
+      <details class="tide-nav-group" data-group="re7_ai" data-author="睿奇Re7">
+        <summary class="tide-sidebar-group-title">睿奇Re7<span class="tide-group-count">1</span></summary>
+        <a href="../re7-ai-21291027/">从哑巴英语到雅思口语 7 分水平：Gemini 4 Live 每天 20 分钟的完整练法</a>
+      </details>
+      <details class="tide-nav-group" data-group="rwayne" data-author="Roland.W">
+        <summary class="tide-sidebar-group-title">Roland.W<span class="tide-group-count">2</span></summary>
+        <a href="../rwayne-21301654/">为什么 Anthropic 企业 Agent 实战手册是一份极好的 FDE 教材（含全文翻译）</a>
+        <a href="../rwayne-21295429/">垂直领域小模型，将成为主流</a>
+      </details>
+      <details class="tide-nav-group" data-group="satyanadella" data-author="Satya Nadella">
+        <summary class="tide-sidebar-group-title">Satya Nadella<span class="tide-group-count">1</span></summary>
+        <a href="../satyanadella-21296017/">The Two Frontiers of Intelligence</a>
+      </details>
+      <details class="tide-nav-group" data-group="thedankoe" data-author="DAN KOE" data-current="1">
+        <summary class="tide-sidebar-group-title">DAN KOE<span class="tide-group-count">5</span></summary>
+        <a href="../chrishkai-21280197/">如何变得自律到令人发指 － Dan Koe 中文翻译</a>
+        <a href="../leo-xiaolei-21177792/">【译文】2027 年最赚钱的 AI 创业方向 -- By Dan Koe</a>
+        <a href="../thedankoe-20118273/" aria-current="true">How to articulate yourself intelligently</a>
+        <a href="../thedankoe-20107515/">How to fix your entire life in 1 day</a>
+        <a href="../thedankoe-20100421/">If you have multiple interests, do not waste the next 2-3 years</a>
+      </details>
+      <details class="tide-nav-group" data-group="trq212" data-author="Thariq">
+        <summary class="tide-sidebar-group-title">Thariq<span class="tide-group-count">1</span></summary>
+        <a href="../trq212-20528098/">Using Claude Code: The Unreasonable Effectiveness of HTML</a>
+      </details>
+    <p class="tide-nav-empty" id="tide-nav-empty" hidden>没有匹配的文章</p>
+    </nav>
+    </aside>
+    <div class="tide-divider" id="tide-divider" role="separator" aria-label="拖动调整左右栏比例"></div>
+    <section class="tide-pane" id="tide-pane" aria-live="polite">
+      <div class="tide-pane-body"><details class="toc-collapse">
+      <summary>本文目录</summary>
+      <nav class="toc">
+      <a href="#thedankoe-20118273-1" data-toc="2">The Inner Album Of Greatest Hits</a>
+      <a href="#thedankoe-20118273-2" data-toc="2">3 Methods To Articulate Yourself Intelligently</a>
+      <a href="#thedankoe-20118273-3" data-toc="2">Beginner – The Micro Story</a>
+      <a href="#thedankoe-20118273-4" data-toc="2">Intermediate – The Pyramid Principle</a>
+      <a href="#thedankoe-20118273-5" data-toc="2">Advanced – Cross Domain Synthesis</a>
+      </nav>
+    </details>
+  <div id="output">
+<h1 class="x-doc-title" style="font-size: 34px; font-weight: 800; line-height: 1.25; margin: 0 0 0.8em; text-align: left; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;">How to articulate yourself intelligently</h1>
+<p class="x-byline" style="margin: 0 0 1.4em; font-size: 14px; color: var(--text-tertiary); line-height: 1.7;"><a href="https://x.com/thedankoe" style="color: var(--text-primary); text-decoration: none; font-weight: 600;">DAN KOE @thedankoe</a> &nbsp;·&nbsp; <a href="https://x.com/thedankoe/status/2011827303962329458" style="color: var(--text-tertiary); text-decoration: none;">https://x.com/thedankoe/status/2011827303962329458</a></p>
+<section class="x-cover" style="margin: 0 0 1.5em; text-align: center;">
+  <img src="imgs/img-0.jpg" alt="" style="max-width: 100%; border-radius: 4px;"/>
+</section>
+<section class="container" style="font-family: Charter, 'Bitstream Charter', 'Songti SC', 'Source Han Serif SC', Georgia, serif; font-size: 17px; line-height: 1.75; text-align: left;"><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary); margin-top: 0 !important;">When I was young, I was always drawn to people who sounded intelligent.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">People like Alan Watts, Jordan Peterson, Daniel Schmachtenberger, or other individuals who could explain deep ideas in an interesting way. Most of the time, I didn’t understand what they were saying (because either I was too young or they overcomplicated everything they said), but since it sounded smart and articulate, I listened anyway and gave them my respect.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The thing is, I never thought I could do the same.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">That&#39;s not to say I am the most articulate person in the world right now. I&#39;m not. I just didn’t think my brain had the capacity to do that. I was a smart kid in school, but being good at taking tests is a much different skill than stringing together coherent thoughts about big problems and articulating them to someone else.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">I felt like I had to memorize entire books&#39; worth of information so that I could recite it on the spot, because I was trained to learn that way.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">But now, over a decade later, and without really trying to become articulate... my job, as a writer and self-proclaimed internet micro celebrity, is to articulate ideas in a useful or impactful way. Millions of people have chosen to read my thoughts on a screen over the past 6 years.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The thing is, I&#39;m quite boring. I&#39;m not an entertainer. I&#39;m not that funny either. I wouldn&#39;t even say that my writing is anywhere close to revolutionary. I say that in hopes of inspiring others like me who are a bit more reserved.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">So, maybe you’re a new creator who wants to stand out. Maybe you&#39;re a founder who wants to get more users for your software. Maybe you’re going on a podcast and don’t want to stumble over your words. Maybe you want to command presence in a company meeting or sales call. Or, maybe you just want to be a more interesting person.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">I’ve put together 3 methods to articulate yourself intelligently, and I’ve ordered them from beginner to advanced. These are what I use when it’s time to write or speak.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">But there’s something more important that must come before.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">First, we need to build our inner album of greatest hits.</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="thedankoe-20118273-1">The Inner Album Of Greatest Hits</h2><blockquote class="blockquote" style="margin-top: 0; margin-right: 0; margin-left: 0; font-style: normal; padding: 1em; border-left: 4px solid var(--accent); border-radius: 6px; color: var(--text-primary); background: var(--bg-secondary); margin-bottom: 1em;"><p class="p" style="display: block; font-size: 1em; letter-spacing: 0.02em; color: var(--text-primary); margin: 0;">If you want to articulate yourself intelligently, you need a pool of 8-10 of your biggest ideas that can be connected to almost any topic. Then, when it’s time to write or speak in any situation, you have a starting point that you’ve already thought through hundreds of times before.</p></blockquote><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">I’ve been getting invited onto more big podcasts.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">But these are much, much different than the ones I was invited on when I was just starting out.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">There is a lot on the line. These big podcasters pour tens of thousands of dollars (if not more) into the quality of their production. It’s nerve-racking. And since hundreds of thousands of people may listen to the podcast, I feel like I am responsible for providing as much value as I possibly can.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">I’m not the best podcast guest yet.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">When I listen back to them, I’m always kicking myself about how I could have said something better.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">And that leads to the problem.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">I’ve written 2 books.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Thousands of social posts.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Hundreds of newsletters and YouTube videos.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">It’s obvious to me which ideas are the most valuable. It’s obvious which ideas have the most views or have led to the most DMs about how this “changed their life.” It’s obvious that I really only have 8-10 big ideas that represent my brand and the value I can provide. I’ve spent countless hours refining those ideas.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Those are the ideas people want to hear.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Those are the ideas that introduce new listeners to who I am.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">But that’s my biggest mental hurdle... I don’t want to sound like I’m repeating myself.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">So when I get on a podcast, or am asked to speak in front of a crowd, I avoid saying the things that I’ve already said well. My mind goes blank and I have to force something out to avoid an awkwardly long pause. I want to somehow come up with this mindblowing idea on the spot, when I know that’s not how ideas work. Ideas require time to dissect and explore.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Jordan Peterson, in his prime, was known for his articulation. He was captivating. Why? Look at his body of work and it’s obvious. If you do not have a body of work around the topics you wish to articulate yourself, you may want to increase your expectations as to the work you have ahead of you.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Now, why do you listen to your favorite musician?</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Because they have a specific sound or style that you enjoy. Most of their music sounds the same with slight variations here and there. You can listen to a few seconds of their song and know exactly which artist plays it.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">If an EDM artist immediately decided to switch to country music, their first track would be horrible, as most first iterations are, and most of their audience would not like it.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The same applies to being a creator, writer, speaker, or just a person who wants to be able to articulate themselves.</p><blockquote class="blockquote" style="margin-top: 0; margin-right: 0; margin-left: 0; font-style: normal; padding: 1em; border-left: 4px solid var(--accent); border-radius: 6px; color: var(--text-primary); background: var(--bg-secondary); margin-bottom: 1em;"><p class="p" style="display: block; font-size: 1em; letter-spacing: 0.02em; color: var(--text-primary); margin: 0;">You need to write or speak, thousands of times, until your best ideas are obvious. By nature, you must repeat yourself, because the most important ideas deserve to be repeated, and how else are you going to refine them?</p></blockquote><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">You can think of these “big ideas” as tweets.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">In my writing, I have a few topics that I talk about frequently: one-person businesses, practical philosophy, how to master your mind, lifestyle design, etc.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">For each of those topics, I have a few short-form posts I’ve written that hit hard.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">When I think about it, the best speakers on a podcast are those who don’t answer the question the host asks directly.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">They don’t say, “Umm well, good question, I’ve talked about that topic before and here’s the answer.”</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Instead, they speak their best idea on that topic with confidence, then expand on it with supporting points. Not only does this keep the listener engaged, leading to the podcast doing better and more people wanting you to come on their podcasts (compounding into more success for you), but it’s also a clippable moment. If your idea has already gone viral (or achieved any other metric, like getting more users, clients, investors, talent, etc), it will probably do so again when they post the clip of you speaking.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Alex Hormozi is great at this.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">If a podcast host were to ask him, “What’s the greatest skill you can learn in today’s world?”</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Hormozi could just say “sales” or “offer creation,” but he understands that there are levels to this, so he would probably respond with his second most viral tweet:</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">“The single greatest skill you can develop is the ability to stay in a great mood in the absence of things to be in a great mood about.”</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Not only is that something the audience wouldn’t expect, meaning it’s novel, but it sets both Hormozi and the host up for an interesting conversation that people want to listen to.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">And, it already has 105 thousand likes, so when it’s clipped, that simple decision from Hormozi to articulate that specific idea will lead to exponentially more results than if he were to try to say something new.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Makes sense, but how do we actually practice this, from beginner to advanced?</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="thedankoe-20118273-2">3 Methods To Articulate Yourself Intelligently</h2><blockquote class="blockquote" style="margin-top: 0; margin-right: 0; margin-left: 0; font-style: normal; padding: 1em; border-left: 4px solid var(--accent); border-radius: 6px; color: var(--text-primary); background: var(--bg-secondary); margin-bottom: 1em;"><p class="p" style="display: block; font-size: 1em; letter-spacing: 0.02em; color: var(--text-primary); margin: 0;">If you don’t know what to learn, start writing. Not because writing is some shortcut your can’t stop looking for, but because writing teaches you how to think, how to learn, and how to inspire people to care about what you do.</p></blockquote><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">I call myself a writer, because it&#39;s a convenient label, but I don’t actually consider myself one.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">I don’t care about grammar. I don’t care about how clever I sound (most of the time). I don’t care if my sentences run on and don’t read the best. Yet those things haven&#39;t seemed to matter for reaching millions of readers. The internet has drastically changed what&#39;s possible for those with great ideas.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Throughout my journey as a “writer,” I’ve realized that writing is so much more than stringing sentences together. If thinking were a puzzle, writing is putting the pieces together.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">So, if you want to become articulate, you should probably start writing. That is, you should start writing intentionally, because you already write every single day.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">You text your family and friends. You email your prospects, clients, and coworkers. And depending on your work, you may write project outlines, feedback, proposals, and more.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">If you really think about it, the foundation of media (which is how you or your employer gets your work in front of people and persuades them to care about your work, so you can survive and get paid) is writing. Media, right now, is what everyone is fighting for. If you want to succeed in any venture, you must go where the attention is, and you must take your piece of the pie. Right now, the attention is on social media, YouTube, podcasts, and advertisements like Facebook ads. All of which require you to articulate persuasively in the form of video scripts, posts, sales copywriting, post captions, and anywhere else that someone is reading a written post or spoken script, which is nearly everything.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">That’s how you practice articulating your ideas. You set aside time to write about the topics you want to be articulate with. As a bonus, by posting your ideas in public (literally one 10 second extra step), you get direct feedback in the form of engagement as to which are the most impactful. Building an audience also doesn’t hurt. Free distribution for your work, product, or service is great.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">With that said, how do you actually start practicing articulation in the form of writing?</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Here are 3 frameworks.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">These alone will help you blow past everyone else who starts without a plan.</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="thedankoe-20118273-3">Beginner – The Micro Story</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The mind is a story engine.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Humans can’t help but pay attention to a story, especially if it’s short and impactful. Once you learn how to do it well, you can effectively short-circuit someone’s brain into being interested in the topic you are talking about.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The foundation of a story is transformation. This does not have to be a transformation about a specific person, like in a novel. A transformation can be as simple as introducing a problem and giving a solution.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">If we want to make that a bit more impactful, here’s how you structure what you want to say:</p><ul class="ul" style="list-style: circle; padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Problem – state a relatable problem that you’ve observed or experienced before. This grounds the idea and makes people curious about the solution (storytelling in a nutshell).</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Amplify – illustrate how that problem leads to a negative outcome if it is not solved. This both increases the desire for a solution and makes the solution perceived as that much more valuable.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Solution – state the solution to the problem. In a short paragraph, this can be one sentence or a short list. In a long newsletter, article, or script, this can be all of the key points with their explanations. The problem and amplification would account for the hook.</li></ul><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">We could complicate this more if we wanted, but this is just a beginner way to get started. To learn more about this, attempt to spot it while you&#39;re scrolling on X. Once you see it, you can&#39;t unsee it.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">If you’ve studied copywriting or marketing at all, you’ve seen this before. It&#39;s so simple, yet so powerfully taps into human psychology if the person on the receiving end actually has the problem and desires the solution. After 6 years of doing this, it’s still my go-to when I need a way to articulate a thought fast. I have an idea and immediately start thinking of a problem related to it.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Now, of course, this is assuming you already have an idea to write about.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">If you don’t, you need to hunt for them. You need to read old books, go down rabbit holes on a topic, listen to a new podcast, or just sit with your thoughts and follow them until you reach a compelling insight.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">When you “hunt” for an idea, you aren’t just letting the information go in one ear and out the other. You are listening intently for an idea that you wish you wrote.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Then you jot it down so you don’t lose it.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Then you articulate it in your own words using these frameworks so that it takes a new shape.</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="thedankoe-20118273-4">Intermediate – The Pyramid Principle</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The Pyramid Principle is a communication framework that structures ideas in a hierarchical, logical way to make information more palatable and persuasive.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">It’s pretty simple.</p><ul class="ul" style="list-style: circle; padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Start with the main idea (the key conclusion or recommendation)</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Support it with key arguments (usually 3-5 key points)</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Provide detailed evidence (data, examples, analysis)</li></ul><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Unlike most content today that waits to give you the answer until the end of the video, this takes an answer-first approach.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">This works perfectly with our example from before about Hormozi on a podcast.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">If his answer to “What is the greatest skill to learn?” was:</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">“The single greatest skill you can develop is the ability to stay in a great mood in the absence of things to be in a great mood about.”</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">That can serve as the answer at the top of the pyramid.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Then, he could support it with key arguments as to why that is the greatest skill to learn. All you have to do is ask &quot;why&quot; 3-5 times and provide solid reasoning.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">After that, he can give examples from his own life, data about being in a great mood, or anecdotes from clients.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">So, this is a great way to either expand on key points in a newsletter, thread, or YouTube video. You can also use it to start a meeting or conversation off on an interesting note. And of course, it can be used as a way to respond to questions on a podcast.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Start with a great idea, make an argument about it, then support it with data.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Now, if you struggle to continue writing or speaking, this next framework will help with that.</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="thedankoe-20118273-5">Advanced – Cross Domain Synthesis</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">This one is my favorite because I have multiple interests.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">It’s hard for me to stick to one topic or niche. I love studying psychology, philosophy, business, design, tech, health, and really anything that gives me the tools to live a better life.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">This is how I tend to structure most of my writing, outside of the ones where I am focused on a singular topic (like this one).</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Here it is:</p><ul class="ul" style="list-style: circle; padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Problem and amplify – your introduction should state a relatable problem and illustrate what happens if that problem is not solved.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Cross-domain synthesis – note patterns or concepts from your other interests that help support your argument. If I’m talking about deep work, I can use the concept of entropy from physics to illustrate how distraction works. This teaches my audience something new, and I can sleep well knowing that all other deep work content out there does not do this.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Unique process or solution – give a list of ideas or steps that best solve the problem you introduced at the beginning, solidifying the transformation. These should come from your own contemplation rather than someone else’s prescription.</li></ul><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">In practice, you would have the title of your piece (or no title if you&#39;re drunk having a weirdly deep conversation with a homeless man), the introduction with the problem, a section that teaches a concept from another discipline or interest, then a unique way to solve the problem in the form of multiple sections describing each key point.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The problem here is that this leads to something very long like a newsletter, book chapter, YouTube video, or even a solo podcast.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">If you’re just starting out, you’ll be staring at a blank screen because you don’t know how to fill in each section.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Luckily, writing is like legos with ideas, and ideas come in predictable forms. If you understand those forms, you can guide your mind to brainstorming what to write next. Here are a few easy ones:</p><ul class="ul" style="list-style: circle; padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Pain point – if I don’t know how to start writing or speaking, I start with a relevant pain point, and ideas start to flow from there.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Example – once you&#39;ve started, you can throw an example in anywhere. This grounds what you are saying.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Personal story – think of a time in your life that relates to what you are writing about. This can go anywhere.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Statistic – research a truthful statistic that adds more authority to your point.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Metaphor – explain a complex idea as if you are talking to a child. Alan Watts is incredible at this.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Quote – include a quote that justifies what you are saying. Quotes are easy because they are almost always great ideas.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Reframe – give people a different perspective on the point you just discussed.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• What, how, or why – when all else fails, simply ask what, how, or why? Thinking is questioning.</li></ul><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">These are the “legos” that compose most of my outlines. I tend to cycle through all of them in my head. Once you get the hang of it, it becomes second nature, and your thinking process starts to rewire.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">I hope that was helpful enough to get you started.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">– Dan</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">I send out letters like these 1-2x a week. If you&#39;d rather get it in your inbox so you don&#39;t have to rely on the algorithm to show it to you, <a href="https://letters.thedankoe.com" title="join here" style="color: var(--accent); text-decoration: none;">join here</a>. You can also read my book free, other letters, etc.</p>
+    
+  
+    
+  
+    
+  </section>
+  </div>
+      <footer class="tide-article-footer">
+      <p>作者：<a href="https://x.com/thedankoe" rel="noopener">DAN KOE</a></p>
+      <p><a href="https://x.com/thedankoe/status/2011827303962329458" rel="noopener">X 原帖</a>　2026-01-15　15 分钟</p>
+    </footer>
+      </div>
+    </section>
+  </div>
+  <nav class="toc tide-pane-toc" id="tide-pane-toc" aria-label="On this page">
+      <a href="#thedankoe-20118273-1" data-toc="2">The Inner Album Of Greatest Hits</a>
+      <a href="#thedankoe-20118273-2" data-toc="2">3 Methods To Articulate Yourself Intelligently</a>
+      <a href="#thedankoe-20118273-3" data-toc="2">Beginner – The Micro Story</a>
+      <a href="#thedankoe-20118273-4" data-toc="2">Intermediate – The Pyramid Principle</a>
+      <a href="#thedankoe-20118273-5" data-toc="2">Advanced – Cross Domain Synthesis</a>
+    </nav>
+  <div class="tide-reader-panel" id="tide-reader-panel" hidden>
+  <div class="tide-reader-row">
+    <span class="tide-reader-label">背景</span>
+    <div class="tide-reader-choices">
+      <button type="button" data-reader-choice="theme" data-value="dark">夜间</button>
+      <button type="button" data-reader-choice="theme" data-value="light">日间</button>
+      <button type="button" data-reader-choice="theme" data-value="sepia">护眼</button>
+    </div>
+  </div>
+  <div class="tide-reader-row">
+    <span class="tide-reader-label">字色</span>
+    <div class="tide-reader-choices">
+      <button type="button" data-reader-choice="tone" data-value="normal">标准</button>
+      <button type="button" data-reader-choice="tone" data-value="soft">柔和</button>
+    </div>
+  </div>
+  <div class="tide-reader-row">
+    <span class="tide-reader-label">字号</span>
+    <div class="tide-reader-choices">
+      <button type="button" data-reader-choice="size" data-value="normal">正常</button>
+      <button type="button" data-reader-choice="size" data-value="large">大</button>
+      <button type="button" data-reader-choice="size" data-value="xlarge">特大</button>
+    </div>
+  </div>
+  <div class="tide-reader-row">
+    <span class="tide-reader-label">字体</span>
+    <div class="tide-reader-choices">
+      <button type="button" data-reader-choice="font" data-value="cormorant">Cormorant</button>
+      <button type="button" data-reader-choice="font" data-value="charter">Charter</button>
+      <button type="button" data-reader-choice="font" data-value="georgia">Georgia</button>
+    </div>
+  </div>
+</div>
+  <script id="tide-reader-script">
+(function () {
+  var root = document.documentElement;
+  // 四个维度 → (localStorage 键, <html> 上的属性)
+  var DIM = {
+    theme: ['theme', 'data-theme'],
+    size: ['fontSize', 'data-font-size'],
+    font: ['bodyFont', 'data-font-body'],
+    tone: ['textTone', 'data-text-tone']
+  };
+  // 正文字体：没选过时两个区各有各的默认（文章区 Charter，主站 Cormorant），
+  // 所以当前值要从计算样式里读，不能只看有没有存过。
+  var FONTS = ['cormorant', 'charter', 'georgia'];
+
+  function read(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function write(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) {}
+  }
+
+  function currentFont() {
+    var raw = '';
+    try {
+      raw = getComputedStyle(root).getPropertyValue('--font-body') || '';
+    } catch (e) {}
+    var first = raw.split(',')[0].replace(/["']/g, '').trim().toLowerCase();
+    for (var i = 0; i < FONTS.length; i++) {
+      if (first.indexOf(FONTS[i]) === 0) return FONTS[i];
+    }
+    return FONTS[0];
+  }
+
+  function current(kind) {
+    if (kind === 'font') return currentFont();
+    var attr = DIM[kind][1];
+    return root.getAttribute(attr) || (kind === 'theme' ? 'dark' : 'normal');
+  }
+
+  function apply(kind, value) {
+    var d = DIM[kind];
+    if (!d) return;
+    root.setAttribute(d[1], value);
+    write(d[0], value);
+    // 主站页脚有一行主题提示 —— 面板改了主题，那行字要跟上。
+    var label = document.getElementById('theme-label');
+    if (label && kind === 'theme') {
+      // 页脚那行字显示的是「当前是什么主题」—— 面板取代了原来的一键切换，
+      // 没有「点一下会变成什么」可说了。
+      label.textContent = value === 'dark' ? 'Dark Mode'
+        : value === 'light' ? 'Light Mode' : 'Sepia Mode';
+    }
+    mark();
+  }
+
+  // 把当前值标在对应的按钮上。
+  function mark() {
+    var buttons = document.querySelectorAll('[data-reader-choice]');
+    for (var i = 0; i < buttons.length; i++) {
+      var b = buttons[i];
+      var on = b.getAttribute('data-value') === current(b.getAttribute('data-reader-choice'));
+      if (on) b.classList.add('is-on');
+      else b.classList.remove('is-on');
+    }
+  }
+
+  function panel() { return document.getElementById('tide-reader-panel'); }
+
+  function place(btn) {
+    var p = panel();
+    if (!p || !btn) return;
+    var r = btn.getBoundingClientRect();
+    p.style.top = Math.round(r.bottom + 8) + 'px';
+    var left = Math.round(r.left);
+    var max = window.innerWidth - p.offsetWidth - 12;
+    p.style.left = Math.max(12, Math.min(left, max)) + 'px';
+  }
+
+  function open(btn) {
+    var p = panel();
+    if (!p) return;
+    p.hidden = false;
+    place(btn);
+    mark();
+  }
+
+  function close() {
+    var p = panel();
+    if (p) p.hidden = true;
+  }
+
+  function toggle(btn) {
+    var p = panel();
+    if (!p) return;
+    if (p.hidden) open(btn);
+    else close();
+  }
+
+  // 存过的选择要盖到 <html> 上 —— 主题与字号的主题脚本也会写同样的属性，
+  // 值是一样的（同一个键），所以谁先写都一样。
+  function restore() {
+    for (var kind in DIM) {
+      if (!Object.prototype.hasOwnProperty.call(DIM, kind)) continue;
+      var v = read(DIM[kind][0]);
+      if (v) root.setAttribute(DIM[kind][1], v);
+    }
+    mark();
+  }
+
+  document.addEventListener('click', function (ev) {
+    var choice = ev.target.closest ? ev.target.closest('[data-reader-choice]') : null;
+    if (choice) {
+      apply(choice.getAttribute('data-reader-choice'), choice.getAttribute('data-value'));
+      ev.preventDefault();
+      return;
+    }
+    var toggleBtn = ev.target.closest ? ev.target.closest('[data-reader-toggle]') : null;
+    if (toggleBtn) {
+      toggle(toggleBtn);
+      ev.preventDefault();
+      return;
+    }
+    var p = panel();
+    if (p && !p.hidden && !ev.target.closest('.tide-reader-panel')) close();
+  });
+
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') close();
+  });
+
+  window.addEventListener('resize', function () { close(); });
+
+  window.tideReader = { open: open, close: close, toggle: toggle, apply: apply };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', restore);
+  } else {
+    restore();
+  }
+})();
+</script>
+  <script>(function () {
+  function tideListPane() {
+    // 记住本页的真实地址（replaceState 会改 location.href）——后续点击的
+    // 相对链接按它解析，不再受已打开文章 URL 污染。
+    var pageUrl = location.href.split('#')[0];
+    var pane = document.getElementById('tide-pane');
+    var list = document.querySelector('.tide-sidebar');
+    if (!pane || !list) return;
+    // 目录高亮：两个页面共用一份实现。
+    if (window.tideTocSpy) window.tideTocSpy();
+    // 只在宽屏就地取回正文；窄屏点击仍是普通导航。
+    if (!window.matchMedia || !window.matchMedia('(min-width: 1100px)').matches) return;
+    var links = function () { return Array.prototype.slice.call(list.querySelectorAll('.tide-sidebar-nav a')); };
+    var clear = function () { while (pane.firstChild) pane.removeChild(pane.firstChild); };
+    var placeholder = function () {
+      var p = document.createElement('p');
+      p.className = 'tide-pane-placeholder';
+      p.textContent = '← 在左边选一篇文章';
+      return p;
+    };
+    var setActive = function (el) {
+      links().forEach(function (a) {
+        if (a === el) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    };
+    // 正文里的相对路径（封面 imgs/…）是按文章页 URL 写的；注入到另一个文档里
+    // 会解析到错误的地址 —— 404 就是封面不见的原因。注入前按文章自己的 URL
+    // 补全，与刷新直开文章页的表现一致。
+    var absolutize = function (source, articleUrl) {
+      Array.prototype.forEach.call(source.querySelectorAll('img[src]'), function (img) {
+        var src = img.getAttribute('src');
+        if (!src || /^[a-z]+:/i.test(src) || src[0] === '#' || src[0] === '/') return;
+        try {
+          img.setAttribute('src', new URL(src, articleUrl).href);
+        } catch (e) {}
+      });
+    };
+    // 文章页与列表页是同一套框架：文章页的 #tide-pane 里装的就是全文（连页脚
+    // 一起），这里整段搬过去 —— 点开看到的就是刷新后看到的，一个像素都不差。
+    // 跨文档搬节点用 importNode。
+    var show = function (doc, articleUrl) {
+      clear();
+      absolutize(doc.body, articleUrl);
+      var src = doc.getElementById('tide-pane');
+      if (src) {
+        Array.prototype.slice.call(src.childNodes).forEach(function (n) {
+          pane.appendChild(document.importNode(n, true));
+        });
+      }
+      // 大纲面板在 pane 外面，切文章时 clear() 清不到它 —— 自己清，防止叠加。
+      var tocHost = document.getElementById('tide-pane-toc');
+      if (tocHost) while (tocHost.firstChild) tocHost.removeChild(tocHost.firstChild);
+      var srcToc = doc.getElementById('tide-pane-toc');
+      if (srcToc && tocHost) {
+        Array.prototype.slice.call(srcToc.childNodes).forEach(function (n) {
+          tocHost.appendChild(document.importNode(n, true));
+        });
+      }
+      if (window.tideTocSpy) window.tideTocSpy();
+    };
+    var load = function (el) {
+      var url = el.getAttribute('href');
+      // 用脚本启动时的页面 URL 做基数：replaceState 会把文档 URL 改成已打开
+      // 的文章，后续点击的相对链接就解析错（/article/A/B/ → 404「没能加载」）。
+      var absUrl = new URL(url, pageUrl).href;
+      fetch(absUrl).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.text();
+      }).then(function (html) {
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        show(doc, absUrl);
+        history.replaceState(null, '', absUrl);
+      }).catch(function () {
+        clear();
+        pane.appendChild(placeholder());
+        var p = document.createElement('p');
+        p.textContent = '这篇文章没能加载出来。';
+        pane.appendChild(p);
+      });
+    };
+    list.addEventListener('click', function (ev) {
+      var a = ev.target.closest ? ev.target.closest('.tide-sidebar-nav a') : null;
+      if (!a) return;
+      ev.preventDefault();
+      setActive(a);
+      load(a);
+    });
+  }
+  document.addEventListener('DOMContentLoaded', tideListPane);
+})();</script>
+  <script>(function () {
+  function tideListDivider() {
+    var divider = document.getElementById('tide-divider');
+    var layout = document.querySelector('.tide-layout.two-column');
+    if (!divider || !layout) return;
+    if (!window.matchMedia || !window.matchMedia('(min-width: 1100px)').matches) return;
+    var MIN = 240, MAX_RATIO = 0.7, dragging = false, moved = false, startX = 0;
+    var clamp = function (px) {
+      var max = Math.round(layout.clientWidth * MAX_RATIO);
+      return Math.max(MIN, Math.min(max, px));
+    };
+    function onMove(ev) {
+      if (!dragging) return;
+      if (Math.abs(ev.clientX - startX) > 5) moved = true;
+      if (moved && !layout.classList.contains('collapsed')) {
+        var rect = layout.getBoundingClientRect();
+        layout.style.setProperty('--tide-col-left', clamp(ev.clientX - rect.left) + 'px');
+      }
+    }
+    function onUp() {
+      dragging = false;
+      document.body.style.cursor = '';
+      document.removeEventListener('mousemove', onMove);
+      document.removeEventListener('mouseup', onUp);
+      // 没拖动过就是点击：左栏整栏折叠/翻回，正文独占全宽。
+      if (!moved) layout.classList.toggle('collapsed');
+    }
+    divider.addEventListener('mousedown', function (ev) {
+      ev.preventDefault();
+      dragging = true; moved = false; startX = ev.clientX;
+      document.body.style.cursor = 'col-resize';
+      document.addEventListener('mousemove', onMove);
+      document.addEventListener('mouseup', onUp);
+    });
+  }
+  document.addEventListener('DOMContentLoaded', tideListDivider);
+})();</script>
+  <script>
+(function () {
+  var input = document.getElementById('tide-nav-search');
+  var nav = document.getElementById('tide-nav-index');
+  if (!input || !nav) return;
+  var groups = Array.prototype.slice.call(nav.querySelectorAll('.tide-nav-group'));
+  var empty = document.getElementById('tide-nav-empty');
+  var KEY = 'tide-nav-collapsed';
+
+  function readCollapsed() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(KEY) || '[]');
+      return Array.isArray(raw) ? raw : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function writeCollapsed() {
+    var ids = [];
+    groups.forEach(function (g) {
+      if (g.getAttribute('data-collapsed') === '1') ids.push(g.getAttribute('data-group'));
+    });
+    try { localStorage.setItem(KEY, JSON.stringify(ids)); } catch (e) {}
+  }
+
+  // 初始状态：读者收起过的组保持收起；当前文章所在的组永远展开
+  // （不然读者在文章页上找不到自己在哪一篇）。
+  var collapsed = readCollapsed();
+  groups.forEach(function (g) {
+    var id = g.getAttribute('data-group');
+    if (collapsed.indexOf(id) !== -1) g.setAttribute('data-collapsed', '1');
+    if (g.getAttribute('data-current') === '1') {
+      g.open = true;
+      return;
+    }
+    g.open = g.getAttribute('data-collapsed') !== '1';
+  });
+
+  // 折叠状态跟着 summary 的点击走。details 的 toggle 事件是异步派发的，
+  // 搜索也会改 open —— 所以这里读「点击之后」的 open，而不是监听 toggle。
+  nav.addEventListener('click', function (ev) {
+    var summary = ev.target && ev.target.closest ? ev.target.closest('summary') : null;
+    if (!summary) return;
+    var group = summary.parentElement;
+    if (!group || !group.classList.contains('tide-nav-group')) return;
+    setTimeout(function () {
+      if (group.open) group.removeAttribute('data-collapsed');
+      else group.setAttribute('data-collapsed', '1');
+      writeCollapsed();
+    }, 0);
+  });
+
+  input.addEventListener('input', function () {
+    var q = input.value.trim().toLowerCase();
+    var hits = 0;
+    groups.forEach(function (g) {
+      var author = (g.getAttribute('data-author') || '').toLowerCase();
+      var authorHit = q !== '' && author.indexOf(q) !== -1;
+      var links = Array.prototype.slice.call(g.querySelectorAll('a'));
+      var shown = 0;
+      links.forEach(function (a) {
+        var text = (a.textContent || '').toLowerCase();
+        var ok = q === '' || authorHit || text.indexOf(q) !== -1;
+        a.hidden = !ok;
+        if (ok) shown++;
+      });
+      if (q === '') {
+        g.hidden = false;
+        g.open = g.getAttribute('data-current') === '1' || g.getAttribute('data-collapsed') !== '1';
+      } else if (shown > 0) {
+        g.hidden = false;
+        g.open = true;   // 命中的组要展开，否则命中项藏在折起来的地方看不见
+      } else {
+        g.hidden = true;
+      }
+      hits += shown;
+    });
+    if (empty) empty.hidden = !(q !== '' && hits === 0);
+  });
+})();
+</script>
+</body>
+</html>
