@@ -1,6 +1,22 @@
 {
   "articles": [
     {
+      "slug": "birmeya-21307263",
+      "title": "Claude Second Brain: Folder Workflow & Proof (Complete Guide)",
+      "url": "https://blog.hao123456.cn/article/birmeya-21307263/",
+      "author": "meya.",
+      "authorUrl": "https://x.com/birmeya",
+      "translator": null,
+      "translatorUrl": null,
+      "source": "X",
+      "sourceUrl": "https://x.com/birmeya/status/2130726328886317398",
+      "published": "2026-12-10T02:08:38+08:00",
+      "excerpt": "Most people who build an AI second brain save everything, trust nothing, and wonder why the agent keeps recommending",
+      "readingMinutes": 9,
+      "cover": "imgs/img-0.jpg",
+      "promo_cut": []
+    },
+    {
       "slug": "ftda-us-21306630",
       "title": "The New Triad: Technologies That Will Define the 21st Century",
       "url": "https://blog.hao123456.cn/article/ftda-us-21306630/",
