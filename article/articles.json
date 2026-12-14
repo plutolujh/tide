@@ -1,6 +1,22 @@
 {
   "articles": [
     {
+      "slug": "thedankoe-21321591",
+      "title": "I'm 30. If you feel lost in your 20s, read this",
+      "url": "https://blog.hao123456.cn/article/thedankoe-21321591/",
+      "author": "DAN KOE",
+      "authorUrl": "https://x.com/thedankoe",
+      "translator": null,
+      "translatorUrl": null,
+      "source": "X",
+      "sourceUrl": "https://x.com/thedankoe/status/2132159151375876178",
+      "published": "2026-12-14T01:02:09+08:00",
+      "excerpt": "In the near future... There will be no stable career. There will be no guaranteed job.",
+      "readingMinutes": 18,
+      "cover": "imgs/img-0.jpg",
+      "promo_cut": []
+    },
+    {
       "slug": "birmeya-21307263",
       "title": "Claude Second Brain: Folder Workflow & Proof (Complete Guide)",
       "url": "https://blog.hao123456.cn/article/birmeya-21307263/",
