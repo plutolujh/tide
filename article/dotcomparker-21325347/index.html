@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+      <title>We&#39;re in the middle of the AI gold rush. Here&#39;s how to get rich from it.</title>
+    <meta name="description" content="How people make money is changing, why the ones who use AI first are in position to get rich before the talk of">
+    <meta name="author" content="Parker 🐐">
+    <link rel="canonical" href="https://blog.hao123456.cn/article/dotcomparker-21325347/">
+    <meta property="og:title" content="We&#39;re in the middle of the AI gold rush. Here&#39;s how to get rich from it.">
+    <meta property="og:description" content="How people make money is changing, why the ones who use AI first are in position to get rich before the talk of">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://blog.hao123456.cn/article/dotcomparker-21325347/">
+    <meta property="og:image" content="https://blog.hao123456.cn/article/dotcomparker-21325347/imgs/img-0.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta http-equiv="Cache-Control" content="no-cache">
+    <link rel="stylesheet" href="/article/assets/tide-theme.css?v=43686371">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"We're in the middle of the AI gold rush. Here's how to get rich from it.","description":"How people make money is changing, why the ones who use AI first are in position to get rich before the talk of","author":{"@type":"Person","name":"Parker 🐐","url":"https://x.com/DotComParker"},"source":{"@type":"SocialMediaPosting","name":"X","url":"https://x.com/DotComParker/status/2132534797230829933"},"datePublished":"2026-12-15T01:54:50+08:00","dateModified":"2026-12-15T01:54:50+08:00","mainEntityOfPage":"https://blog.hao123456.cn/article/dotcomparker-21325347/","publisher":{"@type":"Organization","name":"潮汐 · Tides"},"image":"https://blog.hao123456.cn/article/dotcomparker-21325347/imgs/img-0.png"}</script>
+    <script>(function () {
+  var root = document.documentElement;
+  var theme = localStorage.getItem('theme') || 'dark';
+  root.setAttribute('data-theme', theme);
+  root.setAttribute('data-font-size', localStorage.getItem('fontSize') || 'normal');
+  function label(t) { return t === 'light' ? '☾ 深色' : '☀ 浅色'; }
+  window.tideToggleTheme = function () {
+    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    var btn = document.getElementById('tide-theme-btn');
+    if (btn) btn.textContent = label(next);
+    return next;
+  };
+  document.addEventListener('DOMContentLoaded', function () {
+    var btn = document.getElementById('tide-theme-btn');
+    if (btn) btn.textContent = label(root.getAttribute('data-theme'));
+  });
+})();</script>
+    <style id="tide-reader-style">
+/* 阅读偏好面板 —— 主站与文章区共用 */
+.tide-reader-btn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  padding: 4px 10px;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+.tide-reader-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+.tide-reader-panel {
+  position: fixed;
+  z-index: 100;
+  min-width: 252px;
+  padding: 14px 16px 16px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 14px 44px rgba(0, 0, 0, 0.35);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.tide-reader-panel[hidden] { display: none; }
+.tide-reader-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.tide-reader-row:last-child { margin-bottom: 0; }
+.tide-reader-label {
+  flex: none;
+  width: 32px;
+  padding-top: 4px;
+  color: var(--text-tertiary);
+  letter-spacing: 0.12em;
+}
+.tide-reader-choices { display: flex; gap: 6px; flex-wrap: wrap; }
+.tide-reader-choices button {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 11px;
+  padding: 3px 8px;
+  transition: color var(--transition-fast), border-color var(--transition-fast),
+    background var(--transition-fast);
+}
+.tide-reader-choices button:hover { color: var(--accent); border-color: var(--accent); }
+.tide-reader-choices button.is-on {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+</style>
+    <script>(function () {
+  function init() {
+    if (window.tideTocObserver) {
+      window.tideTocObserver.disconnect();
+      window.tideTocObserver = null;
+    }
+    var links = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+    if (!links.length || !('IntersectionObserver' in window)) return;
+    var map = {};
+    links.forEach(function (a) {
+      var k = a.getAttribute('href').slice(1);
+      (map[k] = map[k] || []).push(a);
+    });
+    window.tideTocObserver = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        var group = map[entries[i].target.id];
+        if (!group || !entries[i].isIntersecting) continue;
+        document.querySelectorAll('.toc a[aria-current]').forEach(function (p) {
+          p.removeAttribute('aria-current');
+        });
+        group.forEach(function (a) { a.setAttribute('aria-current', 'true'); });
+      }
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    links.forEach(function (a) {
+      var el = document.getElementById(a.getAttribute('href').slice(1));
+      if (el) window.tideTocObserver.observe(el);
+    });
+  }
+  window.tideTocSpy = init;
+  document.addEventListener('DOMContentLoaded', init);
+})();</script>
+  </head>
+<body style="background: var(--bg-primary); font-family: Charter, 'Bitstream Charter', 'Songti SC', 'Source Han Serif SC', Georgia, serif; font-size: 17px; text-align: left;" class="tide-article-page">
+  <nav class="tide-topbar">
+      <a href="/">← 潮汐 · Tides</a>
+      <a href="/article/">文章</a>
+      <a href="/article/feed.xml">RSS</a>
+      <span class="tide-topbar-spacer"></span>
+      <button class="tide-reader-btn" type="button" data-reader-toggle>阅读</button>
+    </nav>
+  <div class="tide-layout two-column"><aside class="tide-sidebar">
+<nav class="tide-sidebar-nav" id="tide-nav-index" aria-label="文章索引">
+    <div class="tide-nav-tools">
+      <input type="search" id="tide-nav-search" class="tide-nav-search" placeholder="搜索标题或作者" aria-label="搜索文章标题或作者" autocomplete="off">
+      <p class="tide-nav-count">38 篇文章 · 21 位作者</p>
+    </div>
+      <details class="tide-nav-group" data-group="0xhvdes" data-author="Hades">
+        <summary class="tide-sidebar-group-title">Hades<span class="tide-group-count">1</span></summary>
+        <a href="../0xhvdes-20940751/">The Principles of Learning Faster.</a>
+      </details>
+      <details class="tide-nav-group" data-group="addyosmani" data-author="Addy Osmani">
+        <summary class="tide-sidebar-group-title">Addy Osmani<span class="tide-group-count">6</span></summary>
+        <a href="../addyosmani-21327371/">How I use Claude Code to build apps</a>
+        <a href="../addyosmani-21301987/">Good writing, with or without an agent</a>
+        <a href="../addyosmani-21280263/">Your Ambition is your Agent&#39;s Bottleneck.</a>
+        <a href="../addyosmani-21254922/">A practical guide to shipping with Claude Code</a>
+        <a href="../addyosmani-21225906/">How the Claude Code team thinks about verification</a>
+        <a href="../addyosmani-21146049/">How the Claude Code team does code review</a>
+      </details>
+      <details class="tide-nav-group" data-group="aihuman_37" data-author="三年七班班长">
+        <summary class="tide-sidebar-group-title">三年七班班长<span class="tide-group-count">1</span></summary>
+        <a href="../aihuman-37-21291444/">一周啃完一本书： 7 天深度阅读 SOP（附全套 Prompt ）</a>
+      </details>
+      <details class="tide-nav-group" data-group="alexeixbt" data-author="alexei">
+        <summary class="tide-sidebar-group-title">alexei<span class="tide-group-count">1</span></summary>
+        <a href="../alexeixbt-20860512/">Neuroplasticity: How Repetition Quietly Decides Who You Become</a>
+      </details>
+      <details class="tide-nav-group" data-group="anatolikopadze" data-author="Anatoli Kopadze">
+        <summary class="tide-sidebar-group-title">Anatoli Kopadze<span class="tide-group-count">1</span></summary>
+        <a href="../anatolikopadze-20578132/">Claude Can Do All of This. Most People Have No Idea.</a>
+      </details>
+      <details class="tide-nav-group" data-group="anthropic-com" data-author="Anthropic">
+        <summary class="tide-sidebar-group-title">Anthropic<span class="tide-group-count">2</span></summary>
+        <a href="../migrating-api-to-rust/">Migrating our Messages API to Rust</a>
+        <a href="../building-effective-agents/">Building effective AI agents</a>
+      </details>
+      <details class="tide-nav-group" data-group="antibearthesis" data-author="Noah">
+        <summary class="tide-sidebar-group-title">Noah<span class="tide-group-count">2</span></summary>
+        <a href="../antibearthesis-21303697/">How to master the game of money</a>
+        <a href="../antibearthesis-zh-21303697/">如何掌控金钱这场游戏</a>
+      </details>
+      <details class="tide-nav-group" data-group="birmeya" data-author="meya.">
+        <summary class="tide-sidebar-group-title">meya.<span class="tide-group-count">1</span></summary>
+        <a href="../birmeya-21307263/">Claude Second Brain: Folder Workflow &amp; Proof (Complete Guide)</a>
+      </details>
+      <details class="tide-nav-group" data-group="claude-com" data-author="Claude">
+        <summary class="tide-sidebar-group-title">Claude<span class="tide-group-count">2</span></summary>
+        <a href="../how-anthropics-engineers-turn-ideas-into-ai-agents/">How Anthropic&#39;s engineers turn ideas into AI agents</a>
+        <a href="../building-always-on-agents/">Building always-on agents</a>
+      </details>
+      <details class="tide-nav-group" data-group="dotcomparker" data-author="Parker 🐐" data-current="1">
+        <summary class="tide-sidebar-group-title">Parker 🐐<span class="tide-group-count">1</span></summary>
+        <a href="../dotcomparker-21325347/" aria-current="true">We&#39;re in the middle of the AI gold rush. Here&#39;s how to get rich from it.</a>
+      </details>
+      <details class="tide-nav-group" data-group="ftda_us" data-author="Franklin Templeton Digital Assets">
+        <summary class="tide-sidebar-group-title">Franklin Templeton Digital Assets<span class="tide-group-count">1</span></summary>
+        <a href="../ftda-us-21306630/">The New Triad: Technologies That Will Define the 21st Century</a>
+      </details>
+      <details class="tide-nav-group" data-group="gregisenberg" data-author="GREG ISENBERG">
+        <summary class="tide-sidebar-group-title">GREG ISENBERG<span class="tide-group-count">2</span></summary>
+        <a href="../gregisenberg-21285468/">How to get dangerously good with AI agents (Claude, Grok Bot, Gemini etc)</a>
+        <a href="../gregisenberg-20123165/">How to win in your 20s (this applies to anyone ANY age)</a>
+      </details>
+      <details class="tide-nav-group" data-group="hussainibarra" data-author="Hussain Ibarra">
+        <summary class="tide-sidebar-group-title">Hussain Ibarra<span class="tide-group-count">2</span></summary>
+        <a href="../hussainibarra-21274282/">How smart people will succeed in the next 10 years (do this to stay relevant)</a>
+        <a href="../hussainibarra-21223596/">How to become dangerously well-spoken (use these 5 strategies)</a>
+      </details>
+      <details class="tide-nav-group" data-group="lotte_verheyden" data-author="Lotte">
+        <summary class="tide-sidebar-group-title">Lotte<span class="tide-group-count">1</span></summary>
+        <a href="../lotte-verheyden-21277866/">How to evaluate an agent skill</a>
+      </details>
+      <details class="tide-nav-group" data-group="mscizzz" data-author="msclz">
+        <summary class="tide-sidebar-group-title">msclz<span class="tide-group-count">1</span></summary>
+        <a href="../mscizzz-21271387/">Learn Anything So Fast People Think You’re Cheating</a>
+      </details>
+      <details class="tide-nav-group" data-group="ogmayank" data-author="Mayank">
+        <summary class="tide-sidebar-group-title">Mayank<span class="tide-group-count">1</span></summary>
+        <a href="../ogmayank-21287253/">How to rewire your vrain to enjoy difficult things in 30 days (The 5 stage dopamine reset)</a>
+      </details>
+      <details class="tide-nav-group" data-group="re7_ai" data-author="睿奇Re7">
+        <summary class="tide-sidebar-group-title">睿奇Re7<span class="tide-group-count">1</span></summary>
+        <a href="../re7-ai-21291027/">从哑巴英语到雅思口语 7 分水平：Gemini 4 Live 每天 20 分钟的完整练法</a>
+      </details>
+      <details class="tide-nav-group" data-group="rwayne" data-author="Roland.W">
+        <summary class="tide-sidebar-group-title">Roland.W<span class="tide-group-count">2</span></summary>
+        <a href="../rwayne-21301654/">为什么 Anthropic 企业 Agent 实战手册是一份极好的 FDE 教材（含全文翻译）</a>
+        <a href="../rwayne-21295429/">垂直领域小模型，将成为主流</a>
+      </details>
+      <details class="tide-nav-group" data-group="satyanadella" data-author="Satya Nadella">
+        <summary class="tide-sidebar-group-title">Satya Nadella<span class="tide-group-count">1</span></summary>
+        <a href="../satyanadella-21296017/">The Two Frontiers of Intelligence</a>
+      </details>
+      <details class="tide-nav-group" data-group="thedankoe" data-author="DAN KOE">
+        <summary class="tide-sidebar-group-title">DAN KOE<span class="tide-group-count">7</span></summary>
+        <a href="../thedankoe-21321591/">I&#39;m 30. If you feel lost in your 20s, read this</a>
+        <a href="../chrishkai-21280197/">如何变得自律到令人发指 － Dan Koe 中文翻译</a>
+        <a href="../leo-xiaolei-21177792/">【译文】2027 年最赚钱的 AI 创业方向 -- By Dan Koe</a>
+        <a href="../thedankoe-21176647/">The most lucrative AI business to start in 2027</a>
+        <a href="../thedankoe-20118273/">How to articulate yourself intelligently</a>
+        <a href="../thedankoe-20107515/">How to fix your entire life in 1 day</a>
+        <a href="../thedankoe-20100421/">If you have multiple interests, do not waste the next 2-3 years</a>
+      </details>
+      <details class="tide-nav-group" data-group="trq212" data-author="Thariq">
+        <summary class="tide-sidebar-group-title">Thariq<span class="tide-group-count">1</span></summary>
+        <a href="../trq212-20528098/">Using Claude Code: The Unreasonable Effectiveness of HTML</a>
+      </details>
+    <p class="tide-nav-empty" id="tide-nav-empty" hidden>没有匹配的文章</p>
+    </nav>
+    </aside>
+    <div class="tide-divider" id="tide-divider" role="separator" aria-label="拖动调整左右栏比例"></div>
+    <section class="tide-pane" id="tide-pane" aria-live="polite">
+      <div class="tide-pane-body"><details class="toc-collapse">
+      <summary>本文目录</summary>
+      <nav class="toc">
+      <a href="#dotcomparker-21325347-1" data-toc="2">Part 1: The big shift in how humans make money</a>
+      <a href="#dotcomparker-21325347-2" data-toc="2">Part 2: Why the early adopters win</a>
+      <a href="#dotcomparker-21325347-3" data-toc="2">Part 3: The road toward universal income</a>
+      <a href="#dotcomparker-21325347-4" data-toc="2">Part 4: The picks-and-shovels playbook</a>
+      <a href="#dotcomparker-21325347-5" data-toc="2">Who sells what in the AI gold rush</a>
+      <a href="#dotcomparker-21325347-6" data-toc="2">The cheat sheet</a>
+      <a href="#dotcomparker-21325347-7" data-toc="2">Three rules before you pick</a>
+      <a href="#dotcomparker-21325347-8" data-toc="2">1. AI receptionists for local businesses</a>
+      <a href="#dotcomparker-21325347-9" data-toc="2">2. AI automations for small businesses</a>
+      <a href="#dotcomparker-21325347-10" data-toc="2">3. AI-built tools, templates and micro-SaaS</a>
+      <a href="#dotcomparker-21325347-11" data-toc="2">4. An AI content agency for businesses</a>
+      <a href="#dotcomparker-21325347-12" data-toc="2">5. Workflow packs for one profession</a>
+      <a href="#dotcomparker-21325347-13" data-toc="2">6. AI training for teams</a>
+      <a href="#dotcomparker-21325347-14" data-toc="2">7. Getting hired into an AI operations role</a>
+      <a href="#dotcomparker-21325347-15" data-toc="2">How to pick your shovel</a>
+      <a href="#dotcomparker-21325347-16" data-toc="2">Your first 30 days</a>
+      <a href="#dotcomparker-21325347-17" data-toc="2">The last thing</a>
+      </nav>
+    </details>
+  <div id="output">
+<h1 class="x-doc-title" style="font-size: 34px; font-weight: 800; line-height: 1.25; margin: 0 0 0.8em; text-align: left; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;">We're in the middle of the AI gold rush. Here's how to get rich from it.</h1>
+<p class="x-byline" style="margin: 0 0 1.4em; font-size: 14px; color: var(--text-tertiary); line-height: 1.7;"><a href="https://x.com/DotComParker" style="color: var(--text-primary); text-decoration: none; font-weight: 600;">Parker 🐐 @DotComParker</a> &nbsp;·&nbsp; <a href="https://x.com/DotComParker/status/2132534797230829933" style="color: var(--text-tertiary); text-decoration: none;">https://x.com/DotComParker/status/2132534797230829933</a></p>
+<section class="x-cover" style="margin: 0 0 1.5em; text-align: center;">
+  <img src="imgs/img-0.png" alt="" style="max-width: 100%; border-radius: 4px;"/>
+</section>
+<section class="container" style="font-family: Charter, 'Bitstream Charter', 'Songti SC', 'Source Han Serif SC', Georgia, serif; font-size: 17px; line-height: 1.75; text-align: left;"><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary); margin-top: 0 !important;">How people make money is changing, why the ones who use AI first are in position to get rich before the talk of universal income turns into policy, and seven zero-follower ways to sell the picks and shovels.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">In January 1848, a carpenter named James Marshall found gold in a river at Sutter&#39;s Mill in California. Within two years, a flood of people had crossed oceans and deserts to dig.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Most of them never got rich. A lot of the money went to the people who sold the miners what they needed every day.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Samuel Brannan ran a store near Sutter&#39;s Fort. In 1848 he walked through San Francisco holding up gold dust as proof, a stunt historians credit with setting off the rush, and he sold picks, pans and shovels to the people who came. Levi Strauss arrived in San Francisco in 1853 and sold dry goods to the miners and the merchants who supplied them. Freight companies, boarding houses and laundries got paid too, whether or not any single miner struck gold.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">In a gold rush, you don&#39;t have to find the gold. You can sell the tools.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">We&#39;re in the same kind of rush now. This time it&#39;s also changing how people make money at all.</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="dotcomparker-21325347-1">Part 1: The big shift in how humans make money</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">For most of history, the deal was simple. You sold your time. You worked an hour, you got paid for an hour. You learned a skill, and someone paid you to use it.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">That deal is starting to break.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">AI can now write the first draft, answer the phone, sort the inbox, build the website, summarize the contract and write the code. Work that took a person a day can take a few minutes.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">As the cost of doing a task falls, the money moves away from the person who does the task. It goes to whoever owns the system that does it, or knows how to point that system at a real problem.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The old ladder: learn a skill, trade hours for pay, maybe get promoted, maybe save enough to own something.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The new ladder: learn to direct AI, use it to build or sell something people pay for, and own the result.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">This is the window. Right now, most people and most businesses haven&#39;t made the switch. The ones who do it early are selling AI-powered work into a market that still pays old-world prices for it.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">A local business still pays hundreds of dollars a month for someone to answer calls, follow up on quotes and chase reviews. AI can do much of that for a few dollars a day. Whoever sets it up keeps the difference.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">That gap won&#39;t stay this wide forever. Prices fall as more people learn to do the same thing. The early sellers get the customers, the case studies and the referrals before that happens.</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="dotcomparker-21325347-2">Part 2: Why the early adopters win</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Every big wave rewarded the people who moved before it was obvious.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">1849, California. The people who arrived first took the easiest gold.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The internet, late 1990s. Early online stores and web designers built businesses while most companies treated the web as a novelty.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Mobile, after 2007. Early app developers reached users while the app stores were nearly empty.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Crypto, 2010s. It carried huge risk, and many lost money. The ones who built exchanges, wallets and tools, the picks and shovels, often outlasted the ones betting on a single coin.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Each time, the new tool starts out cheap, uncrowded and underestimated. Later it&#39;s everywhere, and the easy openings are gone.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The gap compounds</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Picture two people with the same job.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The first uses AI every day. She drafts faster, researches faster and ships faster. She spends the time she saves learning the next tool and selling what she builds.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The second waits to see how it plays out.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">After a month, the difference is small. After a year, the first person has a portfolio, a few clients and a set of workflows she reuses. The second is starting from zero in a market that&#39;s more crowded than it was.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Skills stack, and clients refer clients. That&#39;s why the early gap grows.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The window is open because most people haven&#39;t moved</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Most small businesses know AI matters and haven&#39;t set any of it up. Most workers use AI occasionally, if at all. That leaves a lot of work for people who can walk in and make it useful.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">You don&#39;t need followers. You need to be useful to someone with a problem and a budget.</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="dotcomparker-21325347-3">Part 3: The road toward universal income</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Some of the people building AI think the end point looks very different.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">In his 2021 essay &quot;Moore&#39;s Law for Everything,&quot; OpenAI CEO Sam Altman wrote that as AI produces most of the world&#39;s basic goods and services, people will be freed up for other parts of life. He proposed taxing large companies and land to fund an &quot;American Equity Fund&quot; that would pay every adult citizen a yearly share.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">In March 2026, Elon Musk said at the Abundance Summit that he thinks &quot;we&#39;ll have universal high income,&quot; with money issued to people because the output of goods and services would far exceed the money supply.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Nobody knows if, when or how any of that happens. Treat it as a direction some leaders talk about, and plan for more than one outcome.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">A floor is not a fortune</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Even if universal income arrives, it&#39;s built to be a floor. It covers basics. It doesn&#39;t buy freedom or ownership.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The people in the strongest position in that world will be the ones who built or owned something before it arrived:</p><ul class="ul" style="list-style: circle; padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• A business with customers who keep paying.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• A product that sells while you sleep.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Skills that let you direct AI better than most people.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Savings and assets built from the income above.</li></ul><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">If universal income never comes, those same things still make you richer and harder to replace.</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="dotcomparker-21325347-4">Part 4: The picks-and-shovels playbook</h2><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="dotcomparker-21325347-5">Who sells what in the AI gold rush</h2><ul class="ul" style="list-style: circle; padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• The miners: dentists, plumbers, law firms, gyms, restaurants. They have customers and money, and they&#39;re short on time.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• The shovels: AI receptionists, automations, small custom tools, content, workflow packs, staff training.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• The shovel sellers: people who learn one shovel well and sell it to one type of miner.</li></ul><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">AI can do a week of office work in an afternoon, and most small businesses haven&#39;t set any of it up.</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="dotcomparker-21325347-6">The cheat sheet</h2><ul class="ul" style="list-style: circle; padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• </li></li></li></li></li></li></li><ol class="ol" style="padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">1. AI receptionists for local businesses: first dollar in 14 to 30 days. Typical range after 6 months: $2,000 to $8,000 a month.</li></ol><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• <ol class="ol" style="padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">2. AI automations for small businesses: first dollar in 14 to 30 days. Typical range: $2,000 to $7,000 a month.</li></ol><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• <ol class="ol" style="padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">3. AI-built tools, templates and micro-SaaS: first dollar in 30 to 60 days. Typical range: $500 to $5,000 a month.</li></ol><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• <ol class="ol" style="padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">4. An AI content agency for businesses: first dollar in 7 to 21 days. Typical range: $2,000 to $8,000 a month.</li></ol><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• <ol class="ol" style="padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">5. Workflow packs for one profession: first dollar in 14 to 30 days. Typical range: $300 to $3,000 a month.</li></ol><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• <ol class="ol" style="padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">6. AI training for teams: first dollar in 14 to 30 days. Typical range: $2,000 to $10,000 a month.</li></ol><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• <ol class="ol" style="padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">7. Getting hired into an AI operations role: first offer in 30 to 90 days. Typical pay: $55,000 to $95,000 a year.</li></ol></ul><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="dotcomparker-21325347-7">Three rules before you pick</h2><ul class="ul" style="list-style: circle; padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Go after a painful problem that repeats. Missed calls, slow quotes, unanswered reviews. What happens every day gets paid every month.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Sell the result. Owners buy more booked jobs, faster replies and fewer hours of admin. Talk about those.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Start with a demo. Build it, show it working, then ask for money.</li></ul><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="dotcomparker-21325347-8">1. AI receptionists for local businesses</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">What it is: An AI voice or text assistant that answers calls, books appointments and texts back anyone who hung up. You set it up, then charge a setup fee and a monthly fee. A solo plumber or a busy dental front desk can&#39;t answer every call, and these assistants can hold a normal conversation, check a calendar and book a slot for a few dollars a day per client.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The story: Luis, a former towing dispatcher in San Antonio, built an AI receptionist for towing companies and recorded himself calling it at 11 PM and getting a tow booked. He sent the video to 35 towing and locksmith businesses. Four paid for a $497 pilot, and five months later he had 8 clients at $450 a month.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">How to start</p><ul class="ul" style="list-style: circle; padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Pick one trade that lives on the phone: towing, HVAC, plumbing, dental, med spas.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Build one receptionist on a voice AI platform and record a 2-minute demo of it booking a call.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Call 10 businesses after hours, and send the demo to the ones that go to voicemail.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Charge for a pilot, then move to a setup fee plus $300 to $800 a month.</li></ul><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Copy-paste prompt for Grok Bot:</p><blockquote class="blockquote" style="margin-top: 0; margin-right: 0; margin-left: 0; font-style: normal; padding: 1em; border-left: 4px solid var(--accent); border-radius: 6px; color: var(--text-primary); background: var(--bg-secondary); margin-bottom: 1em;"><p class="p" style="display: block; font-size: 1em; letter-spacing: 0.02em; color: var(--text-primary); margin: 0;">You are setting up an AI phone receptionist for a [trade] business called [name] in [city]. Services: [list]. Hours: [hours]. Write the full call script: a greeting under 10 words, questions to learn what the caller needs, how to book a time, what to say when it doesn&#39;t know an answer, and when to hand off to a human. Then write the text message sent after every call, and a missed-call text-back message under 30 words.</p></blockquote><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Common mistake: Pitching &quot;an AI receptionist&quot; instead of the calls they missed last month and what those jobs were worth.</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="dotcomparker-21325347-9">2. AI automations for small businesses</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">What it is: Workflows that move information between tools without anyone typing it twice. A new lead fills out a form, gets a reply within a minute, lands in the CRM and gets a follow-up two days later. No-code tools like Zapier, Make and n8n connect thousands of apps, so a workflow that used to need a developer takes an afternoon.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The story: Renee spent years copying insurance claim details into four systems in Indianapolis. At 34 she started building quote follow-up and renewal reminder automations for independent agents, at $1,200 per setup plus $250 a month. By month five she had 7 agencies on maintenance and about $2,400 a month from new builds.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">How to start</p><ul class="ul" style="list-style: circle; padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Ask 5 owners in one business type which task their staff repeats daily, and build that fix.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Record it running, and charge $750 to $2,500 per build plus $150 to $400 a month.</li></ul><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Copy-paste prompt for Grok Bot:</p><blockquote class="blockquote" style="margin-top: 0; margin-right: 0; margin-left: 0; font-style: normal; padding: 1em; border-left: 4px solid var(--accent); border-radius: 6px; color: var(--text-primary); background: var(--bg-secondary); margin-bottom: 1em;"><p class="p" style="display: block; font-size: 1em; letter-spacing: 0.02em; color: var(--text-primary); margin: 0;">I build automations for [type of business]. Here is how they currently handle [task]: [describe the steps]. Map the workflow step by step: the trigger, each action, which app does it, and where a human should still approve. Then list 3 no-code tools that could build it, and estimate the hours per week it would save a team of [number].</p></blockquote><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Common mistake: Automating ten things at once. One workflow that saves 5 hours a week is easy to sell and easy to maintain.</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="dotcomparker-21325347-10">3. AI-built tools, templates and micro-SaaS</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">What it is: A simple app, calculator or template pack that solves one job for one type of business. AI builds the code. You decide what it does and who pays for it. Big software companies skip tiny markets, so a quoting tool for mobile dog groomers has almost no competition, and AI app builders can get a first version live in a weekend.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The story: Tasha managed bookings for a Portland tattoo studio and watched the owner chase deposits by text. At 27 she built a booking page that takes the deposit up front. She gave it free to 6 studios, fixed what broke, then charged $15 a month. Eight months later, 190 studios were paying, about $2,850 a month.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">How to start</p><ul class="ul" style="list-style: circle; padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Pick one admin task in an industry you know that people patch with spreadsheets or paper.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Build it with an AI app builder, one screen at a time, then add login and Stripe.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Give it to 5 users free, fix it, then charge $9 to $29 a month.</li></ul><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Copy-paste prompt for Grok Bot:</p><blockquote class="blockquote" style="margin-top: 0; margin-right: 0; margin-left: 0; font-style: normal; padding: 1em; border-left: 4px solid var(--accent); border-radius: 6px; color: var(--text-primary); background: var(--bg-secondary); margin-bottom: 1em;"><p class="p" style="display: block; font-size: 1em; letter-spacing: 0.02em; color: var(--text-primary); margin: 0;">I want to build a small paid web tool for [type of business]. The one job it does: [job]. List the screens it needs, 4 at most, and the data each screen stores. Then write instructions I can paste into an AI app builder, one screen at a time, including login, payments, and what the user sees right after paying. Finish with the 3 features to leave out of version one.</p></blockquote><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Common mistake: Building for three months before showing anyone. Launch a rough version in two weeks and charge in week three.</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="dotcomparker-21325347-11">4. An AI content agency for businesses</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">What it is: A monthly service where you make a business&#39;s social posts, emails, blog articles and ad copy. AI does the first draft and the variations. You handle the strategy, the editing and the client. Most small businesses never get to their posting and email, and with AI one person can serve 5 to 10 of them.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The story: Ben sold furniture in Kansas City and wrote his store&#39;s weekly email because nobody else would. At 30 he offered other home stores 12 posts, 4 emails and 8 product descriptions a month for $1,200. He sent 3 free samples to 25 owners, and three signed. By month six he had 6 clients paying $7,200 a month.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">How to start</p><ul class="ul" style="list-style: circle; padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Pick one industry with products to show, and build a sample month of content for one real business in it.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Offer 12 posts and 4 emails a month for $800 to $1,500, and send the sample to 10 owners a day.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Raise prices once you have 3 clients.</li></ul><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Copy-paste prompt for Grok Bot:</p><blockquote class="blockquote" style="margin-top: 0; margin-right: 0; margin-left: 0; font-style: normal; padding: 1em; border-left: 4px solid var(--accent); border-radius: 6px; color: var(--text-primary); background: var(--bg-secondary); margin-bottom: 1em;"><p class="p" style="display: block; font-size: 1em; letter-spacing: 0.02em; color: var(--text-primary); margin: 0;">You run content for [business name], a [type of business] in [city]. Their customers are [describe]. Their tone is [tone]. Write one month of content: 12 social posts with a hook in the first line, 4 customer emails with subject lines, and 5 content ideas tied to upcoming dates or seasons. Use only these facts about the business: [facts]. Mark any spot where I need to add a real detail.</p></blockquote><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Common mistake: Delivering raw AI drafts. Clients pay for content that sounds like their business, so edit every piece before it goes out.</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="dotcomparker-21325347-12">5. Workflow packs for one profession</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">What it is: A ready-made kit for one job: prompts, templates, instructions and a short walkthrough video, like &quot;The AI front desk kit for dental offices.&quot; You sell it for $29 to $99 on Gumroad, Whop or your own page. Many professionals have AI and don&#39;t know what to ask it, and they&#39;ll pay to skip the setup.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The story: Hannah, a former paralegal in Nashville, built a kit of 60 prompts and 15 templates for small law firms and priced it at $59. She posted free samples in two paralegal communities, and month one brought 38 sales. By month four, with a second kit, she averaged about $2,100 a month.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">How to start</p><ul class="ul" style="list-style: circle; padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Ask 10 people in one profession which task they repeat every week, then build and test prompts for it.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Sell on Gumroad or Whop, and give away 3 pieces of the kit where that profession gathers.</li></ul><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Copy-paste prompt for Grok Bot:</p><blockquote class="blockquote" style="margin-top: 0; margin-right: 0; margin-left: 0; font-style: normal; padding: 1em; border-left: 4px solid var(--accent); border-radius: 6px; color: var(--text-primary); background: var(--bg-secondary); margin-bottom: 1em;"><p class="p" style="display: block; font-size: 1em; letter-spacing: 0.02em; color: var(--text-primary); margin: 0;">I&#39;m building an AI workflow kit for [profession]. List the 20 tasks this person repeats every week that take the most time. For each, write a prompt with blanks in [brackets] that gives a finished result on the first try, and say which template should go with it. Rank the tasks by how painful they are, and tell me which 5 to put on the sales page.</p></blockquote><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Common mistake: A kit for &quot;business&quot; gets ignored. A kit for &quot;solo real estate agents&quot; gets bought.</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="dotcomparker-21325347-13">6. AI training for teams</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">What it is: A workshop for a business&#39;s employees on drafting emails, summarizing documents, building reports and handling customer data safely with AI. Plenty of companies pay for AI subscriptions while their staff still use them like a search bar, and owners will pay for a half day that makes the team faster.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The story: Victor, an operations coordinator in Memphis, became the person coworkers asked about AI. At 32 he started running 3-hour AI workshops for small companies at $1,500, built around each company&#39;s own tasks. By month five he ran 4 to 5 workshops a month and had 3 companies on a $500 monthly check-in.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">How to start</p><ul class="ul" style="list-style: circle; padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Build one workshop around real office tasks, and run a free 30-minute session for one local business to get a testimonial.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Charge $750 to $2,500 per workshop, and add a monthly check-in.</li></ul><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Copy-paste prompt for Grok Bot:</p><blockquote class="blockquote" style="margin-top: 0; margin-right: 0; margin-left: 0; font-style: normal; padding: 1em; border-left: 4px solid var(--accent); border-radius: 6px; color: var(--text-primary); background: var(--bg-secondary); margin-bottom: 1em;"><p class="p" style="display: block; font-size: 1em; letter-spacing: 0.02em; color: var(--text-primary); margin: 0;">I&#39;m running a 3-hour AI workshop for the staff of a [type of company] with [number] employees. Their main daily tasks are [tasks]. Build the agenda in 30-minute blocks, with one live exercise per block using tasks like theirs. Include a one-page handout of 10 prompts they can use the next day, and 5 rules for keeping customer data safe when using AI.</p></blockquote><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Common mistake: Teaching features. Teach the staff&#39;s own tasks, so they leave using AI on work they do the next day.</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="dotcomparker-21325347-14">7. Getting hired into an AI operations role</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">What it is: Companies hire people to set up AI tools, build automations, write internal guides and train staff, under titles like AI operations specialist or automation specialist. Many don&#39;t require a computer science degree, because plenty of companies have AI tools and nobody whose job is to make them work.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The story: Alicia worked customer support in Tampa and built automations in the evenings. She made three small projects, recorded a walkthrough of each, and linked them on her resume. She applied to 40 AI operations roles in six weeks, got 5 interviews, and accepted a job at $68,000 a year.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">How to start</p><ul class="ul" style="list-style: circle; padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Learn one automation tool and one AI assistant well.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Build 3 projects that solve real business problems, record each, and put the links on your resume.</li></ul><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Copy-paste prompt for Grok Bot:</p><blockquote class="blockquote" style="margin-top: 0; margin-right: 0; margin-left: 0; font-style: normal; padding: 1em; border-left: 4px solid var(--accent); border-radius: 6px; color: var(--text-primary); background: var(--bg-secondary); margin-bottom: 1em;"><p class="p" style="display: block; font-size: 1em; letter-spacing: 0.02em; color: var(--text-primary); margin: 0;">I want to get hired as an AI operations specialist. My background: [your jobs and skills]. Suggest 3 portfolio projects that a small or mid-sized company would care about, and explain what each one proves. Then rewrite my resume summary and write 5 resume bullet points around those projects. Finally, list 10 search terms to find these roles on job boards.</p></blockquote><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Common mistake: Applying with a resume and no proof. Three working projects with walkthroughs do more than any list of skills.</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="dotcomparker-21325347-15">How to pick your shovel</h2><ul class="ul" style="list-style: circle; padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• You like talking to owners: 1, 2 or 6.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• You like building things: 3 or 5.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• You like writing and design: 4.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• You want a steady paycheck: 7.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• You want income that repeats every month: 1 or 2, because clients pay monthly to keep things running.</li></ul><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="dotcomparker-21325347-16">Your first 30 days</h2><ul class="ul" style="list-style: circle; padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Week 1: Pick one shovel and one type of business. Build a demo for an imaginary client.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Week 2: List 50 real businesses. Improve the demo until you&#39;d pay for it yourself.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Week 3: Contact 10 businesses a day with the demo. Follow up twice with anyone who doesn&#39;t reply.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Week 4: Close your first paid pilot or sale. Ask that client what else wastes their time. That&#39;s your second offer.</li></ul><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The master prompt for Grok Bot:</p><blockquote class="blockquote" style="margin-top: 0; margin-right: 0; margin-left: 0; font-style: normal; padding: 1em; border-left: 4px solid var(--accent); border-radius: 6px; color: var(--text-primary); background: var(--bg-secondary); margin-bottom: 1em;"><p class="p" style="display: block; font-size: 1em; letter-spacing: 0.02em; color: var(--text-primary); margin: 0;">I want to make money in the AI gold rush by selling AI services or products to businesses. My situation: [job], [hours free per week], [budget], [skills], [whether I&#39;m comfortable talking to business owners]. Here are 7 options: AI receptionists, AI automations, AI-built tools and micro-SaaS, an AI content agency, workflow packs, AI training for teams, and getting hired into an AI operations role. Rank them for my situation and explain why. Then give me a 30-day plan for the top one, including the demo I should build and the first 10 messages to send.</p></blockquote><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="dotcomparker-21325347-17">The last thing</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Most of the miners of 1849 went home with less than they hoped. The merchants who sold them shovels got paid every morning either way.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The way people make money is shifting from selling hours to owning leverage. The people who learn to use AI first are building that leverage while it&#39;s still cheap and uncrowded.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Nobody can promise you a fortune, and nobody knows exactly what the economy looks like in ten years. What you can control is whether you start now or wait until everyone else has.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Millions of businesses are staring at AI right now with no idea where to start. Pick one shovel, build one demo, and go find the first 50 of them.</p>
+    
+  
+    
+  
+    
+  </section>
+  </div>
+      <footer class="tide-article-footer">
+      <p>作者：<a href="https://x.com/DotComParker" rel="noopener">Parker 🐐</a></p>
+      <p><a href="https://x.com/DotComParker/status/2132534797230829933" rel="noopener">X 原帖</a>　2026-12-15　18 分钟</p>
+    </footer>
+      </div>
+    </section>
+  </div>
+  <nav class="toc tide-pane-toc" id="tide-pane-toc" aria-label="On this page">
+      <a href="#dotcomparker-21325347-1" data-toc="2">Part 1: The big shift in how humans make money</a>
+      <a href="#dotcomparker-21325347-2" data-toc="2">Part 2: Why the early adopters win</a>
+      <a href="#dotcomparker-21325347-3" data-toc="2">Part 3: The road toward universal income</a>
+      <a href="#dotcomparker-21325347-4" data-toc="2">Part 4: The picks-and-shovels playbook</a>
+      <a href="#dotcomparker-21325347-5" data-toc="2">Who sells what in the AI gold rush</a>
+      <a href="#dotcomparker-21325347-6" data-toc="2">The cheat sheet</a>
+      <a href="#dotcomparker-21325347-7" data-toc="2">Three rules before you pick</a>
+      <a href="#dotcomparker-21325347-8" data-toc="2">1. AI receptionists for local businesses</a>
+      <a href="#dotcomparker-21325347-9" data-toc="2">2. AI automations for small businesses</a>
+      <a href="#dotcomparker-21325347-10" data-toc="2">3. AI-built tools, templates and micro-SaaS</a>
+      <a href="#dotcomparker-21325347-11" data-toc="2">4. An AI content agency for businesses</a>
+      <a href="#dotcomparker-21325347-12" data-toc="2">5. Workflow packs for one profession</a>
+      <a href="#dotcomparker-21325347-13" data-toc="2">6. AI training for teams</a>
+      <a href="#dotcomparker-21325347-14" data-toc="2">7. Getting hired into an AI operations role</a>
+      <a href="#dotcomparker-21325347-15" data-toc="2">How to pick your shovel</a>
+      <a href="#dotcomparker-21325347-16" data-toc="2">Your first 30 days</a>
+      <a href="#dotcomparker-21325347-17" data-toc="2">The last thing</a>
+    </nav>
+  <div class="tide-reader-panel" id="tide-reader-panel" hidden>
+  <div class="tide-reader-row">
+    <span class="tide-reader-label">背景</span>
+    <div class="tide-reader-choices">
+      <button type="button" data-reader-choice="theme" data-value="dark">夜间</button>
+      <button type="button" data-reader-choice="theme" data-value="light">日间</button>
+      <button type="button" data-reader-choice="theme" data-value="sepia">护眼</button>
+    </div>
+  </div>
+  <div class="tide-reader-row">
+    <span class="tide-reader-label">字色</span>
+    <div class="tide-reader-choices">
+      <button type="button" data-reader-choice="tone" data-value="normal">标准</button>
+      <button type="button" data-reader-choice="tone" data-value="soft">柔和</button>
+    </div>
+  </div>
+  <div class="tide-reader-row">
+    <span class="tide-reader-label">字号</span>
+    <div class="tide-reader-choices">
+      <button type="button" data-reader-choice="size" data-value="normal">正常</button>
+      <button type="button" data-reader-choice="size" data-value="large">大</button>
+      <button type="button" data-reader-choice="size" data-value="xlarge">特大</button>
+    </div>
+  </div>
+  <div class="tide-reader-row">
+    <span class="tide-reader-label">字体</span>
+    <div class="tide-reader-choices">
+      <button type="button" data-reader-choice="font" data-value="cormorant">Cormorant</button>
+      <button type="button" data-reader-choice="font" data-value="charter">Charter</button>
+      <button type="button" data-reader-choice="font" data-value="georgia">Georgia</button>
+    </div>
+  </div>
+</div>
+  <script id="tide-reader-script">
+(function () {
+  var root = document.documentElement;
+  // 四个维度 → (localStorage 键, <html> 上的属性)
+  var DIM = {
+    theme: ['theme', 'data-theme'],
+    size: ['fontSize', 'data-font-size'],
+    font: ['bodyFont', 'data-font-body'],
+    tone: ['textTone', 'data-text-tone']
+  };
+  // 正文字体：没选过时两个区各有各的默认（文章区 Charter，主站 Cormorant），
+  // 所以当前值要从计算样式里读，不能只看有没有存过。
+  var FONTS = ['cormorant', 'charter', 'georgia'];
+
+  function read(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function write(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) {}
+  }
+
+  function currentFont() {
+    var raw = '';
+    try {
+      raw = getComputedStyle(root).getPropertyValue('--font-body') || '';
+    } catch (e) {}
+    var first = raw.split(',')[0].replace(/["']/g, '').trim().toLowerCase();
+    for (var i = 0; i < FONTS.length; i++) {
+      if (first.indexOf(FONTS[i]) === 0) return FONTS[i];
+    }
+    return FONTS[0];
+  }
+
+  function current(kind) {
+    if (kind === 'font') return currentFont();
+    var attr = DIM[kind][1];
+    return root.getAttribute(attr) || (kind === 'theme' ? 'dark' : 'normal');
+  }
+
+  function apply(kind, value) {
+    var d = DIM[kind];
+    if (!d) return;
+    root.setAttribute(d[1], value);
+    write(d[0], value);
+    // 主站页脚有一行主题提示 —— 面板改了主题，那行字要跟上。
+    var label = document.getElementById('theme-label');
+    if (label && kind === 'theme') {
+      // 页脚那行字显示的是「当前是什么主题」—— 面板取代了原来的一键切换，
+      // 没有「点一下会变成什么」可说了。
+      label.textContent = value === 'dark' ? 'Dark Mode'
+        : value === 'light' ? 'Light Mode' : 'Sepia Mode';
+    }
+    mark();
+  }
+
+  // 把当前值标在对应的按钮上。
+  function mark() {
+    var buttons = document.querySelectorAll('[data-reader-choice]');
+    for (var i = 0; i < buttons.length; i++) {
+      var b = buttons[i];
+      var on = b.getAttribute('data-value') === current(b.getAttribute('data-reader-choice'));
+      if (on) b.classList.add('is-on');
+      else b.classList.remove('is-on');
+    }
+  }
+
+  function panel() { return document.getElementById('tide-reader-panel'); }
+
+  function place(btn) {
+    var p = panel();
+    if (!p || !btn) return;
+    var r = btn.getBoundingClientRect();
+    p.style.top = Math.round(r.bottom + 8) + 'px';
+    var left = Math.round(r.left);
+    var max = window.innerWidth - p.offsetWidth - 12;
+    p.style.left = Math.max(12, Math.min(left, max)) + 'px';
+  }
+
+  function open(btn) {
+    var p = panel();
+    if (!p) return;
+    p.hidden = false;
+    place(btn);
+    mark();
+  }
+
+  function close() {
+    var p = panel();
+    if (p) p.hidden = true;
+  }
+
+  function toggle(btn) {
+    var p = panel();
+    if (!p) return;
+    if (p.hidden) open(btn);
+    else close();
+  }
+
+  // 存过的选择要盖到 <html> 上 —— 主题与字号的主题脚本也会写同样的属性，
+  // 值是一样的（同一个键），所以谁先写都一样。
+  function restore() {
+    for (var kind in DIM) {
+      if (!Object.prototype.hasOwnProperty.call(DIM, kind)) continue;
+      var v = read(DIM[kind][0]);
+      if (v) root.setAttribute(DIM[kind][1], v);
+    }
+    mark();
+  }
+
+  document.addEventListener('click', function (ev) {
+    var choice = ev.target.closest ? ev.target.closest('[data-reader-choice]') : null;
+    if (choice) {
+      apply(choice.getAttribute('data-reader-choice'), choice.getAttribute('data-value'));
+      ev.preventDefault();
+      return;
+    }
+    var toggleBtn = ev.target.closest ? ev.target.closest('[data-reader-toggle]') : null;
+    if (toggleBtn) {
+      toggle(toggleBtn);
+      ev.preventDefault();
+      return;
+    }
+    var p = panel();
+    if (p && !p.hidden && !ev.target.closest('.tide-reader-panel')) close();
+  });
+
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') close();
+  });
+
+  window.addEventListener('resize', function () { close(); });
+
+  window.tideReader = { open: open, close: close, toggle: toggle, apply: apply };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', restore);
+  } else {
+    restore();
+  }
+})();
+</script>
+  <script>(function () {
+  function tideListPane() {
+    // 记住本页的真实地址（replaceState 会改 location.href）——后续点击的
+    // 相对链接按它解析，不再受已打开文章 URL 污染。
+    var pageUrl = location.href.split('#')[0];
+    var pane = document.getElementById('tide-pane');
+    var list = document.querySelector('.tide-sidebar');
+    if (!pane || !list) return;
+    // 目录高亮：两个页面共用一份实现。
+    if (window.tideTocSpy) window.tideTocSpy();
+    // 只在宽屏就地取回正文；窄屏点击仍是普通导航。
+    if (!window.matchMedia || !window.matchMedia('(min-width: 1100px)').matches) return;
+    var links = function () { return Array.prototype.slice.call(list.querySelectorAll('.tide-sidebar-nav a')); };
+    var clear = function () { while (pane.firstChild) pane.removeChild(pane.firstChild); };
+    var placeholder = function () {
+      var p = document.createElement('p');
+      p.className = 'tide-pane-placeholder';
+      p.textContent = '← 在左边选一篇文章';
+      return p;
+    };
+    var setActive = function (el) {
+      links().forEach(function (a) {
+        if (a === el) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    };
+    // 正文里的相对路径（封面 imgs/…）是按文章页 URL 写的；注入到另一个文档里
+    // 会解析到错误的地址 —— 404 就是封面不见的原因。注入前按文章自己的 URL
+    // 补全，与刷新直开文章页的表现一致。
+    var absolutize = function (source, articleUrl) {
+      Array.prototype.forEach.call(source.querySelectorAll('img[src]'), function (img) {
+        var src = img.getAttribute('src');
+        if (!src || /^[a-z]+:/i.test(src) || src[0] === '#' || src[0] === '/') return;
+        try {
+          img.setAttribute('src', new URL(src, articleUrl).href);
+        } catch (e) {}
+      });
+    };
+    // 文章页与列表页是同一套框架：文章页的 #tide-pane 里装的就是全文（连页脚
+    // 一起），这里整段搬过去 —— 点开看到的就是刷新后看到的，一个像素都不差。
+    // 跨文档搬节点用 importNode。
+    var show = function (doc, articleUrl) {
+      clear();
+      absolutize(doc.body, articleUrl);
+      var src = doc.getElementById('tide-pane');
+      if (src) {
+        Array.prototype.slice.call(src.childNodes).forEach(function (n) {
+          pane.appendChild(document.importNode(n, true));
+        });
+      }
+      // 大纲面板在 pane 外面，切文章时 clear() 清不到它 —— 自己清，防止叠加。
+      var tocHost = document.getElementById('tide-pane-toc');
+      if (tocHost) while (tocHost.firstChild) tocHost.removeChild(tocHost.firstChild);
+      var srcToc = doc.getElementById('tide-pane-toc');
+      if (srcToc && tocHost) {
+        Array.prototype.slice.call(srcToc.childNodes).forEach(function (n) {
+          tocHost.appendChild(document.importNode(n, true));
+        });
+      }
+      if (window.tideTocSpy) window.tideTocSpy();
+    };
+    var load = function (el) {
+      var url = el.getAttribute('href');
+      // 用脚本启动时的页面 URL 做基数：replaceState 会把文档 URL 改成已打开
+      // 的文章，后续点击的相对链接就解析错（/article/A/B/ → 404「没能加载」）。
+      var absUrl = new URL(url, pageUrl).href;
+      fetch(absUrl).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.text();
+      }).then(function (html) {
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        show(doc, absUrl);
+        history.replaceState(null, '', absUrl);
+      }).catch(function () {
+        clear();
+        pane.appendChild(placeholder());
+        var p = document.createElement('p');
+        p.textContent = '这篇文章没能加载出来。';
+        pane.appendChild(p);
+      });
+    };
+    list.addEventListener('click', function (ev) {
+      var a = ev.target.closest ? ev.target.closest('.tide-sidebar-nav a') : null;
+      if (!a) return;
+      ev.preventDefault();
+      setActive(a);
+      load(a);
+    });
+  }
+  document.addEventListener('DOMContentLoaded', tideListPane);
+})();</script>
+  <script>(function () {
+  function tideListDivider() {
+    var divider = document.getElementById('tide-divider');
+    var layout = document.querySelector('.tide-layout.two-column');
+    if (!divider || !layout) return;
+    if (!window.matchMedia || !window.matchMedia('(min-width: 1100px)').matches) return;
+    var MIN = 240, MAX_RATIO = 0.7, dragging = false, moved = false, startX = 0;
+    var clamp = function (px) {
+      var max = Math.round(layout.clientWidth * MAX_RATIO);
+      return Math.max(MIN, Math.min(max, px));
+    };
+    function onMove(ev) {
+      if (!dragging) return;
+      if (Math.abs(ev.clientX - startX) > 5) moved = true;
+      if (moved && !layout.classList.contains('collapsed')) {
+        var rect = layout.getBoundingClientRect();
+        layout.style.setProperty('--tide-col-left', clamp(ev.clientX - rect.left) + 'px');
+      }
+    }
+    function onUp() {
+      dragging = false;
+      document.body.style.cursor = '';
+      document.removeEventListener('mousemove', onMove);
+      document.removeEventListener('mouseup', onUp);
+      // 没拖动过就是点击：左栏整栏折叠/翻回，正文独占全宽。
+      if (!moved) layout.classList.toggle('collapsed');
+    }
+    divider.addEventListener('mousedown', function (ev) {
+      ev.preventDefault();
+      dragging = true; moved = false; startX = ev.clientX;
+      document.body.style.cursor = 'col-resize';
+      document.addEventListener('mousemove', onMove);
+      document.addEventListener('mouseup', onUp);
+    });
+  }
+  document.addEventListener('DOMContentLoaded', tideListDivider);
+})();</script>
+  <script>
+(function () {
+  var input = document.getElementById('tide-nav-search');
+  var nav = document.getElementById('tide-nav-index');
+  if (!input || !nav) return;
+  var groups = Array.prototype.slice.call(nav.querySelectorAll('.tide-nav-group'));
+  var empty = document.getElementById('tide-nav-empty');
+  var KEY = 'tide-nav-collapsed';
+
+  function readCollapsed() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(KEY) || '[]');
+      return Array.isArray(raw) ? raw : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function writeCollapsed() {
+    var ids = [];
+    groups.forEach(function (g) {
+      if (g.getAttribute('data-collapsed') === '1') ids.push(g.getAttribute('data-group'));
+    });
+    try { localStorage.setItem(KEY, JSON.stringify(ids)); } catch (e) {}
+  }
+
+  // 初始状态：读者收起过的组保持收起；当前文章所在的组永远展开
+  // （不然读者在文章页上找不到自己在哪一篇）。
+  var collapsed = readCollapsed();
+  groups.forEach(function (g) {
+    var id = g.getAttribute('data-group');
+    if (collapsed.indexOf(id) !== -1) g.setAttribute('data-collapsed', '1');
+    if (g.getAttribute('data-current') === '1') {
+      g.open = true;
+      return;
+    }
+    g.open = g.getAttribute('data-collapsed') !== '1';
+  });
+
+  // 折叠状态跟着 summary 的点击走。details 的 toggle 事件是异步派发的，
+  // 搜索也会改 open —— 所以这里读「点击之后」的 open，而不是监听 toggle。
+  nav.addEventListener('click', function (ev) {
+    var summary = ev.target && ev.target.closest ? ev.target.closest('summary') : null;
+    if (!summary) return;
+    var group = summary.parentElement;
+    if (!group || !group.classList.contains('tide-nav-group')) return;
+    setTimeout(function () {
+      if (group.open) group.removeAttribute('data-collapsed');
+      else group.setAttribute('data-collapsed', '1');
+      writeCollapsed();
+    }, 0);
+  });
+
+  input.addEventListener('input', function () {
+    var q = input.value.trim().toLowerCase();
+    var hits = 0;
+    groups.forEach(function (g) {
+      var author = (g.getAttribute('data-author') || '').toLowerCase();
+      var authorHit = q !== '' && author.indexOf(q) !== -1;
+      var links = Array.prototype.slice.call(g.querySelectorAll('a'));
+      var shown = 0;
+      links.forEach(function (a) {
+        var text = (a.textContent || '').toLowerCase();
+        var ok = q === '' || authorHit || text.indexOf(q) !== -1;
+        a.hidden = !ok;
+        if (ok) shown++;
+      });
+      if (q === '') {
+        g.hidden = false;
+        g.open = g.getAttribute('data-current') === '1' || g.getAttribute('data-collapsed') !== '1';
+      } else if (shown > 0) {
+        g.hidden = false;
+        g.open = true;   // 命中的组要展开，否则命中项藏在折起来的地方看不见
+      } else {
+        g.hidden = true;
+      }
+      hits += shown;
+    });
+    if (empty) empty.hidden = !(q !== '' && hits === 0);
+  });
+})();
+</script>
+</body>
+</html>
