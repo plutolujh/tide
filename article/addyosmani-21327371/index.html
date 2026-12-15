@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+      <title>How I use Claude Code to build apps</title>
+    <meta name="description" content="TL;DR: Be ambitious. Pick the task you think is too big for Claude and ask for all of it.">
+    <meta name="author" content="Addy Osmani">
+    <link rel="canonical" href="https://blog.hao123456.cn/article/addyosmani-21327371/">
+    <meta property="og:title" content="How I use Claude Code to build apps">
+    <meta property="og:description" content="TL;DR: Be ambitious. Pick the task you think is too big for Claude and ask for all of it.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://blog.hao123456.cn/article/addyosmani-21327371/">
+    <meta property="og:image" content="https://blog.hao123456.cn/article/addyosmani-21327371/imgs/img-0.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta http-equiv="Cache-Control" content="no-cache">
+    <link rel="stylesheet" href="/article/assets/tide-theme.css?v=43686371">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How I use Claude Code to build apps","description":"TL;DR: Be ambitious. Pick the task you think is too big for Claude and ask for all of it.","author":{"@type":"Person","name":"Addy Osmani","url":"https://x.com/addyosmani"},"source":{"@type":"SocialMediaPosting","name":"X","url":"https://x.com/addyosmani/status/2132737146096353512"},"datePublished":"2026-12-15T15:18:54+08:00","dateModified":"2026-12-15T15:18:54+08:00","mainEntityOfPage":"https://blog.hao123456.cn/article/addyosmani-21327371/","publisher":{"@type":"Organization","name":"潮汐 · Tides"},"image":"https://blog.hao123456.cn/article/addyosmani-21327371/imgs/img-0.png"}</script>
+    <script>(function () {
+  var root = document.documentElement;
+  var theme = localStorage.getItem('theme') || 'dark';
+  root.setAttribute('data-theme', theme);
+  root.setAttribute('data-font-size', localStorage.getItem('fontSize') || 'normal');
+  function label(t) { return t === 'light' ? '☾ 深色' : '☀ 浅色'; }
+  window.tideToggleTheme = function () {
+    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    var btn = document.getElementById('tide-theme-btn');
+    if (btn) btn.textContent = label(next);
+    return next;
+  };
+  document.addEventListener('DOMContentLoaded', function () {
+    var btn = document.getElementById('tide-theme-btn');
+    if (btn) btn.textContent = label(root.getAttribute('data-theme'));
+  });
+})();</script>
+    <style id="tide-reader-style">
+/* 阅读偏好面板 —— 主站与文章区共用 */
+.tide-reader-btn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  padding: 4px 10px;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+.tide-reader-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+.tide-reader-panel {
+  position: fixed;
+  z-index: 100;
+  min-width: 252px;
+  padding: 14px 16px 16px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 14px 44px rgba(0, 0, 0, 0.35);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.tide-reader-panel[hidden] { display: none; }
+.tide-reader-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.tide-reader-row:last-child { margin-bottom: 0; }
+.tide-reader-label {
+  flex: none;
+  width: 32px;
+  padding-top: 4px;
+  color: var(--text-tertiary);
+  letter-spacing: 0.12em;
+}
+.tide-reader-choices { display: flex; gap: 6px; flex-wrap: wrap; }
+.tide-reader-choices button {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 11px;
+  padding: 3px 8px;
+  transition: color var(--transition-fast), border-color var(--transition-fast),
+    background var(--transition-fast);
+}
+.tide-reader-choices button:hover { color: var(--accent); border-color: var(--accent); }
+.tide-reader-choices button.is-on {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+</style>
+    <script>(function () {
+  function init() {
+    if (window.tideTocObserver) {
+      window.tideTocObserver.disconnect();
+      window.tideTocObserver = null;
+    }
+    var links = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+    if (!links.length || !('IntersectionObserver' in window)) return;
+    var map = {};
+    links.forEach(function (a) {
+      var k = a.getAttribute('href').slice(1);
+      (map[k] = map[k] || []).push(a);
+    });
+    window.tideTocObserver = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        var group = map[entries[i].target.id];
+        if (!group || !entries[i].isIntersecting) continue;
+        document.querySelectorAll('.toc a[aria-current]').forEach(function (p) {
+          p.removeAttribute('aria-current');
+        });
+        group.forEach(function (a) { a.setAttribute('aria-current', 'true'); });
+      }
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    links.forEach(function (a) {
+      var el = document.getElementById(a.getAttribute('href').slice(1));
+      if (el) window.tideTocObserver.observe(el);
+    });
+  }
+  window.tideTocSpy = init;
+  document.addEventListener('DOMContentLoaded', init);
+})();</script>
+  </head>
+<body style="background: var(--bg-primary); font-family: Charter, 'Bitstream Charter', 'Songti SC', 'Source Han Serif SC', Georgia, serif; font-size: 17px; text-align: left;" class="tide-article-page">
+  <nav class="tide-topbar">
+      <a href="/">← 潮汐 · Tides</a>
+      <a href="/article/">文章</a>
+      <a href="/article/feed.xml">RSS</a>
+      <span class="tide-topbar-spacer"></span>
+      <button class="tide-reader-btn" type="button" data-reader-toggle>阅读</button>
+    </nav>
+  <div class="tide-layout two-column"><aside class="tide-sidebar">
+<nav class="tide-sidebar-nav" id="tide-nav-index" aria-label="文章索引">
+    <div class="tide-nav-tools">
+      <input type="search" id="tide-nav-search" class="tide-nav-search" placeholder="搜索标题或作者" aria-label="搜索文章标题或作者" autocomplete="off">
+      <p class="tide-nav-count">36 篇文章 · 20 位作者</p>
+    </div>
+      <details class="tide-nav-group" data-group="0xhvdes" data-author="Hades">
+        <summary class="tide-sidebar-group-title">Hades<span class="tide-group-count">1</span></summary>
+        <a href="../0xhvdes-20940751/">The Principles of Learning Faster.</a>
+      </details>
+      <details class="tide-nav-group" data-group="addyosmani" data-author="Addy Osmani" data-current="1">
+        <summary class="tide-sidebar-group-title">Addy Osmani<span class="tide-group-count">6</span></summary>
+        <a href="../addyosmani-21327371/" aria-current="true">How I use Claude Code to build apps</a>
+        <a href="../addyosmani-21301987/">Good writing, with or without an agent</a>
+        <a href="../addyosmani-21280263/">Your Ambition is your Agent&#39;s Bottleneck.</a>
+        <a href="../addyosmani-21254922/">A practical guide to shipping with Claude Code</a>
+        <a href="../addyosmani-21225906/">How the Claude Code team thinks about verification</a>
+        <a href="../addyosmani-21146049/">How the Claude Code team does code review</a>
+      </details>
+      <details class="tide-nav-group" data-group="aihuman_37" data-author="三年七班班长">
+        <summary class="tide-sidebar-group-title">三年七班班长<span class="tide-group-count">1</span></summary>
+        <a href="../aihuman-37-21291444/">一周啃完一本书： 7 天深度阅读 SOP（附全套 Prompt ）</a>
+      </details>
+      <details class="tide-nav-group" data-group="alexeixbt" data-author="alexei">
+        <summary class="tide-sidebar-group-title">alexei<span class="tide-group-count">1</span></summary>
+        <a href="../alexeixbt-20860512/">Neuroplasticity: How Repetition Quietly Decides Who You Become</a>
+      </details>
+      <details class="tide-nav-group" data-group="anatolikopadze" data-author="Anatoli Kopadze">
+        <summary class="tide-sidebar-group-title">Anatoli Kopadze<span class="tide-group-count">1</span></summary>
+        <a href="../anatolikopadze-20578132/">Claude Can Do All of This. Most People Have No Idea.</a>
+      </details>
+      <details class="tide-nav-group" data-group="anthropic-com" data-author="Anthropic">
+        <summary class="tide-sidebar-group-title">Anthropic<span class="tide-group-count">2</span></summary>
+        <a href="../migrating-api-to-rust/">Migrating our Messages API to Rust</a>
+        <a href="../building-effective-agents/">Building effective AI agents</a>
+      </details>
+      <details class="tide-nav-group" data-group="antibearthesis" data-author="Noah">
+        <summary class="tide-sidebar-group-title">Noah<span class="tide-group-count">2</span></summary>
+        <a href="../antibearthesis-21303697/">How to master the game of money</a>
+        <a href="../antibearthesis-zh-21303697/">如何掌控金钱这场游戏</a>
+      </details>
+      <details class="tide-nav-group" data-group="birmeya" data-author="meya.">
+        <summary class="tide-sidebar-group-title">meya.<span class="tide-group-count">1</span></summary>
+        <a href="../birmeya-21307263/">Claude Second Brain: Folder Workflow &amp; Proof (Complete Guide)</a>
+      </details>
+      <details class="tide-nav-group" data-group="claude-com" data-author="Claude">
+        <summary class="tide-sidebar-group-title">Claude<span class="tide-group-count">2</span></summary>
+        <a href="../how-anthropics-engineers-turn-ideas-into-ai-agents/">How Anthropic&#39;s engineers turn ideas into AI agents</a>
+        <a href="../building-always-on-agents/">Building always-on agents</a>
+      </details>
+      <details class="tide-nav-group" data-group="ftda_us" data-author="Franklin Templeton Digital Assets">
+        <summary class="tide-sidebar-group-title">Franklin Templeton Digital Assets<span class="tide-group-count">1</span></summary>
+        <a href="../ftda-us-21306630/">The New Triad: Technologies That Will Define the 21st Century</a>
+      </details>
+      <details class="tide-nav-group" data-group="gregisenberg" data-author="GREG ISENBERG">
+        <summary class="tide-sidebar-group-title">GREG ISENBERG<span class="tide-group-count">2</span></summary>
+        <a href="../gregisenberg-21285468/">How to get dangerously good with AI agents (Claude, Grok Bot, Gemini etc)</a>
+        <a href="../gregisenberg-20123165/">How to win in your 20s (this applies to anyone ANY age)</a>
+      </details>
+      <details class="tide-nav-group" data-group="hussainibarra" data-author="Hussain Ibarra">
+        <summary class="tide-sidebar-group-title">Hussain Ibarra<span class="tide-group-count">2</span></summary>
+        <a href="../hussainibarra-21274282/">How smart people will succeed in the next 10 years (do this to stay relevant)</a>
+        <a href="../hussainibarra-21223596/">How to become dangerously well-spoken (use these 5 strategies)</a>
+      </details>
+      <details class="tide-nav-group" data-group="lotte_verheyden" data-author="Lotte">
+        <summary class="tide-sidebar-group-title">Lotte<span class="tide-group-count">1</span></summary>
+        <a href="../lotte-verheyden-21277866/">How to evaluate an agent skill</a>
+      </details>
+      <details class="tide-nav-group" data-group="mscizzz" data-author="msclz">
+        <summary class="tide-sidebar-group-title">msclz<span class="tide-group-count">1</span></summary>
+        <a href="../mscizzz-21271387/">Learn Anything So Fast People Think You’re Cheating</a>
+      </details>
+      <details class="tide-nav-group" data-group="ogmayank" data-author="Mayank">
+        <summary class="tide-sidebar-group-title">Mayank<span class="tide-group-count">1</span></summary>
+        <a href="../ogmayank-21287253/">How to rewire your vrain to enjoy difficult things in 30 days (The 5 stage dopamine reset)</a>
+      </details>
+      <details class="tide-nav-group" data-group="re7_ai" data-author="睿奇Re7">
+        <summary class="tide-sidebar-group-title">睿奇Re7<span class="tide-group-count">1</span></summary>
+        <a href="../re7-ai-21291027/">从哑巴英语到雅思口语 7 分水平：Gemini 4 Live 每天 20 分钟的完整练法</a>
+      </details>
+      <details class="tide-nav-group" data-group="rwayne" data-author="Roland.W">
+        <summary class="tide-sidebar-group-title">Roland.W<span class="tide-group-count">2</span></summary>
+        <a href="../rwayne-21301654/">为什么 Anthropic 企业 Agent 实战手册是一份极好的 FDE 教材（含全文翻译）</a>
+        <a href="../rwayne-21295429/">垂直领域小模型，将成为主流</a>
+      </details>
+      <details class="tide-nav-group" data-group="satyanadella" data-author="Satya Nadella">
+        <summary class="tide-sidebar-group-title">Satya Nadella<span class="tide-group-count">1</span></summary>
+        <a href="../satyanadella-21296017/">The Two Frontiers of Intelligence</a>
+      </details>
+      <details class="tide-nav-group" data-group="thedankoe" data-author="DAN KOE">
+        <summary class="tide-sidebar-group-title">DAN KOE<span class="tide-group-count">6</span></summary>
+        <a href="../thedankoe-21321591/">I&#39;m 30. If you feel lost in your 20s, read this</a>
+        <a href="../chrishkai-21280197/">如何变得自律到令人发指 － Dan Koe 中文翻译</a>
+        <a href="../leo-xiaolei-21177792/">【译文】2027 年最赚钱的 AI 创业方向 -- By Dan Koe</a>
+        <a href="../thedankoe-20118273/">How to articulate yourself intelligently</a>
+        <a href="../thedankoe-20107515/">How to fix your entire life in 1 day</a>
+        <a href="../thedankoe-20100421/">If you have multiple interests, do not waste the next 2-3 years</a>
+      </details>
+      <details class="tide-nav-group" data-group="trq212" data-author="Thariq">
+        <summary class="tide-sidebar-group-title">Thariq<span class="tide-group-count">1</span></summary>
+        <a href="../trq212-20528098/">Using Claude Code: The Unreasonable Effectiveness of HTML</a>
+      </details>
+    <p class="tide-nav-empty" id="tide-nav-empty" hidden>没有匹配的文章</p>
+    </nav>
+    </aside>
+    <div class="tide-divider" id="tide-divider" role="separator" aria-label="拖动调整左右栏比例"></div>
+    <section class="tide-pane" id="tide-pane" aria-live="polite">
+      <div class="tide-pane-body"><details class="toc-collapse">
+      <summary>本文目录</summary>
+      <nav class="toc">
+      <a href="#addyosmani-21327371-1" data-toc="2">1. Be ambitious and ask for the whole build</a>
+      <a href="#addyosmani-21327371-2" data-toc="2">2. Talk to a Claude and let it run the others</a>
+      <a href="#addyosmani-21327371-3" data-toc="2">3. Build the app so Claude can use it</a>
+      <a href="#addyosmani-21327371-4" data-toc="2">4. Make decisions in artifacts</a>
+      <a href="#addyosmani-21327371-5" data-toc="2">5. Have subagents argue</a>
+      <a href="#addyosmani-21327371-6" data-toc="2">6. Point TLA+ at your state machines</a>
+      <a href="#addyosmani-21327371-7" data-toc="2">7. Close the laptop</a>
+      <a href="#addyosmani-21327371-8" data-toc="2">8. Treat local sessions like an inbox</a>
+      <a href="#addyosmani-21327371-9" data-toc="2">9. Let it compact</a>
+      <a href="#addyosmani-21327371-10" data-toc="2">10. Have Claude build your setup</a>
+      <a href="#addyosmani-21327371-11" data-toc="2">Try it tonight</a>
+      </nav>
+    </details>
+  <div id="output">
+<h1 class="x-doc-title" style="font-size: 34px; font-weight: 800; line-height: 1.25; margin: 0 0 0.8em; text-align: left; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;">How I use Claude Code to build apps</h1>
+<p class="x-byline" style="margin: 0 0 1.4em; font-size: 14px; color: var(--text-tertiary); line-height: 1.7;"><a href="https://x.com/addyosmani" style="color: var(--text-primary); text-decoration: none; font-weight: 600;">Addy Osmani @addyosmani</a> &nbsp;·&nbsp; <a href="https://x.com/addyosmani/status/2132737146096353512" style="color: var(--text-tertiary); text-decoration: none;">https://x.com/addyosmani/status/2132737146096353512</a></p>
+<section class="x-cover" style="margin: 0 0 1.5em; text-align: center;">
+  <img src="imgs/img-0.png" alt="" style="max-width: 100%; border-radius: 4px;"/>
+</section>
+<section class="container" style="font-family: Charter, 'Bitstream Charter', 'Songti SC', 'Source Han Serif SC', Georgia, serif; font-size: 17px; line-height: 1.75; text-align: left;"><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary); margin-top: 0 !important;">TL;DR: Be ambitious. Pick the task you think is too big for Claude and ask for all of it. Then give Claude a way to verify its own work, like letting it run the app and try it. When Claude gets stuck, ask what it was missing and fix that, so next time it can go further without you.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">I just built a Christmas snowboarding game with Claude Code, called <a href="https://claude.ai/artifact/ACwVjAUcdEe4EzqNKdE4YD" title="Shred The Halls" style="color: var(--accent); text-decoration: none;">Shred The Halls</a>. I wanted to take this as an opportunity to walk you through one of the ways I use Claude for building apps. Hopefully some of the advice helps.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><img src="imgs/img-1.jpg" data-local-path="/var/folders/kp/449qmb2n5vv5gyj2tk0yrd_h0000gn/T/markdown-to-html-E1NPkA/remote_8a60b8fa.jpg" alt="video" style="display: block; width: 100%; margin: 1.5em auto;"><br><a href="https://video.twimg.com/amplify_video/2132677263560994816/vid/avc1/1920x816/P1o3WdsDrZjSlvGY.mp4?tag=29" title="video" style="color: var(--accent); text-decoration: none;">video</a></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">In the game, you ride down a sunny peak as Clawd, the Claude Code mascot, jump a moving train, grind through an ice cave, then land in a village beneath the aurora, all within a browser tab.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><img src="imgs/img-2.jpg" data-local-path="/var/folders/kp/449qmb2n5vv5gyj2tk0yrd_h0000gn/T/markdown-to-html-E1NPkA/remote_c98ba083.jpg" alt="Clawd, mid-Clawdcopter. The screens are real Claude Code. The gameplay is the real game." style="display: block; width: 100%; margin: 1.5em auto;"></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The coolest part of the game for me is Claude gave itself the ability to play it. This is part of my <a href="https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/" title="verification" style="color: var(--accent); text-decoration: none;">verification</a> loop.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">For this post, it made 36 runs down the mountain, taking about 10 seconds total, and discovered that two of the four riders can win the race by just holding the up arrow. Normally I&#39;d have to discover this myself and then send a second message.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">If a session needs a prompt every five minutes, you can run two or three. If it&#39;s a couple times a day, you can run dozens. So whenever I do need to jump in, I ask myself, “What was Claude missing?” and do my best to provide that the next time.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Here are 10 tips for the terminal and desktop app, local and cloud. I&#39;ll be using this side project as the example, as I&#39;m able to share everything in it. The workflow is slightly different for each person on our team, so please take what’s helpful.</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="addyosmani-21327371-1">1. Be ambitious and ask for the whole build</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Most people ask Claude for a fraction of what it can actually do.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">I&#39;ve written about <a href="https://x.com/addyosmani/status/2128026328871952420" title="being more ambitious" style="color: var(--accent); text-decoration: none;">being more ambitious</a> with agents before. When models were weaker, we figured out how to break work into small pieces, and it’s stuck. Shred The Halls has four riders, three modes, and three kilometers of mountain. But rather than going back and forth 50 times for that, I’d start out with a paragraph like this:</p><pre class="hljs code__pre" style="font-size: 90%; overflow-x: auto; border-radius: 8px; line-height: 1.5; margin: 10px 8px; padding: 0 !important;"><code class="language-" data-language-pending data-raw-code="Build a 3D Christmas snowboarding game where I can ride as Clawd.
+Start on a sunny summit and finish in a village under the northern
+lights. Carving should feel fast and big jumps should feel huge. It
+has to work on my phone. Play it yourself, then cut me a trailer.
+
+
+Keep in mind that I need this to have an incredibly high bar for
+detail and quality. I want the sound effects and the music to be
+amazing." data-show-line-number="false" style="font-size: 90%; border-radius: 4px; display: -webkit-box; padding: 0.5em 1em 1em; overflow-x: auto; text-indent: 0; color: inherit; background: none; white-space: nowrap; margin: 0;">Build&nbsp;a&nbsp;3D&nbsp;Christmas&nbsp;snowboarding&nbsp;game&nbsp;where&nbsp;I&nbsp;can&nbsp;ride&nbsp;as&nbsp;Clawd.<br>Start&nbsp;on&nbsp;a&nbsp;sunny&nbsp;summit&nbsp;and&nbsp;finish&nbsp;in&nbsp;a&nbsp;village&nbsp;under&nbsp;the&nbsp;northern<br>lights.&nbsp;Carving&nbsp;should&nbsp;feel&nbsp;fast&nbsp;and&nbsp;big&nbsp;jumps&nbsp;should&nbsp;feel&nbsp;huge.&nbsp;It<br>has&nbsp;to&nbsp;work&nbsp;on&nbsp;my&nbsp;phone.&nbsp;Play&nbsp;it&nbsp;yourself,&nbsp;then&nbsp;cut&nbsp;me&nbsp;a&nbsp;trailer.<br><br><br>Keep&nbsp;in&nbsp;mind&nbsp;that&nbsp;I&nbsp;need&nbsp;this&nbsp;to&nbsp;have&nbsp;an&nbsp;incredibly&nbsp;high&nbsp;bar&nbsp;for<br>detail&nbsp;and&nbsp;quality.&nbsp;I&nbsp;want&nbsp;the&nbsp;sound&nbsp;effects&nbsp;and&nbsp;the&nbsp;music&nbsp;to&nbsp;be<br>amazing.</code></pre><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Notice there’s no mention of frameworks or physics engines.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The prompt just describes the feeling of playing, and a feeling is a collection of many small decisions. When you go off the biggest jumps, the game slows to about half speed, the camera zooms out, and the music gets muffled. When you describe your priorities to Claude, it can make decisions like this on its own. You can use the same technique in a 10-year-old codebase:</p><pre class="hljs code__pre" style="font-size: 90%; overflow-x: auto; border-radius: 8px; line-height: 1.5; margin: 10px 8px; padding: 0 !important;"><code class="language-" data-language-pending data-raw-code="Checkout feels slow on cheap Android phones. Find out why and get it
+under two seconds without changing the payments API. Send me a
+recording of before and after.
+" data-show-line-number="false" style="font-size: 90%; border-radius: 4px; display: -webkit-box; padding: 0.5em 1em 1em; overflow-x: auto; text-indent: 0; color: inherit; background: none; white-space: nowrap; margin: 0;">Checkout&nbsp;feels&nbsp;slow&nbsp;on&nbsp;cheap&nbsp;Android&nbsp;phones.&nbsp;Find&nbsp;out&nbsp;why&nbsp;and&nbsp;get&nbsp;it<br>under&nbsp;two&nbsp;seconds&nbsp;without&nbsp;changing&nbsp;the&nbsp;payments&nbsp;API.&nbsp;Send&nbsp;me&nbsp;a<br>recording&nbsp;of&nbsp;before&nbsp;and&nbsp;after.<br></code></pre><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">I like prompting for a recording, because Claude is forced to use the app to capture it.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The Shred The Halls trailer, for example, uses the physics and renderer of the actual game. So you can’t capture the train jump without jumping the train.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">I would also try to ask for more than you think is possible. When I built Shred The Halls, I told Claude that once it was finished, I wanted it to make the game 5-10 times better. Try that on something you think is good but could be great:</p><pre class="hljs code__pre" style="font-size: 90%; overflow-x: auto; border-radius: 8px; line-height: 1.5; margin: 10px 8px; padding: 0 !important;"><code class="language-" data-language-pending data-raw-code="this page is fast, but I think there's a 10x speedup we've missed. Go
+find it. Don't change the core functionality of the app and show me
+the before/after timings
+" data-show-line-number="false" style="font-size: 90%; border-radius: 4px; display: -webkit-box; padding: 0.5em 1em 1em; overflow-x: auto; text-indent: 0; color: inherit; background: none; white-space: nowrap; margin: 0;">this&nbsp;page&nbsp;is&nbsp;fast,&nbsp;but&nbsp;I&nbsp;think&nbsp;there&#x27;s&nbsp;a&nbsp;10x&nbsp;speedup&nbsp;we&#x27;ve&nbsp;missed.&nbsp;Go<br>find&nbsp;it.&nbsp;Don&#x27;t&nbsp;change&nbsp;the&nbsp;core&nbsp;functionality&nbsp;of&nbsp;the&nbsp;app&nbsp;and&nbsp;show&nbsp;me<br>the&nbsp;before/after&nbsp;timings<br></code></pre><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Can’t write that first paragraph yet? Ask Claude to interview you about it and have it write up the answers. The questions you can’t answer are the ones worth sorting out before it builds anything.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Note: Really good games require intentionality - character/world/level design, especially if you want it to be worth playing more than once. The ideas here are compatible with this, but it just depends on how much upfront time you want to invest to improve the outcome.</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="addyosmani-21327371-2">2. Talk to a Claude and let it run the others</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">When you build something more complex, put it in a Claude <a href="https://code.claude.com/docs/en/claude-projects" title="project" style="color: var(--accent); text-decoration: none;">project</a>. Projects are a long-running conversation with a coordinator. The coordinator delegates to threads, each of which is a full Claude Code session, by default on a separate cloud machine. It reads their reports and stays available to respond to you.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">This allows you to be a bit more chaotic. To give you an example you can run the game a few times, notice issues (like the the avalanche stutter, the aurora being too dim) and then decide the fix (e.g. do you want to race your own ghost) and put it all in one prompt. Later, when you notice the fireworks drop frames, the coordinator figures out who needs the update.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><img src="imgs/img-3.jpg" data-local-path="/var/folders/kp/449qmb2n5vv5gyj2tk0yrd_h0000gn/T/markdown-to-html-E1NPkA/remote_cb995b06.jpg" alt="One message turned into four threads and the follow-up went to the thread with the existing context." style="display: block; width: 100%; margin: 1.5em auto;"></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">A project’s instructions let you define when Claude should interrupt you:</p><pre class="hljs code__pre" style="font-size: 90%; overflow-x: auto; border-radius: 8px; line-height: 1.5; margin: 10px 8px; padding: 0 !important;"><code class="language-" data-language-pending data-raw-code="If it's easy to undo, just make the call and let me know what it was.
+If you want to change the save format, or merge, ask me first and say what you'd pick. Anything touching the same files, like board physics, stays in the same thread. Commit and push as you go, and leave me a build I can try." data-show-line-number="false" style="font-size: 90%; border-radius: 4px; display: -webkit-box; padding: 0.5em 1em 1em; overflow-x: auto; text-indent: 0; color: inherit; background: none; white-space: nowrap; margin: 0;">If&nbsp;it&#x27;s&nbsp;easy&nbsp;to&nbsp;undo,&nbsp;just&nbsp;make&nbsp;the&nbsp;call&nbsp;and&nbsp;let&nbsp;me&nbsp;know&nbsp;what&nbsp;it&nbsp;was.<br>If&nbsp;you&nbsp;want&nbsp;to&nbsp;change&nbsp;the&nbsp;save&nbsp;format,&nbsp;or&nbsp;merge,&nbsp;ask&nbsp;me&nbsp;first&nbsp;and&nbsp;say&nbsp;what&nbsp;you&#x27;d&nbsp;pick.&nbsp;Anything&nbsp;touching&nbsp;the&nbsp;same&nbsp;files,&nbsp;like&nbsp;board&nbsp;physics,&nbsp;stays&nbsp;in&nbsp;the&nbsp;same&nbsp;thread.&nbsp;Commit&nbsp;and&nbsp;push&nbsp;as&nbsp;you&nbsp;go,&nbsp;and&nbsp;leave&nbsp;me&nbsp;a&nbsp;build&nbsp;I&nbsp;can&nbsp;try.</code></pre><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><a href="https://x.com/ClaudeDevs/status/2108621476538781878" title="Projects" style="color: var(--accent); text-decoration: none;">Projects</a> are available on desktop, web, and mobile. In the terminal, you can make a single session act a lot like one: &quot;You’re the orchestrator. Hand each task to a background subagent in its own git worktree, and check what comes back.&quot;</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="addyosmani-21327371-3">3. Build the app so Claude can use it</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">If you only take one tip from this article, take this one. Shred The Halls has seeded randomness, a steppable clock, and an autopilot copied over from the rival riders. This means Claude can place any rider anywhere on the mountain and pause on any frame.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><img src="imgs/img-4.jpg" data-local-path="/var/folders/kp/449qmb2n5vv5gyj2tk0yrd_h0000gn/T/markdown-to-html-E1NPkA/remote_c54afecd.jpg" alt="To check Santa’s Leap, Claude skips the first two and a half kilometers." style="display: block; width: 100%; margin: 1.5em auto;"></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">It can also play without actually rendering anything, allowing it to complete 36 runs, or about an hour of snowboarding, in 10 seconds. That let it test every combination of rider and mode, with three different ways to play:</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><img src="imgs/img-5.jpg" data-local-path="/var/folders/kp/449qmb2n5vv5gyj2tk0yrd_h0000gn/T/markdown-to-html-E1NPkA/remote_3ffff87f.jpg" alt="" style="display: block; width: 100%; margin: 1.5em auto;"></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Your app might need a seeded database, a test user, and a way to link to every obscure state. Have Claude build these for you before the next feature, so all future sessions can benefit. On desktop, Claude can verify its changes in the Browser pane. In the terminal, try /verify.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">To codify how to start your app, create <a href="https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/" title="a skill called verify" style="color: var(--accent); text-decoration: none;">a skill called verify</a> and put it in .claude/skills/. For the game that’s how to boot it, pick a rider and skip to Santa’s Leap. Claude knows to use the verify skill before committing changes.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Once Claude is able to measure something, you can give it a goal:</p><pre class="hljs code__pre" style="font-size: 90%; overflow-x: auto; border-radius: 8px; line-height: 1.5; margin: 10px 8px; padding: 0 !important;"><code class="language-" data-language-pending data-raw-code="/goal no rider can win the race by only holding the up arrow, and the
+autopilot still wins with all four. No edits to board handling or the test. Print the standings each round. Or stop after 25 turns." data-show-line-number="false" style="font-size: 90%; border-radius: 4px; display: -webkit-box; padding: 0.5em 1em 1em; overflow-x: auto; text-indent: 0; color: inherit; background: none; white-space: nowrap; margin: 0;">/goal&nbsp;no&nbsp;rider&nbsp;can&nbsp;win&nbsp;the&nbsp;race&nbsp;by&nbsp;only&nbsp;holding&nbsp;the&nbsp;up&nbsp;arrow,&nbsp;and&nbsp;the<br>autopilot&nbsp;still&nbsp;wins&nbsp;with&nbsp;all&nbsp;four.&nbsp;No&nbsp;edits&nbsp;to&nbsp;board&nbsp;handling&nbsp;or&nbsp;the&nbsp;test.&nbsp;Print&nbsp;the&nbsp;standings&nbsp;each&nbsp;round.&nbsp;Or&nbsp;stop&nbsp;after&nbsp;25&nbsp;turns.</code></pre><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">With <a href="https://code.claude.com/docs/en/goal" title="a goal set" style="color: var(--accent); text-decoration: none;">a goal set</a>, a second model checks at the end of each turn and sends Claude back if the goal isn’t met. That model only has access to the conversation, so be sure to have Claude print the evidence. You’ll also need to define what must not change, as the easiest loophole is a race that can’t be won.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">And don’t let Claude touch the test. If a change can modify the check that judges it, the check is broken.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><img src="imgs/img-6.jpg" data-local-path="/var/folders/kp/449qmb2n5vv5gyj2tk0yrd_h0000gn/T/markdown-to-html-E1NPkA/remote_11b33bbe.jpg" alt="" style="display: block; width: 100%; margin: 1.5em auto;"></p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="addyosmani-21327371-4">4. Make decisions in artifacts</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">A plan won’t tell me if the camera should be 3.4 meters or seven meters behind Clawd. It takes me about five seconds on the board to find out.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">So whenever a question of taste comes up, ask for an <a href="https://code.claude.com/docs/en/artifacts" title="artifact" style="color: var(--accent); text-decoration: none;">artifact</a>, a live page that Claude publishes to a private link from the terminal or desktop.</p><pre class="hljs code__pre" style="font-size: 90%; overflow-x: auto; border-radius: 8px; line-height: 1.5; margin: 10px 8px; padding: 0 !important;"><code class="language-" data-language-pending data-raw-code="Make an artifact with three cameras for Aurora Woods. Add sliders
+for anything you had to guess, and a button that copies my choices
+as a prompt." data-show-line-number="false" style="font-size: 90%; border-radius: 4px; display: -webkit-box; padding: 0.5em 1em 1em; overflow-x: auto; text-indent: 0; color: inherit; background: none; white-space: nowrap; margin: 0;">Make&nbsp;an&nbsp;artifact&nbsp;with&nbsp;three&nbsp;cameras&nbsp;for&nbsp;Aurora&nbsp;Woods.&nbsp;Add&nbsp;sliders<br>for&nbsp;anything&nbsp;you&nbsp;had&nbsp;to&nbsp;guess,&nbsp;and&nbsp;a&nbsp;button&nbsp;that&nbsp;copies&nbsp;my&nbsp;choices<br>as&nbsp;a&nbsp;prompt.</code></pre><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Some artifacts can be long-lived where you have Claude automatically update them as you build and others might be short-lived and throwaway for quick decision making.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><img src="imgs/img-7.jpg" data-local-path="/var/folders/kp/449qmb2n5vv5gyj2tk0yrd_h0000gn/T/markdown-to-html-E1NPkA/remote_b3e85290.jpg" alt="A throwaway tool for a single decision. These are the game’s three cameras, at the same moment in the same run." style="display: block; width: 100%; margin: 1.5em auto;"></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">When my colleague Felix Rieseberg <a href="https://felixrieseberg.com/made-by-mechanical-means/" title="redesigned his site" style="color: var(--accent); text-decoration: none;">redesigned his site</a>, he went through about 25 prototypes and asked for five more variations on the ones he liked. The whole project took around 60 threads, and he did most of the work on his phone.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">You do still have to play. Claude can tell you that one key outruns the avalanche. But you’re the one to decide whether that’s too easy, or just right for a five-year-old on Christmas morning.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">For a brand new app, ask for a page where you can click through the UX for the main screens, change it until you like it and then have Claude build the real one from that.</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="addyosmani-21327371-5">5. Have subagents argue</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">I don’t need an org chart of agents. Claude can handle splitting up the work, and a single agent is often enough to get the job done. The entire playtest for this post ran in a session with no subagents. When you want to use more than one, consider how much to tell each:</p><ul class="ul" style="list-style: circle; padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Give it full context if it’s a side task. In the terminal, /subtask starts a subagent that knows everything about your conversation and returns the result. Or, if you’d like to try out a steeper halfpipe, use /fork to clone the conversation into a new session.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Give it almost nothing if it’s a review. A fresh subagent will have no idea why your code is supposed to work, so feed it the app and ask it to break it. A Claude that had never seen my build conversation found that after switching to Wide by pressing V, the pause menu still displayed “Chase camera.” /code-review will do this for you on a diff. Just don’t let it go on forever. One of our own PRs went through <a href="https://claude.dev/blog/solving-code-review-at-anthropic/" title="more than fifty rounds" style="color: var(--accent); text-decoration: none;">more than fifty rounds</a> of review and fixes overnight before its author stopped it. If it’s still finding things after three rounds, step back and reconsider the approach.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Give it just a slice if it’s a big sweep. “Use a workflow” will have Claude <a href="https://code.claude.com/docs/en/workflows" title="write a script" style="color: var(--accent); text-decoration: none;">write a script</a> to run the agents, so that the village at the bottom of the mountain gets as much attention as the summit. (On Pro, turn on Dynamic workflows in /config.)</li></ul><pre class="hljs code__pre" style="font-size: 90%; overflow-x: auto; border-radius: 8px; line-height: 1.5; margin: 10px 8px; padding: 0 !important;"><code class="language-" data-language-pending data-raw-code="Use a workflow to stress test all nine zones of the mountain: land
+upside down, hit rails sideways, pause in midair. Delegate each finding
+to a new agent that attempts to disprove it. Output only findings that
+can be reproduced." data-show-line-number="false" style="font-size: 90%; border-radius: 4px; display: -webkit-box; padding: 0.5em 1em 1em; overflow-x: auto; text-indent: 0; color: inherit; background: none; white-space: nowrap; margin: 0;">Use&nbsp;a&nbsp;workflow&nbsp;to&nbsp;stress&nbsp;test&nbsp;all&nbsp;nine&nbsp;zones&nbsp;of&nbsp;the&nbsp;mountain:&nbsp;land<br>upside&nbsp;down,&nbsp;hit&nbsp;rails&nbsp;sideways,&nbsp;pause&nbsp;in&nbsp;midair.&nbsp;Delegate&nbsp;each&nbsp;finding<br>to&nbsp;a&nbsp;new&nbsp;agent&nbsp;that&nbsp;attempts&nbsp;to&nbsp;disprove&nbsp;it.&nbsp;Output&nbsp;only&nbsp;findings&nbsp;that<br>can&nbsp;be&nbsp;reproduced.</code></pre><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Keep those last two sentences or you’ll spend your afternoon validating a bunch of plausible bug reports.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><img src="imgs/img-8.png" data-local-path="/var/folders/kp/449qmb2n5vv5gyj2tk0yrd_h0000gn/T/markdown-to-html-E1NPkA/remote_904e5769.png" alt="" style="display: block; width: 100%; margin: 1.5em auto;"></p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="addyosmani-21327371-6">6. Point TLA+ at your state machines</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Some bugs only occur under a specific ordering of events that nobody has tried before.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">With TLA+, you define the states of your system, and a model checker explores all possible orderings. Many of us don’t have time to learn TLA+, but now you can have Claude write it for you.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Boris Cherny, who created Claude Code, did something similar for the Claude Agent SDK with the proof language Lean. A couple of short prompts <a href="https://x.com/bcherny/status/2102543349102338309" title="yielded 16 PRs" style="color: var(--accent); text-decoration: none;">yielded 16 PRs</a> with bug fixes.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Claude used TLA+ to check Shred The Halls for this post. It spotted a gap between finishing a run and saving it, and wrote an 18-line model with a rule in it: a finished run always counts. The checker broke that rule in four steps.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><img src="imgs/img-9.png" data-local-path="/var/folders/kp/449qmb2n5vv5gyj2tk0yrd_h0000gn/T/markdown-to-html-E1NPkA/remote_ddb05993.png" alt="" style="display: block; width: 100%; margin: 1.5em auto;"></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">When the player finishes, there’s a three-second celebration before the score is saved. If you pause during that time and hit Restart, it deletes the score. In a browser, Claude reproduced this and won with 496,682 points, only to end up with a personal best of zero.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><img src="imgs/img-10.jpg" data-local-path="/var/folders/kp/449qmb2n5vv5gyj2tk0yrd_h0000gn/T/markdown-to-html-E1NPkA/remote_ded8e5f9.jpg" alt="" style="display: block; width: 100%; margin: 1.5em auto;"></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">It takes just one line to fix. This bug didn’t come up in any of the 36 test runs, because an autopilot never gets impatient. If you’re writing something like autosave, retries, or sync:</p><pre class="hljs code__pre" style="font-size: 90%; overflow-x: auto; border-radius: 8px; line-height: 1.5; margin: 10px 8px; padding: 0 !important;"><code class="language-" data-language-pending data-raw-code="Model the sync logic in TLA+. State the invariants in English.
+Reproduce each counterexample in the actual implementation, and only then fix it." data-show-line-number="false" style="font-size: 90%; border-radius: 4px; display: -webkit-box; padding: 0.5em 1em 1em; overflow-x: auto; text-indent: 0; color: inherit; background: none; white-space: nowrap; margin: 0;">Model&nbsp;the&nbsp;sync&nbsp;logic&nbsp;in&nbsp;TLA+.&nbsp;State&nbsp;the&nbsp;invariants&nbsp;in&nbsp;English.<br>Reproduce&nbsp;each&nbsp;counterexample&nbsp;in&nbsp;the&nbsp;actual&nbsp;implementation,&nbsp;and&nbsp;only&nbsp;then&nbsp;fix&nbsp;it.</code></pre><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Use TLA+ for ordering problems, and use Lean to prove properties that hold for all inputs (e.g. a combo multiplier is never above 10, or a refund is never more than the charge). With either of those, you’re testing a model of your code, so it can be wrong. Read the rules and demand the repro.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">If you’re not up for TLA+, <a href="https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/" title="property tests" style="color: var(--accent); text-decoration: none;">property tests</a> are a great way to keep agents honest. Write a statement you think can’t fail (“a finished run always counts”) and use a library like fast-check or Hypothesis to generate thousands of inputs that try to prove otherwise, pausing and restarting included.</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="addyosmani-21327371-7">7. Close the laptop</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The Shred The Halls trailer is 17 shots and 1,400 frames, drawn one at a time. No one has to be there to watch that. All the playtests for this post were run in the cloud.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The nice thing about <a href="https://claude.dev/blog/claude-code-in-the-cloud/" title="cloud sessions" style="color: var(--accent); text-decoration: none;">cloud sessions</a> is they keep going when you close your laptop and you can reply to them from anywhere. I love being able to leave the house and still keep working on the game from my phone. Keep working while you&#39;re still reacting to what&#39;s been built and when you know what &quot;done&quot; means you can hand it over.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><img src="imgs/img-11.jpg" data-local-path="/var/folders/kp/449qmb2n5vv5gyj2tk0yrd_h0000gn/T/markdown-to-html-E1NPkA/remote_8c36156e.jpg" alt="Tune the carving then send the trailer to the cloud." style="display: block; width: 100%; margin: 1.5em auto;"></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">You can also step away from local development if your computer is kept awake.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><img src="imgs/img-12.jpg" data-local-path="/var/folders/kp/449qmb2n5vv5gyj2tk0yrd_h0000gn/T/markdown-to-html-E1NPkA/remote_a4101d87.jpg" alt="" style="display: block; width: 100%; margin: 1.5em auto;"><br><img src="imgs/img-13.jpg" data-local-path="/var/folders/kp/449qmb2n5vv5gyj2tk0yrd_h0000gn/T/markdown-to-html-E1NPkA/remote_aba98c99.jpg" alt="" style="display: block; width: 100%; margin: 1.5em auto;"></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Once your machine is connected, you can use both environments for a single project. For example, if a task requires your VPN or the simulator to verify touch inputs, you can request that its thread be run on your machine.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Make sure you protect your main branch and set up auto mode before walking away. Cloud project threads won’t apply your repo’s hooks or permission rules, so include required checks in CI and minimize the number of secrets you share. For a starting point on the setup, see the Claude Code <a href="https://code.claude.com/docs/en/best-practices" title="best practices" style="color: var(--accent); text-decoration: none;">best practices</a>.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">For local sessions, you can go a step further and add <a href="https://code.claude.com/docs/en/permissions" title="deny rules" style="color: var(--accent); text-decoration: none;">deny rules</a> for anything you can’t take back, such as throwing away uncommitted changes. Claude Code checks those before auto mode even gets a look.</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="addyosmani-21327371-8">8. Treat local sessions like an inbox</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Sometimes it’s best to run things locally. In my cloud session with no GPU, Shred The Halls was taking between one and three seconds per frame to render. That’s good enough for a screenshot, but it doesn’t tell me if the avalanche is running smoothly or not.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">In the terminal, you can run claude agents to see <a href="https://code.claude.com/docs/en/agent-view" title="a list of all your background sessions" style="color: var(--accent); text-decoration: none;">a list of all your background sessions</a>. You can also launch a new one by typing in a task and it will move into a fresh worktree before making changes.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><img src="imgs/img-14.png" data-local-path="/var/folders/kp/449qmb2n5vv5gyj2tk0yrd_h0000gn/T/markdown-to-html-E1NPkA/remote_6df18457.png" alt="" style="display: block; width: 100%; margin: 1.5em auto;"></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">In the <a href="https://code.claude.com/docs/en/desktop" title="desktop app" style="color: var(--accent); text-decoration: none;">desktop app</a>, Claude can read and message your other local desktop sessions, so you can ask one of them, “Which of my sessions need me, and are the ghost rider and rival pace changes about to conflict?” You can then Option-click a session (Alt on Windows and Linux) to open it in a split view.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><img src="imgs/img-15.jpg" data-local-path="/var/folders/kp/449qmb2n5vv5gyj2tk0yrd_h0000gn/T/markdown-to-html-E1NPkA/remote_31e85016.jpg" alt="Aurora answers the question and iOS touch opens beside it with its own question waiting." style="display: block; width: 100%; margin: 1.5em auto;"></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Some things that make the local experience even better:</p><ul class="ul" style="list-style: circle; padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• List your dev .env file in .worktreeinclude so that <a href="https://code.claude.com/docs/en/worktrees" title="new worktrees" style="color: var(--accent); text-decoration: none;">new worktrees</a> will have it when they’re first created.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Ask Claude to assign each worktree its own port and database, to prevent one session from happily verifying the avalanche in another.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• Set worktree.baseRef to &quot;head&quot; if you want new worktrees to be based on your unpushed commits rather than the remote’s default branch.</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• If you’re in a repo you trust, you can finish a foreground terminal session by running /ship. Claude will <a href="https://code.claude.com/docs/en/ship-command" title="create a PR" style="color: var(--accent); text-decoration: none;">create a PR</a>, review it, and fight through CI failures and comments until it’s ready for you to merge.</li></ul><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">I still want <a href="https://claude.dev/blog/solving-code-review-at-anthropic/" title="a human to read" style="color: var(--accent); text-decoration: none;">a human to read</a> or verify (via Claude&#39;s evidence) anything risky and any patterns that other code will follow.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><img src="imgs/img-16.jpg" data-local-path="/var/folders/kp/449qmb2n5vv5gyj2tk0yrd_h0000gn/T/markdown-to-html-E1NPkA/remote_9f146330.jpg" alt="" style="display: block; width: 100%; margin: 1.5em auto;"></p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="addyosmani-21327371-9">9. Let it compact</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">When the conversation gets long, Claude will replace it with a summary and keep working. On the current 1M-token models, this happens by default <a href="https://code.claude.com/docs/en/model-config#compaction-near-400k-on-a-1m-model" title="around the 400k token mark" style="color: var(--accent); text-decoration: none;">around the 400k token mark</a>, and I’d leave this alone.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">The problem with summaries is that they lose some of the detail - though this is largely fine for the most part. So ask yourself if a new session could resume from what’s on disk. I tested this by accident. The session that playtested Shred The Halls had all of the game files but none of our conversation, and it was able to ride within minutes.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">What it wasn’t able to recover were the reasons. The game saves under the name clawdmus, and nobody had documented why. But if you clean that up to match the title, then all of your players will lose their unlocked boards. Your root CLAUDE.md gets reloaded after every compaction, so I’d keep a note in there:</p><pre class="hljs code__pre" style="font-size: 90%; overflow-x: auto; border-radius: 8px; line-height: 1.5; margin: 10px 8px; padding: 0 !important;"><code class="language-" data-language-pending data-raw-code="On long tasks, keep a NOTES.md with the goal, what we decided and why, what didn't work, and what's next. Go read it after you compact.
+Don't rename the clawdmus save key. Existing saves depend on it." data-show-line-number="false" style="font-size: 90%; border-radius: 4px; display: -webkit-box; padding: 0.5em 1em 1em; overflow-x: auto; text-indent: 0; color: inherit; background: none; white-space: nowrap; margin: 0;">On&nbsp;long&nbsp;tasks,&nbsp;keep&nbsp;a&nbsp;NOTES.md&nbsp;with&nbsp;the&nbsp;goal,&nbsp;what&nbsp;we&nbsp;decided&nbsp;and&nbsp;why,&nbsp;what&nbsp;didn&#x27;t&nbsp;work,&nbsp;and&nbsp;what&#x27;s&nbsp;next.&nbsp;Go&nbsp;read&nbsp;it&nbsp;after&nbsp;you&nbsp;compact.<br>Don&#x27;t&nbsp;rename&nbsp;the&nbsp;clawdmus&nbsp;save&nbsp;key.&nbsp;Existing&nbsp;saves&nbsp;depend&nbsp;on&nbsp;it.</code></pre><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Those notes will also help you when you move to the cloud, or when you’re back on Monday. If you want to avoid making a mess in the first place, use /btw for side questions, and use /rewind to undo a detour rather than arguing with it. You can also tell Claude what you plan to do next: /compact keep the carving and camera decisions, the trailer is next.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Sometimes a detour goes on for too long to undo. Then I’d throw the build away. Have Claude write down what you learned, and start a new session with a better first paragraph.</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="addyosmani-21327371-10">10. Have Claude build your setup</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">When you find yourself wishing Claude Code could do something extra, describe it and <a href="https://claude.dev/blog/getting-started-with-claude-code-mods/" title="ask for a mod" style="color: var(--accent); text-decoration: none;">ask for a mod</a>. Mods work in the terminal and on desktop.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">For example, I had Claude build Blast Radius, which pauses a dangerous command and shows you what it will change, and Token Weather, which is a forecast for my context window. (Yes, I know I said to let it compact. I just like to know the weather before I ride.)</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><img src="imgs/img-17.png" data-local-path="/var/folders/kp/449qmb2n5vv5gyj2tk0yrd_h0000gn/T/markdown-to-html-E1NPkA/remote_5694d6e2.png" alt="Token Weather, above the prompt. Three subagents take on the avalanche and their work stays out of the main context." style="display: block; width: 100%; margin: 1.5em auto;"></p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">If you’re doing the same thing multiple times, automate it. Have you corrected the same issue twice? Make a lint rule. And when a bug gets past you, ask which check should have caught it, then have Claude add that check along with the fix. You find yourself sending the same prompt over and over? Use a scheduled task, and you don’t even have to send the first prompt. Here’s a ski patrol for Shred The Halls:</p><pre class="hljs code__pre" style="font-size: 90%; overflow-x: auto; border-radius: 8px; line-height: 1.5; margin: 10px 8px; padding: 0 !important;"><code class="language-" data-language-pending data-raw-code="/schedule every night, ride Shred The Halls with every rider in every
+mode. If anyone gets stuck or a high score doesn't save, open a PR
+with a repro and a fix. Otherwise stop.
+" data-show-line-number="false" style="font-size: 90%; border-radius: 4px; display: -webkit-box; padding: 0.5em 1em 1em; overflow-x: auto; text-indent: 0; color: inherit; background: none; white-space: nowrap; margin: 0;">/schedule&nbsp;every&nbsp;night,&nbsp;ride&nbsp;Shred&nbsp;The&nbsp;Halls&nbsp;with&nbsp;every&nbsp;rider&nbsp;in&nbsp;every<br>mode.&nbsp;If&nbsp;anyone&nbsp;gets&nbsp;stuck&nbsp;or&nbsp;a&nbsp;high&nbsp;score&nbsp;doesn&#x27;t&nbsp;save,&nbsp;open&nbsp;a&nbsp;PR<br>with&nbsp;a&nbsp;repro&nbsp;and&nbsp;a&nbsp;fix.&nbsp;Otherwise&nbsp;stop.<br></code></pre><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Claude won’t get every fix right. If you wake up to a PR you wouldn’t merge, add what Claude was missing to the prompt above, so it knows the next night. And when a new model comes out, run /doctor prompt-audit to find old instructions you can delete from your setup.</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="addyosmani-21327371-11">Try it tonight</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Be ambitious! Pick the bigger task you&#39;ve been putting off.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Give it a paragraph-long explainer, request a demo video and sleep. Then, in the morning, figure out what second message you want to send and ask Claude what it would have needed to get there on its own.</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><img src="imgs/img-18.png" data-local-path="/var/folders/kp/449qmb2n5vv5gyj2tk0yrd_h0000gn/T/markdown-to-html-E1NPkA/remote_b188019d.png" alt="" style="display: block; width: 100%; margin: 1.5em auto;"></p>
+    
+  
+    
+  
+    
+  </section>
+  </div>
+      <footer class="tide-article-footer">
+      <p>作者：<a href="https://x.com/addyosmani" rel="noopener">Addy Osmani</a></p>
+      <p><a href="https://x.com/addyosmani/status/2132737146096353512" rel="noopener">X 原帖</a>　2026-12-15　17 分钟</p>
+    </footer>
+      </div>
+    </section>
+  </div>
+  <nav class="toc tide-pane-toc" id="tide-pane-toc" aria-label="On this page">
+      <a href="#addyosmani-21327371-1" data-toc="2">1. Be ambitious and ask for the whole build</a>
+      <a href="#addyosmani-21327371-2" data-toc="2">2. Talk to a Claude and let it run the others</a>
+      <a href="#addyosmani-21327371-3" data-toc="2">3. Build the app so Claude can use it</a>
+      <a href="#addyosmani-21327371-4" data-toc="2">4. Make decisions in artifacts</a>
+      <a href="#addyosmani-21327371-5" data-toc="2">5. Have subagents argue</a>
+      <a href="#addyosmani-21327371-6" data-toc="2">6. Point TLA+ at your state machines</a>
+      <a href="#addyosmani-21327371-7" data-toc="2">7. Close the laptop</a>
+      <a href="#addyosmani-21327371-8" data-toc="2">8. Treat local sessions like an inbox</a>
+      <a href="#addyosmani-21327371-9" data-toc="2">9. Let it compact</a>
+      <a href="#addyosmani-21327371-10" data-toc="2">10. Have Claude build your setup</a>
+      <a href="#addyosmani-21327371-11" data-toc="2">Try it tonight</a>
+    </nav>
+  <div class="tide-reader-panel" id="tide-reader-panel" hidden>
+  <div class="tide-reader-row">
+    <span class="tide-reader-label">背景</span>
+    <div class="tide-reader-choices">
+      <button type="button" data-reader-choice="theme" data-value="dark">夜间</button>
+      <button type="button" data-reader-choice="theme" data-value="light">日间</button>
+      <button type="button" data-reader-choice="theme" data-value="sepia">护眼</button>
+    </div>
+  </div>
+  <div class="tide-reader-row">
+    <span class="tide-reader-label">字色</span>
+    <div class="tide-reader-choices">
+      <button type="button" data-reader-choice="tone" data-value="normal">标准</button>
+      <button type="button" data-reader-choice="tone" data-value="soft">柔和</button>
+    </div>
+  </div>
+  <div class="tide-reader-row">
+    <span class="tide-reader-label">字号</span>
+    <div class="tide-reader-choices">
+      <button type="button" data-reader-choice="size" data-value="normal">正常</button>
+      <button type="button" data-reader-choice="size" data-value="large">大</button>
+      <button type="button" data-reader-choice="size" data-value="xlarge">特大</button>
+    </div>
+  </div>
+  <div class="tide-reader-row">
+    <span class="tide-reader-label">字体</span>
+    <div class="tide-reader-choices">
+      <button type="button" data-reader-choice="font" data-value="cormorant">Cormorant</button>
+      <button type="button" data-reader-choice="font" data-value="charter">Charter</button>
+      <button type="button" data-reader-choice="font" data-value="georgia">Georgia</button>
+    </div>
+  </div>
+</div>
+  <script id="tide-reader-script">
+(function () {
+  var root = document.documentElement;
+  // 四个维度 → (localStorage 键, <html> 上的属性)
+  var DIM = {
+    theme: ['theme', 'data-theme'],
+    size: ['fontSize', 'data-font-size'],
+    font: ['bodyFont', 'data-font-body'],
+    tone: ['textTone', 'data-text-tone']
+  };
+  // 正文字体：没选过时两个区各有各的默认（文章区 Charter，主站 Cormorant），
+  // 所以当前值要从计算样式里读，不能只看有没有存过。
+  var FONTS = ['cormorant', 'charter', 'georgia'];
+
+  function read(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function write(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) {}
+  }
+
+  function currentFont() {
+    var raw = '';
+    try {
+      raw = getComputedStyle(root).getPropertyValue('--font-body') || '';
+    } catch (e) {}
+    var first = raw.split(',')[0].replace(/["']/g, '').trim().toLowerCase();
+    for (var i = 0; i < FONTS.length; i++) {
+      if (first.indexOf(FONTS[i]) === 0) return FONTS[i];
+    }
+    return FONTS[0];
+  }
+
+  function current(kind) {
+    if (kind === 'font') return currentFont();
+    var attr = DIM[kind][1];
+    return root.getAttribute(attr) || (kind === 'theme' ? 'dark' : 'normal');
+  }
+
+  function apply(kind, value) {
+    var d = DIM[kind];
+    if (!d) return;
+    root.setAttribute(d[1], value);
+    write(d[0], value);
+    // 主站页脚有一行主题提示 —— 面板改了主题，那行字要跟上。
+    var label = document.getElementById('theme-label');
+    if (label && kind === 'theme') {
+      // 页脚那行字显示的是「当前是什么主题」—— 面板取代了原来的一键切换，
+      // 没有「点一下会变成什么」可说了。
+      label.textContent = value === 'dark' ? 'Dark Mode'
+        : value === 'light' ? 'Light Mode' : 'Sepia Mode';
+    }
+    mark();
+  }
+
+  // 把当前值标在对应的按钮上。
+  function mark() {
+    var buttons = document.querySelectorAll('[data-reader-choice]');
+    for (var i = 0; i < buttons.length; i++) {
+      var b = buttons[i];
+      var on = b.getAttribute('data-value') === current(b.getAttribute('data-reader-choice'));
+      if (on) b.classList.add('is-on');
+      else b.classList.remove('is-on');
+    }
+  }
+
+  function panel() { return document.getElementById('tide-reader-panel'); }
+
+  function place(btn) {
+    var p = panel();
+    if (!p || !btn) return;
+    var r = btn.getBoundingClientRect();
+    p.style.top = Math.round(r.bottom + 8) + 'px';
+    var left = Math.round(r.left);
+    var max = window.innerWidth - p.offsetWidth - 12;
+    p.style.left = Math.max(12, Math.min(left, max)) + 'px';
+  }
+
+  function open(btn) {
+    var p = panel();
+    if (!p) return;
+    p.hidden = false;
+    place(btn);
+    mark();
+  }
+
+  function close() {
+    var p = panel();
+    if (p) p.hidden = true;
+  }
+
+  function toggle(btn) {
+    var p = panel();
+    if (!p) return;
+    if (p.hidden) open(btn);
+    else close();
+  }
+
+  // 存过的选择要盖到 <html> 上 —— 主题与字号的主题脚本也会写同样的属性，
+  // 值是一样的（同一个键），所以谁先写都一样。
+  function restore() {
+    for (var kind in DIM) {
+      if (!Object.prototype.hasOwnProperty.call(DIM, kind)) continue;
+      var v = read(DIM[kind][0]);
+      if (v) root.setAttribute(DIM[kind][1], v);
+    }
+    mark();
+  }
+
+  document.addEventListener('click', function (ev) {
+    var choice = ev.target.closest ? ev.target.closest('[data-reader-choice]') : null;
+    if (choice) {
+      apply(choice.getAttribute('data-reader-choice'), choice.getAttribute('data-value'));
+      ev.preventDefault();
+      return;
+    }
+    var toggleBtn = ev.target.closest ? ev.target.closest('[data-reader-toggle]') : null;
+    if (toggleBtn) {
+      toggle(toggleBtn);
+      ev.preventDefault();
+      return;
+    }
+    var p = panel();
+    if (p && !p.hidden && !ev.target.closest('.tide-reader-panel')) close();
+  });
+
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') close();
+  });
+
+  window.addEventListener('resize', function () { close(); });
+
+  window.tideReader = { open: open, close: close, toggle: toggle, apply: apply };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', restore);
+  } else {
+    restore();
+  }
+})();
+</script>
+  <script>(function () {
+  function tideListPane() {
+    // 记住本页的真实地址（replaceState 会改 location.href）——后续点击的
+    // 相对链接按它解析，不再受已打开文章 URL 污染。
+    var pageUrl = location.href.split('#')[0];
+    var pane = document.getElementById('tide-pane');
+    var list = document.querySelector('.tide-sidebar');
+    if (!pane || !list) return;
+    // 目录高亮：两个页面共用一份实现。
+    if (window.tideTocSpy) window.tideTocSpy();
+    // 只在宽屏就地取回正文；窄屏点击仍是普通导航。
+    if (!window.matchMedia || !window.matchMedia('(min-width: 1100px)').matches) return;
+    var links = function () { return Array.prototype.slice.call(list.querySelectorAll('.tide-sidebar-nav a')); };
+    var clear = function () { while (pane.firstChild) pane.removeChild(pane.firstChild); };
+    var placeholder = function () {
+      var p = document.createElement('p');
+      p.className = 'tide-pane-placeholder';
+      p.textContent = '← 在左边选一篇文章';
+      return p;
+    };
+    var setActive = function (el) {
+      links().forEach(function (a) {
+        if (a === el) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    };
+    // 正文里的相对路径（封面 imgs/…）是按文章页 URL 写的；注入到另一个文档里
+    // 会解析到错误的地址 —— 404 就是封面不见的原因。注入前按文章自己的 URL
+    // 补全，与刷新直开文章页的表现一致。
+    var absolutize = function (source, articleUrl) {
+      Array.prototype.forEach.call(source.querySelectorAll('img[src]'), function (img) {
+        var src = img.getAttribute('src');
+        if (!src || /^[a-z]+:/i.test(src) || src[0] === '#' || src[0] === '/') return;
+        try {
+          img.setAttribute('src', new URL(src, articleUrl).href);
+        } catch (e) {}
+      });
+    };
+    // 文章页与列表页是同一套框架：文章页的 #tide-pane 里装的就是全文（连页脚
+    // 一起），这里整段搬过去 —— 点开看到的就是刷新后看到的，一个像素都不差。
+    // 跨文档搬节点用 importNode。
+    var show = function (doc, articleUrl) {
+      clear();
+      absolutize(doc.body, articleUrl);
+      var src = doc.getElementById('tide-pane');
+      if (src) {
+        Array.prototype.slice.call(src.childNodes).forEach(function (n) {
+          pane.appendChild(document.importNode(n, true));
+        });
+      }
+      // 大纲面板在 pane 外面，切文章时 clear() 清不到它 —— 自己清，防止叠加。
+      var tocHost = document.getElementById('tide-pane-toc');
+      if (tocHost) while (tocHost.firstChild) tocHost.removeChild(tocHost.firstChild);
+      var srcToc = doc.getElementById('tide-pane-toc');
+      if (srcToc && tocHost) {
+        Array.prototype.slice.call(srcToc.childNodes).forEach(function (n) {
+          tocHost.appendChild(document.importNode(n, true));
+        });
+      }
+      if (window.tideTocSpy) window.tideTocSpy();
+    };
+    var load = function (el) {
+      var url = el.getAttribute('href');
+      // 用脚本启动时的页面 URL 做基数：replaceState 会把文档 URL 改成已打开
+      // 的文章，后续点击的相对链接就解析错（/article/A/B/ → 404「没能加载」）。
+      var absUrl = new URL(url, pageUrl).href;
+      fetch(absUrl).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.text();
+      }).then(function (html) {
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        show(doc, absUrl);
+        history.replaceState(null, '', absUrl);
+      }).catch(function () {
+        clear();
+        pane.appendChild(placeholder());
+        var p = document.createElement('p');
+        p.textContent = '这篇文章没能加载出来。';
+        pane.appendChild(p);
+      });
+    };
+    list.addEventListener('click', function (ev) {
+      var a = ev.target.closest ? ev.target.closest('.tide-sidebar-nav a') : null;
+      if (!a) return;
+      ev.preventDefault();
+      setActive(a);
+      load(a);
+    });
+  }
+  document.addEventListener('DOMContentLoaded', tideListPane);
+})();</script>
+  <script>(function () {
+  function tideListDivider() {
+    var divider = document.getElementById('tide-divider');
+    var layout = document.querySelector('.tide-layout.two-column');
+    if (!divider || !layout) return;
+    if (!window.matchMedia || !window.matchMedia('(min-width: 1100px)').matches) return;
+    var MIN = 240, MAX_RATIO = 0.7, dragging = false, moved = false, startX = 0;
+    var clamp = function (px) {
+      var max = Math.round(layout.clientWidth * MAX_RATIO);
+      return Math.max(MIN, Math.min(max, px));
+    };
+    function onMove(ev) {
+      if (!dragging) return;
+      if (Math.abs(ev.clientX - startX) > 5) moved = true;
+      if (moved && !layout.classList.contains('collapsed')) {
+        var rect = layout.getBoundingClientRect();
+        layout.style.setProperty('--tide-col-left', clamp(ev.clientX - rect.left) + 'px');
+      }
+    }
+    function onUp() {
+      dragging = false;
+      document.body.style.cursor = '';
+      document.removeEventListener('mousemove', onMove);
+      document.removeEventListener('mouseup', onUp);
+      // 没拖动过就是点击：左栏整栏折叠/翻回，正文独占全宽。
+      if (!moved) layout.classList.toggle('collapsed');
+    }
+    divider.addEventListener('mousedown', function (ev) {
+      ev.preventDefault();
+      dragging = true; moved = false; startX = ev.clientX;
+      document.body.style.cursor = 'col-resize';
+      document.addEventListener('mousemove', onMove);
+      document.addEventListener('mouseup', onUp);
+    });
+  }
+  document.addEventListener('DOMContentLoaded', tideListDivider);
+})();</script>
+  <script>
+(function () {
+  var input = document.getElementById('tide-nav-search');
+  var nav = document.getElementById('tide-nav-index');
+  if (!input || !nav) return;
+  var groups = Array.prototype.slice.call(nav.querySelectorAll('.tide-nav-group'));
+  var empty = document.getElementById('tide-nav-empty');
+  var KEY = 'tide-nav-collapsed';
+
+  function readCollapsed() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(KEY) || '[]');
+      return Array.isArray(raw) ? raw : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function writeCollapsed() {
+    var ids = [];
+    groups.forEach(function (g) {
+      if (g.getAttribute('data-collapsed') === '1') ids.push(g.getAttribute('data-group'));
+    });
+    try { localStorage.setItem(KEY, JSON.stringify(ids)); } catch (e) {}
+  }
+
+  // 初始状态：读者收起过的组保持收起；当前文章所在的组永远展开
+  // （不然读者在文章页上找不到自己在哪一篇）。
+  var collapsed = readCollapsed();
+  groups.forEach(function (g) {
+    var id = g.getAttribute('data-group');
+    if (collapsed.indexOf(id) !== -1) g.setAttribute('data-collapsed', '1');
+    if (g.getAttribute('data-current') === '1') {
+      g.open = true;
+      return;
+    }
+    g.open = g.getAttribute('data-collapsed') !== '1';
+  });
+
+  // 折叠状态跟着 summary 的点击走。details 的 toggle 事件是异步派发的，
+  // 搜索也会改 open —— 所以这里读「点击之后」的 open，而不是监听 toggle。
+  nav.addEventListener('click', function (ev) {
+    var summary = ev.target && ev.target.closest ? ev.target.closest('summary') : null;
+    if (!summary) return;
+    var group = summary.parentElement;
+    if (!group || !group.classList.contains('tide-nav-group')) return;
+    setTimeout(function () {
+      if (group.open) group.removeAttribute('data-collapsed');
+      else group.setAttribute('data-collapsed', '1');
+      writeCollapsed();
+    }, 0);
+  });
+
+  input.addEventListener('input', function () {
+    var q = input.value.trim().toLowerCase();
+    var hits = 0;
+    groups.forEach(function (g) {
+      var author = (g.getAttribute('data-author') || '').toLowerCase();
+      var authorHit = q !== '' && author.indexOf(q) !== -1;
+      var links = Array.prototype.slice.call(g.querySelectorAll('a'));
+      var shown = 0;
+      links.forEach(function (a) {
+        var text = (a.textContent || '').toLowerCase();
+        var ok = q === '' || authorHit || text.indexOf(q) !== -1;
+        a.hidden = !ok;
+        if (ok) shown++;
+      });
+      if (q === '') {
+        g.hidden = false;
+        g.open = g.getAttribute('data-current') === '1' || g.getAttribute('data-collapsed') !== '1';
+      } else if (shown > 0) {
+        g.hidden = false;
+        g.open = true;   // 命中的组要展开，否则命中项藏在折起来的地方看不见
+      } else {
+        g.hidden = true;
+      }
+      hits += shown;
+    });
+    if (empty) empty.hidden = !(q !== '' && hits === 0);
+  });
+})();
+</script>
+</body>
+</html>

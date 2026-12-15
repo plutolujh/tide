@@ -1,6 +1,22 @@
 {
   "articles": [
     {
+      "slug": "addyosmani-21327371",
+      "title": "How I use Claude Code to build apps",
+      "url": "https://blog.hao123456.cn/article/addyosmani-21327371/",
+      "author": "Addy Osmani",
+      "authorUrl": "https://x.com/addyosmani",
+      "translator": null,
+      "translatorUrl": null,
+      "source": "X",
+      "sourceUrl": "https://x.com/addyosmani/status/2132737146096353512",
+      "published": "2026-12-15T15:18:54+08:00",
+      "excerpt": "TL;DR: Be ambitious. Pick the task you think is too big for Claude and ask for all of it.",
+      "readingMinutes": 17,
+      "cover": "imgs/img-0.png",
+      "promo_cut": []
+    },
+    {
       "slug": "thedankoe-21321591",
       "title": "I'm 30. If you feel lost in your 20s, read this",
       "url": "https://blog.hao123456.cn/article/thedankoe-21321591/",
