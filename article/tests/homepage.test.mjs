@@ -7,9 +7,15 @@ const html = readFileSync(new URL("../../index.html", import.meta.url), "utf8");
 test("adds the article section link to the site header", () => {
   assert.ok(
     html.includes(
-      '<nav class="site-nav"><a href="/article/">文章</a><a href="/article/feed.xml">RSS</a><a href="/article/changelog/">日志</a></nav>'
+      '<nav class="site-nav"><a href="/article/">文章</a><a href="/article/feed.xml">RSS</a></nav>'
     )
   );
+});
+
+test("keeps the changelog link in the footer, out of the nav", () => {
+  assert.ok(html.includes('href="/article/changelog/"'), "页脚缺日志链接");
+  const nav = html.slice(html.indexOf('<nav class="site-nav">'), html.indexOf("</nav>"));
+  assert.ok(!nav.includes("/article/changelog/"), "日志不该在顶栏里");
 });
 
 test("adds the link in all three header render sites", () => {

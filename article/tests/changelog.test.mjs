@@ -71,8 +71,8 @@ test("the changelog page is published", () => {
   assert.ok(existsSync(page), "缺 article/changelog/index.html");
   const html = readFileSync(page, "utf8");
   assert.ok(html.includes("<h1 class=\"tide-changelog-title\">调整日志</h1>"), "缺标题");
-  assert.ok(html.includes('aria-current="page"'), "顶栏没标出当前页");
-  assert.ok(html.includes('href="/article/changelog/"'), "顶栏缺日志链接");
+  assert.ok(html.includes('aria-current="page"'), "页脚没标出当前页");
+  assert.ok(html.includes('href="/article/changelog/"'), "页脚缺日志链接");
   assert.ok(
     html.includes('<link rel="canonical" href="https://blog.hao123456.cn/article/changelog/">'),
     "缺 canonical"
@@ -88,14 +88,18 @@ test("every record in the source file is on the page", () => {
   }
 });
 
-test("every page links to the changelog", () => {
+test("every page links to the changelog from the footer, not the nav", () => {
   const manifest = JSON.parse(readFileSync(join(root, "articles.json"), "utf8"));
   for (const a of manifest.articles) {
     const p = readFileSync(join(root, a.slug, "index.html"), "utf8");
-    assert.ok(p.includes('href="/article/changelog/"'), `${a.slug} 的顶栏缺日志链接`);
+    assert.ok(p.includes('href="/article/changelog/"'), `${a.slug} 的页脚缺日志链接`);
+    const nav = p.slice(p.indexOf('<nav class="tide-topbar">'), p.indexOf("</nav>"));
+    assert.ok(!nav.includes("/article/changelog/"), `${a.slug} 的顶栏不该有日志链接`);
   }
   const list = readFileSync(join(root, "index.html"), "utf8");
   assert.ok(list.includes('href="/article/changelog/"'), "列表页缺日志链接");
+  const listNav = list.slice(list.indexOf('<nav class="tide-topbar">'), list.indexOf("</nav>"));
+  assert.ok(!listNav.includes("/article/changelog/"), "列表页顶栏不该有日志链接");
 });
 
 test("the sitemap lists the changelog", () => {

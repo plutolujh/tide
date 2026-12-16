@@ -849,3 +849,31 @@ details.toc-collapse {
 
 /* 顶栏里当前所在的那一页。 */
 .tide-topbar a[aria-current="page"] { color: var(--accent); }
+
+/* 页脚 —— 列表页、文章页、日志页共用的一份。
+   不重要的入口放这儿（「日志」），顶栏只留重要的。 */
+.tide-section-footer {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 auto;
+  max-width: 720px;
+  padding: 0 24px 72px;
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+
+.tide-section-footer a {
+  color: var(--text-tertiary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+.tide-section-footer a:hover { color: var(--accent); }
+.tide-section-footer a[aria-current="page"] { color: var(--accent); }
+
+.tide-section-footer .tide-section-footer-spacer { margin-left: auto; }
+
+/* 文章页的署名页脚和这一行是同一件事的两半 —— 别让它们隔太远。 */
+.tide-article-footer + .tide-section-footer { margin-top: -3em; }

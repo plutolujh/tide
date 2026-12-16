@@ -9,6 +9,7 @@ import { TOC_SPY_SCRIPT, PANE_SCRIPT, DIVIDER_SCRIPT } from "./pane.mjs";
 import { READER_STYLE, READER_PANEL, READER_BUTTON, READER_SCRIPT } from "./reader.mjs";
 import { SHARE_STYLE, SHARE_BUTTON, SHARE_SCRIPT, sharePanelHtml, cardUrl } from "./share.mjs";
 import { topbar } from "./topbar.mjs";
+import { sectionFooter } from "./footer.mjs";
 import { CHANGELOG_URL, readChangelog } from "./changelog.mjs";
 
 import { navToolsHtml, NAV_EMPTY_HTML, NAV_SEARCH_SCRIPT } from "./navsearch.mjs";
@@ -207,6 +208,7 @@ export function renderListPage(articles) {
     .replace("{{OG_TAGS}}", () => ogTags)
     .replace("{{TOOLS}}", () => tools)
     .replace("{{TOPBAR}}", () => topbar("article"))
+    .replace("{{FOOTER}}", () => sectionFooter("article"))
     .replace("{{ITEMS}}", () => items)
     .replace("{{NAV_EMPTY}}", () => NAV_EMPTY_HTML)
     .replace("{{THEME_SCRIPT}}", () => THEME_SCRIPT)

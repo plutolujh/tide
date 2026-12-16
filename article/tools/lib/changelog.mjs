@@ -18,6 +18,7 @@
 import { readFileSync } from "node:fs";
 import { escapeHtml } from "./text.mjs";
 import { topbar } from "./topbar.mjs";
+import { sectionFooter } from "./footer.mjs";
 import { READER_STYLE, READER_PANEL, READER_SCRIPT } from "./reader.mjs";
 import { SHARE_STYLE, SHARE_SCRIPT, sharePanelHtml, cardUrl } from "./share.mjs";
 import { THEME_SCRIPT } from "./render.mjs";
@@ -155,6 +156,7 @@ export function renderChangelogPage(entries) {
     .replace("{{DESCRIPTION}}", () => desc)
     .replace("{{OG_TAGS}}", () => ogTags)
     .replace("{{TOPBAR}}", () => topbar("changelog"))
+    .replace("{{FOOTER}}", () => sectionFooter("changelog"))
     .replace("{{ENTRIES}}", () => entries.map(entryHtml).join("\n"))
     .replace("{{THEME_SCRIPT}}", () => THEME_SCRIPT)
     .replace("{{READER_STYLE}}", () => READER_STYLE)
