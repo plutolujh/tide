@@ -90,6 +90,24 @@ test("the continue link is not mistaken for an article in the index", () => {
   assert.ok(PANE_SCRIPT.includes("a:not(.tide-continue-link)"), "右栏脚本也排除它");
 });
 
+test("the continue bar can be dismissed", () => {
+  assert.ok(READING_SCRIPT.includes("tide-continue-close"), "有个收起按钮");
+  assert.ok(READING_SCRIPT.includes("'aria-label', '收起这条'"), "按钮有名字");
+  assert.ok(css().includes(".tide-continue-close"), "按钮有样式");
+});
+
+test("dismissing the continue bar keeps the reading position", () => {
+  // 只是收起这一条 —— 位置还留着，左栏那篇文章后面仍写着百分比。
+  assert.ok(READING_SCRIPT.includes("rec.hide = 1"), "记一个收起的标记");
+  assert.ok(!/delete store\[/.test(READING_SCRIPT), "不删位置");
+  assert.ok(READING_SCRIPT.includes("rec.done || rec.hide"), "收起的、不再提");
+});
+
+test("a dismissed article stays dismissed after being read again", () => {
+  assert.ok(READING_SCRIPT.includes("wasHidden"), "再读一段也不把它放回来");
+  assert.ok(READING_SCRIPT.includes("store[slug].hide = 1"), "标记跟着走");
+});
+
 // ---- 后退键 ----
 
 test("opening an article leaves a history entry to go back to", () => {

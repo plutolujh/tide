@@ -84,6 +84,8 @@ export const READING_SCRIPT = `<script>(function () {
     if (!slug) return;
     var p = progress();
     var store = readStore();
+    // 收起过的那篇，别因为又读了一段就冒出来。
+    var wasHidden = store[slug] && store[slug].hide;
     if (p >= 0.97) {
       // 读完了 —— 记住读完了，就不用再记位置，也不再出现在「继续读」里。
       store[slug] = { p: 100, t: Date.now(), done: 1 };
@@ -91,6 +93,7 @@ export const READING_SCRIPT = `<script>(function () {
       return;
     } else {
       store[slug] = { p: Math.round(p * 100), t: Date.now() };
+      if (wasHidden) store[slug].hide = 1;
     }
     writeStore(store);
     paintSidebar();
@@ -151,7 +154,7 @@ export const READING_SCRIPT = `<script>(function () {
     for (var k in store) {
       if (!Object.prototype.hasOwnProperty.call(store, k)) continue;
       var rec = store[k];
-      if (!rec || rec.done) continue;
+      if (!rec || rec.done || rec.hide) continue;
       if (!best || (rec.t || 0) > (best.rec.t || 0)) best = { slug: k, rec: rec };
     }
     return best;
@@ -163,6 +166,12 @@ export const READING_SCRIPT = `<script>(function () {
     var best = latestUnread(store || readStore());
     if (!best) {
       if (old) old.remove();
+      return;
+    }
+    // 还是同一篇 —— 只更新百分比，别把按钮重建了（重建会吃掉正在点的那一下）。
+    if (old && old.getAttribute('data-slug') === best.slug) {
+      var pctOld = old.querySelector('.tide-continue-pct');
+      if (pctOld) pctOld.textContent = best.rec.p + '%';
       return;
     }
     // 标题从左栏那条链接上取 —— 那里已经有作者归一过的名字。
@@ -177,6 +186,7 @@ export const READING_SCRIPT = `<script>(function () {
     var el = old || document.createElement('p');
     el.className = 'tide-continue';
     el.id = 'tide-continue';
+    el.setAttribute('data-slug', best.slug);
     el.innerHTML = '';
     var label = document.createElement('span');
     label.className = 'tide-continue-label';
@@ -189,9 +199,26 @@ export const READING_SCRIPT = `<script>(function () {
     var pct = document.createElement('em');
     pct.className = 'tide-continue-pct';
     pct.textContent = best.rec.p + '%';
+    var x = document.createElement('button');
+    x.type = 'button';
+    x.className = 'tide-continue-close';
+    x.setAttribute('aria-label', '收起这条');
+    x.title = '收起这条';
+    x.textContent = '\u00d7';
+    x.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      var store = readStore();
+      var rec = store[best.slug];
+      if (rec) { rec.hide = 1; writeStore(store); }
+      // 只收起这一条 —— 位置还留着，左栏那篇文章后面仍写着百分比。
+      // 换一篇读，它就指向新的那篇。
+      paintContinue(store);
+    });
     el.appendChild(label);
     el.appendChild(link);
     el.appendChild(pct);
+    el.appendChild(x);
     if (!old) nav.insertBefore(el, nav.firstChild);
   }
 

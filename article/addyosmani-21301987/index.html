@@ -18,7 +18,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://blog.hao123456.cn/article/addyosmani-21301987/share-card.jpg?v=1">
     <meta http-equiv="Cache-Control" content="no-cache">
-    <link rel="stylesheet" href="/article/assets/tide-theme.css?v=37915e6f">
+    <link rel="stylesheet" href="/article/assets/tide-theme.css?v=aa236dea">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" media="print" onload="this.media='all'">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Good writing, with or without an agent","description":"Good writing is something only you can write: your perspective, your experiences, your passion for something.","author":{"@type":"Person","name":"Addy Osmani","url":"https://x.com/addyosmani"},"source":{"@type":"SocialMediaPosting","name":"X","url":"https://x.com/addyosmani/status/2130198795678015606"},"datePublished":"2026-12-08T15:12:24+08:00","dateModified":"2026-12-08T15:12:24+08:00","mainEntityOfPage":"https://blog.hao123456.cn/article/addyosmani-21301987/","publisher":{"@type":"Organization","name":"潮汐 · Tides"},"image":"https://blog.hao123456.cn/article/addyosmani-21301987/imgs/img-0.jpg"}</script>
@@ -1343,6 +1343,8 @@
     if (!slug) return;
     var p = progress();
     var store = readStore();
+    // 收起过的那篇，别因为又读了一段就冒出来。
+    var wasHidden = store[slug] && store[slug].hide;
     if (p >= 0.97) {
       // 读完了 —— 记住读完了，就不用再记位置，也不再出现在「继续读」里。
       store[slug] = { p: 100, t: Date.now(), done: 1 };
@@ -1350,6 +1352,7 @@
       return;
     } else {
       store[slug] = { p: Math.round(p * 100), t: Date.now() };
+      if (wasHidden) store[slug].hide = 1;
     }
     writeStore(store);
     paintSidebar();
@@ -1410,7 +1413,7 @@
     for (var k in store) {
       if (!Object.prototype.hasOwnProperty.call(store, k)) continue;
       var rec = store[k];
-      if (!rec || rec.done) continue;
+      if (!rec || rec.done || rec.hide) continue;
       if (!best || (rec.t || 0) > (best.rec.t || 0)) best = { slug: k, rec: rec };
     }
     return best;
@@ -1422,6 +1425,12 @@
     var best = latestUnread(store || readStore());
     if (!best) {
       if (old) old.remove();
+      return;
+    }
+    // 还是同一篇 —— 只更新百分比，别把按钮重建了（重建会吃掉正在点的那一下）。
+    if (old && old.getAttribute('data-slug') === best.slug) {
+      var pctOld = old.querySelector('.tide-continue-pct');
+      if (pctOld) pctOld.textContent = best.rec.p + '%';
       return;
     }
     // 标题从左栏那条链接上取 —— 那里已经有作者归一过的名字。
@@ -1436,6 +1445,7 @@
     var el = old || document.createElement('p');
     el.className = 'tide-continue';
     el.id = 'tide-continue';
+    el.setAttribute('data-slug', best.slug);
     el.innerHTML = '';
     var label = document.createElement('span');
     label.className = 'tide-continue-label';
@@ -1448,9 +1458,26 @@
     var pct = document.createElement('em');
     pct.className = 'tide-continue-pct';
     pct.textContent = best.rec.p + '%';
+    var x = document.createElement('button');
+    x.type = 'button';
+    x.className = 'tide-continue-close';
+    x.setAttribute('aria-label', '收起这条');
+    x.title = '收起这条';
+    x.textContent = '×';
+    x.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      var store = readStore();
+      var rec = store[best.slug];
+      if (rec) { rec.hide = 1; writeStore(store); }
+      // 只收起这一条 —— 位置还留着，左栏那篇文章后面仍写着百分比。
+      // 换一篇读，它就指向新的那篇。
+      paintContinue(store);
+    });
     el.appendChild(label);
     el.appendChild(link);
     el.appendChild(pct);
+    el.appendChild(x);
     if (!old) nav.insertBefore(el, nav.firstChild);
   }
 

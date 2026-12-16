@@ -1158,6 +1158,22 @@ details.toc-collapse {
   font-style: normal;
 }
 
+/* 收起「继续读」这一条 —— 位置还留着，只是不再提这一篇。 */
+.tide-continue-close {
+  flex: none;
+  margin: 0 -2px 0 2px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.tide-continue-close:hover { color: var(--text-primary); }
+
 /* 文末的上一篇 / 下一篇。 */
 .tide-article-next {
   display: flex;
