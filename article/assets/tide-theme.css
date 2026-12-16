@@ -752,15 +752,6 @@ details.toc-collapse {
   padding: 0 24px 96px;
 }
 
-.tide-changelog-kicker {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-.tide-changelog-kicker a { color: var(--text-tertiary); text-decoration: none; }
-.tide-changelog-kicker a:hover { color: var(--accent); }
-
 .tide-changelog-title {
   font-family: var(--font-display);
   font-size: 48px;
