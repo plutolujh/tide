@@ -191,8 +191,43 @@ test("collapsing the layout drops the grid to a single column and keeps the divi
     "折叠后左栏隐藏"
   );
   assert.ok(
-    /\.tide-layout\.two-column\.collapsed \.tide-divider\s*\{[^}]*left:\s*0/.test(css),
-    "分隔条停在左缘作为翻回手柄"
+    /\.tide-layout\.two-column\.collapsed \.tide-divider\s*\{[^}]*left:\s*6px/.test(css),
+    "分隔条停在左缘作为翻回手柄（让开正文那一条边）"
+  );
+});
+
+test("the sidebar stays inside its own column", () => {
+  // 左栏是网格项，宽度:auto 时会跟着内容长 —— 一条长标题或一条「继续读」
+  // 就能把它撑到 300px，压到右栏正文上。
+  const css = readFileSync(new URL("../assets/tide-theme.css", import.meta.url), "utf8");
+  assert.ok(
+    /\.tide-layout\.two-column \.tide-sidebar\s*\{[^}]*width:\s*100%/.test(css),
+    "左栏钉在自己那一列上"
+  );
+  assert.ok(
+    /\.tide-layout\.two-column \.tide-sidebar\s*\{[^}]*min-width:\s*0/.test(css),
+    "不许再长"
+  );
+});
+
+test("a title longer than the sidebar wraps instead of stretching it", () => {
+  const css = readFileSync(new URL("../assets/tide-theme.css", import.meta.url), "utf8");
+  assert.ok(
+    /\.tide-sidebar-nav a\s*\{[^}]*overflow-wrap:\s*anywhere/.test(css),
+    "超长的标题断行"
+  );
+  assert.ok(
+    /\.tide-sidebar-nav a\s*\{[^}]*display:\s*block/.test(css),
+    "整条占一行 —— 换行时上下留白才不压到相邻行"
+  );
+});
+
+test("the divider sits in the gap between the two columns", () => {
+  // 压着左栏右缘的话，左栏最右边那一指宽的地方点不着。
+  const css = readFileSync(new URL("../assets/tide-theme.css", import.meta.url), "utf8");
+  assert.ok(
+    /\.tide-divider\s*\{[^}]*left:\s*calc\(var\(--tide-col-left,\s*220px\)\s*\+\s*48px\)/.test(css),
+    "分隔条落在两栏之间那道缝的正中间"
   );
 });
 

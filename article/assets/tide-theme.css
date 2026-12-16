@@ -248,7 +248,9 @@ pre code { background: none; padding: 0; }
     position: absolute;
     top: 0;
     bottom: 0;
-    left: var(--tide-col-left, 220px);
+    /* 落在两栏之间那道 48px 的缝的正中间 —— 压着左栏右缘的话，
+       左栏最右边那一指宽的地方点不着。 */
+    left: calc(var(--tide-col-left, 220px) + 48px);
     width: 12px;
     transform: translateX(-50%);
     cursor: col-resize;
@@ -284,7 +286,8 @@ pre code { background: none; padding: 0; }
   }
 
   .tide-layout.two-column.collapsed .tide-divider {
-    left: 0;
+    /* 左栏收起来后，两栏之间没有缝了 —— 分隔条停在正文左缘上。 */
+    left: 6px;
   }
 
   /* 大纲浮动面板：独立于两栏布局，钉在页面最右，背景卡片自己滚。
@@ -314,6 +317,12 @@ pre code { background: none; padding: 0; }
     top: 24px;
     max-height: calc(100vh - 48px);
     overflow-y: auto;
+    /* 左栏必须待在自己那一列里。它是网格项，宽度:auto 时会跟着内容长 ——
+       一条长标题或一条「继续读」就能把它撑到 300px，压到右栏正文上。
+       width: 100% 把它钉在那一列上，min-width: 0 不许它再长。 */
+    width: 100%;
+    min-width: 0;
+    overflow-x: hidden;
   }
 
   .tide-layout.two-column .tide-pane {
@@ -680,9 +689,14 @@ details.toc-collapse {
     font-size: 14px;
     line-height: 1.4;
     text-decoration: none;
+    /* 整条占满一行：标题换行时，行间距和留白才站得住（行内的锚点，
+       上下留白会压到相邻行上）。 */
+    display: block;
     padding: 4px 8px;
     border-radius: 4px;
     border-left: 2px solid transparent;
+    /* 标题比左栏宽就换行，别把左栏撑破。 */
+    overflow-wrap: anywhere;
     transition: color var(--transition-fast), background var(--transition-fast),
       border-color var(--transition-fast);
   }
@@ -1123,6 +1137,9 @@ details.toc-collapse {
   align-items: baseline;
   gap: 8px;
   margin: 0 0 14px;
+  /* 自己不撑宽左栏 —— 标题挤不下就省略。 */
+  min-width: 0;
+  overflow: hidden;
   padding: 8px 10px;
   border: 1px solid var(--border);
   border-left: 2px solid var(--accent);
@@ -1139,7 +1156,8 @@ details.toc-collapse {
 }
 
 .tide-continue a {
-  flex: 1 1 auto;
+  /* 基准宽度给 0 —— 不然这条的最小宽度会把整个左栏撑宽。 */
+  flex: 1 1 0%;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
