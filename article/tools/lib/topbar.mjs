@@ -11,13 +11,14 @@ import { READER_BUTTON } from "./reader.mjs";
 export function topbar(current = "") {
   const mark = (key, href, label) =>
     `<a href="${href}"${current === key ? ' aria-current="page"' : ""}>${label}</a>`;
+  // 「日志」放在最后 —— 它不重要，不该跟「文章」抢前面的位置。
   return `<nav class="tide-topbar">
       <a href="/">← 潮汐 · Tides</a>
       ${mark("article", "/article/", "文章")}
-      ${mark("changelog", "/article/changelog/", "日志")}
       <a href="/article/feed.xml">RSS</a>
       <span class="tide-topbar-spacer"></span>
       ${SHARE_BUTTON}
       ${READER_BUTTON}
+      ${mark("changelog", "/article/changelog/", "日志")}
     </nav>`;
 }

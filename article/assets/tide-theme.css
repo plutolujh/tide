@@ -144,6 +144,12 @@ a:hover { color: var(--text-primary); }
 
 .tide-topbar .tide-topbar-spacer { margin-left: auto; }
 
+/* 窄屏上顶栏排得满满当当 —— 间距收一点，留出余量，
+   换一款宽度大一点的字体也不会多出一根横向滚动条。 */
+@media (max-width: 520px) {
+  .tide-topbar { gap: 12px; }
+}
+
 .tide-theme-btn {
   background: none;
   border: 1px solid var(--border);
