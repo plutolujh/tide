@@ -19,7 +19,8 @@
 </head>
 <body class="tide-list-page">
 {{TOPBAR}}
-<div class="tide-layout two-column">
+{{CONTROLS}}
+<div class="tide-layout two-column" id="tide-default-layout">
 <aside class="tide-sidebar">
   <header class="tide-list-head">
     <p class="tide-list-kicker"><a href="/">← 潮汐 · Tides</a></p>
@@ -41,6 +42,9 @@
   </div>
 </section>
 </div>
+<section class="tide-gallery" id="tide-gallery" hidden>
+{{GALLERY}}
+</section>
 <nav class="toc tide-pane-toc" id="tide-pane-toc" aria-label="当前文章大纲"></nav>
 {{FOOTER}}
 {{READER_PANEL}}
@@ -49,6 +53,6 @@
 {{SHARE_SCRIPT}}
 {{PANE_SCRIPT}}
 {{DIVIDER_SCRIPT}}
-{{NAV_SEARCH_SCRIPT}}
+{{INDEX_SCRIPT}}
 </body>
 </html>

@@ -225,7 +225,15 @@ function renderEntry(entry, allArticles) {
       name: g.name,
       items: g.items
         .filter((m) => m.slug && /^[\w-]+$/.test(m.slug))
-        .map((m) => ({ slug: m.slug, title: m.title, href: `../${m.slug}/` })),
+        // 排序键（作者/来源/日期/标题）也带上 —— 页面上的重排脚本靠它们。
+        .map((m) => ({
+          slug: m.slug,
+          title: m.title,
+          href: `../${m.slug}/`,
+          author: m.author,
+          source: m.source,
+          published: m.published,
+        })),
     }))
     .filter((g) => g.items.length);
 

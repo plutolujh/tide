@@ -123,7 +123,7 @@ test("group titles and article links sit in one flat nav, groups in handle order
 
 test("the list page is a two-pane layout: list on the left, detail pane on the right", () => {
   const h = renderListPage([a1, a2]);
-  assert.ok(h.includes('<div class="tide-layout two-column">'), "外层两列布局");
+  assert.ok(h.includes('<div class="tide-layout two-column" id="tide-default-layout">'), "外层两列布局");
   assert.ok(h.includes('<aside class="tide-sidebar">'), "左栏是侧栏");
   assert.ok(h.includes('<nav class="tide-sidebar-nav"'), "左栏是文章页同款导航");
   assert.ok(h.includes('<section class="tide-pane"'), "右栏放详情，初始为空");

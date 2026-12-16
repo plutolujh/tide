@@ -177,7 +177,7 @@ test("renders the article list grouped by author in the left sidebar, current ar
   assert.ok(h.includes("Dan Koe"), "分组作者名");
   assert.ok(h.includes('href="other-1/"'), "其余文章链到相对路径");
   assert.ok(h.includes(meta.title), "当前文章也在列表里");
-  const current = h.match(/<a href="chrishkai-21280197\/" aria-current="true">/);
+  const current = h.match(/<a href="chrishkai-21280197\/" aria-current="true"/);
   assert.ok(current, "当前文章带 aria-current");
   assert.ok(!h.includes("#group-thedankoe"), "旧的作者 chip 不再出现");
   assert.ok(h.includes('<nav class="toc tide-pane-toc" id="tide-pane-toc"'), "大纲在右侧浮动面板（与列表页同一个）");

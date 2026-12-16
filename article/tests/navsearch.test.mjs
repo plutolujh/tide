@@ -19,11 +19,23 @@ const b1 = { slug: "rolandw-1", author: "Roland.W", authorUrl: "https://x.com/rw
 const baseHtml = `<html><head><title>x</title></head><body><section class="container"><h1>T</h1><p>正文</p></section></body></html>`;
 const meta = { slug: "addyosmani-1", title: "How to ship", url: "https://blog.hao123456.cn/article/addyosmani-1/", author: "Addy Osmani", authorUrl: "https://x.com/addyosmani", published: "2026-01-01T00:00:00+08:00", excerpt: "e", readingMinutes: 5 };
 
-test("the nav has a search box", () => {
+test("the list page's search box sits in the control bar, not the sidebar", () => {
+  // 块状样式下左栏根本不在屏幕上 —— 搜索框跟着样式、排列一起放在控制条上。
   const h = renderListPage([a1, a2, b1]);
-  assert.ok(h.includes('type="search"'), "左栏有搜索框");
-  assert.ok(h.includes('id="tide-nav-search"'), "搜索框有 id");
+  assert.ok(h.includes('type="search"'), "页面上有搜索框");
+  assert.ok(h.includes('id="tide-list-search"'), "搜索框在控制条上，有 id");
   assert.ok(h.includes('aria-label="搜索文章标题或作者"'), "搜索框有可读的名字");
+  assert.ok(!h.includes('id="tide-nav-search"'), "列表页的左栏不再有搜索框");
+});
+
+test("the article page keeps its own search box in the sidebar", () => {
+  const h = renderArticlePage({
+    html: baseHtml,
+    meta,
+    toc: [],
+    groups: [{ handle: "addyosmani", name: "Addy Osmani", items: [{ slug: meta.slug, title: meta.title, href: "addyosmani-1/" }] }],
+  });
+  assert.ok(h.includes('id="tide-nav-search"'), "文章页左栏有搜索框");
 });
 
 test("the nav says how many articles and authors there are", () => {
@@ -47,7 +59,7 @@ test("each group summary says how many articles it holds", () => {
 
 test("the search filters on title and on author", () => {
   const h = renderListPage([a1, a2, b1]);
-  assert.ok(h.includes("tide-nav-search"), "脚本认得搜索框");
+  assert.ok(h.includes("data-tide-search"), "脚本认得搜索框");
   assert.ok(h.includes("data-author"), "脚本按作者名匹配");
   assert.ok(/textContent/.test(h) && /toLowerCase\(\)/.test(h), "标题比对要大小写不敏感");
   assert.ok(/a\.hidden\s*=/.test(h), "不匹配的条目要藏起来");

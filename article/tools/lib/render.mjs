@@ -9,7 +9,8 @@ import { READER_STYLE, READER_PANEL, READER_SCRIPT } from "./reader.mjs";
 import { SHARE_STYLE, SHARE_SCRIPT, sharePanelHtml, cardUrl } from "./share.mjs";
 import { topbar as siteTopbar } from "./topbar.mjs";
 import { sectionFooter } from "./footer.mjs";
-import { navToolsHtml, NAV_EMPTY_HTML, NAV_SEARCH_SCRIPT } from "./navsearch.mjs";
+import { navToolsHtml, NAV_EMPTY_HTML } from "./navsearch.mjs";
+import { INDEX_SCRIPT, articleDataAttrs } from "./index.mjs";
 
 // 与潮汐主站同一份字体。
 const FONTS = `<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -94,7 +95,7 @@ function sidebar({ toc = null, groups = [], current = null, total = 0 } = {}) {
                 (it) =>
                   `        <a href="${escapeHtml(safeUrl(it.href))}"${
                     current != null && it.slug === current ? ' aria-current="true"' : ""
-                  }>${escapeHtml(it.title)}</a>`
+                  } ${articleDataAttrs(it, g.name, g.handle)}>${escapeHtml(it.title)}</a>`
               )
               .join("\n")}\n      </details>`
         )
@@ -272,7 +273,7 @@ export function renderArticlePage({ html, meta, toc = null, groups = [], total =
   out = out.replace(
     "</body>",
     () =>
-      `      ${footer(meta)}\n      </div>\n    </section>\n  </div>\n  ${sectionFooter("article")}\n  ${onPage}\n  ${READER_PANEL}\n  ${READER_SCRIPT}\n  ${sharePanel}\n  ${SHARE_SCRIPT}\n  ${PANE_SCRIPT}\n  ${DIVIDER_SCRIPT}\n  ${NAV_SEARCH_SCRIPT}\n</body>`
+      `      ${footer(meta)}\n      </div>\n    </section>\n  </div>\n  ${sectionFooter("article")}\n  ${onPage}\n  ${READER_PANEL}\n  ${READER_SCRIPT}\n  ${sharePanel}\n  ${SHARE_SCRIPT}\n  ${PANE_SCRIPT}\n  ${DIVIDER_SCRIPT}\n  ${INDEX_SCRIPT}\n</body>`
   );
 
   out = out.replace(/<html\b([^>]*)>/, (m, attrs) =>

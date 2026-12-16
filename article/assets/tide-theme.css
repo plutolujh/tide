@@ -877,3 +877,195 @@ details.toc-collapse {
 
 /* 文章页的署名页脚和这一行是同一件事的两半 —— 别让它们隔太远。 */
 .tide-article-footer + .tide-section-footer { margin-top: -3em; }
+
+/* ── 控制条 ───────────────────────────────────────────────
+   搜索框、样式、排列。样式和排列记在 localStorage 里，
+   读者下次来还是他上次选的样子。 */
+
+.tide-list-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  max-width: 1560px;
+  margin: 0 auto;
+  padding: 0 24px 22px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tide-list-search {
+  flex: 1 1 200px;
+  min-width: 160px;
+  max-width: 320px;
+  box-sizing: border-box;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 1.4;
+  padding: 6px 9px;
+  transition: border-color var(--transition-fast);
+}
+
+.tide-list-search::placeholder { color: var(--text-tertiary); }
+.tide-list-search:focus { outline: none; border-color: var(--accent); }
+
+.tide-control-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tide-control-label {
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+}
+
+.tide-control-btn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  padding: 5px 11px;
+  transition: color var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.tide-control-btn:hover {
+  color: var(--accent);
+  border-color: var(--border-light);
+}
+
+.tide-control-btn[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+
+.tide-list-controls .tide-nav-count {
+  margin: 0 0 0 auto;
+  white-space: nowrap;
+}
+
+/* ── 卡片墙 ───────────────────────────────────────────────
+   每一篇文章一块。网格按列宽自动排 —— 宽屏一行五六块，
+   窄屏一块。封面图没有就不占位。 */
+
+.tide-gallery {
+  max-width: 1560px;
+  margin: 0 auto;
+  padding: 34px 24px 60px;
+}
+
+.tide-gallery-group { margin-bottom: 52px; }
+
+.tide-gallery-group-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 20px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+}
+
+.tide-gallery-group-count {
+  color: var(--text-tertiary);
+  font-size: 10px;
+}
+
+.tide-gallery-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 22px;
+}
+
+.tide-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.tide-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.tide-card-cover {
+  display: block;
+  aspect-ratio: 5 / 2;
+  overflow: hidden;
+  background: var(--bg-tertiary);
+  border-bottom: 1px solid var(--border);
+}
+
+.tide-card-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tide-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 15px 17px 17px;
+}
+
+.tide-card-title {
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1.32;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tide-card-excerpt {
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tide-card-meta {
+  margin-top: auto;
+  padding-top: 4px;
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+
+/* 藏起来的元素真的藏起来 —— grid/flex 会盖掉 [hidden] 的 display:none。 */
+[hidden] { display: none !important; }
+
+@media (max-width: 720px) {
+  .tide-list-controls { padding: 0 16px 18px; }
+  .tide-gallery { padding: 26px 16px 48px; }
+  .tide-gallery-cards { grid-template-columns: 1fr; }
+  .tide-list-controls .tide-nav-count { margin-left: 0; }
+}

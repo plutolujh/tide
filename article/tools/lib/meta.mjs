@@ -267,6 +267,7 @@ export function deriveMeta({ sourceDir, md, html, data = null }) {
     published: publishedForSource({ sourceDir, data: fm, kind }),
     excerpt: excerptFromHtml(html),
     readingMinutes: readingMinutes(bodyText(html)),
+    words: bodyText(html).length,
     cover: coverFromHtml(html),
     promo_cut: [],
   };
