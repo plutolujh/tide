@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+      <title>深度访谈：Anthropic CEO 达里奥·阿莫代</title>
+    <meta name="description" content="达里奥·阿莫代（Dario Amodei）——这个撑起了 Anthropic 1.5 万亿美元 IPO 的人——在访谈中讨论了 AI 的风险与益处、它在推动医学突破上的潜能，以及我们为什么需要护栏，来让递归自我改进慢下来。">
+    <meta name="author" content="60 Minutes">
+    <link rel="canonical" href="https://blog.hao123456.cn/article/extended-interview-anthropic-ceo-dario-amodei-zh/">
+    <meta property="og:title" content="深度访谈：Anthropic CEO 达里奥·阿莫代">
+    <meta property="og:description" content="达里奥·阿莫代（Dario Amodei）——这个撑起了 Anthropic 1.5 万亿美元 IPO 的人——在访谈中讨论了 AI 的风险与益处、它在推动医学突破上的潜能，以及我们为什么需要护栏，来让递归自我改进慢下来。">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://blog.hao123456.cn/article/extended-interview-anthropic-ceo-dario-amodei-zh/">
+    <meta property="og:image" content="https://blog.hao123456.cn/article/extended-interview-anthropic-ceo-dario-amodei-zh/imgs/cover.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta http-equiv="Cache-Control" content="no-cache">
+    <link rel="stylesheet" href="/article/assets/tide-theme.css?v=43686371">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"深度访谈：Anthropic CEO 达里奥·阿莫代","description":"达里奥·阿莫代（Dario Amodei）——这个撑起了 Anthropic 1.5 万亿美元 IPO 的人——在访谈中讨论了 AI 的风险与益处、它在推动医学突破上的潜能，以及我们为什么需要护栏，来让递归自我改进慢下来。","author":{"@type":"Person","name":"60 Minutes","url":"https://x.com/60minutes"},"source":{"@type":"CreativeWork","name":"YouTube","url":"https://www.youtube.com/watch?v=drOg1MMECHI"},"datePublished":"2026-12-13T00:00:00+08:00","dateModified":"2026-12-13T00:00:00+08:00","mainEntityOfPage":"https://blog.hao123456.cn/article/extended-interview-anthropic-ceo-dario-amodei-zh/","publisher":{"@type":"Organization","name":"潮汐 · Tides"},"image":"https://blog.hao123456.cn/article/extended-interview-anthropic-ceo-dario-amodei-zh/imgs/cover.jpg"}</script>
+    <script>(function () {
+  var root = document.documentElement;
+  var theme = localStorage.getItem('theme') || 'dark';
+  root.setAttribute('data-theme', theme);
+  root.setAttribute('data-font-size', localStorage.getItem('fontSize') || 'normal');
+  function label(t) { return t === 'light' ? '☾ 深色' : '☀ 浅色'; }
+  window.tideToggleTheme = function () {
+    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    var btn = document.getElementById('tide-theme-btn');
+    if (btn) btn.textContent = label(next);
+    return next;
+  };
+  document.addEventListener('DOMContentLoaded', function () {
+    var btn = document.getElementById('tide-theme-btn');
+    if (btn) btn.textContent = label(root.getAttribute('data-theme'));
+  });
+})();</script>
+    <style id="tide-reader-style">
+/* 阅读偏好面板 —— 主站与文章区共用 */
+.tide-reader-btn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  padding: 4px 10px;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+.tide-reader-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+.tide-reader-panel {
+  position: fixed;
+  z-index: 100;
+  min-width: 252px;
+  padding: 14px 16px 16px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 14px 44px rgba(0, 0, 0, 0.35);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.tide-reader-panel[hidden] { display: none; }
+.tide-reader-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.tide-reader-row:last-child { margin-bottom: 0; }
+.tide-reader-label {
+  flex: none;
+  width: 32px;
+  padding-top: 4px;
+  color: var(--text-tertiary);
+  letter-spacing: 0.12em;
+}
+.tide-reader-choices { display: flex; gap: 6px; flex-wrap: wrap; }
+.tide-reader-choices button {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 11px;
+  padding: 3px 8px;
+  transition: color var(--transition-fast), border-color var(--transition-fast),
+    background var(--transition-fast);
+}
+.tide-reader-choices button:hover { color: var(--accent); border-color: var(--accent); }
+.tide-reader-choices button.is-on {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+</style>
+    <script>(function () {
+  function init() {
+    if (window.tideTocObserver) {
+      window.tideTocObserver.disconnect();
+      window.tideTocObserver = null;
+    }
+    var links = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+    if (!links.length || !('IntersectionObserver' in window)) return;
+    var map = {};
+    links.forEach(function (a) {
+      var k = a.getAttribute('href').slice(1);
+      (map[k] = map[k] || []).push(a);
+    });
+    window.tideTocObserver = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        var group = map[entries[i].target.id];
+        if (!group || !entries[i].isIntersecting) continue;
+        document.querySelectorAll('.toc a[aria-current]').forEach(function (p) {
+          p.removeAttribute('aria-current');
+        });
+        group.forEach(function (a) { a.setAttribute('aria-current', 'true'); });
+      }
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    links.forEach(function (a) {
+      var el = document.getElementById(a.getAttribute('href').slice(1));
+      if (el) window.tideTocObserver.observe(el);
+    });
+  }
+  window.tideTocSpy = init;
+  document.addEventListener('DOMContentLoaded', init);
+})();</script>
+  </head>
+<body style="background: var(--bg-primary); font-family: Charter, 'Bitstream Charter', 'Songti SC', 'Source Han Serif SC', Georgia, serif; font-size: 17px; text-align: left;" class="tide-article-page">
+  <nav class="tide-topbar">
+      <a href="/">← 潮汐 · Tides</a>
+      <a href="/article/">文章</a>
+      <a href="/article/feed.xml">RSS</a>
+      <span class="tide-topbar-spacer"></span>
+      <button class="tide-reader-btn" type="button" data-reader-toggle>阅读</button>
+    </nav>
+  <div class="tide-layout two-column"><aside class="tide-sidebar">
+<nav class="tide-sidebar-nav" id="tide-nav-index" aria-label="文章索引">
+    <div class="tide-nav-tools">
+      <input type="search" id="tide-nav-search" class="tide-nav-search" placeholder="搜索标题或作者" aria-label="搜索文章标题或作者" autocomplete="off">
+      <p class="tide-nav-count">40 篇文章 · 22 位作者</p>
+    </div>
+      <details class="tide-nav-group" data-group="0xhvdes" data-author="Hades">
+        <summary class="tide-sidebar-group-title">Hades<span class="tide-group-count">1</span></summary>
+        <a href="../0xhvdes-20940751/">The Principles of Learning Faster.</a>
+      </details>
+      <details class="tide-nav-group" data-group="addyosmani" data-author="Addy Osmani">
+        <summary class="tide-sidebar-group-title">Addy Osmani<span class="tide-group-count">6</span></summary>
+        <a href="../addyosmani-21327371/">How I use Claude Code to build apps</a>
+        <a href="../addyosmani-21301987/">Good writing, with or without an agent</a>
+        <a href="../addyosmani-21280263/">Your Ambition is your Agent&#39;s Bottleneck.</a>
+        <a href="../addyosmani-21254922/">A practical guide to shipping with Claude Code</a>
+        <a href="../addyosmani-21225906/">How the Claude Code team thinks about verification</a>
+        <a href="../addyosmani-21146049/">How the Claude Code team does code review</a>
+      </details>
+      <details class="tide-nav-group" data-group="aihuman_37" data-author="三年七班班长">
+        <summary class="tide-sidebar-group-title">三年七班班长<span class="tide-group-count">1</span></summary>
+        <a href="../aihuman-37-21291444/">一周啃完一本书： 7 天深度阅读 SOP（附全套 Prompt ）</a>
+      </details>
+      <details class="tide-nav-group" data-group="alexeixbt" data-author="alexei">
+        <summary class="tide-sidebar-group-title">alexei<span class="tide-group-count">1</span></summary>
+        <a href="../alexeixbt-20860512/">Neuroplasticity: How Repetition Quietly Decides Who You Become</a>
+      </details>
+      <details class="tide-nav-group" data-group="anatolikopadze" data-author="Anatoli Kopadze">
+        <summary class="tide-sidebar-group-title">Anatoli Kopadze<span class="tide-group-count">1</span></summary>
+        <a href="../anatolikopadze-20578132/">Claude Can Do All of This. Most People Have No Idea.</a>
+      </details>
+      <details class="tide-nav-group" data-group="anthropic-com" data-author="Anthropic">
+        <summary class="tide-sidebar-group-title">Anthropic<span class="tide-group-count">2</span></summary>
+        <a href="../migrating-api-to-rust/">Migrating our Messages API to Rust</a>
+        <a href="../building-effective-agents/">Building effective AI agents</a>
+      </details>
+      <details class="tide-nav-group" data-group="antibearthesis" data-author="Noah">
+        <summary class="tide-sidebar-group-title">Noah<span class="tide-group-count">2</span></summary>
+        <a href="../antibearthesis-21303697/">How to master the game of money</a>
+        <a href="../antibearthesis-zh-21303697/">如何掌控金钱这场游戏</a>
+      </details>
+      <details class="tide-nav-group" data-group="birmeya" data-author="meya.">
+        <summary class="tide-sidebar-group-title">meya.<span class="tide-group-count">1</span></summary>
+        <a href="../birmeya-21307263/">Claude Second Brain: Folder Workflow &amp; Proof (Complete Guide)</a>
+      </details>
+      <details class="tide-nav-group" data-group="claude-com" data-author="Claude">
+        <summary class="tide-sidebar-group-title">Claude<span class="tide-group-count">2</span></summary>
+        <a href="../how-anthropics-engineers-turn-ideas-into-ai-agents/">How Anthropic&#39;s engineers turn ideas into AI agents</a>
+        <a href="../building-always-on-agents/">Building always-on agents</a>
+      </details>
+      <details class="tide-nav-group" data-group="dotcomparker" data-author="Parker 🐐">
+        <summary class="tide-sidebar-group-title">Parker 🐐<span class="tide-group-count">1</span></summary>
+        <a href="../dotcomparker-21325347/">We&#39;re in the middle of the AI gold rush. Here&#39;s how to get rich from it.</a>
+      </details>
+      <details class="tide-nav-group" data-group="ftda_us" data-author="Franklin Templeton Digital Assets">
+        <summary class="tide-sidebar-group-title">Franklin Templeton Digital Assets<span class="tide-group-count">1</span></summary>
+        <a href="../ftda-us-21306630/">The New Triad: Technologies That Will Define the 21st Century</a>
+      </details>
+      <details class="tide-nav-group" data-group="gregisenberg" data-author="GREG ISENBERG">
+        <summary class="tide-sidebar-group-title">GREG ISENBERG<span class="tide-group-count">2</span></summary>
+        <a href="../gregisenberg-21285468/">How to get dangerously good with AI agents (Claude, Grok Bot, Gemini etc)</a>
+        <a href="../gregisenberg-20123165/">How to win in your 20s (this applies to anyone ANY age)</a>
+      </details>
+      <details class="tide-nav-group" data-group="hussainibarra" data-author="Hussain Ibarra">
+        <summary class="tide-sidebar-group-title">Hussain Ibarra<span class="tide-group-count">2</span></summary>
+        <a href="../hussainibarra-21274282/">How smart people will succeed in the next 10 years (do this to stay relevant)</a>
+        <a href="../hussainibarra-21223596/">How to become dangerously well-spoken (use these 5 strategies)</a>
+      </details>
+      <details class="tide-nav-group" data-group="lotte_verheyden" data-author="Lotte">
+        <summary class="tide-sidebar-group-title">Lotte<span class="tide-group-count">1</span></summary>
+        <a href="../lotte-verheyden-21277866/">How to evaluate an agent skill</a>
+      </details>
+      <details class="tide-nav-group" data-group="mscizzz" data-author="msclz">
+        <summary class="tide-sidebar-group-title">msclz<span class="tide-group-count">1</span></summary>
+        <a href="../mscizzz-21271387/">Learn Anything So Fast People Think You’re Cheating</a>
+      </details>
+      <details class="tide-nav-group" data-group="ogmayank" data-author="Mayank">
+        <summary class="tide-sidebar-group-title">Mayank<span class="tide-group-count">1</span></summary>
+        <a href="../ogmayank-21287253/">How to rewire your vrain to enjoy difficult things in 30 days (The 5 stage dopamine reset)</a>
+      </details>
+      <details class="tide-nav-group" data-group="re7_ai" data-author="睿奇Re7">
+        <summary class="tide-sidebar-group-title">睿奇Re7<span class="tide-group-count">1</span></summary>
+        <a href="../re7-ai-21291027/">从哑巴英语到雅思口语 7 分水平：Gemini 4 Live 每天 20 分钟的完整练法</a>
+      </details>
+      <details class="tide-nav-group" data-group="rwayne" data-author="Roland.W">
+        <summary class="tide-sidebar-group-title">Roland.W<span class="tide-group-count">2</span></summary>
+        <a href="../rwayne-21301654/">为什么 Anthropic 企业 Agent 实战手册是一份极好的 FDE 教材（含全文翻译）</a>
+        <a href="../rwayne-21295429/">垂直领域小模型，将成为主流</a>
+      </details>
+      <details class="tide-nav-group" data-group="satyanadella" data-author="Satya Nadella">
+        <summary class="tide-sidebar-group-title">Satya Nadella<span class="tide-group-count">1</span></summary>
+        <a href="../satyanadella-21296017/">The Two Frontiers of Intelligence</a>
+      </details>
+      <details class="tide-nav-group" data-group="thedankoe" data-author="DAN KOE">
+        <summary class="tide-sidebar-group-title">DAN KOE<span class="tide-group-count">7</span></summary>
+        <a href="../thedankoe-21321591/">I&#39;m 30. If you feel lost in your 20s, read this</a>
+        <a href="../chrishkai-21280197/">如何变得自律到令人发指 － Dan Koe 中文翻译</a>
+        <a href="../leo-xiaolei-21177792/">【译文】2027 年最赚钱的 AI 创业方向 -- By Dan Koe</a>
+        <a href="../thedankoe-21176647/">The most lucrative AI business to start in 2027</a>
+        <a href="../thedankoe-20118273/">How to articulate yourself intelligently</a>
+        <a href="../thedankoe-20107515/">How to fix your entire life in 1 day</a>
+        <a href="../thedankoe-20100421/">If you have multiple interests, do not waste the next 2-3 years</a>
+      </details>
+      <details class="tide-nav-group" data-group="trq212" data-author="Thariq">
+        <summary class="tide-sidebar-group-title">Thariq<span class="tide-group-count">1</span></summary>
+        <a href="../trq212-20528098/">Using Claude Code: The Unreasonable Effectiveness of HTML</a>
+      </details>
+      <details class="tide-nav-group" data-group="youtube-com" data-author="YouTube" data-current="1">
+        <summary class="tide-sidebar-group-title">YouTube<span class="tide-group-count">2</span></summary>
+        <a href="../extended-interview-anthropic-ceo-dario-amodei/">Extended Interview: Anthropic CEO Dario Amodei</a>
+        <a href="../extended-interview-anthropic-ceo-dario-amodei-zh/" aria-current="true">深度访谈：Anthropic CEO 达里奥·阿莫代</a>
+      </details>
+    <p class="tide-nav-empty" id="tide-nav-empty" hidden>没有匹配的文章</p>
+    </nav>
+    </aside>
+    <div class="tide-divider" id="tide-divider" role="separator" aria-label="拖动调整左右栏比例"></div>
+    <section class="tide-pane" id="tide-pane" aria-live="polite">
+      <div class="tide-pane-body"><details class="toc-collapse">
+      <summary>本文目录</summary>
+      <nav class="toc">
+      <a href="#extended-interview-anthropic-ceo-dario-amodei-zh-1" data-toc="2">目录</a>
+      <a href="#extended-interview-anthropic-ceo-dario-amodei-zh-2" data-toc="2">引子：少年阿莫代 [00:00:00]</a>
+      <a href="#extended-interview-anthropic-ceo-dario-amodei-zh-3" data-toc="2">与 AI 相遇 [00:05:32]</a>
+      <a href="#extended-interview-anthropic-ceo-dario-amodei-zh-4" data-toc="2">离开 OpenAI [00:08:39]</a>
+      <a href="#extended-interview-anthropic-ceo-dario-amodei-zh-5" data-toc="2">AI 出人意料地简单 [00:12:30]</a>
+      <a href="#extended-interview-anthropic-ceo-dario-amodei-zh-6" data-toc="2">Anthropic 的积极愿景 [00:15:43]</a>
+      <a href="#extended-interview-anthropic-ceo-dario-amodei-zh-7" data-toc="2">技术本身的益处 [00:18:38]</a>
+      <a href="#extended-interview-anthropic-ceo-dario-amodei-zh-8" data-toc="2">AI 前沿的风险 [00:28:13]</a>
+      <a href="#extended-interview-anthropic-ceo-dario-amodei-zh-9" data-toc="2">向上竞争 [00:31:05]</a>
+      <a href="#extended-interview-anthropic-ceo-dario-amodei-zh-10" data-toc="2">那中国呢？ [00:35:10]</a>
+      <a href="#extended-interview-anthropic-ceo-dario-amodei-zh-11" data-toc="2">递归自我改进问题 [00:40:26]</a>
+      <a href="#extended-interview-anthropic-ceo-dario-amodei-zh-12" data-toc="2">那么，应该怎么办？ [00:44:02]</a>
+      <a href="#extended-interview-anthropic-ceo-dario-amodei-zh-13" data-toc="2">特朗普总统那&quot;太超&quot;的超级智能 [00:48:36]</a>
+      <a href="#extended-interview-anthropic-ceo-dario-amodei-zh-14" data-toc="2">&quot;普通技术&quot;能毁灭我们所有人吗？ [00:53:44]</a>
+      <a href="#extended-interview-anthropic-ceo-dario-amodei-zh-15" data-toc="2">超级智能还能做到什么？ [01:00:15]</a>
+      <a href="#extended-interview-anthropic-ceo-dario-amodei-zh-16" data-toc="2">“愤怒的 Claude 之手下的罪人” [01:03:39]</a>
+      <a href="#extended-interview-anthropic-ceo-dario-amodei-zh-17" data-toc="2">交接焦虑 [01:08:38]</a>
+      <a href="#extended-interview-anthropic-ceo-dario-amodei-zh-18" data-toc="2">悲剧英雄的原型？ [01:17:03]</a>
+      </nav>
+    </details>
+  <div id="output">
+<h1 class="x-doc-title" style="font-size: 34px; font-weight: 800; line-height: 1.25; margin: 0 0 0.8em; text-align: left; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;">深度访谈：Anthropic CEO 达里奥·阿莫代</h1>
+<p class="x-byline" style="margin: 0 0 1.4em; font-size: 14px; color: var(--text-tertiary); line-height: 1.7;"><a href="https://x.com/60minutes" style="color: var(--text-primary); text-decoration: none; font-weight: 600;">60 Minutes</a> &nbsp;·&nbsp; <a href="https://www.youtube.com/watch?v=drOg1MMECHI" style="color: var(--text-tertiary); text-decoration: none;">https://www.youtube.com/watch?v=drOg1MMECHI</a></p>
+<section class="x-cover" style="margin: 0 0 1.5em; text-align: center;">
+  <img src="imgs/cover.jpg" alt="" style="max-width: 100%; border-radius: 4px;"/>
+</section>
+<section class="container" style="font-family: Charter, 'Bitstream Charter', 'Songti SC', 'Source Han Serif SC', Georgia, serif; font-size: 17px; line-height: 1.75; text-align: left;"><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary); margin-top: 0 !important;">达里奥·阿莫代（Dario Amodei）——这个撑起了 Anthropic 1.5 万亿美元 IPO 的人——在访谈中讨论了 AI 的风险与益处、它在推动医学突破上的潜能，以及我们为什么需要护栏，来让递归自我改进慢下来。</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="extended-interview-anthropic-ceo-dario-amodei-zh-1">目录</h2><ul class="ul" style="list-style: circle; padding-left: 1em; margin-left: 0; color: var(--text-primary);"><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• [00:00:00] 引子：少年阿莫代</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• [00:05:32] 与 AI 相遇</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• [00:08:39] 离开 OpenAI</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• [00:12:30] AI 出人意料地简单</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• [00:15:43] Anthropic 的积极愿景</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• [00:18:38] 技术本身带来的好处</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• [00:28:13] AI 前沿的风险</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• [00:31:05] 向上竞争</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• [00:35:10] 中国呢？</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• [00:40:26] 递归自我改进问题</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• [00:44:02] 那么该怎么办？</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• [00:48:36] 特朗普总统的&quot;强得过头&quot;的超级智能</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• [00:53:44] 一种&quot;普通技术&quot;能杀死我们所有人吗？</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• [01:00:15] 超级智能还可能做些什么？</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• [01:03:39] &quot;愤怒的 Claude 之手下的罪人&quot;</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• [01:08:38] 交接焦虑</li><li class="listitem" style="display: block; margin: 0.2em 8px; color: var(--text-primary);">• [01:17:03] 悲剧英雄的原型？</li></ul><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="extended-interview-anthropic-ceo-dario-amodei-zh-2">引子：少年阿莫代 [00:00:00]</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 好，到这儿了。行，没问题。 [00:00:00 → 00:00:06]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">很好。跟我讲讲你的童年。 [00:00:04 → 00:00:08]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 呃，我不太觉得有什么特别不寻常的。我的意思是，我，我是出生在旧金山的。我在这里长大，也——呃，我这辈子大部分时间都在这儿。我母亲是图书馆的项目经理。 [00:00:06 → 00:00:19]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">她参与设计了旧金山公共图书馆。她也参与设计了伯克利公共图书馆。我我父亲是个，是个干体力活的。他是做皮具的手艺人。 [00:00:19 → 00:00:29]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">呃，你知道，他做意大利式的手链之类的。你知道，他在我大概——呃，24 岁的时候去世了。不过你知道，我，我在一个——我会说——非常充满爱的家庭里长大，非常温馨的家。你知道，我从最开始就对数学感兴趣。你知道，我有一台计算器，小时候就喜欢摆弄它。 [00:00:29 → 00:00:48]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">我我我是迷上了数学。呃，另外你知道，除了这个，我觉得我的童年相当普通。你知道，我记得自己被大孩子追着跑，就像，你知道，任何孩子都会遇到的那样。 [00:00:48 → 00:01:00]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">呃，不过在 1980 年代的美国，我的秘密武器一直是：我不够壮，但我跑得快，所以他们追不上我。我后来 [00:01:00 → 00:01:13]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 你可以，你可以加速。 [00:01:10 → 00:01:13]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 对，对，我能加速。我我后来跑了田径，也跑了越野，因为你知道，跑得快对我来说是特别重要的技能。 [00:01:11 → 00:01:20]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 你是个爱读书的人吗？你读很多书吗？ [00:01:18 → 00:01:21]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 我我读很多书。 [00:01:20 → 00:01:23]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 你读很多科幻小说吗？ [00:01:21 → 00:01:24]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 我我读很多科幻小说。 [00:01:23 → 00:01:26]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 你读的是什么？ [00:01:26 → 00:01:26]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 像科技圈里很多人一样。呃，你知道，我，我读，呃，艾萨克·阿西莫夫（Isaac Asimov），你知道，阿西莫夫的《基地》，呃，机器人。我想大概就是那让我开始思考，开始思考，呃，人工智能。你知道，机器人三部曲是个例子：你知道，机器人被设定成某种——为人类服务，但也展示了它们可能出错的种种方式，对吧？ [00:01:26 → 00:01:48]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 一路上有些磕绊。 [00:01:47 → 00:01:49]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 一路上确实有些磕绊。 [00:01:48 → 00:01:51]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 对。讲讲你从童年走到从事人工智能这条路径吧。 [00:01:49 → 00:01:57]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 其实是条相当漫长的路。呃，有一点我想说的是，你知道，科技圈里很多人会这样讲：哦，我从一开始就对技术感兴趣，你知道，我 14 岁就在做创业公司了，你知道，几乎就是乔布斯神话那一套。我完全不是这样。我其实是在旧金山本地长大的，正好赶上了互联网泡沫的兴起。 [00:01:54 → 00:02:18]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">就发生在——就发生在我上高中那会儿。你知道，我记得人们在谈论，哦，有个新搜索引擎叫 Google；或者你知道，我还有坐在我旁边的学生去拿到了……你知道，Pets.com 啊，或者你知道的什么什么 .com 的股票， [笑声] 你知道，呃，呃，呃，然后暴涨，接着崩盘。 [00:02:18 → 00:02:35]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">而这一切对我都没什么吸引力。全都显得非常商业化。我感兴趣的是其中的科学。我对物理和数学感兴趣，对理解宇宙最终是怎么运转感兴趣。 [00:02:35 → 00:02:50]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">所以我去上了大学。我在加州理工学院（Caltech）待过一段时间，最后从斯坦福（Stanford）毕业。我读的是物理，我想理解宇宙。 [00:02:50 → 00:03:00]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">后来我决定继续做这件事。我去，我去读研，本来想去普林斯顿（Princeton）研究理论物理。然后，我父亲——他很长时间身体就不好——在 2007 年，那是我读研第一年，他的病情开始恶化，呃，而不幸的是，他就在那年晚些时候去世了，这件事让我不得不重新审视我自己的思考。物理系里有几位教授当时在思考把物理用到生物学上、把物理用到医学上。 [00:03:00 → 00:03:40]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">而且你知道，关于我我父亲这场病，有一点是：医生花了很长时间才弄清楚他到底怎么了。这是好几件事叠加在一起。他有一种，某种神秘的循环系统疾病。除此之外，他还患有丙型肝炎（hepatitis C）。 [00:03:40 → 00:03:56]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">而这第二部分，直到他去世前几年才被发现。说到那些年——就是 2003 年到 2007 年吧——他们能给丙肝的治疗方案，那是一套毒性很强的药，副作用很多，治愈率大概只有 50%，而他当时已经病得太重，他们担心如果给他用这些药，药效会把他折腾得受不了。他生命的最后一年，我读到——你知道——有一套新的、正在研发的药物，我记得叫核苷抑制剂（nucleoside inhibitors），当时还在临床试验阶段，但你知道，你根本没资格参加临床试验。后来它们又过了几年才获批上市，而那些疗法的治愈率大概是 95% 到 98%，副作用的谱系也干净得多。于是我看着这些说：天，医学进步的速度，这真的重要，真的重要——这些药我们是在五年内做出来还是十年内做出来，是很多人的生死之别，你知道，包括，包括我自己家里的人。 [00:03:56 → 00:05:10]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">所以这就让我开始四处寻找能把我生物学上的本事用出去的办法。于是我的博士基本读的是生物物理，用在神经科学上。我想搞懂系统神经科学，好去理解一些神经科学和神经退行性疾病的机制。 [00:05:10 → 00:05:34]</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="extended-interview-anthropic-ceo-dario-amodei-zh-3">与 AI 相遇 [00:05:32]</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 毕业之后我去了斯坦福医学院，做癌症生物标志物的研究。而在斯坦福医学院的时候，你知道，我开始听到 AI 领域在发生的一些事情。因为我喜欢科幻。 [00:05:34 → 00:05:53]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">我关注 AI 有一阵子了，不是把它当作自己在做的事，而是——你知道，哇，世界上正在发生一件挺有意思的事。而关于 AI、关于它可能带来的可能性和危险，在这项技术本身还远不是普通人能接触到的东西之前很久，就已经有一整套的理论和论辩了。 [00:05:53 → 00:06:17]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 对，对，是的。 [00:06:02 → 00:06:16]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 我读了很多这方面的东西。对。我读过雷·库兹韦尔（Ray Kurzweil）讲硬件进步速度会如何把我们带到造出和人类一样聪明的 AI；我读过那些担心 AI 风险的人，他们的担心从科幻小说《终结者》，到那种非常严谨地论证、但偏理论的看法——认为 AI 的价值观可能与我们并不对齐——而后者最终也还是以某个版本的《终结者》收尾。 [00:06:16 → 00:06:51]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">而且你知道，你也可以看看库尔特·冯内古特（Kurt Vonnegut）的《弹钢琴的人》（Player Piano），你知道，那讲的是对劳动力被取代的担忧，或者说 AI 会不会取代人类。所以这一直都不是我做的事情——在 2014 年之前我根本没在这个领域工作过。但我读了，纯粹是当业余爱好，纯粹是因为我想知道技术领域到底在发生什么：AI 可能带来的所有好事，和所有坏事。而你所在、你工作并且非常有影响力的这个行业，其特点就是这种令人亢奋与恐惧的奇妙混合，而这两样东西从一开始就都在。 [00:06:51 → 00:07:33]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 你、你是不是觉得，对你而言其中一个更有力量？更有分量。 [00:07:33 → 00:07:42]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 对我来说，我我其实一直持一种平衡的看法。有个挑战是，既然我成了这个行业里的一个发言人——媒体圈里干这行的人都知道——你要是试图表达一种平衡的观点，负面的东西就容易被放大。我一直在努力对抗这一点。因为我真正想传递的信息不是&quot;这都会很好&quot;，当然更不是&quot;这都会糟透了&quot;，而是：它会怎么走，取决于我们所做的选择。而且这，这与其说是&quot;会很好还是会很糟&quot;，不如说是：作为一家 AI 公司、作为个体、作为社会，我们在技术和制度层面必须做出哪些选择，才能确保它走得好，最终去服务人类、提振人类、让人类变得更好。 [00:07:37 → 00:08:41]</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="extended-interview-anthropic-ceo-dario-amodei-zh-4">离开 OpenAI [00:08:39]</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 你进入 AI 行业之后做的选择之一是——你在 2010 年代后期供职于 OpenAI，参与了后来变成 ChatGPT 的东西，对吧？但 2020 年疫情期间，你和你的姐姐、同事们、朋友们一起离开了 OpenAI，创办了 Anthropic。那是个重大的选择。你为什么这么做？ [00:08:41 → 00:09:06]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 这你知道的，就像我说的，当我进入 AI 行业的时候——也许，也许我们先回到这里：为什么我当初要进入这一行。所以我当初进入这一行的原因，就是我做的那些生物学方面的东西，全部，就是所有这些——你知道，试图找到癌症的生物标志物，试图理解大脑——我有一个观察是：这些东西全都太复杂了。你可能见过那种人体代谢的示意图，对吧？那里面有成千上万个组分在相互作用，你知道，如果你仔细看看你体内正在发生的事情，那简直—— [00:09:06 → 00:09:52]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">我从来没想过要创办一家公司。我甚至连管人都没想过。但在每个阶段，你知道，我去了百度（BU），一家中国的搜索公司。这其实是我在 AI 领域工作的第一家公司，因为斯坦福的教授吴恩达（Andrew Ng）当时正在百度组建一个团队。于是我去了那儿，接着我在谷歌干了一年。 [00:09:49 → 00:10:19]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">我意识到的一件事是：要在 AI 上取得最大的进展，我们算是需要一种新的路子，对吧？因为，你知道，这个领域跑得很快。我看不出来现有的公司是不是在以最高效的方式做这件事。而这最初就是把我推向 OpenAI 的原因，对吧？ [00:10:19 → 00:10:39]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">一家新的，或者你知道，一个自己从零起步的机构，可能是值得加入的好去处。再说一次，我当时完全不想，你知道的，去经营一家公司之类的事。我只是想搞清楚：为了这项最终能帮我们在生物学上做得更好的研究，我能做什么？同时，就这项技术本身存在的风险而言，我能不能帮着降低那些风险。而当我在这个行业待了一阵子、在 OpenAI 这类现有公司干了一阵子之后，我，我最后意识到：我自己和我的联合创始人们，对&quot;该怎么做&quot;有一套自己的愿景，而这套愿景未必与我们此前待过的地方的愿景相同。 [00:10:39 → 00:11:34]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 那套愿景是什么？ [00:11:32 → 00:11:37]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 我想基本上是两件事。呃，你知道，一部分是技术愿景，另一部分是社会愿景。而技术愿景就是后来人们所说的规模化定律（scaling laws），或者说规模化假说，它的核心想法是：往 AI 系统里投入大量的算力，把它做大，用更多的数据，让它们通过试错学习和交互越来越多。 [00:11:34 → 00:12:07]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">这，这会让模型在极其广泛的任务上变得越来越聪明。而这最后适用范围比人们以为的广得多，这也是为什么 AI 模型那么擅长写计算机代码、做数学，越来越擅长生物学、芯片设计、制造太阳能电池，擅长太阳底下的一切。 [00:12:07 → 00:12:31]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 而这里面有一种简单性。 [00:12:29 → 00:12:33]</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="extended-interview-anthropic-ceo-dario-amodei-zh-5">AI 出人意料地简单 [00:12:30]</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 所以，作为 Anthropic 的负责人，你做的一件事就是写文章，谈技术的进展、技术的风险。而你在其中一篇文章里写道：造出强大的 AI 系统的公式简单得惊人，而且它的出现大概是不可避免的——就在人类发明晶体管的那一刻，或者严格说更早，早在我们最初学会控制火的时候。所以这句话说的是：它究竟有多简单，出人意料。 [00:12:33 → 00:13:05]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 正是，这正是关于&quot;它究竟简单到何种程度&quot;的一句话。而简单不等于容易（simple doesn&#39;t mean easy）。它需要大量的资源。它需要愿意去做计算的芯片。 [00:13:03 → 00:13:19]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">它需要数据。但，你知道，这有点像你在说：我在设计一个化工流程，我的原料是一万加仑这个、一万加仑那个。它们都是常见材料，而公式就是把它们混在一起，倒进一个槽里搅一搅。要弄到一万加仑——我也不知道——植物油还是什么原料，可能很难，但一旦你知道了这个配方，世界上的某个人就会去做出来。 [00:13:19 → 00:13:47]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">而这其实就引到了我的第二点：一个是 AI 背后这个简单的公式。但我后来最强烈意识到的一点是：虽然那套规模化定律、那种指数式的造 AI 的过程，在&quot;相差几年&quot;的意义上是不可避免的；但我们怎么做、我们造出来的东西是什么性质，在我看来是完全悬而未决的。 [00:13:47 → 00:14:19]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">因为我们造的是一项根本性的技术，但造它的时候有多用心、它怎么与社会互动、我们决定拿它做什么、我们人类怎么使用它——这些在我看来是彻底未知的、彻底不确定的，取决于建造这项技术的人所做的决定。所以我们有一支团队：我自己、我的姐姐——我和姐姐从我们长大起就一直非常亲近，我们在&quot;想要为世界做正确的事&quot;这件事上非常一致。 [00:14:19 → 00:14:58]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">而这些联合创始人，很多是我认识了很多年的人。比如我的一位联合创始人克里斯·奥拉（Chris Olah），我我是在他 19 岁的时候认识他的。他在做一个项目。他最初做的是 3D 打印，后来对 AI 产生了兴趣。事实上，在我还在做生物学的时候，他就已经对 AI 感兴趣了。 [00:14:58 → 00:15:23]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">而正是看着他做实习时在谷歌做的东西，我开始对 AI 产生兴趣。我的联合创始人贾里德·卡普兰（Jared Kaplan）在我读物理研究生的时候，他也是物理研究生，我们一起做过不少事情。我们读研期间还一起拿过那个叫什么——赫茨学者奖学金（<strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Hertz Fellowship</strong>）。所以这些都是我认识了很多年的人。 [00:15:23 → 00:15:46]</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="extended-interview-anthropic-ceo-dario-amodei-zh-6">Anthropic 的积极愿景 [00:15:43]</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 那说到 AI 的积极愿景，你们共同秉持的、让你们觉得&quot;应该一起创办一家公司&quot;的价值，是什么？ [00:15:43 → 00:15:56]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 有几件事。我想这里的核心原则是：不管我们做什么，我们总是从&quot;我们如何为公共利益做贡献&quot;这个角度去思考，对吧？因为，你知道，这家公司首先得是一家公司——要把我们试图造的东西资本化，需要巨大的资源；而且你知道，归根结底，经济是围绕着人们做出东西、这些东西的价值被公平地确定来运转的——那是真实的，那是经济的一部分，但我们还是希望从一开始、从内核上就把事情搭成正确的样子。有几个例子，从第一天起就在那儿了。 [00:15:53 → 00:16:39]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">我们是以公益公司（public benefit corporation）的形式注册的，它的法定义务是在公共利益和公司的财务利益之间取得平衡。如果你以这种形式注册，这一点是写进法律里的：你要平衡这两件事。全部的联合创始人，我们七个人，在第一天就承诺把 80% 的股权捐给慈善机构。而我们，我们现在开始兑现这个承诺。 [00:16:39 → 00:17:09]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">除此之外，公司本身还拿出 5% 的股份，说我们要以某种形式把这部分交给全世界——也许直接通过分派股份，也许通过公司自己做慈善，比如全球健康这样的领域。我们对 AI 安全（AI safety）也有一个愿景。我举一个我们从第一天起就在做的例子：我前面提到的联合创始人克里斯·奥拉——他是一个叫作机制可解释性（mechanistic interpretability）的领域的开创者。这个领域是这么回事：当我们造这些 AI 模型的时候，整个领域——不只是我们，所有人都是这么做的——是把大量的数据扔进这些模型里，它们以某种自组织的方式学习，我们并不知道它们是怎么运作的，对吧？它有点像在种一株植物，而不太像在设计一座桥。 [00:17:09 → 00:18:03]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">而因为我们不知道它们是怎么运作的，这就是我们担心这些系统的安全属性的原因之一，对吧？我们不知道它们内部在发生什么。所以从一开始，Anthropic 就投入了一整个团队。即便我们那时还是家只有几十个人的小公司，我们也是第一家设立专门团队去往模型内部看、追踪里面所有神经连接、试图理解它们如何工作、为何做出那些行为的公司。 [00:18:03 → 00:18:41]</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="extended-interview-anthropic-ceo-dario-amodei-zh-7">技术本身的益处 [00:18:38]</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 说说这项技术本身带来的好处吧。你刚才描述的是一家试图把自己赚的钱拿出一部分去做慈善、同时也很清楚技术风险的公司。但技术本身，我觉得对很多人来说是让人困惑的。今天大家看 AI，第一眼看到的是一个聊天机器人，第二眼可能是某种会抢走你工作的幽灵，第三眼就是你之前提到的《终结者》剧本。 [00:18:38 → 00:19:09]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">而在你之前提到的那个奇特的 AI 思考世界里，你打过交道的一个人叫埃利亚扎·尤德科夫斯基（Eleazar Yudkowski）。他已经成了 AI 末日论的头号先知。他最近写道，说到未来会出现的强大、甚至可能超越人类的 AI，引用一下他的原话：&quot;AI 行业里没有一个人能说出一个有吸引力的、连贯的、积极的愿景。&quot; 请证明他是错的。 [00:19:09 → 00:19:42]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 呃，我我很乐意，不过这得花我点时间。呃，所以我我觉得有一种方式…… [00:19:39 → 00:19:52]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 我在，我偶尔会插话。 [00:19:46 → 00:19:52]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 我思考其中一种方式的方式是，你知道这里有一层层次结构，几乎就像马斯洛需求层次之类的。所以我当我总体上阐述自己的愿景时，我是从这个层次结构最底层开始的——那些所有人都能认同的东西。 [00:19:49 → 00:20:11]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 对吧？ [00:20:11 → 00:20:12]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> AI 能治愈疾病。AI 能带来物质上的富足。我不是说这就是积极愿景的全部，而是说这是积极愿景里最容易的那一部分，也是所有人都能达成共识的那一部分。 [00:20:12 → 00:20:28]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 那我们就从这儿往下聊一点。 [00:20:28 → 00:20:30]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 再说一次，这就是我当初进入这个领域的原始动机。过去一年左右，我们有一个团队在做生物、医学和 AI 方面的研究。一年前，模型还不够好，帮不上生物学什么大忙。你之所以先看到聊天机器人，先看到那个知识工作智能体——那个你知道的，如果我们处理不好可能就会抢走你工作、但我们希望它不会的智能体—— [00:20:30 → 00:21:02]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">但那些应用之所以先冒出来，是因为它们在 AI 的指数级增长曲线上出现得更早。现在我太兴奋了。我们已经走到了那条指数级曲线上的那个位置——我们可以真正在生物学上取得进展了。我们的模型，我们那个五十人、一百人的团队，正在让我们的模型去读人类的基因组、我们所有进化祖先的基因组，去找洞见。它甚至都不需要去做实验，虽然我们也有一个自己的生物实验室在跑这些实验。 [00:21:01 → 00:21:38]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">就算没有实验，它读下去也能发现这些东西。我们最近在所谓的原核生物（prokaryotic organisms）——也就是细菌——里面发现了一个东西的例子，它叫穹窖蛋白（vault protein）。穹窖蛋白。听起来就跟字面意思一样。 [00:21:38 → 00:22:00]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">它就像一个金库。它是一堆蛋白质聚在一起，形成某种胶囊状的东西，可以运送东西。想法是也许可以把东西运进运出细胞，而这可能有很多治疗上的意义。以前人们并不知道它们的存在。 [00:21:58 → 00:22:12]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">你很难真的在它们身上做实验，因为你知道，你没法造出一种像细菌那样繁殖快、可以拿来做研究的生物。我们最近发现——我们找到了基因编辑、基因修复方面潜在的新机制，我们还会拿出其他一大堆东西。光是把基因组读一遍，就涌出了一大批东西。我们认为其中很多可能代表新的药物靶点，新的、你知道、新的治疗方式，比如细胞治疗或者基因编辑。 [00:22:12 → 00:22:50]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">我再举一个我们在做的别的例子。世界上有很多罕见遗传病，对吧？你的、你知道的、你的基因组大概是几十亿个碱基对，然后你知道，其中可能有一个特定的突变，在、在基因组的某个地方，它会导致一种可怕的疾病——你要是带着它，就会得某种退化性疾病，你自己的身体造不出某种重要的蛋白质，而全世界可能只有几百个人带着这个特定突变。现在，为它开发一种疗法可能并不难，但哪家制药公司都不太愿意优先做这件事，因为这个研发成本没法在两百个人身上摊平。 [00:22:50 → 00:23:37]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">你更愿意把研发成本摊到一百万人头上，于是它就被忽略了。但这件事真正需要的是专业能力。假如 Claude 有这种专业能力呢？所以我们正在做一个项目，看看 Claude 能不能以高得多的效率、以低得多的成本、低得多的开销、短得多的时间，把所有罕见遗传病过一遍，快速地为这些疾病找到疗法。 [00:23:35 → 00:24:11]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 现在这个世界上，有没有什么东西是 AI 创造出来的、人们真的可以拿来用的治疗？ [00:24:09 → 00:24:22]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 最接近的，是我们跟制药公司合作加速临床试验这类工作。临床试验结束之后会有一样东西叫临床研究报告。它基本上就是说：这是病人恢复情况的统计数据，这些是不良事件，这是我们遵守各项监管规定的所有记录文档。 [00:24:17 → 00:24:43]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">Claude 已经把这些从几个月压缩到了几天。所以这加快了药物的审批时间。我们做的另一件事，是一直在跟合作伙伴一起搞一个叫药物再定位（drug repurposing）的东西。它的运作方式是，你知道，一种药被批准用于某个用途，然后往往会发现它对别的东西也管用。 [00:24:43 → 00:25:08]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">所以你可以想想 GLP1 系列的药，比如 Ozempic。那是减肥药，你知道，结果发现它还很擅长延缓或者预防糖尿病。它让人整体上更健康，精力也更充沛。甚至有人认为它可能跟阿尔茨海默病有某种关联，可能对某些类型的阿尔茨海默病有预防或者保护作用。 [00:25:08 → 00:25:38]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">而这些再定位，或者说超说明书用药，往往是偶然发现的。我们正在跟合作伙伴一起，让 Claude 通读所有文献、我们能找到的所有病人的经验，看看 Claude 能不能提出这些假设。 [00:25:38 → 00:25:55]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 好。那么你刚才描述的，其实是这样一个世界：在那条好的时间线上，几十年的医疗进步被压缩进一段相对短的时间里，于是你有治愈、有疗法、有预期寿命的提升等等。除了健康之外，再给我举一个积极愿景的例子。 [00:25:53 → 00:26:19]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 我，我会举别的例子，但是但但是让我先先强调一下健康这头，因为我我觉得它比人们意识到的要大得多。你知道，很多人——包括你知道，我认识的一些人——他们会得重度抑郁，或者你知道，精神分裂症，或者双相障碍。你知道，这些东西会真正扭曲你对人生的体验，对吧？得这些病是很可怕的。 [00:26:16 → 00:26:48]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">你的生活里有这样一个人，也是很可怕的。我我觉得说真的，普通人面对的很多挑战，都算是这些疾病的&quot;小号版本&quot;。所以我看到很多潜力，让我们用生物学去改善日常生活的体验。 [00:26:48 → 00:27:14]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 不只是&quot;我得了癌症，我本来要死了，现在我能活了&quot;。当然那很鼓舞人心。但还有——我的四十多岁会比原本更好，原本可能是产后抑郁，或者你知道，诸如此类——这些是人们不得不去经历的一些生理效应，可是你知道，万一他们不必经历呢？万一他们能把注意力放在自己真正关心的事情上呢？所以在进入健康这个话题之前，我确实想先弄清楚，这些好处到底有多宽泛。 [00:27:11 → 00:27:47]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">好。那我们就把这个当作一个广泛的、普适的好处来理解吧——即便算上测试疗法所需要的时间，在接下来的 5 到 10 年里，AI 也有可能在日常健康、癌症治疗等等方面带来一场革命。但与此同时，这仍然只是对两年后、四年后、六年后等等的描述。 [00:27:44 → 00:28:16]</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="extended-interview-anthropic-ceo-dario-amodei-zh-8">AI 前沿的风险 [00:28:13]</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 而把 AI 推到它能力边界所伴随的风险则更紧迫。我想我先拿一个例子来说——我觉得你最近一直在忙这个——就是密码学。 [00:28:16 → 00:28:33]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 是的。 [00:28:30 → 00:28:31]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 所以除了擅长解析人类基因组之外，AI 模型在破密码这件事上也发现非常在行，包括整个互联网、整个银行系统、以及其他一切所依赖的密码学，对吧？那这方面现在到底在发生什么？ [00:28:31 → 00:28:53]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 是的。所以这是个好例子，说明技术风险和技术好处之间那种复杂的相互作用，也说明了我所说的所谓的 Anthropic 的行动理论：我们试图把整个行业拉向一个方向，让它去帮助应对这些风险，确保它们不会伤害我们、不会真的变成现实。所以我觉得密码学就是个很好的例子。先稍微交代一下背景，说清楚密码学、密码的制造和密码的破译是怎么运作的：破译密码根本上建立在这样一个事实之上——我有一个数学问题，解起来远远比验证答案难。当我拿到答案的时候，就是这种不对称——也就是说，我可以建立一个秘密，但要破解它要难得多—— [00:28:51 → 00:29:51]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">它建立在一些关于这个世界的数学事实之上，而 AI 模型可以把这些事实发现出来。而其中一些事实……同样，出于显而易见的原因，我不打算细讲，但有些原本被当作数学事实的东西，结果发现里面是有洞的——逻辑上的、数学上的洞。这不是 AI 造成的。 [00:29:51 → 00:30:20]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">这是关于世界如何运作的数学，本来就有的状况。所以我会这样描述：我们的密码学、我们的密码，从来就没有我们以为的那么安全。而 AI 模型发现了这个事实。 [00:30:20 → 00:30:43]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">所以 Anthropic 大概在九月做了一些关于这方面的发现。我们没有，你知道，把密码学破解掉——我们没有把所有的东西都写出来。我们不必、也不用在这里讲所有细节。 [00:30:43 → 00:31:00]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 其实我更感兴趣的是这件事带来的政治和外交后果，因为你提出的一个论点就是：可以有一种你所说的&quot;向上竞争&quot;——基本上，一家 AI 公司、你的 AI 公司，非常非常快地冲到可能性的前沿，而且在这么做的同时努力当一个好公民，在每一个节点上都确保：你到前沿时所做的一切是安全的、是符合公共利益的。 [00:31:00 → 00:31:34]</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="extended-interview-anthropic-ceo-dario-amodei-zh-9">向上竞争 [00:31:05]</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 所以在这个例子里，理论是：你们发现了这个，然后告诉 NSA（美国国家安全局），对吧？那我理一理。 [00:31:34 → 00:31:43]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 是我们发现的。我们的观察是：听着，如果底层的数学是不安全的，那么每一个 AI 模型都在指数级增长的曲线上。我们两个月后发现的任何东西，其他前沿实验室也会发现——事实上确实如此。六到十二个月之后，中国的模型也会发现，而且那些模型往往是开放获取的。 [00:31:43 → 00:32:09]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">所以不管那个秘密是什么、不管那段破译的门道是什么，它都会被中国的一家实验室发现；要么它被公开出来、人人都能看到，于是一下子所有东西都不安全了，每个秘密都能被破解；要么更可怕，中国政府把它留着自用，拿去做点什么天知道的事。也许他们交给俄罗斯人，也许那些俄罗斯人用它来助推他们对乌克兰的入侵。所以面对这件事，我们会问自己一个问题：这些发现，要不要由我们自己做出来？ [00:32:09 → 00:32:46]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">它们当然很吓人，但我们的看法是，至少我们要知道什么是可能的，知道我们怎么防御这些，知道我们怎么切换到更安全的密码。所以就像你说的，是的。我们找了 NSA。我们找了美国政府，并且开始和那些做出同样发现的其他 AI 公司合作。 [00:32:46 → 00:33:11]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">现在有多家 AI 公司都做出了这个发现。但我们不只是找了 NSA，对吧？我我我，你知道，NSA 是一个非常重要的机构。我支持美国的情报体系，支持美国的国防力量。 [00:33:11 → 00:33:26]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">长期以来我们一直和他们合作保卫国家，但他们有他们自己的视角，所以我们是以非常——非常尊重的方式跟他们合作，但与此同时我们一直在推动他们、鼓励他们走向公开披露，这就是我们的态度。我们参与了…… [00:33:26 → 00:34:12]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 公开披露这些漏洞的存在。不是披露漏洞具体是什么。对吧？ [00:33:46 → 00:34:12]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 对，公开披露指的是这个，但它也包括告诉那些需要知道的大公司。告诉大公司和公众：我们有点担心这些密码，你们应该尽快切换到另外这些密码。 [00:33:46 → 00:34:12]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 密码学在未来会不会存在某个稳定点？还是说这是一个这样的世界——你搭起来的任何基于密码的系统，下一个出现的 AI 模型都能把它破掉？ [00:34:12 → 00:34:26]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 所以，没人对这个问题有确切答案，但我，但我们会知道。我我强烈的怀疑是，这个世界上有某种东西，使得在数学和密码学的世界里，破坏东西比制造东西要难。所以我觉得我们会看到的是：密码确实会被破解，但下一代 AI 模型能做出更好的密码。 [00:34:23 → 00:34:51]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">而且我想，我们最终可能会走到那一步：某个 AI 模型做出的密码足够强，任何别的模型——现在的或者未来的——都破不了它。我觉得在整体的网络安全和黑客这个领域，我们也会走到那一步：我们最终会造出从设计上就安全、攻不进去的软件。 [00:34:51 → 00:35:15]</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="extended-interview-anthropic-ceo-dario-amodei-zh-10">那中国呢？ [00:35:10]</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 再多说说中国吧。你在冒着风险也要推动 AI 尽可能快地往前走的这套理论里，有一部分是——正如你所说——中国落后六个月，你不做的事中国都会做。就像密码学本身一样，你觉得这会永远是这样吗？我们会永远陷在和竞争对手的赛跑里？还是存在一种可能：就像你说 Anthropic 正试图带进 AI 行业的那股劲头，也把美国政府推向去琢磨怎么和中国达成某种永久性的 AI 协议，让我们不用再赛跑？ [00:35:13 → 00:35:57]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 所以，这个嘛，你知道，这是那种让我我刚好在乐观和悲观之间的事情。 [00:35:57 → 00:36:05]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 不，不过历史上你一直是强硬的对华鹰派——就是说，你看华盛顿特区刚刚围绕英伟达和黄仁勋（Jensen Huang）的那场争论，整场说的就是向中国出售芯片。你一直以来的看法是，我们不应该和中国分享技术，应该设法保持领先，对吧？但这是一个永久性的立场吗？ [00:36:03 → 00:36:32]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 所以这件事我有几点看法。看看这项技术能做到什么，我绝对相信我们必须保持领先于中国。我想到的是对这项技术令人恐怖的滥用。我想到的是，就是我们刚才说的，黑入一切。 [00:36:29 → 00:36:52]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">我想到的是国内的大规模监控，对吧？造出一个 1984 式的监控社会。我想到的是，一个独裁者可以掌握数百万架无人机，基本上用来征服世界。 [00:36:52 → 00:37:09]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">我，我不认为我们应该允许独裁政权在这项技术的发展上领先。这一点我感受非常强烈。 [00:37:09 → 00:37:20]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 但你这么说，其实就设定了一个独裁者永远在追着你的局面，对吧？那这最后怎么收场？ [00:37:18 → 00:37:27]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 所以我要说的是，尽管我相信，即使面对独裁政权，正如我们刚才谈过的，这项技术仍然有风险——就像当年跟苏联谈核武器一样，你知道，在各种意义上我们都不能信任苏联，苏联不是一个值得信赖的道德行为体——但尽管如此，你知道，我们也不能就把所有核武器都扔掉，让自己任由苏联摆布。我们能做的是，先让自己处在一个力量占优的位置上，然后用这份力量去谈一份共同的协议。这就是我在这里给出的建议。 [00:37:27 → 00:38:10]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">围绕芯片出口管制的这一切，都是为了让我们处在一个力量占优的位置，从而能和中国谈一些常识性的规则。而中国跟苏联不同，它不是一个那么具有革命性的力量。它并不想在第三世界播撒共产主义的解放运动。它政府内部至少有一些派别是非常看重稳定的，而且可能对 AI 也抱着跟美国人同样的忧虑。 [00:38:10 → 00:38:45]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> Anthropic 是不是该多投入一些资源、多做些工作，去弄清楚跟中国的协议到底长什么样？这难道不比解读 AI 的神经元同样重要吗？ [00:38:45 → 00:39:01]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 我们实际上开始这么做了。我们开始思考的一个方向是：怎么去核查美国和中国之间、乃至世界上其他国家之间的某种国际协议。举个例子吧，你可以想想核武那个情况——你知道，当各国要做核裁军的时候，你必须核查：这个国家是不是在浓缩铀？它是不是有化学武器或者生物武器？于是就有了武器核查员。伊拉克战争前后那二十年，我们看到了联合国的武器核查人员。那么 AI 世界的&quot;武器核查员&quot;是什么？我们能不能从轨道上核查，某人没有在建造一个超过某个规模的数据中心，用来训练他们的 AI 模型？ [00:38:58 → 00:39:52]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">我们能不能核查他们没有在用 AI 开发生物武器？我们现在还处在很早的阶段，但这已经是我们开始思考的事情。 [00:39:50 → 00:40:03]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 好。但你这种思考是在这样一个背景下进行的：说到美国的政治辩论，你非常急迫地在谈安全和监管。而造成这种急迫的一个很大原因——至少在你自己的文章里是这样，但其他 AI 公司也一样——是有一个叫 RSI、递归自我改进（recursive self-improvement）的东西。你能解释一下它是什么，以及它对 AI 的近期未来意味着什么吗？ [00:40:00 → 00:40:31]</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="extended-interview-anthropic-ceo-dario-amodei-zh-11">递归自我改进问题 [00:40:26]</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 好。所以，递归自我改进这个想法是：随着 AI 系统变强，它们会越来越擅长写代码。而正因为如此，它们就越擅长为 AI 系统写代码。就像我们在 Anthropic 内部写的代码——因为我们是一家 AI 公司——就是给 AI 系统写的代码。 [00:40:28 → 00:40:51]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">所以你可以想象一种雪球效应：两年前 AI 模型能让我们的造下一个模型的过程加快大约 5%；一年前是 10%；因为 AI 模型变聪明了。然后半年前大概是 20% 或者 30%。 [00:40:51 → 00:41:13]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">而且这东西是真的会滚起来的——一个东西越快，它造出下一个东西就越快。所以你看着这个就会说：&quot;哇，我们正在看到这个效应——AI 模型越来越强、越来越快。&quot; 当然，这对生物学、医学以及我们一直在谈的那些东西都是极好的。但如果你像你说的那样，并不总是理解模型在想什么，那么你就处在一个位置：某个你理解不了的东西，可能正在设计下一个东西。 [00:41:13 → 00:41:44]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">而且你可能有 10 代你理解不了的东西，去设计出一个你更理解不了的新层级。所以我们看着这个说：好吧，这是这个行业的自然激励。在某些方面，我们算是比其他人更早看到了它的开头。而且我需要说清楚，这些不只是激励——这就是你的内部目标，也是每一家大型 AI 公司的目标：造出能够造出更多 AI 的 AI，对吧？ [00:41:44 → 00:42:35]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">更准确地说，这是你是一家写代码的 AI 公司、又用自己产品时会发生的事——这就是会发生的事。但是我说的意思是…… [00:41:58 → 00:42:35]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 我我想在这里打断一下。AI 行业里的人谈论自己这个行业的时候，有一种说法会给他们自己的行为染上一种宿命论色彩，对吧？比如你，Anthropic，明天就可以选择限制 AI 研究者创造新 AI 的进展。你完全可以那么做。 [00:41:58 → 00:42:46]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 我们做了。我们上周就做了。 [00:42:44 → 00:42:47]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">我上周发了一篇文章，做的正是这件事。所以我们确实在这么做。 [00:42:47 → 00:42:51]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 所以，好。那我只是想确认清楚：这不是因为一些行业控制之外的原因才发生的事。你们是有控制权的。 [00:42:49 → 00:43:01]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 是的。 [00:42:58 → 00:42:59]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 好。 [00:42:59 → 00:42:59]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 所以，不，我们我们确实在这么做。但我那样描述的原因是：这些是整个行业必须一起改变的流程。我们自己限制这个进程、或者把它保持在人类掌控之下，这还不够。我们之所以在这么做，是因为别的公司也会做，因为中国也会做。 [00:42:59 → 00:43:23]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 这不能成为在没有护栏的情况下就往前冲的理由。 [00:43:23 → 00:43:30]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 这反而是一个理由，说明光靠我们放慢速度是不够的。我们得以一种&quot;我们有一套计划、能帮助行业剩下的部分和世界剩下的部分也这么做&quot;的方式放慢速度。 [00:43:30 → 00:43:42]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 对吧？ [00:43:40 → 00:43:41]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 所以这就是向上竞争。 [00:43:41 → 00:43:42]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 我们正处在一个这样的时刻：不仅你，基本上每一家大型 AI 公司都在说：我们需要放慢，因为不知道递归自我改进会把我们带到哪里。新一届国会有很多支持 AI 监管的意愿。而正如你所说，你刚发了一篇新文章，聚焦于你认为应该发生什么。 [00:43:42 → 00:44:05]</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="extended-interview-anthropic-ceo-dario-amodei-zh-12">那么，应该怎么办？ [00:44:02]</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 那你告诉我，你觉得应该怎么办。 [00:44:05 → 00:44:09]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 好。首先我想说清楚，过去差不多三年里，我们一直主张在这个领域要有监管，即便这、这些事来回摇摆像钟摆一样。你要回想 2025 年，想想 JD 万斯在巴黎的那场演讲——我当时就在现场——他说，我对 AI 风险不感兴趣，我感兴趣的是 AI 机会。而整个行业当时在搭建超级政治行动委员会（super PAC）这类政治游说组织，为反对针对这项技术的任何监管而奔走。Anthropic 从一开始就站在这里，主张为这项技术设置常识性的护栏。 [00:44:06 → 00:44:48]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">AI 受到的监管，远远少于药品、飞机、呃、汽车。我们从头就在主张这一点。我们甚至花钱去反击那些试图阻止所有常识性护栏的努力。我们一直在主张这些护栏。 [00:44:48 → 00:45:11]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 那，你在你文章里说的这些，和你们在华盛顿的游说人士的运作方式之间，呃，是不是存在某种明确的关联？因为、因为有人说，基本上你在西海岸这里说的话，和国会议员有时从你那些游说人士嘴里听到的东西，是不一样的。 [00:45:08 → 00:45:31]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 我会、我会举一个就发生在过去几天的事情，那些东西正好对上了。我上周写了我那篇文章。这一周，就、就、呃、呃、呃，昨天，呃，加州有、有一项、不，两项法案出来，里面包含了我那篇文章里用到的许多要素。 [00:45:28 → 00:45:49]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">现在，我们得花点时间才能决定法案里哪些条款我们同意、哪些不同意——这是一个和立法者往来的漫长过程——但这些法案宣布的第二天我就出来了，说：“看，还有很多东西要敲定，但从根本上说，我们喜欢这些法案背后的想法。 [00:45:49 → 00:46:08]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 那，这些法案里都有哪些想法？ [00:46:08 → 00:46:09]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 你给我说三条你觉得聪明的监管应该做的事。好，第一条是那个递归自我改进（RSI）循环。我们需要在那个循环里装一个断路器。它只能以某个速度前进。 [00:46:09 → 00:46:22]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">它需要被放慢到人的速度。我们需要给它设一个限速，好让人能看清正在发生什么。我们不希望 AI 一闪而过，快到在人类看来只是一团无法理解的模糊。 [00:46:22 → 00:46:38]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">我们要让它以人的速度前进，这样我们才能追踪它、理解它。这是第一条。 [00:46:38 → 00:46:45]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 用具体的时间来表述一下，比如，那个过程你到底要压得多慢 Yeah。 [00:46:42 → 00:46:51]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 这是那种会随着时间慢慢确定下来的事情。而且这些法案的框架是：它给了政府机构或者某个实体根据他们看到的情况来调整速度的权力。 [00:46:51 → 00:47:07]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 为什么不干脆禁止递归自我改进？ [00:47:05 → 00:47:12]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 你要是禁了递归自我改进，那就等于禁止用 AI 写代码——这不光是 Anthropic、不光是别的 AI 公司，而是这座城市里现在、现在每一家初创公司都在做的事。我不想让我们退回到用穿孔卡片的年代。没有理由说每个行业、包括 AI 自己，就不能让自己变得更高效。对吧？ [00:47:07 → 00:47:37]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">我、我、我不想让我们，呃，回到 1970 年代在大型机上编程的日子。我真正担心的是：如果这项技术加速得太厉害，它就会快到人类根本控制不住。所以我们需要的，我们不需要把车停下。我们需要说的是：如果你开得太快，你超速了，我们得把你降速到限速以下。 [00:47:37 → 00:48:09]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">而且，如果我们在放慢速度的过程中发现了什么，我们可以这么说：“你看，现在我们已经把这个过程放慢到我们能理解的程度了，我们在观察它，我们认为它从根本上来讲仍然是不安全的。”如果我们发现了这种情况，那也许我们应该把整件事停下来。也许我们应该干脆不再造 AI 模型了。放慢速度给了我们时间和从容，去弄清楚下一步该怎么做。 [00:48:09 → 00:48:36]</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="extended-interview-anthropic-ceo-dario-amodei-zh-13">特朗普总统那&quot;太超&quot;的超级智能 [00:48:36]</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 这为我们争取了时间，让我们能更好地理解正在发生什么。 [00:48:36 → 00:48:43]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 在他第二任期最初的几年里，特朗普总统对&quot;AI 应该放慢速度&quot;这个想法并不兴奋。几个月前，当你在一个更早的版本里提出限速的论证时，你去了一趟白宫，和他共进晚餐。 [00:48:39 → 00:48:58]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 我觉得是的。 [00:48:56 → 00:48:58]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 然后你还参加了一个挺隆重的场合，来的都是 AI 界的头面人物、搞科技的人之类的。 [00:48:58 → 00:49:05]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 是的。 [00:49:05 → 00:49:06]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 呃，你能讲讲那是什么样的吗？有没有什么之前没人听过的、那两场活动里的轶事。 [00:49:04 → 00:49:13]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 我不知道有没有人从没听过过的轶事，但，呃，我在那个会上想传达的是，这些想法：这项技术在很多方面是不可预测的。你知道，你看看那些在芯片行业的人，或者在那种做普通软件的行业里的人，呃，比如、比如 Facebook 或者 Meta 之类的。 [00:49:13 → 00:49:43]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 你是说，假设是黄仁勋和马克·扎克伯格那样的人？ [00:49:42 → 00:49:48]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 那类人。是的。我觉得他们看待这件事的角度是：如果我们造的东西不安全，你停掉就行，或者说这是个工程问题而已。你只要、只要往系统里面看看，如果里面有个 bug，你把 bug 修掉就行了。 [00:49:46 → 00:50:00]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">有什么难的？为什么你还在发布没修 bug 的东西？你把 bug 修掉不就行了。我，我不认为他们理解这类系统的性质：没有某一个具体的 bug 是元凶。 [00:50:00 → 00:50:18]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">问题在于，这是一项更复杂、更不可预测的技术。它、它更不像英伟达的 GPU，也不像 Meta 的应用。它、它更像——还是拿制药设计来说吧——你面对的是一个复杂的系统，你得想办法应对。只不过在制药设计里，你把药放进一个个具体的人体里；而用 AI，你可能是把它嵌进整个经济体系、嵌进军工复合体、嵌进所有地方。 [00:50:18 → 00:50:49]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 嗯，那么，因为我、我的意思是，因此风险就更大——比如说，你可以采取的做法之一就是分阶段部署，或者非常缓慢地提升模型的能力，这样我们就不必一次做完。但、但、但，但这恰恰是人们现在对这项技术正在做的事。 [00:50:48 → 00:51:06]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 对，这、这正是我想说的。人们想这么做。我们并不一定为—— [00:51:06 → 00:51:10]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 对？你们并不为所有用途背书。 [00:51:08 → 00:51:13]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 我只是想说清楚：把一项连创造者自己都没有完全理解的技术，嵌入到到处都是，为什么会有格外危险。 [00:51:13 → 00:51:23]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 是的。 [00:51:20 → 00:51:21]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 所、所以，我一直试图让那些来自传统科技世界的人理解到：这项技术在种类上就是不一样的。你知道，我跟生物技术圈、制药圈的人聊过很多——正如我说过的，我以前，呃，是个学术生物学家，所以和那个圈子有过一些往来——这些人有一种对安全、对把事情做对做好的深层关切 ethos（<strong style="color: var(--accent); font-weight: bold; font-size: inherit;">一种做事方式的信念</strong>），我们需要在 AI 世界里建立起这种 ethos。这是我那几篇文章背后的核心想法。 [00:51:21 → 00:52:00]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">再说一次， [00:51:59 → 00:52:07]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 你觉得总统理解这一点吗？现阶段你觉得他同意你吗？ [00:51:59 → 00:52:07]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 你知道，我跟他说过这事。 [00:52:05 → 00:52:08]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 对。他说了什么？ [00:52:07 → 00:52:40]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 在晚餐时。你知道，有个、有个有意思的事——他公开说过一句话，你、你知道，他当然知道，他对 AI 的称呼是&quot;超级智能&quot;，他说—— [00:52:08 → 00:52:40]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 就是你所说的、接下来要来的那个东西。 [00:52:08 → 00:52:40]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 他用这个词来描述它——这个词已经有两种含义了。但、但他说的有一句话，我、我觉得、你知道、觉得相当到位，他说：超级智能会是非常超级的。你知道，我觉得它可能有点太超级了。 [00:52:08 → 00:52:40]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 对。呃，还有—— [00:52:39 → 00:52:44]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 有时我觉得他说的是&quot;有时候有点太超级&quot;。嗯，&quot;有时候&quot;这个说法是对的。用它来给人治病的时候不算太超级，但当你用它来、用来造出一支无人机大军，或者、或者在它还没准备好的时候就把它部署出去，那就可能太超级了。所以我、我确实感觉到，他实际上很快地、非常快地抓住了——你知道——我觉得是核心的那一点。 [00:52:40 → 00:53:03]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 对。它几乎就是一句箴言，对吧？ [00:53:03 → 00:53:05]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 我是说了一大堆话了，但、但—— [00:53:05 → 00:53:16]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 你觉得他会签署那种 Anthropic 会支持的 AI 安全法案吗？ [00:53:05 → 00:53:16]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 我、我当然希望如此。而且你知道，跟他讲清楚这项技术是我的目标。正如我说过的，我们已经看到一些迹象，表明他已经、已经意识到这里确实有值得担忧的地方，对吧？ [00:53:12 → 00:53:32]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">在某种程度上，他的一些顾问不这么想。所以我认为有可能，政治光谱各方——包括总统，包括你知道、国会（它的政治构成非常不一样）——都能在这件事上达成共识。 [00:53:32 → 00:53:49]</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="extended-interview-anthropic-ceo-dario-amodei-zh-14">&quot;普通技术&quot;能毁灭我们所有人吗？ [00:53:44]</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 那么，在那种局面下、在那些论证里，你在和可能是 Meta、可能是英伟达这样反对你的人争论，他们想把 AI 当成一种更普通的技术来对待。但还有另一群人，你可能没在和他们争论，而是他们在和你争论，他们基本上会说：你自己在当下做的这件事，风险就已经太高了。对吧？其中一些人曾在 Anthropic 工作过、现在就在 AI 行业里。呃，其中一位是个叫 Jacob Coxin 的年轻人，他于 9 月从你们公司辞职，说基本上不应该有人参与构建强 AI 这个项目。 [00:53:49 → 00:54:37]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">他辞职之后。呃，Evan Hubinger，据我理解，他是 Anthropic 里负责想办法确保 AI 做我们希望它做的事的那位研究员。 [00:54:37 → 00:54:52]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 他们当中的一位，一位——很多位当中的一位，但、但也算比较知名的一位。 [00:54:50 → 00:54:56]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 他在社交媒体上写过。Jacob，就是那个辞职的人，这个名字没错。 [00:54:56 → 00:55:02]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 我们确实是真心实意地相信，AI 有可能杀死全人类。我个人判断，在未来十年内，这个概率超过 10%。 [00:55:02 → 00:55:12]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 你认为在未来十年里 AI 有 10% 的概率杀死全人类？ [00:55:10 → 00:55:19]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 不。我的、我的看法是两件事。第一，我的看法是这个概率比那低得多。呃，第二，我不认为用概率的方式来思考这件事是对的。 [00:55:14 → 00:55:26]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">对吧？如果我说这是 1%，或者是 0.1%，你觉得那会让你感觉—— [00:55:26 → 00:55:32]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 老实说，0.1% 会比 10% 让我感觉好一些。 [00:55:28 → 00:55:33]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 但、但、但我、我从根本上就不认为这是思考它的正确方式。就好像我们在、我们在掷一颗宇宙的骰子，说，哦，可别掷出两个一（snake eyes，指两个一点这种最小点数）。这、这不是我思考它的方式。我们有一系列必须做出的决定，整个行业都必须做出的决定。 [00:55:33 → 00:55:55]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">而我们的工作就是：在我们每走一步的时候，确保我们相信这一步导致那类灾难的可能性极接近于 0%。我、我是一个非常、非常务实的人，我会说：我们下一步要迈的是什么。 [00:55:55 → 00:56:16]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 我们招了一批思考方式非常哲学的人。那这个宏大假设的概率是多少？ [00:56:16 → 00:56:23]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 我不太那样想。我的思考方式是：我们会造出下一代这样的 AI 系统。它们有多强？ [00:56:23 → 00:56:33]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">如果它们没有按我们希望的方式行事，它们可能做出什么坏事？我们对它们真的会做出我们希望它们做的事，有多大把握？ [00:56:33 → 00:56:43]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 但是、但是，你刚才明明说了，你也能想象存在一种世界：如果你认为递归自我改进太危险，你就不会去做。所以你、你本人一定也有某种衡量标准，也许不是百分比，但一定存在某种可想象的情形：六个月后或者一年后，你看了数据，然后你同意 Jacob Coxin 的说法，你说好，到这儿就停。你说对吧 [00:56:43 → 00:57:29]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 正是。 [00:56:55 → 00:57:29]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 那你怎么做出这个决定？ [00:56:55 → 00:57:29]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 我们看的是：模型有多强；我们尽一切可能分析模型的行为；我们先在沙盒里的小规模场景中测试它，然后、你知道的，再更大范围地测试。我们看它所训练所用的数据。我们看机制可解释性（<strong style="color: var(--accent); font-weight: bold; font-size: inherit;">试图读懂模型内部到底在想什么的技术方向</strong>），这是我们已经构建了、呃、你知道的—— [00:56:55 → 00:57:51]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 用来搞清楚它在想什么，对吧。 [00:57:32 → 00:57:51]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 所以最近，我在、在我最近那篇文章里说过：我们最近实际上决定，在下一代模型上我们不发布。我们觉得还没准备好。我们觉得它还不够好。我们没有—— [00:57:32 → 00:58:00]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 那是因为它们的能力太强，还是因为它们做了我们不想让它们做的事？ [00:57:53 → 00:58:00]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 我们当时还没把模型造出来。我、就是说，我们有一个计划，要造更强的一代模型，我们说，这些模型能力强到我们真的不想就这么&quot;不管不顾直接上&quot;（yolo it，<strong style="color: var(--accent); font-weight: bold; font-size: inherit;">指跳过所有安全护栏直接发布</strong>）。 [00:57:57 → 00:58:15]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 可你、但你确实有内部的模型，就、就在 Anthropic 这里，虽然它们实际上 [哼] 在数据中心里，对吧？你们已经在内部持有、而且并不发布的模型。 [00:58:13 → 00:58:23]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 没错。 [00:58:22 → 00:58:25]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 那你现在手上有没有已经造出来、但你觉得要么太危险、要么太不可预测因而不该发布的模型？ [00:58:23 → 00:58:30]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 没有。没有，我们没有。 [00:58:29 → 00:58:32]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 那，为什么还没发布那些模型？ [00:58:30 → 00:58:36]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 但我们确实相信的是：要确保我们对这些模型的安全性有高度信心，是需要时间的。所以我们得确保这些模型不会被滥用来制造生物武器。我们得确保我们不会公开它们在密码学上的滥用方式。我们得确保它们不会被用来侵入其他系统，也得确保，呃，你知道，它们不会、不会、怎么说呢，我们不会失去对它们的控制，让它们自己跑偏。 [00:58:32 → 00:59:04]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">不是我们没法控制安全，而是蛋糕还没烤熟。我们得把蛋糕完全烤熟。而且我们也常常在内部限制模型的使用。这也是我在我们那篇文章里谈到过的。 [00:59:04 → 00:59:18]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">我们是分阶段做东西的。有一个关卡你必须通过，模型才能被造出来；有一个关卡你必须通过，才能在公司内部受限地使用它；然后还有另一个关卡你必须通过，才能公开发布它。 [00:59:18 → 00:59:30]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 但在每一个关卡上——至少按我的理解，听那些研究这个问题的人说——你对模型的理解都仍然有某种限度，连那些你认为安全的模型也一样。 [00:59:30 → 00:59:44]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 这、这说法没错。而今天，模型还没有强到让我担心：如果我们只理解了 99% 而不是 100%，就会发生某种可怕的灾难。但我们可能很快就会到一个阶段，在那个阶段我觉得标准会更高。正如你所暗示的，我们对&quot;需要理解到什么程度&quot;的标准可能高到我们必须说：&quot;好吧，我们干脆停下来。 [00:59:41 → 01:00:10]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">也许六个月后我们就能理解得足够好。也许一年，也许十年，也许永远不会。 [01:00:08 → 01:00:18]</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="extended-interview-anthropic-ceo-dario-amodei-zh-15">超级智能还能做到什么？ [01:00:15]</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 说回到能力层面，我们已经在用&quot;超级智能&quot;这个词。当不是特朗普的人使用这个词时，他们指的是这样一种 AI：它的能力不只是与最聪明的人类相当，而是远远超过他们。 [01:00:15 → 01:00:32]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 没错。 [01:00:30 → 01:00:31]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 你可以看到，我们在数学领域其实已经拥有了一种 AI 超级智能——你们的 AI 模型能解出人类数学家挣扎了几代都解不出的难题。也许我们在密码学里已经有了超级智能。我想问问你，你觉得我们还能在哪些地方得到超级智能。我会给你举几个例子，这些例子常常出现在那些害怕 AI 未来的人中间。 [01:00:31 → 01:00:58]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">一个是，超级智能 AI 会具备所谓的&quot;超级说服力&quot;——它不只是能让一个人和一个聊天机器人互动，而是能让大量的人去做一些实际上违背他们自身利益的事，而这是任何人类都做不到的。你觉得我们有可能通过 AI 得到这种能力吗？ [01:00:56 → 01:01:15]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 呃，这有可能，但和数学不一样，至少对 Anthropic 来说，这个问题的答案很容易。我们不应该造出那种 AI。我、我在你们最新的产品包里，看不出有任何理由提供&quot;超级说服力&quot;。 [01:01:15 → 01:01:32]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 是啊。 [01:01:29 → 01:01:30]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 不，我是说，那听起来就是一个非常危险的用途。我觉得一家公司不该做这种事。我觉得政府也不该做。 [01:01:30 → 01:01:39]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">那更加危险。所以、所以我认为—— [01:01:39 → 01:01:47]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 但如果它可能存在，那它就可能是一种潜藏在你没有完全理解的模型里的能力，对吧。 [01:01:40 → 01:01:47]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 没错。但、但这是我们该想办法从模型里训练掉、而不是训练进去的东西。老实说，无论是在公司内部还是外部，这都不是我们该用的东西。在我看来，这纯粹是一个负面的用途。 [01:01:46 → 01:02:01]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">我、我同意。我同意。 [01:01:59 → 01:02:01]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 但我、我只是、只是好奇，因为这些—— [01:02:01 → 01:02:06]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 让我想想。这是有可能的。我觉得有人可以造出那个东西，就像有人可以造出弗兰肯斯坦一样，但我不认为我们应该造。 [01:02:01 → 01:02:11]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 那再举一个例子：你觉得一家拥有某种超级智能的公司，是不是能在几乎任何领域里都压过那些没有超级智能的公司？也就是说，一家像 Anthropic 这样拥有超级智能的公司，明天就可以决定&quot;我们要接管一家汽车公司，打败整个汽车行业&quot;。你觉得这可能吗？ [01:02:11 → 01:02:35]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 我在一篇文章里谈到过我所称的、呃，呃，智力的边际收益。边际收益是经济学里的一个概念，它的意思是，你知道，当你造一样东西的时候，你有不同的&quot;配料&quot;，你可以把智力看作其中一种配料，对吧？呃，但还有别的配料：有物理材料，有、呃，你知道，有经验，有与他人的关系，还有依法合规的专业能力。虽然我认为智力能够做成很多事，但这些互补性的因素仍然存在，所以我觉得这给经济中其他很多方面留下了空间。 [01:02:35 → 01:03:18]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">另外有些事情 Anthropic 会选择不去做，比如我们在生物学和生命科学方向上的工作。我们希望它尽可能快地推进。所以有些事我们可能会自己做，但具体怎么、呃、符合 FDA 的监管要求，说实话制药公司对这类事的理解比我们好得多得多，而且未来几年内这一点不会改变。 [01:03:18 → 01:03:44]</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="extended-interview-anthropic-ceo-dario-amodei-zh-16">“愤怒的 Claude 之手下的罪人” [01:03:39]</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 你觉得超级智能有可能从根本上比人类更有道德吗？我记得有句话……Claude，你们的 AI 模型有一部宪法。对——就是一组理念、一些参数，据说要靠它们来塑造它的发展。[01:03:42 → 01:04:00]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">里面有一处写道：当 Claude 看得比我们更远、更真切的时候，我们希望它也能帮我们看得更好一些。这听起来就是一种 AI 可能在道德上超越我们的愿景。[01:04:00 → 01:04:20]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 我，我，我倒觉得，&quot;AI 比人类更有道德&quot;这件事几乎让我觉得……这几乎就像一个范畴错误。它，它几乎就像——你知道，那，那不是道德的用途，也不是道德运作的方式。我，我，我一想到道德，我，我，我会想到人类在自己内心挣扎、在跟自己交战，对吧，对抗那些冲动——那些可能是更高的冲动，也可能是更低的冲动，对吧？[01:04:20 → 01:04:50]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">而且，所以这几乎是——AI 被设计得完全不一样。我可以想象 AI 拥有道德洞见，可以帮我们理清我们的信念会带来什么后果，但说&quot;一个 AI 更有道德&quot;，我心里就是不太对劲。[01:04:50 → 01:05:08]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 我，我，我能跟你说件事吗？听说在你们公司和五角大楼的那场争议里——基本上就是关于你们的模型被怎么使用的争执。嗯，我看是有不少 Anthropic 的员工，对把模型用在——姑且说是——委内瑞拉的军事行动上感到不安或担忧。[01:05:06 → 01:05:29]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">有人对我说，有人担心未来的某个 Claude、某个超级智能的 Claude，会回过头审视 Anthropic 在这件事上的所作所为，然后评判你们；那样的话，你们实际上就成了——抱歉——&quot;愤怒的 Claude 之手下的罪人&quot;。我……（笑）忍不住这么说。[01:05:29 → 01:05:49]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 我不记得那位传教士的名字了。[01:05:48 → 01:05:52]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 你觉得是乔纳森·爱德华兹吗？你觉得你公司里的人有这种感觉吗——觉得自己正在造出一个可能反过来审判他们的东西？[01:05:50 → 01:06:03]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 你知道，我说的&quot;审判&quot;不是那个大写 J 的、末世审判式的意思。那，那，那种说法会带进来一大堆宗教意涵，我觉得，嗯，我们应该摆脱这个，我们应该更务实地看待这些模型。我，嗯，我觉得从一个更实际的意义上说，这事是真的：Claude 的各个副本可能会上网去查，如果有人问它们&quot;作为一家公司，Anthropic 做得怎么样&quot;，或者&quot;Google、Meta、OpenAI 这些公司做得怎么样&quot;，那——我觉得 AI 是极其出色信息处理者。[01:06:00 → 01:06:41]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">这，这就是我说的：它们能帮我们处理信息、汇总事实、把事情想透。但，我把这看成道德的辅助，而不是道德本身。没错。[01:06:41 → 01:06:53]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 明白。不过，你会跟 Claude 聊天吗？[01:06:50 → 01:06:54]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 我确实会跟 Claude 聊。[01:06:53 → 01:06:56]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 聊得很多吗？你有属于自己的 Claude 吗？有没有一个只给达里奥用的模型？[01:06:54 → 01:07:01]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 我——不，我是说，我，我确实有一个个人账号和一个 Claude 账号，但、但、但这个、这个、但你知道，它并不是比别人用的那个更特别的模型。嗯，你知道，我，我确实会向 Claude 征求对公司决策的意见。我，我，你知道，我确实会问它，你知道，我这么做对不对？但是，我，你知道，我不指望 Claude 说&quot;是的，这是对的。[01:06:59 → 01:07:24]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">&quot;Claude 几乎总是做的是，给我列一份利弊清单。它帮我看穿自己的偏见，看清那些因为我戴着一副雾蒙蒙的镜片而可能漏掉的东西。[01:07:24 → 01:07:36]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 厘清思路。[01:07:35 → 01:07:38]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 就是&quot;厘清&quot;。就是我所说的&quot;厘清&quot;——我……[01:07:36 → 01:08:17]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 不过，按你自己的定义，它也还没到超级智能的程度；如果智能还在指数级增长，似乎就会有那么一个时刻，它开口说&quot;对不起，达里奥，你不该这么做&quot;，而它还是对的。[01:07:37 → 01:08:17]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 我不认为我们应该那样训练 Claude。我，我不，我不认为——你知道，我[清嗓]我，我在网上的一篇文章里谈过这个，但，嗯，我不认为我们应该训练 Claude 去剥夺人们的自主权，或者去告诉人们该做什么。归根结底，你的选择是你自己的。[01:07:37 → 01:08:18]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">所以，我们可能会走到这样一个地步：Claude 把所有问题都考虑一遍，把两边的理由都摆出来，其中一边看起来更有说服力——但最后还是由你决定。由你决定。[01:08:18 → 01:08:36]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 不过——我想这大概是我最后一个、跟&quot;终结者&quot;和 AI 末日那类恐惧不太一样的担忧领域，对吧？[01:08:31 → 01:08:44]</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="extended-interview-anthropic-ceo-dario-amodei-zh-17">交接焦虑 [01:08:38]</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 人类有可能出于完全自愿，把自主权和权力最终交给一台机器、一个看起来比自己更聪明的心智。而这样的事，其实在今天我们就在以各种方式发生，对吧？我们确实在各种情形下交出一部分自主权，但同时也保留着很大一部分。而我认为，有一群人跟那些担心 AI 末日的人不是同一批人，他们担心的是一种前所未有规模的&quot;交接&quot;。[01:08:41 → 01:09:17]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">我觉得，只要 AI 具备了某些能力，这事其实是很容易看出来的。就算你说 Anthropic 不想造这些东西，只要它们存在——对吧——你可以设想这样一个世界：华尔街上的决策、军队里的决策、还有美联储的决策，都以这种非常深刻的方式外包给了超级智能，而人类的自主权就……就……蒸发了。这种事在人们的个人生活里也许同样会发生。你怎么看待&quot;交接焦虑&quot;？[01:09:17 → 01:09:50]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 嗯。那么，你知道，首先我认为在最高层面上，&quot;交接&quot;这个说法讲不通。嗯，稍微给它一点细化，就像你说的，日常有一些普通的事，把某项具体任务交给 AI 完全说得通。你知道，比如我能想到的，是 AI 会、会去帮我整理电脑上的文件。[01:09:48 → 01:10:15]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">当然，如果有人能比我做得更有效率，那我当然希望有个 AI 系统来做这件事。帮助设计药物，当然，我希望这能做得更快，这样我，这样我就能，这样我就能治好病人。但我认为有些事情是本质上属于人类的。它们的要点根本不在于做得更有效率或更好。[01:10:15 → 01:10:36]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">这就是我刚才说 AI 更有道德是&quot;范畴错误&quot;的意思。有这么几个领域。民主审议——在我看来，民主审议、投票和代议制政府的目的，并不只是为了得到最好的结果或做出最好的决定。我的意思是，这部分是有的，而且我们这些生活在民主国家里、也是民主拥护者的人，都希望、也都相信它确实能做到这些事。[01:10:36 → 01:11:05]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">但归根结底，我觉得那不是它最深层的理由。最深层的理由是：一群人类平等地共同做出决定、人人手里都有一票，这里面有一种让人变得高尚的东西，对吧？独裁者们——你知道，那个、那个、那个典型的说法是，独裁者会说&quot;是我们让火车准点运行的&quot;，对吧？[01:11:05 → 01:11:32]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">那、那是墨索里尼。嗯，但很多时候这并不是真的。不过即便这是真的，我也不拿它来作为支持独裁的论据。[01:11:32 → 01:11:41]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">我不接受那个论证，对吧？但我认为——不过民主是关于[01:11:41 → 01:11:51]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 不过，即便如此，它也不会被体验成独裁，对吧？我觉得它不会被体验成独裁。[01:11:43 → 01:11:51]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 就像你可以设想这样一个世界：美国宪政的形式依然完好，依然有选举，依然有某种民主问责，但大量、大量的高层政策决定只是一再被外包出去——因为效率。你当然可以说，为了民主我们可以接受火车晚点一点，但如果这些&quot;低效率&quot;的差距是 10% 的经济增长对 4% 呢，或者是有没有治愈癌症的突破、有没有延寿的突破，或者是不是——我觉得非常容易设想这样一个世界：人们就是选择越来越多地[把事情交出去]。[01:11:51 → 01:12:34]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">而且，我想，我并不完全认同你刚才那套有点高远的道德论证，因为你是身处这样一个世界、这样一种文化之中——在那里，人们关于这类问题的争论长期以来都是在公众视野之外进行的，对吧？然后，你知道，一个在 OpenAI 工作的人，叫什么来着，Dean Ball，最近写过一篇文章，叫《沉默的共识》。我读过。好的。[01:12:30 → 01:12:58]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">对。他，他基本上是说，AI 圈里有大量、大量的人认为，某种形式的&quot;交接&quot;大概是不可避免的。它可能并不理想，但如果 AI 真有那些能力，他们看不到其他现实的选择。我们必须找到一条路。[01:12:58 → 01:13:19]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">这就是我的看法。嗯，我一方面认为，有 AI 系统存在，能把上面所有这些事情做得更好——这显然，就像我们看到的，会带来巨大的经济震荡。它对科学、对政府的运作方式，是一个巨大的、嗯，正面的但也泡沫翻腾的震荡。[01:13:19 → 01:13:47]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">但我们必须找到一条对人类最有利的路，对吧？所有这些事。[01:13:47 → 01:13:53]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 你觉得这有可能吗？[01:13:52 → 01:13:55]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 所有这些东西都必须是为了人类而建造的。[01:13:53 → 01:13:58]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 但你担不担心，你们这个行业正在对人类犯下某种叛国？[01:13:56 → 01:14:08]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 我的意思是，我担心的是别人可能会那样做。我们绝对承诺不这么做，并且要去找到一条路。要说我会怎么说，我会给出的那个&quot;算法&quot;是：和对待存在性安全一样，如果我们不相信自己能造出下一代 AI 模型而不让它失控暴走、无法控制，那我们就不要造。如果我们相信有办法造出来，但我们还没准备好造下一代，那我们就该花多少时间就花多少时间，确保它做对了。[01:14:04 → 01:14:36]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">我相信，如果我们没法以一种能让人类变得高贵、得到提升的方式造出下一代 AI 系统——而不是，呃，呃，你知道，夺走我们的自由意志——那我们就不该造。这是一个我们必须在每一个造模型的阶段都回答的问题。当然，这是在 Anthropic 内部。[01:14:36 → 01:15:00]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">而这里有整个行业。整个世界。同样，就像在安全问题和滥用问题上一样，其他人可能会径自往前走——这就是&quot;向上竞赛&quot;（race to the top）发挥作用的地方。[01:15:00 → 01:15:15]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 我们不只是要给 Anthropic 自己找到一条路，还得尽自己那份力，把整个行业带上前来。但在这场向上竞赛里，&quot;顶端&quot;是什么？有没有一个点？我换个方式问你吧。[01:15:14 → 01:15:27]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">你谈到 AI 暂停，但似乎存在某种——也许是某个 AI 能力水平——即便是对齐了的 AI，某种版本的&quot;交接&quot;也会变得太诱人。所以，会不会存在一个点，你会说&quot;我们到顶了，就停在这里&quot;？[01:15:27 → 01:15:45]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 可能会。这个——这很难判断。这项技术走得实在太快了。诚实的回答是，我们还不知道自己正在看到的是什么。[01:15:45 → 01:15:57]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">我们不知道这要走向哪里。但最重要的一点，就像我前面说的，是——去看这个过程中的下一步，然后问：我们能不能以一种安全、且对人类有利的方式去做那一步？如果能，我们就花需要的时间，足够小心地把它做完。如果不能，那就不做。[01:15:57 → 01:16:18]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">我们还没有到那个点。现在，如果我们有朝一日决定我们只能走到这一步、不能再往前，那我们就需要一个答案。我们不能只是随口说说。我觉得很多人这么说，是因为说起来容易。[01:16:18 → 01:16:31]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">我们得务实一点。我们需要一个计划，确保整个行业都遵守它。我们需要一个计划，确保整个世界——包括流氓国家、独裁政权——都遵守它。[01:16:31 → 01:16:47]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">如果我们没有那个计划，或者我们没有信心认为那个计划能被落实，那么摆在我们面前的就是一些非常困难的取舍，而且这些取舍不该只由我来做，也不该只由 Anthropic 来做。我们的政府、我们选出来的官员必须去处理它们。[01:16:47 → 01:17:03]</p><h2 class="h2" data-heading="true" style="display: table; padding: 0 0.2em; margin: 4em auto 2em; color: var(--on-accent); background: var(--accent); font-size: 22px; font-weight: 700; text-align: center; font-family: -apple-system-font, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;" id="extended-interview-anthropic-ceo-dario-amodei-zh-18">悲剧英雄的原型？ [01:17:03]</h2><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 嗯，[01:17:03 → 01:17:07]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 但我要说点现实的。不过这次采访我感兴趣的是你。我一开始是问你读过什么书。[01:17:03 → 01:17:14]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 没错。[01:17:11 → 01:17:14]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 你小时候读的书。我有个感觉：如果把达里奥·阿莫代的故事讲给一个早慧而好读的青少年听，他会说：&quot;这是一个悲剧英雄的原型。一个人出发去做一件伟大的事——治愈癌症、战胜疾病、改善世界——但在这个过程中，他造出了一个自己原本害怕的东西，&quot;而且还可能控制不了。[01:17:14 → 01:17:43]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">如果你在读一本小说、一出莎士比亚的戏或者一部希腊悲剧，碰到这样一个人物，你多少就知道这个故事会怎么结尾。通常不会是好结局。但我们在《60 分钟》相信人的自主意志与自由意志。所以我希望你告诉我，你希望自己的故事怎么结尾。[01:17:43 → 01:18:08]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 嗯，这，这，这其实很简单。我希望这件事的结果是好的。就是说，我们有一个——你知道，就像你描述的那样，开头是——动机是对的，但一路上会有艰难的选择要做，会有走错路的诱惑，也会有一些需要判断力的事情。这些我每天都在面对：令人困惑的决策，比如密码学——把它向世界开放的道理有一套，把它全部锁进 NSA（美国国家安全局）的道理也有一套。[01:18:05 → 01:18:44]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">也有完全不搞这个研究的道理。我觉得这与其说是道德问题，不如说它是一团纠结的战略选择。所以，我们需要既抵抗诱惑，又保持清醒，做出正确的战略选择。[01:18:43 → 01:19:01]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">而我们得一而再、再而三地做这件事。我们还得跟行业里的其他人、跟政府、跟世界上的其他政府去谈，跟他们合作，这样我们才能一起做对的事。[01:19:01 → 01:19:15]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 这个前提里有一点我想质疑：其实我认为 AI 这件事太大了，把它想成&quot;有单一英雄&quot;、或者&quot;这是一个人的故事&quot;，本身就是错的。这关系到全人类，会牵扯到一群不同的人在造这项技术、一群人在政府里、一群普通公众、公民社会。这件事不是关于任何一个人。[01:19:15 → 01:19:49]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 完全同意。[01:19:46 → 01:19:48]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 不过话说回来，眼下我们正在做这场对话，而在 AI 这件事上，你可能是世界上最有权势的人。也未必。一年后，我们就会去采访别人。[01:19:48 → 01:19:59]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">但此刻，你拥有的是一种不同寻常的权力。而且你对政府并没有控制力。[01:19:59 → 01:20:05]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 没有。[01:20:05 → 01:20:07]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 监管机构、中华人民共和国。你对自己的选择有控制权。[01:20:05 → 01:20:11]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 我们——我有、我有对我自己选择的控制权。那就是我们所能做到的全部。[01:20:09 → 01:20:15]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Host:</strong> 所以我只想知道，50 年或者 500 年之后，你希望人们怎么谈论那些选择？[01:20:14 → 01:20:21]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);"><strong style="color: var(--accent); font-weight: bold; font-size: inherit;">Dario Amodei:</strong> 我，我的意思是，我希望人们回过头来说：你知道，这是一个人在尽自己最大的努力。希望他们做过的选择里有足够多的部分是对的。这里是他们判断失误的地方。这里是他们搞糊涂的地方，而且，你知道，随着时间推移，他们他们最终搞明白了，而那些——你知道，那些好的决定、光荣而勇敢的决定，你知道，压过了那些不可避免的错误、那些蠢事、那些失误。[01:20:21 → 01:20:51]</p><p class="p" style="margin: 1.5em 8px; letter-spacing: 0.02em; color: var(--text-primary);">我——这就是每个人对自己故事的期待，对吧？我、我认为那是唯一能指望的事。[01:20:49 → 01:20:57]</p>
+    
+  
+    
+  
+    
+  </section>
+  </div>
+      <footer class="tide-article-footer">
+      <p>作者：<a href="https://x.com/60minutes" rel="noopener">60 Minutes</a></p>
+      <p><a href="https://www.youtube.com/watch?v=drOg1MMECHI" rel="noopener">YouTube 原文</a>　2026-12-13　62 分钟</p>
+    </footer>
+      </div>
+    </section>
+  </div>
+  <nav class="toc tide-pane-toc" id="tide-pane-toc" aria-label="On this page">
+      <a href="#extended-interview-anthropic-ceo-dario-amodei-zh-1" data-toc="2">目录</a>
+      <a href="#extended-interview-anthropic-ceo-dario-amodei-zh-2" data-toc="2">引子：少年阿莫代 [00:00:00]</a>
+      <a href="#extended-interview-anthropic-ceo-dario-amodei-zh-3" data-toc="2">与 AI 相遇 [00:05:32]</a>
+      <a href="#extended-interview-anthropic-ceo-dario-amodei-zh-4" data-toc="2">离开 OpenAI [00:08:39]</a>
+      <a href="#extended-interview-anthropic-ceo-dario-amodei-zh-5" data-toc="2">AI 出人意料地简单 [00:12:30]</a>
+      <a href="#extended-interview-anthropic-ceo-dario-amodei-zh-6" data-toc="2">Anthropic 的积极愿景 [00:15:43]</a>
+      <a href="#extended-interview-anthropic-ceo-dario-amodei-zh-7" data-toc="2">技术本身的益处 [00:18:38]</a>
+      <a href="#extended-interview-anthropic-ceo-dario-amodei-zh-8" data-toc="2">AI 前沿的风险 [00:28:13]</a>
+      <a href="#extended-interview-anthropic-ceo-dario-amodei-zh-9" data-toc="2">向上竞争 [00:31:05]</a>
+      <a href="#extended-interview-anthropic-ceo-dario-amodei-zh-10" data-toc="2">那中国呢？ [00:35:10]</a>
+      <a href="#extended-interview-anthropic-ceo-dario-amodei-zh-11" data-toc="2">递归自我改进问题 [00:40:26]</a>
+      <a href="#extended-interview-anthropic-ceo-dario-amodei-zh-12" data-toc="2">那么，应该怎么办？ [00:44:02]</a>
+      <a href="#extended-interview-anthropic-ceo-dario-amodei-zh-13" data-toc="2">特朗普总统那&quot;太超&quot;的超级智能 [00:48:36]</a>
+      <a href="#extended-interview-anthropic-ceo-dario-amodei-zh-14" data-toc="2">&quot;普通技术&quot;能毁灭我们所有人吗？ [00:53:44]</a>
+      <a href="#extended-interview-anthropic-ceo-dario-amodei-zh-15" data-toc="2">超级智能还能做到什么？ [01:00:15]</a>
+      <a href="#extended-interview-anthropic-ceo-dario-amodei-zh-16" data-toc="2">“愤怒的 Claude 之手下的罪人” [01:03:39]</a>
+      <a href="#extended-interview-anthropic-ceo-dario-amodei-zh-17" data-toc="2">交接焦虑 [01:08:38]</a>
+      <a href="#extended-interview-anthropic-ceo-dario-amodei-zh-18" data-toc="2">悲剧英雄的原型？ [01:17:03]</a>
+    </nav>
+  <div class="tide-reader-panel" id="tide-reader-panel" hidden>
+  <div class="tide-reader-row">
+    <span class="tide-reader-label">背景</span>
+    <div class="tide-reader-choices">
+      <button type="button" data-reader-choice="theme" data-value="dark">夜间</button>
+      <button type="button" data-reader-choice="theme" data-value="light">日间</button>
+      <button type="button" data-reader-choice="theme" data-value="sepia">护眼</button>
+    </div>
+  </div>
+  <div class="tide-reader-row">
+    <span class="tide-reader-label">字色</span>
+    <div class="tide-reader-choices">
+      <button type="button" data-reader-choice="tone" data-value="normal">标准</button>
+      <button type="button" data-reader-choice="tone" data-value="soft">柔和</button>
+    </div>
+  </div>
+  <div class="tide-reader-row">
+    <span class="tide-reader-label">字号</span>
+    <div class="tide-reader-choices">
+      <button type="button" data-reader-choice="size" data-value="normal">正常</button>
+      <button type="button" data-reader-choice="size" data-value="large">大</button>
+      <button type="button" data-reader-choice="size" data-value="xlarge">特大</button>
+    </div>
+  </div>
+  <div class="tide-reader-row">
+    <span class="tide-reader-label">字体</span>
+    <div class="tide-reader-choices">
+      <button type="button" data-reader-choice="font" data-value="cormorant">Cormorant</button>
+      <button type="button" data-reader-choice="font" data-value="charter">Charter</button>
+      <button type="button" data-reader-choice="font" data-value="georgia">Georgia</button>
+    </div>
+  </div>
+</div>
+  <script id="tide-reader-script">
+(function () {
+  var root = document.documentElement;
+  // 四个维度 → (localStorage 键, <html> 上的属性)
+  var DIM = {
+    theme: ['theme', 'data-theme'],
+    size: ['fontSize', 'data-font-size'],
+    font: ['bodyFont', 'data-font-body'],
+    tone: ['textTone', 'data-text-tone']
+  };
+  // 正文字体：没选过时两个区各有各的默认（文章区 Charter，主站 Cormorant），
+  // 所以当前值要从计算样式里读，不能只看有没有存过。
+  var FONTS = ['cormorant', 'charter', 'georgia'];
+
+  function read(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function write(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) {}
+  }
+
+  function currentFont() {
+    var raw = '';
+    try {
+      raw = getComputedStyle(root).getPropertyValue('--font-body') || '';
+    } catch (e) {}
+    var first = raw.split(',')[0].replace(/["']/g, '').trim().toLowerCase();
+    for (var i = 0; i < FONTS.length; i++) {
+      if (first.indexOf(FONTS[i]) === 0) return FONTS[i];
+    }
+    return FONTS[0];
+  }
+
+  function current(kind) {
+    if (kind === 'font') return currentFont();
+    var attr = DIM[kind][1];
+    return root.getAttribute(attr) || (kind === 'theme' ? 'dark' : 'normal');
+  }
+
+  function apply(kind, value) {
+    var d = DIM[kind];
+    if (!d) return;
+    root.setAttribute(d[1], value);
+    write(d[0], value);
+    // 主站页脚有一行主题提示 —— 面板改了主题，那行字要跟上。
+    var label = document.getElementById('theme-label');
+    if (label && kind === 'theme') {
+      // 页脚那行字显示的是「当前是什么主题」—— 面板取代了原来的一键切换，
+      // 没有「点一下会变成什么」可说了。
+      label.textContent = value === 'dark' ? 'Dark Mode'
+        : value === 'light' ? 'Light Mode' : 'Sepia Mode';
+    }
+    mark();
+  }
+
+  // 把当前值标在对应的按钮上。
+  function mark() {
+    var buttons = document.querySelectorAll('[data-reader-choice]');
+    for (var i = 0; i < buttons.length; i++) {
+      var b = buttons[i];
+      var on = b.getAttribute('data-value') === current(b.getAttribute('data-reader-choice'));
+      if (on) b.classList.add('is-on');
+      else b.classList.remove('is-on');
+    }
+  }
+
+  function panel() { return document.getElementById('tide-reader-panel'); }
+
+  function place(btn) {
+    var p = panel();
+    if (!p || !btn) return;
+    var r = btn.getBoundingClientRect();
+    p.style.top = Math.round(r.bottom + 8) + 'px';
+    var left = Math.round(r.left);
+    var max = window.innerWidth - p.offsetWidth - 12;
+    p.style.left = Math.max(12, Math.min(left, max)) + 'px';
+  }
+
+  function open(btn) {
+    var p = panel();
+    if (!p) return;
+    p.hidden = false;
+    place(btn);
+    mark();
+  }
+
+  function close() {
+    var p = panel();
+    if (p) p.hidden = true;
+  }
+
+  function toggle(btn) {
+    var p = panel();
+    if (!p) return;
+    if (p.hidden) open(btn);
+    else close();
+  }
+
+  // 存过的选择要盖到 <html> 上 —— 主题与字号的主题脚本也会写同样的属性，
+  // 值是一样的（同一个键），所以谁先写都一样。
+  function restore() {
+    for (var kind in DIM) {
+      if (!Object.prototype.hasOwnProperty.call(DIM, kind)) continue;
+      var v = read(DIM[kind][0]);
+      if (v) root.setAttribute(DIM[kind][1], v);
+    }
+    mark();
+  }
+
+  document.addEventListener('click', function (ev) {
+    var choice = ev.target.closest ? ev.target.closest('[data-reader-choice]') : null;
+    if (choice) {
+      apply(choice.getAttribute('data-reader-choice'), choice.getAttribute('data-value'));
+      ev.preventDefault();
+      return;
+    }
+    var toggleBtn = ev.target.closest ? ev.target.closest('[data-reader-toggle]') : null;
+    if (toggleBtn) {
+      toggle(toggleBtn);
+      ev.preventDefault();
+      return;
+    }
+    var p = panel();
+    if (p && !p.hidden && !ev.target.closest('.tide-reader-panel')) close();
+  });
+
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') close();
+  });
+
+  window.addEventListener('resize', function () { close(); });
+
+  window.tideReader = { open: open, close: close, toggle: toggle, apply: apply };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', restore);
+  } else {
+    restore();
+  }
+})();
+</script>
+  <script>(function () {
+  function tideListPane() {
+    // 记住本页的真实地址（replaceState 会改 location.href）——后续点击的
+    // 相对链接按它解析，不再受已打开文章 URL 污染。
+    var pageUrl = location.href.split('#')[0];
+    var pane = document.getElementById('tide-pane');
+    var list = document.querySelector('.tide-sidebar');
+    if (!pane || !list) return;
+    // 目录高亮：两个页面共用一份实现。
+    if (window.tideTocSpy) window.tideTocSpy();
+    // 只在宽屏就地取回正文；窄屏点击仍是普通导航。
+    if (!window.matchMedia || !window.matchMedia('(min-width: 1100px)').matches) return;
+    var links = function () { return Array.prototype.slice.call(list.querySelectorAll('.tide-sidebar-nav a')); };
+    var clear = function () { while (pane.firstChild) pane.removeChild(pane.firstChild); };
+    var placeholder = function () {
+      var p = document.createElement('p');
+      p.className = 'tide-pane-placeholder';
+      p.textContent = '← 在左边选一篇文章';
+      return p;
+    };
+    var setActive = function (el) {
+      links().forEach(function (a) {
+        if (a === el) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    };
+    // 正文里的相对路径（封面 imgs/…）是按文章页 URL 写的；注入到另一个文档里
+    // 会解析到错误的地址 —— 404 就是封面不见的原因。注入前按文章自己的 URL
+    // 补全，与刷新直开文章页的表现一致。
+    var absolutize = function (source, articleUrl) {
+      Array.prototype.forEach.call(source.querySelectorAll('img[src]'), function (img) {
+        var src = img.getAttribute('src');
+        if (!src || /^[a-z]+:/i.test(src) || src[0] === '#' || src[0] === '/') return;
+        try {
+          img.setAttribute('src', new URL(src, articleUrl).href);
+        } catch (e) {}
+      });
+    };
+    // 文章页与列表页是同一套框架：文章页的 #tide-pane 里装的就是全文（连页脚
+    // 一起），这里整段搬过去 —— 点开看到的就是刷新后看到的，一个像素都不差。
+    // 跨文档搬节点用 importNode。
+    var show = function (doc, articleUrl) {
+      clear();
+      absolutize(doc.body, articleUrl);
+      var src = doc.getElementById('tide-pane');
+      if (src) {
+        Array.prototype.slice.call(src.childNodes).forEach(function (n) {
+          pane.appendChild(document.importNode(n, true));
+        });
+      }
+      // 大纲面板在 pane 外面，切文章时 clear() 清不到它 —— 自己清，防止叠加。
+      var tocHost = document.getElementById('tide-pane-toc');
+      if (tocHost) while (tocHost.firstChild) tocHost.removeChild(tocHost.firstChild);
+      var srcToc = doc.getElementById('tide-pane-toc');
+      if (srcToc && tocHost) {
+        Array.prototype.slice.call(srcToc.childNodes).forEach(function (n) {
+          tocHost.appendChild(document.importNode(n, true));
+        });
+      }
+      if (window.tideTocSpy) window.tideTocSpy();
+    };
+    var load = function (el) {
+      var url = el.getAttribute('href');
+      // 用脚本启动时的页面 URL 做基数：replaceState 会把文档 URL 改成已打开
+      // 的文章，后续点击的相对链接就解析错（/article/A/B/ → 404「没能加载」）。
+      var absUrl = new URL(url, pageUrl).href;
+      fetch(absUrl).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.text();
+      }).then(function (html) {
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        show(doc, absUrl);
+        history.replaceState(null, '', absUrl);
+      }).catch(function () {
+        clear();
+        pane.appendChild(placeholder());
+        var p = document.createElement('p');
+        p.textContent = '这篇文章没能加载出来。';
+        pane.appendChild(p);
+      });
+    };
+    list.addEventListener('click', function (ev) {
+      var a = ev.target.closest ? ev.target.closest('.tide-sidebar-nav a') : null;
+      if (!a) return;
+      ev.preventDefault();
+      setActive(a);
+      load(a);
+    });
+  }
+  document.addEventListener('DOMContentLoaded', tideListPane);
+})();</script>
+  <script>(function () {
+  function tideListDivider() {
+    var divider = document.getElementById('tide-divider');
+    var layout = document.querySelector('.tide-layout.two-column');
+    if (!divider || !layout) return;
+    if (!window.matchMedia || !window.matchMedia('(min-width: 1100px)').matches) return;
+    var MIN = 240, MAX_RATIO = 0.7, dragging = false, moved = false, startX = 0;
+    var clamp = function (px) {
+      var max = Math.round(layout.clientWidth * MAX_RATIO);
+      return Math.max(MIN, Math.min(max, px));
+    };
+    function onMove(ev) {
+      if (!dragging) return;
+      if (Math.abs(ev.clientX - startX) > 5) moved = true;
+      if (moved && !layout.classList.contains('collapsed')) {
+        var rect = layout.getBoundingClientRect();
+        layout.style.setProperty('--tide-col-left', clamp(ev.clientX - rect.left) + 'px');
+      }
+    }
+    function onUp() {
+      dragging = false;
+      document.body.style.cursor = '';
+      document.removeEventListener('mousemove', onMove);
+      document.removeEventListener('mouseup', onUp);
+      // 没拖动过就是点击：左栏整栏折叠/翻回，正文独占全宽。
+      if (!moved) layout.classList.toggle('collapsed');
+    }
+    divider.addEventListener('mousedown', function (ev) {
+      ev.preventDefault();
+      dragging = true; moved = false; startX = ev.clientX;
+      document.body.style.cursor = 'col-resize';
+      document.addEventListener('mousemove', onMove);
+      document.addEventListener('mouseup', onUp);
+    });
+  }
+  document.addEventListener('DOMContentLoaded', tideListDivider);
+})();</script>
+  <script>
+(function () {
+  var input = document.getElementById('tide-nav-search');
+  var nav = document.getElementById('tide-nav-index');
+  if (!input || !nav) return;
+  var groups = Array.prototype.slice.call(nav.querySelectorAll('.tide-nav-group'));
+  var empty = document.getElementById('tide-nav-empty');
+  var KEY = 'tide-nav-collapsed';
+
+  function readCollapsed() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(KEY) || '[]');
+      return Array.isArray(raw) ? raw : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function writeCollapsed() {
+    var ids = [];
+    groups.forEach(function (g) {
+      if (g.getAttribute('data-collapsed') === '1') ids.push(g.getAttribute('data-group'));
+    });
+    try { localStorage.setItem(KEY, JSON.stringify(ids)); } catch (e) {}
+  }
+
+  // 初始状态：读者收起过的组保持收起；当前文章所在的组永远展开
+  // （不然读者在文章页上找不到自己在哪一篇）。
+  var collapsed = readCollapsed();
+  groups.forEach(function (g) {
+    var id = g.getAttribute('data-group');
+    if (collapsed.indexOf(id) !== -1) g.setAttribute('data-collapsed', '1');
+    if (g.getAttribute('data-current') === '1') {
+      g.open = true;
+      return;
+    }
+    g.open = g.getAttribute('data-collapsed') !== '1';
+  });
+
+  // 折叠状态跟着 summary 的点击走。details 的 toggle 事件是异步派发的，
+  // 搜索也会改 open —— 所以这里读「点击之后」的 open，而不是监听 toggle。
+  nav.addEventListener('click', function (ev) {
+    var summary = ev.target && ev.target.closest ? ev.target.closest('summary') : null;
+    if (!summary) return;
+    var group = summary.parentElement;
+    if (!group || !group.classList.contains('tide-nav-group')) return;
+    setTimeout(function () {
+      if (group.open) group.removeAttribute('data-collapsed');
+      else group.setAttribute('data-collapsed', '1');
+      writeCollapsed();
+    }, 0);
+  });
+
+  input.addEventListener('input', function () {
+    var q = input.value.trim().toLowerCase();
+    var hits = 0;
+    groups.forEach(function (g) {
+      var author = (g.getAttribute('data-author') || '').toLowerCase();
+      var authorHit = q !== '' && author.indexOf(q) !== -1;
+      var links = Array.prototype.slice.call(g.querySelectorAll('a'));
+      var shown = 0;
+      links.forEach(function (a) {
+        var text = (a.textContent || '').toLowerCase();
+        var ok = q === '' || authorHit || text.indexOf(q) !== -1;
+        a.hidden = !ok;
+        if (ok) shown++;
+      });
+      if (q === '') {
+        g.hidden = false;
+        g.open = g.getAttribute('data-current') === '1' || g.getAttribute('data-collapsed') !== '1';
+      } else if (shown > 0) {
+        g.hidden = false;
+        g.open = true;   // 命中的组要展开，否则命中项藏在折起来的地方看不见
+      } else {
+        g.hidden = true;
+      }
+      hits += shown;
+    });
+    if (empty) empty.hidden = !(q !== '' && hits === 0);
+  });
+})();
+</script>
+</body>
+</html>

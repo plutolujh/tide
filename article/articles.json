@@ -49,6 +49,38 @@
       "promo_cut": []
     },
     {
+      "slug": "extended-interview-anthropic-ceo-dario-amodei",
+      "title": "Extended Interview: Anthropic CEO Dario Amodei",
+      "url": "https://blog.hao123456.cn/article/extended-interview-anthropic-ceo-dario-amodei/",
+      "author": "60 Minutes",
+      "authorUrl": "https://x.com/60minutes",
+      "translator": null,
+      "translatorUrl": null,
+      "source": "YouTube",
+      "sourceUrl": "https://www.youtube.com/watch?v=drOg1MMECHI",
+      "published": "2026-12-13T00:00:00+08:00",
+      "excerpt": "Dario Amodei, the man behind Anthropic's $1.5 trillion IPO, discusses AI's risks and benefits, its capacity for medical",
+      "readingMinutes": 79,
+      "cover": "imgs/cover.jpg",
+      "promo_cut": []
+    },
+    {
+      "slug": "extended-interview-anthropic-ceo-dario-amodei-zh",
+      "title": "深度访谈：Anthropic CEO 达里奥·阿莫代",
+      "url": "https://blog.hao123456.cn/article/extended-interview-anthropic-ceo-dario-amodei-zh/",
+      "author": "60 Minutes",
+      "authorUrl": "https://x.com/60minutes",
+      "translator": null,
+      "translatorUrl": null,
+      "source": "YouTube",
+      "sourceUrl": "https://www.youtube.com/watch?v=drOg1MMECHI",
+      "published": "2026-12-13T00:00:00+08:00",
+      "excerpt": "达里奥·阿莫代（Dario Amodei）——这个撑起了 Anthropic 1.5 万亿美元 IPO 的人——在访谈中讨论了 AI 的风险与益处、它在推动医学突破上的潜能，以及我们为什么需要护栏，来让递归自我改进慢下来。",
+      "readingMinutes": 62,
+      "cover": "imgs/cover.jpg",
+      "promo_cut": []
+    },
+    {
       "slug": "birmeya-21307263",
       "title": "Claude Second Brain: Folder Workflow & Proof (Complete Guide)",
       "url": "https://blog.hao123456.cn/article/birmeya-21307263/",
