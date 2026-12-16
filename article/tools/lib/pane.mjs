@@ -113,7 +113,7 @@ export const PANE_SCRIPT = `<script>(function () {
       var hostShare = document.getElementById('tide-share-panel-inner');
       if (srcShare && hostShare) {
         hostShare.innerHTML = srcShare.innerHTML;
-        ['data-share-url', 'data-share-title', 'data-share-desc', 'data-share-img']
+        ['data-share-url', 'data-share-title', 'data-share-desc', 'data-share-img', 'data-share-img-chat']
           .forEach(function (name) {
             var v = srcShare.getAttribute(name);
             if (v === null) hostShare.removeAttribute(name);

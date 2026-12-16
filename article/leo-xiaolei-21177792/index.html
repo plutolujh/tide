@@ -11,8 +11,12 @@
     <meta property="og:description" content="最赚钱的技能，一直都是吸引注意力。原因很简单。如果你的目标是赚更多钱，那么，无论你开发的软件有多好，无论你为了写一本书花了 3 年、推翻了多少稿，也无论你多么努力工作、提升自己以争取更多职业机会，都不重要。">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://blog.hao123456.cn/article/leo-xiaolei-21177792/">
-    <meta property="og:image" content="https://blog.hao123456.cn/article/leo-xiaolei-21177792/imgs/img-0.jpg">
+    <meta property="og:site_name" content="潮汐 · Tides">
+    <meta property="og:image" content="https://blog.hao123456.cn/article/leo-xiaolei-21177792/share-card.jpg?v=1">
+    <meta property="og:image:width" content="900">
+    <meta property="og:image:height" content="383">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://blog.hao123456.cn/article/leo-xiaolei-21177792/share-card.jpg?v=1">
     <meta http-equiv="Cache-Control" content="no-cache">
     <link rel="stylesheet" href="/article/assets/tide-theme.css?v=43686371">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -120,6 +124,8 @@
   position: fixed;
   z-index: 100;
   width: 252px;
+  max-height: calc(100vh - 24px);
+  overflow-y: auto;
   padding: 16px;
   background: var(--bg-secondary);
   border: 1px solid var(--border);
@@ -130,6 +136,18 @@
   text-align: center;
 }
 .tide-share-panel[hidden] { display: none; }
+.tide-share-card {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* 先把位置占住 —— 图还没加载时面板的高度也得对，不然会掉出屏幕 */
+  aspect-ratio: 900 / 383;
+  object-fit: cover;
+  background: var(--bg-tertiary);
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
 .tide-share-qr-wrap {
   display: inline-block;
   padding: 8px;
@@ -175,6 +193,10 @@
   text-align: left;
 }
 .tide-share-note[hidden] { display: none; }
+/* 手机上扫不了自己的屏幕 —— 二维码在窄屏上让位给卡片和系统分享 */
+@media (max-width: 520px) {
+  .tide-share-qr-wrap { display: none; }
+}
 </style>
     <script>(function () {
   function init() {
@@ -545,7 +567,8 @@
 })();
 </script>
   <div class="tide-share-panel" id="tide-share-panel" hidden>
-  <div class="tide-share-panel-inner" id="tide-share-panel-inner" data-share-url="https://blog.hao123456.cn/article/leo-xiaolei-21177792/" data-share-title="【译文】2027 年最赚钱的 AI 创业方向 -- By Dan Koe" data-share-desc="最赚钱的技能，一直都是吸引注意力。原因很简单。如果你的目标是赚更多钱，那么，无论你开发的软件有多好，无论你为了写一本书花了 3 年、推翻了多少稿，也无论你多么努力工作、提升自己以争取更多职业机会，都不重要。" data-share-img="https://blog.hao123456.cn/article/leo-xiaolei-21177792/imgs/img-0.jpg">
+  <div class="tide-share-panel-inner" id="tide-share-panel-inner" data-share-url="https://blog.hao123456.cn/article/leo-xiaolei-21177792/" data-share-title="【译文】2027 年最赚钱的 AI 创业方向 -- By Dan Koe" data-share-desc="最赚钱的技能，一直都是吸引注意力。原因很简单。如果你的目标是赚更多钱，那么，无论你开发的软件有多好，无论你为了写一本书花了 3 年、推翻了多少稿，也无论你多么努力工作、提升自己以争取更多职业机会，都不重要。" data-share-img="https://blog.hao123456.cn/article/leo-xiaolei-21177792/share-card.jpg?v=1" data-share-img-chat="https://blog.hao123456.cn/article/leo-xiaolei-21177792/imgs/img-0.jpg">
+    <img class="tide-share-card" src="https://blog.hao123456.cn/article/leo-xiaolei-21177792/share-card.jpg?v=1" alt="分享出去的样子" loading="lazy">
     <div class="tide-share-qr-wrap"><svg xmlns="http://www.w3.org/2000/svg" class="tide-share-qr" viewBox="0 0 41 41" width="208" height="208" shape-rendering="crispEdges" role="img" aria-label="《【译文】2027 年最赚钱的 AI 创业方向 -- By Dan Koe》的二维码"><rect width="41" height="41" fill="#ffffff"/><path transform="translate(4,4)" d="M0 0h7v1h-7zM10 0h1v1h-1zM12 0h1v1h-1zM16 0h2v1h-2zM19 0h1v1h-1zM23 0h1v1h-1zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM11 1h1v1h-1zM15 1h1v1h-1zM18 1h1v1h-1zM20 1h2v1h-2zM24 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM14 2h3v1h-3zM20 2h4v1h-4zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h1v1h-1zM11 3h1v1h-1zM15 3h1v1h-1zM17 3h2v1h-2zM20 3h1v1h-1zM23 3h2v1h-2zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h7v1h-7zM19 4h1v1h-1zM23 4h1v1h-1zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM11 5h2v1h-2zM17 5h1v1h-1zM20 5h2v1h-2zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM8 7h2v1h-2zM11 7h2v1h-2zM14 7h1v1h-1zM16 7h1v1h-1zM18 7h4v1h-4zM0 8h1v1h-1zM2 8h5v1h-5zM9 8h1v1h-1zM12 8h3v1h-3zM16 8h3v1h-3zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h5v1h-5zM1 9h1v1h-1zM3 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM16 9h1v1h-1zM18 9h2v1h-2zM23 9h2v1h-2zM26 9h2v1h-2zM29 9h2v1h-2zM32 9h1v1h-1zM1 10h1v1h-1zM3 10h1v1h-1zM6 10h1v1h-1zM9 10h2v1h-2zM12 10h4v1h-4zM17 10h2v1h-2zM21 10h2v1h-2zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM3 11h1v1h-1zM7 11h4v1h-4zM13 11h1v1h-1zM18 11h1v1h-1zM20 11h4v1h-4zM28 11h4v1h-4zM0 12h1v1h-1zM4 12h4v1h-4zM10 12h3v1h-3zM14 12h5v1h-5zM20 12h1v1h-1zM24 12h2v1h-2zM28 12h2v1h-2zM31 12h1v1h-1zM0 13h2v1h-2zM5 13h1v1h-1zM8 13h1v1h-1zM11 13h1v1h-1zM15 13h1v1h-1zM17 13h3v1h-3zM21 13h3v1h-3zM26 13h1v1h-1zM29 13h1v1h-1zM31 13h2v1h-2zM2 14h1v1h-1zM4 14h3v1h-3zM8 14h1v1h-1zM11 14h1v1h-1zM13 14h5v1h-5zM20 14h2v1h-2zM24 14h3v1h-3zM29 14h1v1h-1zM31 14h1v1h-1zM0 15h2v1h-2zM7 15h1v1h-1zM10 15h2v1h-2zM13 15h3v1h-3zM18 15h5v1h-5zM25 15h2v1h-2zM28 15h3v1h-3zM1 16h2v1h-2zM6 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM15 16h3v1h-3zM20 16h1v1h-1zM22 16h4v1h-4zM27 16h2v1h-2zM32 16h1v1h-1zM3 17h1v1h-1zM8 17h1v1h-1zM14 17h1v1h-1zM16 17h4v1h-4zM21 17h1v1h-1zM23 17h1v1h-1zM26 17h2v1h-2zM29 17h2v1h-2zM32 17h1v1h-1zM2 18h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM9 18h2v1h-2zM13 18h1v1h-1zM15 18h3v1h-3zM20 18h1v1h-1zM26 18h3v1h-3zM30 18h2v1h-2zM0 19h1v1h-1zM3 19h2v1h-2zM9 19h1v1h-1zM12 19h1v1h-1zM15 19h1v1h-1zM19 19h1v1h-1zM21 19h1v1h-1zM23 19h1v1h-1zM25 19h1v1h-1zM27 19h4v1h-4zM5 20h2v1h-2zM8 20h4v1h-4zM14 20h2v1h-2zM18 20h1v1h-1zM20 20h1v1h-1zM23 20h3v1h-3zM27 20h3v1h-3zM31 20h2v1h-2zM0 21h1v1h-1zM5 21h1v1h-1zM9 21h3v1h-3zM15 21h2v1h-2zM18 21h2v1h-2zM22 21h2v1h-2zM26 21h2v1h-2zM29 21h1v1h-1zM32 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM6 22h1v1h-1zM9 22h4v1h-4zM14 22h1v1h-1zM17 22h2v1h-2zM20 22h1v1h-1zM22 22h1v1h-1zM28 22h1v1h-1zM30 22h2v1h-2zM0 23h1v1h-1zM2 23h1v1h-1zM7 23h2v1h-2zM10 23h1v1h-1zM16 23h1v1h-1zM19 23h5v1h-5zM26 23h1v1h-1zM28 23h5v1h-5zM0 24h1v1h-1zM2 24h2v1h-2zM6 24h1v1h-1zM8 24h7v1h-7zM17 24h1v1h-1zM20 24h1v1h-1zM23 24h6v1h-6zM31 24h1v1h-1zM8 25h2v1h-2zM11 25h2v1h-2zM14 25h1v1h-1zM16 25h4v1h-4zM21 25h2v1h-2zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM32 25h1v1h-1zM0 26h7v1h-7zM10 26h2v1h-2zM13 26h1v1h-1zM15 26h3v1h-3zM21 26h1v1h-1zM23 26h2v1h-2zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h2v1h-2zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h3v1h-3zM12 27h1v1h-1zM16 27h4v1h-4zM21 27h4v1h-4zM28 27h5v1h-5zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM8 28h5v1h-5zM16 28h1v1h-1zM20 28h1v1h-1zM24 28h6v1h-6zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM8 29h2v1h-2zM11 29h1v1h-1zM15 29h1v1h-1zM17 29h3v1h-3zM21 29h2v1h-2zM24 29h2v1h-2zM28 29h5v1h-5zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM8 30h2v1h-2zM12 30h1v1h-1zM14 30h4v1h-4zM20 30h2v1h-2zM23 30h1v1h-1zM26 30h2v1h-2zM29 30h2v1h-2zM0 31h1v1h-1zM6 31h1v1h-1zM10 31h4v1h-4zM15 31h1v1h-1zM18 31h1v1h-1zM21 31h2v1h-2zM28 31h3v1h-3zM0 32h7v1h-7zM8 32h1v1h-1zM10 32h2v1h-2zM13 32h3v1h-3zM17 32h2v1h-2zM20 32h1v1h-1zM23 32h3v1h-3zM27 32h1v1h-1zM31 32h1v1h-1z" fill="#000000"/></svg></div>
     <p class="tide-share-title">【译文】2027 年最赚钱的 AI 创业方向 -- By Dan Koe</p>
     <p class="tide-share-url">https://blog.hao123456.cn/article/leo-xiaolei-21177792/</p>
@@ -564,12 +587,16 @@
   // 面板里的内容会随文章换（列表页就地打开时），所以每样东西都现读。
   function shareData() {
     var box = inner();
-    if (!box) return { url: location.href.split('#')[0], title: document.title, desc: '', img: '' };
+    if (!box) return { url: location.href.split('#')[0], title: document.title, desc: '', img: '', imgChat: '' };
+    var img = box.getAttribute('data-share-img') || '';
     return {
       url: box.getAttribute('data-share-url') || location.href.split('#')[0],
       title: box.getAttribute('data-share-title') || document.title,
       desc: box.getAttribute('data-share-desc') || '',
-      img: box.getAttribute('data-share-img') || ''
+      img: img,
+      // 转发给好友的那张卡是方的 —— 用文章自己的封面当缩略图，
+      // 没有封面就退回横幅。
+      imgChat: box.getAttribute('data-share-img-chat') || img
     };
   }
 
@@ -588,8 +615,12 @@
   function place(btn) {
     var p = panel();
     if (!p || !btn) return;
-    p.style.top = Math.round(btn.getBoundingClientRect().bottom + 8) + 'px';
-    var left = Math.round(btn.getBoundingClientRect().left);
+    var rect = btn.getBoundingClientRect();
+    var top = Math.round(rect.bottom + 8);
+    // 面板比下面的空位还高（矮窗口）时往上挪 —— 别让它掉出屏幕。
+    var maxTop = Math.max(12, window.innerHeight - p.offsetHeight - 12);
+    p.style.top = Math.min(top, maxTop) + 'px';
+    var left = Math.round(rect.left);
     var max = window.innerWidth - p.offsetWidth - 12;
     p.style.left = Math.max(12, Math.min(left, max)) + 'px';
   }
@@ -651,8 +682,9 @@
       if (!cfg) return;
       var d = shareData();
       // 朋友圈卡片只认标题、链接与缩略图；摘要只有转发给好友时才有。
+      // 朋友圈用横幅（大图，公众号那个样式），好友用文章自己的封面（方的卡好看）。
       wx.updateAppMessageShareData({
-        title: d.title, desc: d.desc, link: d.url, imgUrl: d.img
+        title: d.title, desc: d.desc, link: d.url, imgUrl: d.imgChat || d.img
       });
       wx.updateTimelineShareData({ title: d.title, link: d.url, imgUrl: d.img });
       note('卡片已经备好：点右上角 ··· → 分享到朋友圈');
@@ -811,7 +843,7 @@
       var hostShare = document.getElementById('tide-share-panel-inner');
       if (srcShare && hostShare) {
         hostShare.innerHTML = srcShare.innerHTML;
-        ['data-share-url', 'data-share-title', 'data-share-desc', 'data-share-img']
+        ['data-share-url', 'data-share-title', 'data-share-desc', 'data-share-img', 'data-share-img-chat']
           .forEach(function (name) {
             var v = srcShare.getAttribute(name);
             if (v === null) hostShare.removeAttribute(name);

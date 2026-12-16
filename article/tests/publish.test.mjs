@@ -106,7 +106,15 @@ test("publishes an article that has no images directory", () => {
   const r = publish(src, out);
   assert.equal(r.status, 0, r.stderr);
   assert.ok(existsSync(join(out, "chrishkai-21280197/index.html")));
-  assert.ok(!readFileSync(join(out, "chrishkai-21280197/index.html"), "utf8").includes("og:image"));
+  const page = readFileSync(join(out, "chrishkai-21280197/index.html"), "utf8");
+  // 分享卡片是用 Chrome 画的 —— 画出来了就得有 og:image（哪怕文章自己没封面），
+  // 画不出来（机器上没有 Chrome）就不该有。
+  const card = join(out, "chrishkai-21280197/share-card.jpg");
+  assert.equal(
+    page.includes("og:image"),
+    existsSync(card),
+    "有没有 og:image 得看卡片画出来没有"
+  );
 });
 
 test("refuses to publish a body that can execute, and writes nothing", () => {

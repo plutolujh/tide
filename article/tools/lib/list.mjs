@@ -7,7 +7,7 @@ import { safeUrl } from "./sanitize.mjs";
 import { THEME_SCRIPT } from "./render.mjs";
 import { TOC_SPY_SCRIPT, PANE_SCRIPT, DIVIDER_SCRIPT } from "./pane.mjs";
 import { READER_STYLE, READER_PANEL, READER_BUTTON, READER_SCRIPT } from "./reader.mjs";
-import { SHARE_STYLE, SHARE_BUTTON, SHARE_SCRIPT, sharePanelHtml } from "./share.mjs";
+import { SHARE_STYLE, SHARE_BUTTON, SHARE_SCRIPT, sharePanelHtml, cardUrl } from "./share.mjs";
 import { navToolsHtml, NAV_EMPTY_HTML, NAV_SEARCH_SCRIPT } from "./navsearch.mjs";
 
 const BLOG = "https://blog.hao123456.cn";
@@ -172,16 +172,36 @@ export function renderListPage(articles) {
   const tools = navToolsHtml({ total: articles.length, authors: groups.length });
   // 列表页自己的分享内容：还没打开文章时分享的是这个索引页。
   // 打开了一篇文章，lib/pane.mjs 会把文章页那块内容换过来。
+  const listUrl = `${BLOG}/article/`;
+  const listDesc = "潮汐「文章」区 —— X 上的好文，转成静态页面读。";
+  const listCard = cardUrl(`${BLOG}/article`);
   const sharePanel = sharePanelHtml({
     title: "潮汐 · 文章",
-    url: `${BLOG}/article/`,
-    desc: "潮汐「文章」区 —— X 上的好文，转成静态页面读。",
-    img: "",
+    url: listUrl,
+    desc: listDesc,
+    img: listCard || "",
   });
+
+  // 微信抓这些标签决定卡片长什么样 —— 宽图才会渲染成公众号那种大图卡片。
+  const ogTags = [
+    `<meta property="og:type" content="website">`,
+    `<meta property="og:title" content="潮汐 · 文章">`,
+    `<meta property="og:description" content="${escapeHtml(listDesc)}">`,
+    `<meta property="og:url" content="${escapeHtml(listUrl)}">`,
+    `<meta property="og:site_name" content="潮汐 · Tides">`,
+    listCard ? `<meta property="og:image" content="${escapeHtml(listCard)}">` : "",
+    listCard ? `<meta property="og:image:width" content="900">` : "",
+    listCard ? `<meta property="og:image:height" content="383">` : "",
+    `<meta name="twitter:card" content="summary_large_image">`,
+    listCard ? `<meta name="twitter:image" content="${escapeHtml(listCard)}">` : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
 
   return template
     .replace("{{TITLE}}", () => "潮汐 · 文章")
     .replace("{{DESCRIPTION}}", () => "潮汐「文章」区 —— X 上的好文，转成静态页面读。")
+    .replace("{{OG_TAGS}}", () => ogTags)
     .replace("{{TOOLS}}", () => tools)
     .replace("{{ITEMS}}", () => items)
     .replace("{{NAV_EMPTY}}", () => NAV_EMPTY_HTML)

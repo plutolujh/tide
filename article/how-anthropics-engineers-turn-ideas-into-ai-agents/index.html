@@ -11,8 +11,12 @@
     <meta property="og:description" content="In our Notes from the Field series, Anthropic forward deployed engineers and technical deployment leads share best">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://blog.hao123456.cn/article/how-anthropics-engineers-turn-ideas-into-ai-agents/">
-    <meta property="og:image" content="https://blog.hao123456.cn/article/how-anthropics-engineers-turn-ideas-into-ai-agents/imgs/img-007-og.png">
+    <meta property="og:site_name" content="潮汐 · Tides">
+    <meta property="og:image" content="https://blog.hao123456.cn/article/how-anthropics-engineers-turn-ideas-into-ai-agents/share-card.jpg?v=1">
+    <meta property="og:image:width" content="900">
+    <meta property="og:image:height" content="383">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://blog.hao123456.cn/article/how-anthropics-engineers-turn-ideas-into-ai-agents/share-card.jpg?v=1">
     <meta http-equiv="Cache-Control" content="no-cache">
     <link rel="stylesheet" href="/article/assets/tide-theme.css?v=43686371">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -120,6 +124,8 @@
   position: fixed;
   z-index: 100;
   width: 252px;
+  max-height: calc(100vh - 24px);
+  overflow-y: auto;
   padding: 16px;
   background: var(--bg-secondary);
   border: 1px solid var(--border);
@@ -130,6 +136,18 @@
   text-align: center;
 }
 .tide-share-panel[hidden] { display: none; }
+.tide-share-card {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* 先把位置占住 —— 图还没加载时面板的高度也得对，不然会掉出屏幕 */
+  aspect-ratio: 900 / 383;
+  object-fit: cover;
+  background: var(--bg-tertiary);
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
 .tide-share-qr-wrap {
   display: inline-block;
   padding: 8px;
@@ -175,6 +193,10 @@
   text-align: left;
 }
 .tide-share-note[hidden] { display: none; }
+/* 手机上扫不了自己的屏幕 —— 二维码在窄屏上让位给卡片和系统分享 */
+@media (max-width: 520px) {
+  .tide-share-qr-wrap { display: none; }
+}
 </style>
     <script>(function () {
   function init() {
@@ -583,7 +605,8 @@
 })();
 </script>
   <div class="tide-share-panel" id="tide-share-panel" hidden>
-  <div class="tide-share-panel-inner" id="tide-share-panel-inner" data-share-url="https://blog.hao123456.cn/article/how-anthropics-engineers-turn-ideas-into-ai-agents/" data-share-title="How Anthropic&#39;s engineers turn ideas into AI agents" data-share-desc="In our Notes from the Field series, Anthropic forward deployed engineers and technical deployment leads share best" data-share-img="https://blog.hao123456.cn/article/how-anthropics-engineers-turn-ideas-into-ai-agents/imgs/img-007-og.png">
+  <div class="tide-share-panel-inner" id="tide-share-panel-inner" data-share-url="https://blog.hao123456.cn/article/how-anthropics-engineers-turn-ideas-into-ai-agents/" data-share-title="How Anthropic&#39;s engineers turn ideas into AI agents" data-share-desc="In our Notes from the Field series, Anthropic forward deployed engineers and technical deployment leads share best" data-share-img="https://blog.hao123456.cn/article/how-anthropics-engineers-turn-ideas-into-ai-agents/share-card.jpg?v=1" data-share-img-chat="https://blog.hao123456.cn/article/how-anthropics-engineers-turn-ideas-into-ai-agents/imgs/img-007-og.png">
+    <img class="tide-share-card" src="https://blog.hao123456.cn/article/how-anthropics-engineers-turn-ideas-into-ai-agents/share-card.jpg?v=1" alt="分享出去的样子" loading="lazy">
     <div class="tide-share-qr-wrap"><svg xmlns="http://www.w3.org/2000/svg" class="tide-share-qr" viewBox="0 0 49 49" width="208" height="208" shape-rendering="crispEdges" role="img" aria-label="《How Anthropic's engineers turn ideas into AI agents》的二维码"><rect width="49" height="49" fill="#ffffff"/><path transform="translate(4,4)" d="M0 0h7v1h-7zM11 0h9v1h-9zM21 0h3v1h-3zM25 0h1v1h-1zM28 0h1v1h-1zM30 0h3v1h-3zM34 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM13 1h2v1h-2zM17 1h1v1h-1zM20 1h2v1h-2zM24 1h5v1h-5zM30 1h1v1h-1zM34 1h1v1h-1zM40 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM11 2h1v1h-1zM13 2h1v1h-1zM17 2h2v1h-2zM21 2h3v1h-3zM25 2h1v1h-1zM27 2h2v1h-2zM31 2h1v1h-1zM34 2h1v1h-1zM36 2h3v1h-3zM40 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h1v1h-1zM13 3h1v1h-1zM15 3h1v1h-1zM19 3h1v1h-1zM21 3h1v1h-1zM23 3h2v1h-2zM26 3h3v1h-3zM30 3h1v1h-1zM34 3h1v1h-1zM36 3h3v1h-3zM40 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h3v1h-3zM14 4h1v1h-1zM16 4h1v1h-1zM18 4h6v1h-6zM25 4h1v1h-1zM28 4h1v1h-1zM31 4h2v1h-2zM34 4h1v1h-1zM36 4h3v1h-3zM40 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h2v1h-2zM12 5h3v1h-3zM17 5h2v1h-2zM20 5h1v1h-1zM24 5h1v1h-1zM27 5h1v1h-1zM29 5h2v1h-2zM34 5h1v1h-1zM40 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM34 6h7v1h-7zM8 7h2v1h-2zM12 7h3v1h-3zM20 7h3v1h-3zM24 7h1v1h-1zM28 7h1v1h-1zM30 7h1v1h-1zM0 8h1v1h-1zM2 8h5v1h-5zM10 8h1v1h-1zM17 8h1v1h-1zM25 8h2v1h-2zM29 8h1v1h-1zM31 8h1v1h-1zM34 8h5v1h-5zM2 9h1v1h-1zM5 9h1v1h-1zM8 9h2v1h-2zM11 9h4v1h-4zM17 9h4v1h-4zM22 9h3v1h-3zM28 9h7v1h-7zM36 9h1v1h-1zM38 9h3v1h-3zM2 10h3v1h-3zM6 10h1v1h-1zM10 10h1v1h-1zM14 10h1v1h-1zM16 10h2v1h-2zM21 10h1v1h-1zM24 10h1v1h-1zM26 10h2v1h-2zM29 10h1v1h-1zM32 10h1v1h-1zM34 10h2v1h-2zM0 11h2v1h-2zM4 11h2v1h-2zM7 11h1v1h-1zM9 11h1v1h-1zM13 11h3v1h-3zM18 11h7v1h-7zM28 11h1v1h-1zM31 11h2v1h-2zM34 11h1v1h-1zM36 11h2v1h-2zM6 12h1v1h-1zM9 12h1v1h-1zM11 12h2v1h-2zM15 12h3v1h-3zM19 12h2v1h-2zM22 12h1v1h-1zM24 12h3v1h-3zM28 12h2v1h-2zM31 12h1v1h-1zM33 12h1v1h-1zM37 12h2v1h-2zM4 13h2v1h-2zM9 13h1v1h-1zM15 13h4v1h-4zM21 13h1v1h-1zM27 13h1v1h-1zM29 13h1v1h-1zM32 13h2v1h-2zM35 13h2v1h-2zM39 13h2v1h-2zM0 14h2v1h-2zM4 14h1v1h-1zM6 14h4v1h-4zM12 14h2v1h-2zM15 14h2v1h-2zM20 14h5v1h-5zM27 14h3v1h-3zM31 14h1v1h-1zM33 14h1v1h-1zM35 14h1v1h-1zM38 14h1v1h-1zM3 15h3v1h-3zM7 15h2v1h-2zM12 15h1v1h-1zM16 15h1v1h-1zM21 15h1v1h-1zM23 15h1v1h-1zM26 15h2v1h-2zM30 15h3v1h-3zM34 15h1v1h-1zM36 15h2v1h-2zM39 15h2v1h-2zM1 16h1v1h-1zM3 16h1v1h-1zM6 16h4v1h-4zM13 16h1v1h-1zM15 16h1v1h-1zM17 16h1v1h-1zM22 16h6v1h-6zM29 16h5v1h-5zM35 16h1v1h-1zM37 16h2v1h-2zM40 16h1v1h-1zM0 17h1v1h-1zM2 17h1v1h-1zM4 17h2v1h-2zM7 17h2v1h-2zM10 17h6v1h-6zM18 17h3v1h-3zM23 17h1v1h-1zM26 17h1v1h-1zM28 17h5v1h-5zM34 17h4v1h-4zM40 17h1v1h-1zM0 18h3v1h-3zM5 18h3v1h-3zM18 18h1v1h-1zM20 18h1v1h-1zM22 18h1v1h-1zM27 18h1v1h-1zM29 18h1v1h-1zM32 18h1v1h-1zM34 18h1v1h-1zM36 18h2v1h-2zM0 19h1v1h-1zM5 19h1v1h-1zM7 19h3v1h-3zM11 19h3v1h-3zM16 19h1v1h-1zM24 19h1v1h-1zM26 19h5v1h-5zM32 19h2v1h-2zM36 19h2v1h-2zM6 20h1v1h-1zM8 20h2v1h-2zM11 20h1v1h-1zM13 20h1v1h-1zM15 20h1v1h-1zM18 20h1v1h-1zM21 20h3v1h-3zM27 20h1v1h-1zM38 20h2v1h-2zM0 21h2v1h-2zM4 21h1v1h-1zM8 21h2v1h-2zM13 21h1v1h-1zM16 21h2v1h-2zM19 21h3v1h-3zM23 21h1v1h-1zM26 21h1v1h-1zM28 21h7v1h-7zM36 21h5v1h-5zM1 22h1v1h-1zM4 22h1v1h-1zM6 22h3v1h-3zM12 22h3v1h-3zM16 22h2v1h-2zM20 22h3v1h-3zM27 22h2v1h-2zM32 22h1v1h-1zM34 22h2v1h-2zM38 22h1v1h-1zM3 23h1v1h-1zM5 23h1v1h-1zM9 23h2v1h-2zM13 23h1v1h-1zM15 23h2v1h-2zM18 23h1v1h-1zM20 23h2v1h-2zM23 23h1v1h-1zM26 23h2v1h-2zM30 23h3v1h-3zM36 23h2v1h-2zM2 24h1v1h-1zM4 24h1v1h-1zM6 24h3v1h-3zM10 24h1v1h-1zM13 24h2v1h-2zM16 24h4v1h-4zM23 24h1v1h-1zM25 24h3v1h-3zM29 24h1v1h-1zM31 24h1v1h-1zM35 24h1v1h-1zM37 24h2v1h-2zM3 25h1v1h-1zM7 25h1v1h-1zM9 25h1v1h-1zM11 25h2v1h-2zM14 25h1v1h-1zM18 25h2v1h-2zM21 25h5v1h-5zM30 25h2v1h-2zM34 25h4v1h-4zM39 25h2v1h-2zM1 26h3v1h-3zM5 26h2v1h-2zM8 26h2v1h-2zM11 26h5v1h-5zM17 26h1v1h-1zM27 26h3v1h-3zM32 26h1v1h-1zM34 26h1v1h-1zM1 27h3v1h-3zM5 27h1v1h-1zM8 27h2v1h-2zM11 27h2v1h-2zM14 27h2v1h-2zM19 27h4v1h-4zM24 27h1v1h-1zM28 27h1v1h-1zM31 27h4v1h-4zM36 27h2v1h-2zM40 27h1v1h-1zM4 28h3v1h-3zM10 28h1v1h-1zM14 28h4v1h-4zM22 28h1v1h-1zM25 28h3v1h-3zM29 28h4v1h-4zM34 28h1v1h-1zM37 28h2v1h-2zM0 29h1v1h-1zM2 29h2v1h-2zM9 29h1v1h-1zM11 29h3v1h-3zM15 29h2v1h-2zM18 29h1v1h-1zM20 29h1v1h-1zM22 29h1v1h-1zM24 29h1v1h-1zM26 29h5v1h-5zM33 29h1v1h-1zM35 29h3v1h-3zM39 29h2v1h-2zM0 30h1v1h-1zM2 30h1v1h-1zM6 30h3v1h-3zM11 30h1v1h-1zM14 30h1v1h-1zM18 30h2v1h-2zM22 30h1v1h-1zM25 30h1v1h-1zM32 30h5v1h-5zM0 31h1v1h-1zM3 31h3v1h-3zM7 31h1v1h-1zM10 31h3v1h-3zM14 31h3v1h-3zM19 31h4v1h-4zM24 31h1v1h-1zM26 31h1v1h-1zM28 31h1v1h-1zM33 31h2v1h-2zM37 31h1v1h-1zM0 32h1v1h-1zM6 32h1v1h-1zM9 32h1v1h-1zM12 32h3v1h-3zM16 32h2v1h-2zM19 32h1v1h-1zM24 32h2v1h-2zM29 32h1v1h-1zM32 32h5v1h-5zM38 32h3v1h-3zM8 33h3v1h-3zM16 33h6v1h-6zM23 33h1v1h-1zM25 33h1v1h-1zM28 33h1v1h-1zM30 33h3v1h-3zM36 33h2v1h-2zM39 33h2v1h-2zM0 34h7v1h-7zM9 34h2v1h-2zM12 34h3v1h-3zM16 34h2v1h-2zM20 34h2v1h-2zM25 34h4v1h-4zM30 34h3v1h-3zM34 34h1v1h-1zM36 34h2v1h-2zM0 35h1v1h-1zM6 35h1v1h-1zM8 35h1v1h-1zM11 35h2v1h-2zM17 35h2v1h-2zM20 35h3v1h-3zM25 35h1v1h-1zM27 35h1v1h-1zM31 35h2v1h-2zM36 35h2v1h-2zM40 35h1v1h-1zM0 36h1v1h-1zM2 36h3v1h-3zM6 36h1v1h-1zM8 36h1v1h-1zM10 36h2v1h-2zM13 36h1v1h-1zM16 36h1v1h-1zM19 36h1v1h-1zM21 36h1v1h-1zM23 36h2v1h-2zM26 36h1v1h-1zM30 36h1v1h-1zM32 36h7v1h-7zM40 36h1v1h-1zM0 37h1v1h-1zM2 37h3v1h-3zM6 37h1v1h-1zM8 37h5v1h-5zM14 37h1v1h-1zM16 37h4v1h-4zM21 37h3v1h-3zM25 37h1v1h-1zM28 37h2v1h-2zM33 37h1v1h-1zM35 37h1v1h-1zM37 37h1v1h-1zM0 38h1v1h-1zM2 38h3v1h-3zM6 38h1v1h-1zM8 38h1v1h-1zM12 38h1v1h-1zM14 38h3v1h-3zM20 38h3v1h-3zM24 38h6v1h-6zM31 38h1v1h-1zM33 38h4v1h-4zM0 39h1v1h-1zM6 39h1v1h-1zM9 39h1v1h-1zM14 39h2v1h-2zM17 39h3v1h-3zM21 39h4v1h-4zM26 39h3v1h-3zM32 39h1v1h-1zM36 39h2v1h-2zM39 39h1v1h-1zM0 40h7v1h-7zM8 40h2v1h-2zM11 40h1v1h-1zM13 40h2v1h-2zM16 40h3v1h-3zM20 40h1v1h-1zM25 40h1v1h-1zM29 40h1v1h-1zM35 40h4v1h-4z" fill="#000000"/></svg></div>
     <p class="tide-share-title">How Anthropic&#39;s engineers turn ideas into AI agents</p>
     <p class="tide-share-url">https://blog.hao123456.cn/article/how-anthropics-engineers-turn-ideas-into-ai-agents/</p>
@@ -602,12 +625,16 @@
   // 面板里的内容会随文章换（列表页就地打开时），所以每样东西都现读。
   function shareData() {
     var box = inner();
-    if (!box) return { url: location.href.split('#')[0], title: document.title, desc: '', img: '' };
+    if (!box) return { url: location.href.split('#')[0], title: document.title, desc: '', img: '', imgChat: '' };
+    var img = box.getAttribute('data-share-img') || '';
     return {
       url: box.getAttribute('data-share-url') || location.href.split('#')[0],
       title: box.getAttribute('data-share-title') || document.title,
       desc: box.getAttribute('data-share-desc') || '',
-      img: box.getAttribute('data-share-img') || ''
+      img: img,
+      // 转发给好友的那张卡是方的 —— 用文章自己的封面当缩略图，
+      // 没有封面就退回横幅。
+      imgChat: box.getAttribute('data-share-img-chat') || img
     };
   }
 
@@ -626,8 +653,12 @@
   function place(btn) {
     var p = panel();
     if (!p || !btn) return;
-    p.style.top = Math.round(btn.getBoundingClientRect().bottom + 8) + 'px';
-    var left = Math.round(btn.getBoundingClientRect().left);
+    var rect = btn.getBoundingClientRect();
+    var top = Math.round(rect.bottom + 8);
+    // 面板比下面的空位还高（矮窗口）时往上挪 —— 别让它掉出屏幕。
+    var maxTop = Math.max(12, window.innerHeight - p.offsetHeight - 12);
+    p.style.top = Math.min(top, maxTop) + 'px';
+    var left = Math.round(rect.left);
     var max = window.innerWidth - p.offsetWidth - 12;
     p.style.left = Math.max(12, Math.min(left, max)) + 'px';
   }
@@ -689,8 +720,9 @@
       if (!cfg) return;
       var d = shareData();
       // 朋友圈卡片只认标题、链接与缩略图；摘要只有转发给好友时才有。
+      // 朋友圈用横幅（大图，公众号那个样式），好友用文章自己的封面（方的卡好看）。
       wx.updateAppMessageShareData({
-        title: d.title, desc: d.desc, link: d.url, imgUrl: d.img
+        title: d.title, desc: d.desc, link: d.url, imgUrl: d.imgChat || d.img
       });
       wx.updateTimelineShareData({ title: d.title, link: d.url, imgUrl: d.img });
       note('卡片已经备好：点右上角 ··· → 分享到朋友圈');
@@ -849,7 +881,7 @@
       var hostShare = document.getElementById('tide-share-panel-inner');
       if (srcShare && hostShare) {
         hostShare.innerHTML = srcShare.innerHTML;
-        ['data-share-url', 'data-share-title', 'data-share-desc', 'data-share-img']
+        ['data-share-url', 'data-share-title', 'data-share-desc', 'data-share-img', 'data-share-img-chat']
           .forEach(function (name) {
             var v = srcShare.getAttribute(name);
             if (v === null) hostShare.removeAttribute(name);

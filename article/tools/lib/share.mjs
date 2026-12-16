@@ -16,6 +16,24 @@
 import { escapeHtml } from "./text.mjs";
 import { qrSvg } from "./qr.mjs";
 
+// 分享卡片那张横幅的文件名。构建期由 tools/share-card.mjs 画出来。
+export const CARD_FILE = "share-card.jpg";
+
+// 卡片图的版本号。微信按地址缓存 og:image —— 卡片改了样子，地址得跟着变，
+// 它才会重新去抓。所以版本号跟着卡片走，卡片一变就往上加。
+export const CARD_VERSION = "1";
+
+/**
+ * 卡片图的绝对地址（带版本号）。
+ *
+ * @param {string} base 文章页的地址，或文章区的目录
+ * @param {string} rel  卡片文件相对于 base 的路径
+ */
+export function cardUrl(base, rel = CARD_FILE) {
+  if (!base) return null;
+  return `${String(base).replace(/\/$/, "")}/${rel}?v=${CARD_VERSION}`;
+}
+
 // 面板的样式。放进 <head> —— 正文的安全闸只放行一串白名单标签，
 // <style> 与 <button> 都不在其中（见 lib/sanitize.mjs）。
 export const SHARE_STYLE = `<style id="tide-share-style">
@@ -38,6 +56,8 @@ export const SHARE_STYLE = `<style id="tide-share-style">
   position: fixed;
   z-index: 100;
   width: 252px;
+  max-height: calc(100vh - 24px);
+  overflow-y: auto;
   padding: 16px;
   background: var(--bg-secondary);
   border: 1px solid var(--border);
@@ -48,6 +68,18 @@ export const SHARE_STYLE = `<style id="tide-share-style">
   text-align: center;
 }
 .tide-share-panel[hidden] { display: none; }
+.tide-share-card {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* 先把位置占住 —— 图还没加载时面板的高度也得对，不然会掉出屏幕 */
+  aspect-ratio: 900 / 383;
+  object-fit: cover;
+  background: var(--bg-tertiary);
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
 .tide-share-qr-wrap {
   display: inline-block;
   padding: 8px;
@@ -93,6 +125,10 @@ export const SHARE_STYLE = `<style id="tide-share-style">
   text-align: left;
 }
 .tide-share-note[hidden] { display: none; }
+/* 手机上扫不了自己的屏幕 —— 二维码在窄屏上让位给卡片和系统分享 */
+@media (max-width: 520px) {
+  .tide-share-qr-wrap { display: none; }
+}
 </style>`;
 
 // 顶栏上的触发按钮。文章页放在 topbar 里（安全闸的扫描区间从 topbar 的
@@ -100,17 +136,23 @@ export const SHARE_STYLE = `<style id="tide-share-style">
 export const SHARE_BUTTON = `<button class="tide-share-btn" type="button" data-share-toggle>分享</button>`;
 
 /**
- * 分享面板。面板里装的是「当前这篇文章」的东西 —— 二维码、标题、地址。
+ * 分享面板。面板里装的是「当前这篇文章」的东西 —— 卡片预览、二维码、标题、地址。
  * 列表页就地打开一篇文章时，lib/pane.mjs 会把文章页那块内容换过来，
  * 所以在列表页里分享的也是那篇文章，不是列表页自己。
  *
- * @param {{title:string, url:string, desc?:string, img?:string}} data
+ * @param {{title:string, url:string, desc?:string, img?:string, imgChat?:string}} data
+ *   img 是那张横幅的地址（朋友圈卡片用它），imgChat 是转发给好友时的缩略图
+ *   （文章自己的封面 —— 好友那张卡是方的，照片裁成方的好看，横幅裁成方的会碎）
  */
 export function sharePanelHtml(data) {
-  const { title, url, desc = "", img = "" } = data || {};
+  const { title, url, desc = "", img = "", imgChat = "" } = data || {};
   const qr = qrSvg(url, { label: `《${title}》的二维码` });
+  const preview = img
+    ? `<img class="tide-share-card" src="${escapeHtml(img)}" alt="分享出去的样子" loading="lazy">`
+    : "";
   return `<div class="tide-share-panel" id="tide-share-panel" hidden>
-  <div class="tide-share-panel-inner" id="tide-share-panel-inner" data-share-url="${escapeHtml(url)}" data-share-title="${escapeHtml(title)}" data-share-desc="${escapeHtml(desc)}" data-share-img="${escapeHtml(img)}">
+  <div class="tide-share-panel-inner" id="tide-share-panel-inner" data-share-url="${escapeHtml(url)}" data-share-title="${escapeHtml(title)}" data-share-desc="${escapeHtml(desc)}" data-share-img="${escapeHtml(img)}" data-share-img-chat="${escapeHtml(imgChat || img)}">
+    ${preview}
     <div class="tide-share-qr-wrap">${qr}</div>
     <p class="tide-share-title">${escapeHtml(title)}</p>
     <p class="tide-share-url">${escapeHtml(url)}</p>
@@ -132,12 +174,16 @@ export const SHARE_SCRIPT = `<script id="tide-share-script">
   // 面板里的内容会随文章换（列表页就地打开时），所以每样东西都现读。
   function shareData() {
     var box = inner();
-    if (!box) return { url: location.href.split('#')[0], title: document.title, desc: '', img: '' };
+    if (!box) return { url: location.href.split('#')[0], title: document.title, desc: '', img: '', imgChat: '' };
+    var img = box.getAttribute('data-share-img') || '';
     return {
       url: box.getAttribute('data-share-url') || location.href.split('#')[0],
       title: box.getAttribute('data-share-title') || document.title,
       desc: box.getAttribute('data-share-desc') || '',
-      img: box.getAttribute('data-share-img') || ''
+      img: img,
+      // 转发给好友的那张卡是方的 —— 用文章自己的封面当缩略图，
+      // 没有封面就退回横幅。
+      imgChat: box.getAttribute('data-share-img-chat') || img
     };
   }
 
@@ -156,8 +202,12 @@ export const SHARE_SCRIPT = `<script id="tide-share-script">
   function place(btn) {
     var p = panel();
     if (!p || !btn) return;
-    p.style.top = Math.round(btn.getBoundingClientRect().bottom + 8) + 'px';
-    var left = Math.round(btn.getBoundingClientRect().left);
+    var rect = btn.getBoundingClientRect();
+    var top = Math.round(rect.bottom + 8);
+    // 面板比下面的空位还高（矮窗口）时往上挪 —— 别让它掉出屏幕。
+    var maxTop = Math.max(12, window.innerHeight - p.offsetHeight - 12);
+    p.style.top = Math.min(top, maxTop) + 'px';
+    var left = Math.round(rect.left);
     var max = window.innerWidth - p.offsetWidth - 12;
     p.style.left = Math.max(12, Math.min(left, max)) + 'px';
   }
@@ -219,8 +269,9 @@ export const SHARE_SCRIPT = `<script id="tide-share-script">
       if (!cfg) return;
       var d = shareData();
       // 朋友圈卡片只认标题、链接与缩略图；摘要只有转发给好友时才有。
+      // 朋友圈用横幅（大图，公众号那个样式），好友用文章自己的封面（方的卡好看）。
       wx.updateAppMessageShareData({
-        title: d.title, desc: d.desc, link: d.url, imgUrl: d.img
+        title: d.title, desc: d.desc, link: d.url, imgUrl: d.imgChat || d.img
       });
       wx.updateTimelineShareData({ title: d.title, link: d.url, imgUrl: d.img });
       note('卡片已经备好：点右上角 ··· → 分享到朋友圈');

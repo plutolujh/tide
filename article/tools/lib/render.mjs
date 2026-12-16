@@ -6,7 +6,7 @@ import { safeUrl } from "./sanitize.mjs";
 import { sourceLabel } from "./meta.mjs";
 import { TOC_SPY_SCRIPT, PANE_SCRIPT, DIVIDER_SCRIPT } from "./pane.mjs";
 import { READER_STYLE, READER_PANEL, READER_BUTTON, READER_SCRIPT } from "./reader.mjs";
-import { SHARE_STYLE, SHARE_BUTTON, SHARE_SCRIPT, sharePanelHtml } from "./share.mjs";
+import { SHARE_STYLE, SHARE_BUTTON, SHARE_SCRIPT, sharePanelHtml, cardUrl } from "./share.mjs";
 import { navToolsHtml, NAV_EMPTY_HTML, NAV_SEARCH_SCRIPT } from "./navsearch.mjs";
 
 // 与潮汐主站同一份字体。
@@ -46,6 +46,16 @@ function absoluteCover(meta) {
   const rel = c.replace(/^\/+/, "");
   if (!/^[\w.\-/]+$/.test(rel) || rel.includes("..")) return null;
   return meta.url.replace(/\/$/, "") + "/" + rel;
+}
+
+// 分享卡片那张横幅。画不出来时是空的 —— og:image 那时退回文章自己的封面。
+function absoluteShareCard(meta) {
+  if (!meta.shareCard) return null;
+  const c = String(meta.shareCard);
+  if (/^https?:\/\//i.test(c)) return c;
+  const rel = c.replace(/^\/+/, "");
+  if (!/^[\w.\-/]+$/.test(rel) || rel.includes("..")) return null;
+  return cardUrl(meta.url, rel);
 }
 
 function topbar() {
@@ -150,6 +160,10 @@ export function renderArticlePage({ html, meta, toc = null, groups = [], total =
   const excerpt = escapeHtml(meta.excerpt || "");
   const url = escapeHtml(meta.url || "");
   const cover = absoluteCover(meta);
+  // 分享卡片优先：宽图（2.35:1）才会被微信渲染成公众号那种大图卡片。
+  // 没有卡片就退回文章自己的封面。
+  const shareCard = absoluteShareCard(meta);
+  const shareImage = shareCard || cover;
 
   const ld = {
     "@context": "https://schema.org",
@@ -189,8 +203,12 @@ export function renderArticlePage({ html, meta, toc = null, groups = [], total =
     `<meta property="og:description" content="${excerpt}">`,
     `<meta property="og:type" content="article">`,
     `<meta property="og:url" content="${url}">`,
-    cover ? `<meta property="og:image" content="${escapeHtml(cover)}">` : "",
+    `<meta property="og:site_name" content="潮汐 · Tides">`,
+    shareImage ? `<meta property="og:image" content="${escapeHtml(shareImage)}">` : "",
+    shareImage ? `<meta property="og:image:width" content="900">` : "",
+    shareImage ? `<meta property="og:image:height" content="383">` : "",
     `<meta name="twitter:card" content="summary_large_image">`,
+    shareImage ? `<meta name="twitter:image" content="${escapeHtml(shareImage)}">` : "",
     `<meta http-equiv="Cache-Control" content="no-cache">`,
     `<link rel="stylesheet" href="/article/assets/tide-theme.css?v=20261204f">`,
     FONTS,
@@ -251,7 +269,8 @@ export function renderArticlePage({ html, meta, toc = null, groups = [], total =
     title: meta.title || "",
     url: meta.url || "",
     desc: meta.excerpt || "",
-    img: cover || "",
+    img: shareImage || "",
+    imgChat: cover || shareImage || "",
   });
 
   out = out.replace(

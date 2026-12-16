@@ -30,6 +30,7 @@ import { renderArticlePage } from "./lib/render.mjs";
 import { injectAnchors } from "./lib/toc.mjs";
 import { mergeManifest } from "./lib/manifest.mjs";
 import { renderListPage, renderFeed, renderSitemap, groupByAuthor, unifyAuthorNames } from "./lib/list.mjs";
+import { renderShareCard, cardFoot, CARD_FILE as CARD, CARD_VERSION } from "./share-card.mjs";
 import { dangerousIn } from "./lib/sanitize.mjs";
 
 // 输出根：默认是仓库里的 article/。TIDE_ARTICLE_ROOT 只是给测试用的开关。
@@ -197,6 +198,18 @@ function prepare(sourceDir) {
   return { sourceDir, slug, meta, anchored, toc, trimmed, skinned, localImgs };
 }
 
+// 分享卡片：给这篇文章画一张横幅（构建期）。画不出来不拦发布 ——
+// og:image 那时退回文章自己的封面，只是卡片没有主题背景而已。
+function buildShareCard({ title, foot = [] }, dir) {
+  try {
+    renderShareCard({ title, foot, out: join(dir, CARD) });
+    return CARD;
+  } catch (e) {
+    console.warn(`  ! 分享卡片没画出来（${e.message}）—— og:image 退回封面`);
+    return null;
+  }
+}
+
 // Pass 2：一篇文章渲染成页面并落盘。图片只拷正文真正引用的。
 function renderEntry(entry, allArticles) {
   const { slug, meta, anchored, toc, localImgs, sourceDir } = entry;
@@ -214,9 +227,14 @@ function renderEntry(entry, allArticles) {
     }))
     .filter((g) => g.items.length);
 
+  mkdirSync(dir, { recursive: true });
+
+  // 分享卡片：给这篇文章画一张横幅（构建期）。画不出来也不拦发布 ——
+  // og:image 会退回文章自己的封面。
+  meta.shareCard = buildShareCard({ title: meta.title || "", foot: cardFoot(meta) }, dir);
+
   const page = renderArticlePage({ html: anchored, meta, toc, groups: navGroups, total: allArticles.length });
 
-  mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, "index.html"), withCssVersion(page));
 
   // 只拷正文真正引用的图。/xbook 的输出目录里会留下前几轮跑的孤儿文件
@@ -254,6 +272,8 @@ function writeCollections(articles) {
   writeFileSync(join(ROOT, "index.html"), withCssVersion(renderListPage(articles)));
   writeFileSync(join(ROOT, "feed.xml"), renderFeed(articles));
   writeFileSync(join(ROOT, "sitemap.xml"), renderSitemap(articles));
+  // 列表页自己那张卡片 —— 就是首页的样子：品牌、标语、底色。
+  buildShareCard({ title: "Stories & Ideas · 故事与思想", foot: ["文章"] }, ROOT);
 }
 
 function logEntry(entry) {

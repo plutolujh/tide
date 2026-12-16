@@ -81,7 +81,7 @@ test("the article directory holds only the manifest and the pages", () => {
   const entries = readdirSync(root);
   for (const e of entries) {
     assert.ok(
-      ["articles.json", "index.html", "feed.xml", "sitemap.xml", "assets", "tools", "tests"].includes(e) ||
+      ["articles.json", "index.html", "feed.xml", "sitemap.xml", "share-card.jpg", "assets", "tools", "tests"].includes(e) ||
         manifest.articles.some((a) => a.slug === e),
       `多出来的目录：${e}`
     );
