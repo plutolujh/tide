@@ -100,6 +100,82 @@
   background: var(--accent-dim);
 }
 </style>
+    <style id="tide-share-style">
+/* 分享面板 —— 与阅读面板同一套配色 */
+.tide-share-btn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  padding: 4px 10px;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+.tide-share-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+.tide-share-panel {
+  position: fixed;
+  z-index: 100;
+  width: 252px;
+  padding: 16px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 14px 44px rgba(0, 0, 0, 0.35);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-align: center;
+}
+.tide-share-panel[hidden] { display: none; }
+.tide-share-qr-wrap {
+  display: inline-block;
+  padding: 8px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  line-height: 0;
+}
+.tide-share-qr { display: block; width: 176px; height: 176px; }
+.tide-share-title {
+  margin: 12px 0 4px;
+  color: var(--text-primary);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.tide-share-url {
+  margin: 0 0 12px;
+  color: var(--text-tertiary);
+  font-size: 10px;
+  line-height: 1.5;
+  word-break: break-all;
+}
+.tide-share-actions { display: flex; gap: 8px; justify-content: center; }
+.tide-share-act {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 11px;
+  padding: 5px 12px;
+  transition: color var(--transition-fast), border-color var(--transition-fast),
+    background var(--transition-fast);
+}
+.tide-share-act:hover { color: var(--accent); border-color: var(--accent); }
+.tide-share-act[hidden] { display: none; }
+.tide-share-note {
+  margin: 12px 0 0;
+  color: var(--text-tertiary);
+  font-size: 10px;
+  line-height: 1.7;
+  text-align: left;
+}
+.tide-share-note[hidden] { display: none; }
+</style>
     <script>(function () {
   function init() {
     if (window.tideTocObserver) {
@@ -138,6 +214,7 @@
       <a href="/article/">文章</a>
       <a href="/article/feed.xml">RSS</a>
       <span class="tide-topbar-spacer"></span>
+      <button class="tide-share-btn" type="button" data-share-toggle>分享</button>
       <button class="tide-reader-btn" type="button" data-reader-toggle>阅读</button>
     </nav>
   <div class="tide-layout two-column"><aside class="tide-sidebar">
@@ -461,6 +538,206 @@
   }
 })();
 </script>
+  <div class="tide-share-panel" id="tide-share-panel" hidden>
+  <div class="tide-share-panel-inner" id="tide-share-panel-inner" data-share-url="https://blog.hao123456.cn/article/re7-ai-21291027/" data-share-title="从哑巴英语到雅思口语 7 分水平：Gemini 4 Live 每天 20 分钟的完整练法" data-share-desc="两个多月前，我的英语还停留在典型的哑巴英语阶段。刷推特、读文章能看懂，真要张嘴说话就磕磕绊绊。但这趟在国外旅居了两个多月，我真的惊叹自己已经能和来自不同国家的朋友无障碍全英语沟通，甚至坐下来聊人生理想这种深入的话题" data-share-img="https://blog.hao123456.cn/article/re7-ai-21291027/imgs/img-0.jpg">
+    <div class="tide-share-qr-wrap"><svg xmlns="http://www.w3.org/2000/svg" class="tide-share-qr" viewBox="0 0 41 41" width="208" height="208" shape-rendering="crispEdges" role="img" aria-label="《从哑巴英语到雅思口语 7 分水平：Gemini 4 Live 每天 20 分钟的完整练法》的二维码"><rect width="41" height="41" fill="#ffffff"/><path transform="translate(4,4)" d="M0 0h7v1h-7zM8 0h2v1h-2zM11 0h1v1h-1zM14 0h4v1h-4zM20 0h2v1h-2zM23 0h1v1h-1zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h2v1h-2zM17 1h1v1h-1zM19 1h1v1h-1zM24 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM10 2h4v1h-4zM15 2h1v1h-1zM20 2h2v1h-2zM24 2h1v1h-1zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h3v1h-3zM14 3h2v1h-2zM17 3h2v1h-2zM20 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h5v1h-5zM14 4h1v1h-1zM18 4h7v1h-7zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h4v1h-4zM13 5h2v1h-2zM16 5h2v1h-2zM19 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM8 7h1v1h-1zM11 7h1v1h-1zM14 7h4v1h-4zM21 7h2v1h-2zM0 8h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM16 8h4v1h-4zM21 8h2v1h-2zM24 8h6v1h-6zM32 8h1v1h-1zM0 9h2v1h-2zM3 9h3v1h-3zM7 9h1v1h-1zM9 9h2v1h-2zM12 9h5v1h-5zM18 9h1v1h-1zM20 9h1v1h-1zM23 9h3v1h-3zM29 9h3v1h-3zM0 10h3v1h-3zM4 10h1v1h-1zM6 10h2v1h-2zM10 10h1v1h-1zM12 10h1v1h-1zM15 10h3v1h-3zM21 10h4v1h-4zM29 10h1v1h-1zM0 11h3v1h-3zM5 11h1v1h-1zM7 11h2v1h-2zM10 11h1v1h-1zM14 11h1v1h-1zM16 11h3v1h-3zM20 11h2v1h-2zM24 11h2v1h-2zM31 11h1v1h-1zM1 12h2v1h-2zM5 12h3v1h-3zM9 12h6v1h-6zM18 12h4v1h-4zM26 12h1v1h-1zM28 12h2v1h-2zM32 12h1v1h-1zM1 13h2v1h-2zM5 13h1v1h-1zM7 13h2v1h-2zM10 13h2v1h-2zM13 13h1v1h-1zM16 13h2v1h-2zM19 13h1v1h-1zM22 13h4v1h-4zM27 13h1v1h-1zM29 13h1v1h-1zM0 14h2v1h-2zM4 14h4v1h-4zM9 14h1v1h-1zM11 14h1v1h-1zM13 14h1v1h-1zM16 14h1v1h-1zM18 14h2v1h-2zM21 14h6v1h-6zM28 14h1v1h-1zM30 14h2v1h-2zM1 15h1v1h-1zM8 15h2v1h-2zM11 15h1v1h-1zM13 15h1v1h-1zM17 15h1v1h-1zM19 15h3v1h-3zM23 15h1v1h-1zM25 15h2v1h-2zM0 16h2v1h-2zM3 16h1v1h-1zM6 16h2v1h-2zM9 16h1v1h-1zM12 16h1v1h-1zM15 16h3v1h-3zM21 16h2v1h-2zM24 16h1v1h-1zM26 16h1v1h-1zM28 16h2v1h-2zM31 16h1v1h-1zM1 17h1v1h-1zM3 17h3v1h-3zM8 17h4v1h-4zM15 17h4v1h-4zM20 17h1v1h-1zM23 17h1v1h-1zM25 17h1v1h-1zM29 17h3v1h-3zM0 18h1v1h-1zM4 18h4v1h-4zM10 18h2v1h-2zM13 18h3v1h-3zM18 18h1v1h-1zM20 18h5v1h-5zM26 18h2v1h-2zM29 18h1v1h-1zM31 18h1v1h-1zM1 19h5v1h-5zM10 19h7v1h-7zM19 19h1v1h-1zM21 19h2v1h-2zM24 19h2v1h-2zM27 19h1v1h-1zM0 20h1v1h-1zM2 20h1v1h-1zM6 20h1v1h-1zM8 20h2v1h-2zM12 20h1v1h-1zM16 20h1v1h-1zM19 20h3v1h-3zM23 20h1v1h-1zM25 20h2v1h-2zM28 20h2v1h-2zM0 21h1v1h-1zM3 21h3v1h-3zM7 21h1v1h-1zM11 21h1v1h-1zM13 21h1v1h-1zM18 21h8v1h-8zM30 21h2v1h-2zM2 22h1v1h-1zM4 22h1v1h-1zM6 22h2v1h-2zM9 22h2v1h-2zM12 22h4v1h-4zM20 22h1v1h-1zM23 22h1v1h-1zM29 22h3v1h-3zM2 23h1v1h-1zM4 23h2v1h-2zM10 23h1v1h-1zM12 23h2v1h-2zM15 23h7v1h-7zM26 23h1v1h-1zM28 23h1v1h-1zM32 23h1v1h-1zM0 24h2v1h-2zM6 24h1v1h-1zM9 24h3v1h-3zM14 24h1v1h-1zM17 24h1v1h-1zM21 24h1v1h-1zM24 24h5v1h-5zM31 24h2v1h-2zM8 25h1v1h-1zM12 25h5v1h-5zM18 25h1v1h-1zM20 25h1v1h-1zM22 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h2v1h-2zM0 26h7v1h-7zM8 26h3v1h-3zM14 26h2v1h-2zM17 26h1v1h-1zM22 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h2v1h-2zM31 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h1v1h-1zM11 27h4v1h-4zM17 27h3v1h-3zM21 27h2v1h-2zM24 27h1v1h-1zM28 27h1v1h-1zM31 27h2v1h-2zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM8 28h2v1h-2zM12 28h4v1h-4zM18 28h4v1h-4zM24 28h6v1h-6zM31 28h2v1h-2zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM12 29h1v1h-1zM16 29h2v1h-2zM20 29h1v1h-1zM22 29h1v1h-1zM24 29h1v1h-1zM26 29h5v1h-5zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM10 30h5v1h-5zM16 30h1v1h-1zM18 30h1v1h-1zM20 30h3v1h-3zM24 30h1v1h-1zM26 30h3v1h-3zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h2v1h-2zM17 31h1v1h-1zM19 31h3v1h-3zM24 31h3v1h-3zM29 31h1v1h-1zM0 32h7v1h-7zM8 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM15 32h1v1h-1zM17 32h3v1h-3zM21 32h1v1h-1zM24 32h1v1h-1zM26 32h1v1h-1zM29 32h1v1h-1zM32 32h1v1h-1z" fill="#000000"/></svg></div>
+    <p class="tide-share-title">从哑巴英语到雅思口语 7 分水平：Gemini 4 Live 每天 20 分钟的完整练法</p>
+    <p class="tide-share-url">https://blog.hao123456.cn/article/re7-ai-21291027/</p>
+    <div class="tide-share-actions">
+      <button class="tide-share-act" type="button" data-share-copy>复制链接</button>
+      <button class="tide-share-act" type="button" data-share-native hidden>系统分享</button>
+    </div>
+    <p class="tide-share-note" data-share-note hidden></p>
+  </div>
+</div>
+  <script id="tide-share-script">
+(function () {
+  function panel() { return document.getElementById('tide-share-panel'); }
+  function inner() { return document.getElementById('tide-share-panel-inner'); }
+
+  // 面板里的内容会随文章换（列表页就地打开时），所以每样东西都现读。
+  function shareData() {
+    var box = inner();
+    if (!box) return { url: location.href.split('#')[0], title: document.title, desc: '', img: '' };
+    return {
+      url: box.getAttribute('data-share-url') || location.href.split('#')[0],
+      title: box.getAttribute('data-share-title') || document.title,
+      desc: box.getAttribute('data-share-desc') || '',
+      img: box.getAttribute('data-share-img') || ''
+    };
+  }
+
+  function isWeChat() {
+    return /MicroMessenger/i.test(navigator.userAgent || '');
+  }
+
+  function note(text) {
+    var el = document.querySelector('[data-share-note]');
+    if (!el) return;
+    if (!text) { el.hidden = true; el.textContent = ''; return; }
+    el.hidden = false;
+    el.textContent = text;
+  }
+
+  function place(btn) {
+    var p = panel();
+    if (!p || !btn) return;
+    p.style.top = Math.round(btn.getBoundingClientRect().bottom + 8) + 'px';
+    var left = Math.round(btn.getBoundingClientRect().left);
+    var max = window.innerWidth - p.offsetWidth - 12;
+    p.style.left = Math.max(12, Math.min(left, max)) + 'px';
+  }
+
+  function close() {
+    var p = panel();
+    if (p) p.hidden = true;
+  }
+
+  // ---- 微信 JS-SDK ------------------------------------------------------------
+  //
+  // 只有在微信里、而且服务端配好了公众号凭据时才有这一层。
+  // 脚本按需加载：别的访客不会碰到 res.wx.qq.com。
+
+  function loadWx() {
+    return new Promise(function (resolve) {
+      if (window.wx) return resolve(window.wx);
+      var s = document.createElement('script');
+      s.src = 'https://res.wx.qq.com/open/js/jweixin-1.6.0.js';
+      s.onload = function () { resolve(window.wx || null); };
+      s.onerror = function () { resolve(null); };
+      document.head.appendChild(s);
+    });
+  }
+
+  function configWx(wx, url) {
+    return new Promise(function (resolve) {
+      var settled = false;
+      var done = function (ok) { if (!settled) { settled = true; resolve(ok); } };
+      wx.config({
+        appId: url.appId,
+        timestamp: url.timestamp,
+        nonceStr: url.nonceStr,
+        url: url.url,
+        signature: url.signature,
+        jsApiList: ['updateAppMessageShareData', 'updateTimelineShareData']
+      });
+      wx.ready(function () { done(true); });
+      wx.error(function () { done(false); });
+      // 微信不回调的时候不能一直等着。
+      setTimeout(function () { done(false); }, 3000);
+    });
+  }
+
+  function prepareWeChat() {
+    if (!isWeChat()) return;
+    var pageUrl = location.href.split('#')[0];
+    note('在微信里：点右上角 ··· → 分享到朋友圈');
+    loadWx().then(function (wx) {
+      if (!wx) return null;
+      return fetch('/api/wechat/jsapi?url=' + encodeURIComponent(pageUrl))
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .catch(function () { return null; })
+        .then(function (cfg) {
+          if (!cfg || !cfg.appId) return null;
+          return configWx(wx, cfg).then(function (ok) { return ok ? cfg : null; });
+        });
+    }).then(function (cfg) {
+      if (!cfg) return;
+      var d = shareData();
+      // 朋友圈卡片只认标题、链接与缩略图；摘要只有转发给好友时才有。
+      wx.updateAppMessageShareData({
+        title: d.title, desc: d.desc, link: d.url, imgUrl: d.img
+      });
+      wx.updateTimelineShareData({ title: d.title, link: d.url, imgUrl: d.img });
+      note('卡片已经备好：点右上角 ··· → 分享到朋友圈');
+    }).catch(function () {});
+  }
+
+  function prepareNative() {
+    var btn = document.querySelector('[data-share-native]');
+    if (!btn) return;
+    if (navigator.share) btn.hidden = false;
+  }
+
+  function open(btn) {
+    var p = panel();
+    if (!p) return;
+    p.hidden = false;
+    place(btn);
+    note('');
+    prepareNative();
+    prepareWeChat();
+  }
+
+  function toggle(btn) {
+    var p = panel();
+    if (!p) return;
+    if (p.hidden) open(btn);
+    else close();
+  }
+
+  function copy(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    // 老浏览器没有 clipboard API：用一个临时 textarea 兜底。
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      if (ok) resolve();
+      else reject(new Error('copy failed'));
+    });
+  }
+
+  document.addEventListener('click', function (ev) {
+    var el = ev.target;
+    var toggleBtn = el.closest ? el.closest('[data-share-toggle]') : null;
+    if (toggleBtn) {
+      toggle(toggleBtn);
+      ev.preventDefault();
+      return;
+    }
+    var copyBtn = el.closest ? el.closest('[data-share-copy]') : null;
+    if (copyBtn) {
+      copy(shareData().url).then(function () {
+        note('链接已复制。');
+      }).catch(function () {
+        note('复制没成功 —— 长按上面的地址手动复制。');
+      });
+      ev.preventDefault();
+      return;
+    }
+    var nativeBtn = el.closest ? el.closest('[data-share-native]') : null;
+    if (nativeBtn) {
+      var d = shareData();
+      if (navigator.share) {
+        navigator.share({ title: d.title, text: d.desc || undefined, url: d.url })
+          .catch(function () {});
+      }
+      ev.preventDefault();
+      return;
+    }
+    var p = panel();
+    if (p && !p.hidden && !el.closest('.tide-share-panel')) close();
+  });
+
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') close();
+  });
+
+  window.addEventListener('resize', function () { close(); });
+
+  window.tideShare = { open: open, close: close, toggle: toggle, data: shareData };
+})();
+</script>
   <script>(function () {
   function tideListPane() {
     // 记住本页的真实地址（replaceState 会改 location.href）——后续点击的
@@ -519,6 +796,21 @@
         Array.prototype.slice.call(srcToc.childNodes).forEach(function (n) {
           tocHost.appendChild(document.importNode(n, true));
         });
+      }
+      // 分享面板也在 pane 外面，里面装的是当前这篇文章的二维码与地址。
+      // 打开别的文章时把它一起换掉 —— 不然分享出去的会是上一篇。
+      // 地址、标题、封面在 inner 自己的 data-* 属性上，innerHTML 换不掉，
+      // 得一个个搬过去。
+      var srcShare = doc.getElementById('tide-share-panel-inner');
+      var hostShare = document.getElementById('tide-share-panel-inner');
+      if (srcShare && hostShare) {
+        hostShare.innerHTML = srcShare.innerHTML;
+        ['data-share-url', 'data-share-title', 'data-share-desc', 'data-share-img']
+          .forEach(function (name) {
+            var v = srcShare.getAttribute(name);
+            if (v === null) hostShare.removeAttribute(name);
+            else hostShare.setAttribute(name, v);
+          });
       }
       if (window.tideTocSpy) window.tideTocSpy();
     };

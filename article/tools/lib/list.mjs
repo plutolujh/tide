@@ -7,6 +7,7 @@ import { safeUrl } from "./sanitize.mjs";
 import { THEME_SCRIPT } from "./render.mjs";
 import { TOC_SPY_SCRIPT, PANE_SCRIPT, DIVIDER_SCRIPT } from "./pane.mjs";
 import { READER_STYLE, READER_PANEL, READER_BUTTON, READER_SCRIPT } from "./reader.mjs";
+import { SHARE_STYLE, SHARE_BUTTON, SHARE_SCRIPT, sharePanelHtml } from "./share.mjs";
 import { navToolsHtml, NAV_EMPTY_HTML, NAV_SEARCH_SCRIPT } from "./navsearch.mjs";
 
 const BLOG = "https://blog.hao123456.cn";
@@ -169,6 +170,14 @@ export function renderListPage(articles) {
   const groups = groupByAuthor(articles);
   const items = groups.map(groupHtml).join("\n");
   const tools = navToolsHtml({ total: articles.length, authors: groups.length });
+  // 列表页自己的分享内容：还没打开文章时分享的是这个索引页。
+  // 打开了一篇文章，lib/pane.mjs 会把文章页那块内容换过来。
+  const sharePanel = sharePanelHtml({
+    title: "潮汐 · 文章",
+    url: `${BLOG}/article/`,
+    desc: "潮汐「文章」区 —— X 上的好文，转成静态页面读。",
+    img: "",
+  });
 
   return template
     .replace("{{TITLE}}", () => "潮汐 · 文章")
@@ -181,6 +190,10 @@ export function renderListPage(articles) {
     .replace("{{READER_BUTTON}}", () => READER_BUTTON)
     .replace("{{READER_PANEL}}", () => READER_PANEL)
     .replace("{{READER_SCRIPT}}", () => READER_SCRIPT)
+    .replace("{{SHARE_STYLE}}", () => SHARE_STYLE)
+    .replace("{{SHARE_BUTTON}}", () => SHARE_BUTTON)
+    .replace("{{SHARE_PANEL}}", () => sharePanel)
+    .replace("{{SHARE_SCRIPT}}", () => SHARE_SCRIPT)
     .replace("{{TOC_SPY}}", () => TOC_SPY_SCRIPT)
     .replace("{{PANE_SCRIPT}}", () => PANE_SCRIPT)
     .replace("{{DIVIDER_SCRIPT}}", () => DIVIDER_SCRIPT)

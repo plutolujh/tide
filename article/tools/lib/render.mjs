@@ -6,6 +6,7 @@ import { safeUrl } from "./sanitize.mjs";
 import { sourceLabel } from "./meta.mjs";
 import { TOC_SPY_SCRIPT, PANE_SCRIPT, DIVIDER_SCRIPT } from "./pane.mjs";
 import { READER_STYLE, READER_PANEL, READER_BUTTON, READER_SCRIPT } from "./reader.mjs";
+import { SHARE_STYLE, SHARE_BUTTON, SHARE_SCRIPT, sharePanelHtml } from "./share.mjs";
 import { navToolsHtml, NAV_EMPTY_HTML, NAV_SEARCH_SCRIPT } from "./navsearch.mjs";
 
 // 与潮汐主站同一份字体。
@@ -55,6 +56,7 @@ function topbar() {
       <a href="/article/">文章</a>
       <a href="/article/feed.xml">RSS</a>
       <span class="tide-topbar-spacer"></span>
+      ${SHARE_BUTTON}
       ${READER_BUTTON}
     </nav>`;
 }
@@ -195,6 +197,7 @@ export function renderArticlePage({ html, meta, toc = null, groups = [], total =
     `<script type="application/ld+json">${ldJson}</script>`,
     THEME_SCRIPT,
     READER_STYLE,
+    SHARE_STYLE,
     TOC_SPY_SCRIPT,
   ]
     .filter(Boolean)
@@ -239,12 +242,22 @@ export function renderArticlePage({ html, meta, toc = null, groups = [], total =
     return `<body${withClass}>\n  ${topbar()}\n  <div class="tide-layout two-column">${aside}\n    <div class="tide-divider" id="tide-divider" role="separator" aria-label="拖动调整左右栏比例"></div>\n    <section class="tide-pane" id="tide-pane" aria-live="polite">\n      <div class="tide-pane-body">${details}`;
   });
 
-  // 面板与它的脚本放在页脚之后 —— 页脚之前那一段是安全闸的扫描区间，
+  // 面板与它们的脚本放在页脚之后 —— 页脚之前那一段是安全闸的扫描区间，
   // 面板里的 <button> 落在那里会被当成第三方内容拦下来。
+  //
+  // 分享面板装的是这篇文章自己的东西：标题、地址、二维码、封面。
+  // 列表页就地打开一篇文章时，lib/pane.mjs 会把文章页这块内容换过去。
+  const sharePanel = sharePanelHtml({
+    title: meta.title || "",
+    url: meta.url || "",
+    desc: meta.excerpt || "",
+    img: cover || "",
+  });
+
   out = out.replace(
     "</body>",
     () =>
-      `      ${footer(meta)}\n      </div>\n    </section>\n  </div>\n  ${onPage}\n  ${READER_PANEL}\n  ${READER_SCRIPT}\n  ${PANE_SCRIPT}\n  ${DIVIDER_SCRIPT}\n  ${NAV_SEARCH_SCRIPT}\n</body>`
+      `      ${footer(meta)}\n      </div>\n    </section>\n  </div>\n  ${onPage}\n  ${READER_PANEL}\n  ${READER_SCRIPT}\n  ${sharePanel}\n  ${SHARE_SCRIPT}\n  ${PANE_SCRIPT}\n  ${DIVIDER_SCRIPT}\n  ${NAV_SEARCH_SCRIPT}\n</body>`
   );
 
   out = out.replace(/<html\b([^>]*)>/, (m, attrs) =>

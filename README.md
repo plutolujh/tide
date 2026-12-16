@@ -59,6 +59,30 @@ SYNC_TOKEN=你的同步触发口令
 > 生产环境的密钥文件放在 `/etc/tide/tide.env`，在 nginx 的 document root
 > 之外，web 服务器永远读不到它。
 
+### 微信分享（可选）
+
+文章页顶栏的「分享」按钮有三层：微信里用 JS-SDK 把分享卡片预置好，手机上
+拉起系统分享面板，其它地方给二维码加复制链接。前两层里只有微信那一层需要
+公众号凭据 —— 没有它，微信里的分享会退回到「点右上角 ··· → 分享到朋友圈」
+的提示，二维码那一层照常工作。
+
+配上凭据需要三件事：
+
+1. 公众号后台拿 AppID 与 Secret，填进 `/etc/tide/tide.env`：
+
+   ```env
+   WECHAT_APPID=wx1234567890abcdef
+   WECHAT_SECRET=你的appsecret
+   ```
+
+2. 把 `blog.hao123456.cn` 加进公众号后台的「JS 接口安全域名」，并把后台给的
+   `MP_verify_XXXX.txt` 放到站点根目录（`/var/www/tide/MP_verify_XXXX.txt`）。
+
+3. 重启 `blog-sync-server`（`systemctl restart blog-sync-server`）。
+
+配好之后 `/api/wechat/jsapi` 会返回签名；没配的时候它返回 404，页面自动
+降级，其它功能不受影响。
+
 ---
 
 ## 使用方法

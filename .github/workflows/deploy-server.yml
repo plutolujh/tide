@@ -60,10 +60,20 @@ jobs:
       SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
       MINIMAX_API_KEY: ${{ secrets.MINIMAX_API_KEY }}
       SYNC_TOKEN: ${{ secrets.SYNC_TOKEN }}
+      # Optional: WeChat JS-SDK credentials for the share button. Absent ->
+      # /api/wechat/jsapi answers 404 and the page falls back to the QR code.
+      WECHAT_APPID: ${{ secrets.WECHAT_APPID }}
+      WECHAT_SECRET: ${{ secrets.WECHAT_SECRET }}
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      # The runtime source has its own tests. The WeChat JS-SDK signing
+      # (lib/wechat.js) is easy to break silently: a wrong signature does not
+      # throw, it just leaves the share card empty.
+      - name: Run runtime tests
+        run: node --test lib/*.test.mjs
 
       - name: Prepare SSH
         run: |
@@ -83,6 +93,11 @@ jobs:
             printf 'SUPABASE_KEY=%s\n' "$SUPABASE_KEY"
             printf 'MINIMAX_API_KEY=%s\n' "$MINIMAX_API_KEY"
             printf 'SYNC_TOKEN=%s\n' "$SYNC_TOKEN"
+            # Optional: empty when the secret is not set. The sync server
+            # treats a missing AppID as "wechat sharing is not configured"
+            # and answers 404 -- the page falls back to the QR code.
+            printf 'WECHAT_APPID=%s\n' "$WECHAT_APPID"
+            printf 'WECHAT_SECRET=%s\n' "$WECHAT_SECRET"
           } > "$RUNNER_TEMP/tide.env"
           echo "assembled $RUNNER_TEMP/tide.env ($(wc -c < "$RUNNER_TEMP/tide.env") bytes)"
 

@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { dangerousIn } from "../tools/lib/sanitize.mjs";
 import { groupByAuthor } from "../tools/lib/list.mjs";
 import { escapeHtml } from "../tools/lib/text.mjs";
+import { decodeModules, modulesFromSvg } from "./helpers/qr-decode.mjs";
 
 const root = new URL("../../article/", import.meta.url).pathname;
 const manifest = JSON.parse(readFileSync(join(root, "articles.json"), "utf8"));
@@ -172,5 +173,30 @@ test("no published page keeps a colour the palette doesn't know", () => {
       ]),
     ];
     assert.deepEqual(unmapped, [], `${dir} 的样式里还留着没换掉的颜色`);
+  }
+});
+
+test("every published page carries a share button pointing at its own address", () => {
+  for (const a of manifest.articles) {
+    const page = readFileSync(join(root, a.slug, "index.html"), "utf8");
+    assert.ok(page.includes("data-share-toggle"), `${a.slug} 缺分享按钮`);
+    assert.ok(
+      page.includes(`data-share-url="${a.url}"`),
+      `${a.slug} 的分享地址和清单对不上`
+    );
+  }
+  const list = readFileSync(join(root, "index.html"), "utf8");
+  assert.ok(list.includes("data-share-toggle"), "列表页缺分享按钮");
+});
+
+test("every published page's QR scans back to its own address", () => {
+  // 页面上贴的二维码必须扫得出这篇文章的地址 —— 扫不出是最难发现的错，
+  // 页面看上去一切正常。
+  for (const a of manifest.articles) {
+    const page = readFileSync(join(root, a.slug, "index.html"), "utf8");
+    const svg = page.match(/<svg[^>]*class="tide-share-qr"[\s\S]*?<\/svg>/);
+    assert.ok(svg, `${a.slug} 的页面里没有二维码`);
+    const decoded = decodeModules(modulesFromSvg(svg[0]));
+    assert.equal(decoded.text, a.url, `${a.slug} 的二维码扫出来是别的东西`);
   }
 });

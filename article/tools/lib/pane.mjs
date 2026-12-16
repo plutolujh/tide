@@ -105,6 +105,21 @@ export const PANE_SCRIPT = `<script>(function () {
           tocHost.appendChild(document.importNode(n, true));
         });
       }
+      // 分享面板也在 pane 外面，里面装的是当前这篇文章的二维码与地址。
+      // 打开别的文章时把它一起换掉 —— 不然分享出去的会是上一篇。
+      // 地址、标题、封面在 inner 自己的 data-* 属性上，innerHTML 换不掉，
+      // 得一个个搬过去。
+      var srcShare = doc.getElementById('tide-share-panel-inner');
+      var hostShare = document.getElementById('tide-share-panel-inner');
+      if (srcShare && hostShare) {
+        hostShare.innerHTML = srcShare.innerHTML;
+        ['data-share-url', 'data-share-title', 'data-share-desc', 'data-share-img']
+          .forEach(function (name) {
+            var v = srcShare.getAttribute(name);
+            if (v === null) hostShare.removeAttribute(name);
+            else hostShare.setAttribute(name, v);
+          });
+      }
       if (window.tideTocSpy) window.tideTocSpy();
     };
     var load = function (el) {

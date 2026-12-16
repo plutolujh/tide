@@ -8,6 +8,7 @@ import express from 'express';
 import { spawn } from 'child_process';
 import { createHash, timingSafeEqual } from 'crypto';
 import { loadEnv } from './lib/env.js';
+import { jsapiResponse } from './lib/wechat.js';
 
 const app = express();
 const PORT = 3001;
@@ -93,6 +94,23 @@ app.post('/api/sync', authenticate, (req, res) => {
 // Health check
 app.get('/health', (req, res) => {
   res.json({ status: 'ok' });
+});
+
+// 微信 JS-SDK 签名。
+//
+// 页面上点了「分享」、又确实在微信里时，会来问一份签名，好在 wx.config 里
+// 把分享卡片（标题、封面）预置好。没有配公众号凭据时这个接口是 404 ——
+// 页面自动退回到二维码那一层，不影响别人浏览。
+app.get('/api/wechat/jsapi', async (req, res) => {
+  const out = await jsapiResponse({
+    url: String(req.query.url || ''),
+    appId: env.WECHAT_APPID,
+    secret: env.WECHAT_SECRET,
+  });
+  if (out.status !== 200) {
+    console.error(`[wechat] ${out.status} ${out.body.error}`);
+  }
+  res.status(out.status).json(out.body);
 });
 
 // NOTE: the Cloudflare Web Analytics proxy used to live here.

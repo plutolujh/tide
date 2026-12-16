@@ -100,6 +100,82 @@
   background: var(--accent-dim);
 }
 </style>
+    <style id="tide-share-style">
+/* 分享面板 —— 与阅读面板同一套配色 */
+.tide-share-btn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  padding: 4px 10px;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+.tide-share-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+.tide-share-panel {
+  position: fixed;
+  z-index: 100;
+  width: 252px;
+  padding: 16px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 14px 44px rgba(0, 0, 0, 0.35);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-align: center;
+}
+.tide-share-panel[hidden] { display: none; }
+.tide-share-qr-wrap {
+  display: inline-block;
+  padding: 8px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  line-height: 0;
+}
+.tide-share-qr { display: block; width: 176px; height: 176px; }
+.tide-share-title {
+  margin: 12px 0 4px;
+  color: var(--text-primary);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.tide-share-url {
+  margin: 0 0 12px;
+  color: var(--text-tertiary);
+  font-size: 10px;
+  line-height: 1.5;
+  word-break: break-all;
+}
+.tide-share-actions { display: flex; gap: 8px; justify-content: center; }
+.tide-share-act {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 11px;
+  padding: 5px 12px;
+  transition: color var(--transition-fast), border-color var(--transition-fast),
+    background var(--transition-fast);
+}
+.tide-share-act:hover { color: var(--accent); border-color: var(--accent); }
+.tide-share-act[hidden] { display: none; }
+.tide-share-note {
+  margin: 12px 0 0;
+  color: var(--text-tertiary);
+  font-size: 10px;
+  line-height: 1.7;
+  text-align: left;
+}
+.tide-share-note[hidden] { display: none; }
+</style>
     <script>(function () {
   function init() {
     if (window.tideTocObserver) {
@@ -138,6 +214,7 @@
       <a href="/article/">文章</a>
       <a href="/article/feed.xml">RSS</a>
       <span class="tide-topbar-spacer"></span>
+      <button class="tide-share-btn" type="button" data-share-toggle>分享</button>
       <button class="tide-reader-btn" type="button" data-reader-toggle>阅读</button>
     </nav>
   <div class="tide-layout two-column"><aside class="tide-sidebar">
@@ -487,6 +564,206 @@ rust:        190 bytes        ← fingerprint" data-show-line-number="false" sty
   }
 })();
 </script>
+  <div class="tide-share-panel" id="tide-share-panel" hidden>
+  <div class="tide-share-panel-inner" id="tide-share-panel-inner" data-share-url="https://blog.hao123456.cn/article/migrating-api-to-rust/" data-share-title="Migrating our Messages API to Rust" data-share-desc="Many problems have a generator–verifier gap: it’s often far easier to verify that a solution is correct than to come up" data-share-img="https://blog.hao123456.cn/article/migrating-api-to-rust/imgs/img-016-faac348155bf01d5c59ab38cbd05294eb2fa8197.jpg">
+    <div class="tide-share-qr-wrap"><svg xmlns="http://www.w3.org/2000/svg" class="tide-share-qr" viewBox="0 0 41 41" width="208" height="208" shape-rendering="crispEdges" role="img" aria-label="《Migrating our Messages API to Rust》的二维码"><rect width="41" height="41" fill="#ffffff"/><path transform="translate(4,4)" d="M0 0h7v1h-7zM12 0h2v1h-2zM16 0h1v1h-1zM19 0h1v1h-1zM21 0h1v1h-1zM23 0h1v1h-1zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM10 1h6v1h-6zM20 1h2v1h-2zM24 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM13 2h1v1h-1zM15 2h2v1h-2zM20 2h4v1h-4zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h2v1h-2zM11 3h1v1h-1zM14 3h4v1h-4zM20 3h1v1h-1zM22 3h3v1h-3zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h2v1h-2zM11 4h3v1h-3zM15 4h1v1h-1zM19 4h2v1h-2zM22 4h2v1h-2zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h3v1h-3zM12 5h1v1h-1zM15 5h3v1h-3zM21 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM8 7h1v1h-1zM12 7h1v1h-1zM14 7h2v1h-2zM18 7h2v1h-2zM21 7h1v1h-1zM0 8h1v1h-1zM2 8h5v1h-5zM11 8h1v1h-1zM13 8h6v1h-6zM20 8h1v1h-1zM22 8h3v1h-3zM26 8h5v1h-5zM0 9h1v1h-1zM3 9h1v1h-1zM8 9h1v1h-1zM10 9h2v1h-2zM16 9h1v1h-1zM18 9h2v1h-2zM21 9h1v1h-1zM23 9h2v1h-2zM26 9h2v1h-2zM29 9h2v1h-2zM32 9h1v1h-1zM3 10h1v1h-1zM5 10h3v1h-3zM9 10h2v1h-2zM12 10h1v1h-1zM15 10h1v1h-1zM17 10h2v1h-2zM21 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM0 11h2v1h-2zM3 11h3v1h-3zM7 11h2v1h-2zM10 11h1v1h-1zM14 11h1v1h-1zM20 11h2v1h-2zM23 11h1v1h-1zM25 11h1v1h-1zM28 11h4v1h-4zM0 12h1v1h-1zM2 12h1v1h-1zM4 12h3v1h-3zM8 12h1v1h-1zM10 12h1v1h-1zM12 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1zM22 12h1v1h-1zM24 12h2v1h-2zM27 12h3v1h-3zM31 12h1v1h-1zM0 13h2v1h-2zM4 13h1v1h-1zM8 13h1v1h-1zM13 13h5v1h-5zM19 13h3v1h-3zM23 13h4v1h-4zM29 13h1v1h-1zM31 13h2v1h-2zM1 14h1v1h-1zM3 14h5v1h-5zM9 14h1v1h-1zM11 14h1v1h-1zM17 14h1v1h-1zM20 14h2v1h-2zM25 14h5v1h-5zM31 14h1v1h-1zM0 15h1v1h-1zM3 15h2v1h-2zM9 15h2v1h-2zM16 15h1v1h-1zM18 15h1v1h-1zM20 15h4v1h-4zM25 15h3v1h-3zM29 15h2v1h-2zM0 16h1v1h-1zM4 16h1v1h-1zM6 16h2v1h-2zM9 16h2v1h-2zM13 16h1v1h-1zM16 16h2v1h-2zM19 16h2v1h-2zM22 16h1v1h-1zM24 16h2v1h-2zM27 16h2v1h-2zM32 16h1v1h-1zM1 17h5v1h-5zM9 17h1v1h-1zM11 17h1v1h-1zM14 17h1v1h-1zM16 17h1v1h-1zM18 17h2v1h-2zM23 17h1v1h-1zM26 17h2v1h-2zM29 17h2v1h-2zM32 17h1v1h-1zM0 18h5v1h-5zM6 18h2v1h-2zM10 18h2v1h-2zM13 18h1v1h-1zM15 18h2v1h-2zM20 18h2v1h-2zM25 18h1v1h-1zM27 18h2v1h-2zM30 18h2v1h-2zM2 19h1v1h-1zM4 19h2v1h-2zM10 19h2v1h-2zM13 19h1v1h-1zM15 19h1v1h-1zM18 19h2v1h-2zM21 19h3v1h-3zM27 19h4v1h-4zM4 20h1v1h-1zM6 20h2v1h-2zM9 20h1v1h-1zM11 20h2v1h-2zM14 20h5v1h-5zM23 20h3v1h-3zM28 20h2v1h-2zM31 20h2v1h-2zM0 21h4v1h-4zM5 21h1v1h-1zM11 21h1v1h-1zM15 21h1v1h-1zM18 21h2v1h-2zM23 21h1v1h-1zM26 21h1v1h-1zM29 21h1v1h-1zM32 21h1v1h-1zM0 22h1v1h-1zM5 22h2v1h-2zM13 22h1v1h-1zM15 22h4v1h-4zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM28 22h4v1h-4zM0 23h1v1h-1zM2 23h4v1h-4zM7 23h2v1h-2zM11 23h2v1h-2zM14 23h2v1h-2zM19 23h5v1h-5zM26 23h1v1h-1zM29 23h2v1h-2zM0 24h1v1h-1zM2 24h1v1h-1zM5 24h2v1h-2zM8 24h1v1h-1zM12 24h1v1h-1zM15 24h1v1h-1zM17 24h1v1h-1zM19 24h2v1h-2zM23 24h6v1h-6zM32 24h1v1h-1zM8 25h2v1h-2zM11 25h3v1h-3zM16 25h4v1h-4zM22 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM32 25h1v1h-1zM0 26h7v1h-7zM9 26h2v1h-2zM14 26h4v1h-4zM21 26h4v1h-4zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h2v1h-2zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM11 27h1v1h-1zM14 27h1v1h-1zM16 27h1v1h-1zM19 27h1v1h-1zM21 27h4v1h-4zM28 27h5v1h-5zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM8 28h7v1h-7zM18 28h1v1h-1zM22 28h1v1h-1zM24 28h6v1h-6zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM8 29h2v1h-2zM11 29h3v1h-3zM15 29h8v1h-8zM24 29h2v1h-2zM28 29h1v1h-1zM31 29h2v1h-2zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM8 30h4v1h-4zM13 30h1v1h-1zM17 30h1v1h-1zM21 30h1v1h-1zM23 30h1v1h-1zM26 30h2v1h-2zM29 30h2v1h-2zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h5v1h-5zM16 31h1v1h-1zM18 31h1v1h-1zM20 31h3v1h-3zM26 31h1v1h-1zM28 31h3v1h-3zM0 32h7v1h-7zM8 32h2v1h-2zM11 32h1v1h-1zM17 32h2v1h-2zM20 32h1v1h-1zM23 32h3v1h-3zM27 32h1v1h-1zM31 32h1v1h-1z" fill="#000000"/></svg></div>
+    <p class="tide-share-title">Migrating our Messages API to Rust</p>
+    <p class="tide-share-url">https://blog.hao123456.cn/article/migrating-api-to-rust/</p>
+    <div class="tide-share-actions">
+      <button class="tide-share-act" type="button" data-share-copy>复制链接</button>
+      <button class="tide-share-act" type="button" data-share-native hidden>系统分享</button>
+    </div>
+    <p class="tide-share-note" data-share-note hidden></p>
+  </div>
+</div>
+  <script id="tide-share-script">
+(function () {
+  function panel() { return document.getElementById('tide-share-panel'); }
+  function inner() { return document.getElementById('tide-share-panel-inner'); }
+
+  // 面板里的内容会随文章换（列表页就地打开时），所以每样东西都现读。
+  function shareData() {
+    var box = inner();
+    if (!box) return { url: location.href.split('#')[0], title: document.title, desc: '', img: '' };
+    return {
+      url: box.getAttribute('data-share-url') || location.href.split('#')[0],
+      title: box.getAttribute('data-share-title') || document.title,
+      desc: box.getAttribute('data-share-desc') || '',
+      img: box.getAttribute('data-share-img') || ''
+    };
+  }
+
+  function isWeChat() {
+    return /MicroMessenger/i.test(navigator.userAgent || '');
+  }
+
+  function note(text) {
+    var el = document.querySelector('[data-share-note]');
+    if (!el) return;
+    if (!text) { el.hidden = true; el.textContent = ''; return; }
+    el.hidden = false;
+    el.textContent = text;
+  }
+
+  function place(btn) {
+    var p = panel();
+    if (!p || !btn) return;
+    p.style.top = Math.round(btn.getBoundingClientRect().bottom + 8) + 'px';
+    var left = Math.round(btn.getBoundingClientRect().left);
+    var max = window.innerWidth - p.offsetWidth - 12;
+    p.style.left = Math.max(12, Math.min(left, max)) + 'px';
+  }
+
+  function close() {
+    var p = panel();
+    if (p) p.hidden = true;
+  }
+
+  // ---- 微信 JS-SDK ------------------------------------------------------------
+  //
+  // 只有在微信里、而且服务端配好了公众号凭据时才有这一层。
+  // 脚本按需加载：别的访客不会碰到 res.wx.qq.com。
+
+  function loadWx() {
+    return new Promise(function (resolve) {
+      if (window.wx) return resolve(window.wx);
+      var s = document.createElement('script');
+      s.src = 'https://res.wx.qq.com/open/js/jweixin-1.6.0.js';
+      s.onload = function () { resolve(window.wx || null); };
+      s.onerror = function () { resolve(null); };
+      document.head.appendChild(s);
+    });
+  }
+
+  function configWx(wx, url) {
+    return new Promise(function (resolve) {
+      var settled = false;
+      var done = function (ok) { if (!settled) { settled = true; resolve(ok); } };
+      wx.config({
+        appId: url.appId,
+        timestamp: url.timestamp,
+        nonceStr: url.nonceStr,
+        url: url.url,
+        signature: url.signature,
+        jsApiList: ['updateAppMessageShareData', 'updateTimelineShareData']
+      });
+      wx.ready(function () { done(true); });
+      wx.error(function () { done(false); });
+      // 微信不回调的时候不能一直等着。
+      setTimeout(function () { done(false); }, 3000);
+    });
+  }
+
+  function prepareWeChat() {
+    if (!isWeChat()) return;
+    var pageUrl = location.href.split('#')[0];
+    note('在微信里：点右上角 ··· → 分享到朋友圈');
+    loadWx().then(function (wx) {
+      if (!wx) return null;
+      return fetch('/api/wechat/jsapi?url=' + encodeURIComponent(pageUrl))
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .catch(function () { return null; })
+        .then(function (cfg) {
+          if (!cfg || !cfg.appId) return null;
+          return configWx(wx, cfg).then(function (ok) { return ok ? cfg : null; });
+        });
+    }).then(function (cfg) {
+      if (!cfg) return;
+      var d = shareData();
+      // 朋友圈卡片只认标题、链接与缩略图；摘要只有转发给好友时才有。
+      wx.updateAppMessageShareData({
+        title: d.title, desc: d.desc, link: d.url, imgUrl: d.img
+      });
+      wx.updateTimelineShareData({ title: d.title, link: d.url, imgUrl: d.img });
+      note('卡片已经备好：点右上角 ··· → 分享到朋友圈');
+    }).catch(function () {});
+  }
+
+  function prepareNative() {
+    var btn = document.querySelector('[data-share-native]');
+    if (!btn) return;
+    if (navigator.share) btn.hidden = false;
+  }
+
+  function open(btn) {
+    var p = panel();
+    if (!p) return;
+    p.hidden = false;
+    place(btn);
+    note('');
+    prepareNative();
+    prepareWeChat();
+  }
+
+  function toggle(btn) {
+    var p = panel();
+    if (!p) return;
+    if (p.hidden) open(btn);
+    else close();
+  }
+
+  function copy(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    // 老浏览器没有 clipboard API：用一个临时 textarea 兜底。
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      if (ok) resolve();
+      else reject(new Error('copy failed'));
+    });
+  }
+
+  document.addEventListener('click', function (ev) {
+    var el = ev.target;
+    var toggleBtn = el.closest ? el.closest('[data-share-toggle]') : null;
+    if (toggleBtn) {
+      toggle(toggleBtn);
+      ev.preventDefault();
+      return;
+    }
+    var copyBtn = el.closest ? el.closest('[data-share-copy]') : null;
+    if (copyBtn) {
+      copy(shareData().url).then(function () {
+        note('链接已复制。');
+      }).catch(function () {
+        note('复制没成功 —— 长按上面的地址手动复制。');
+      });
+      ev.preventDefault();
+      return;
+    }
+    var nativeBtn = el.closest ? el.closest('[data-share-native]') : null;
+    if (nativeBtn) {
+      var d = shareData();
+      if (navigator.share) {
+        navigator.share({ title: d.title, text: d.desc || undefined, url: d.url })
+          .catch(function () {});
+      }
+      ev.preventDefault();
+      return;
+    }
+    var p = panel();
+    if (p && !p.hidden && !el.closest('.tide-share-panel')) close();
+  });
+
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') close();
+  });
+
+  window.addEventListener('resize', function () { close(); });
+
+  window.tideShare = { open: open, close: close, toggle: toggle, data: shareData };
+})();
+</script>
   <script>(function () {
   function tideListPane() {
     // 记住本页的真实地址（replaceState 会改 location.href）——后续点击的
@@ -545,6 +822,21 @@ rust:        190 bytes        ← fingerprint" data-show-line-number="false" sty
         Array.prototype.slice.call(srcToc.childNodes).forEach(function (n) {
           tocHost.appendChild(document.importNode(n, true));
         });
+      }
+      // 分享面板也在 pane 外面，里面装的是当前这篇文章的二维码与地址。
+      // 打开别的文章时把它一起换掉 —— 不然分享出去的会是上一篇。
+      // 地址、标题、封面在 inner 自己的 data-* 属性上，innerHTML 换不掉，
+      // 得一个个搬过去。
+      var srcShare = doc.getElementById('tide-share-panel-inner');
+      var hostShare = document.getElementById('tide-share-panel-inner');
+      if (srcShare && hostShare) {
+        hostShare.innerHTML = srcShare.innerHTML;
+        ['data-share-url', 'data-share-title', 'data-share-desc', 'data-share-img']
+          .forEach(function (name) {
+            var v = srcShare.getAttribute(name);
+            if (v === null) hostShare.removeAttribute(name);
+            else hostShare.setAttribute(name, v);
+          });
       }
       if (window.tideTocSpy) window.tideTocSpy();
     };

@@ -100,6 +100,82 @@
   background: var(--accent-dim);
 }
 </style>
+    <style id="tide-share-style">
+/* 分享面板 —— 与阅读面板同一套配色 */
+.tide-share-btn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  padding: 4px 10px;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+.tide-share-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+.tide-share-panel {
+  position: fixed;
+  z-index: 100;
+  width: 252px;
+  padding: 16px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 14px 44px rgba(0, 0, 0, 0.35);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-align: center;
+}
+.tide-share-panel[hidden] { display: none; }
+.tide-share-qr-wrap {
+  display: inline-block;
+  padding: 8px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  line-height: 0;
+}
+.tide-share-qr { display: block; width: 176px; height: 176px; }
+.tide-share-title {
+  margin: 12px 0 4px;
+  color: var(--text-primary);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.tide-share-url {
+  margin: 0 0 12px;
+  color: var(--text-tertiary);
+  font-size: 10px;
+  line-height: 1.5;
+  word-break: break-all;
+}
+.tide-share-actions { display: flex; gap: 8px; justify-content: center; }
+.tide-share-act {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 11px;
+  padding: 5px 12px;
+  transition: color var(--transition-fast), border-color var(--transition-fast),
+    background var(--transition-fast);
+}
+.tide-share-act:hover { color: var(--accent); border-color: var(--accent); }
+.tide-share-act[hidden] { display: none; }
+.tide-share-note {
+  margin: 12px 0 0;
+  color: var(--text-tertiary);
+  font-size: 10px;
+  line-height: 1.7;
+  text-align: left;
+}
+.tide-share-note[hidden] { display: none; }
+</style>
     <script>(function () {
   function init() {
     if (window.tideTocObserver) {
@@ -138,13 +214,14 @@
       <a href="/article/">文章</a>
       <a href="/article/feed.xml">RSS</a>
       <span class="tide-topbar-spacer"></span>
+      <button class="tide-share-btn" type="button" data-share-toggle>分享</button>
       <button class="tide-reader-btn" type="button" data-reader-toggle>阅读</button>
     </nav>
   <div class="tide-layout two-column"><aside class="tide-sidebar">
 <nav class="tide-sidebar-nav" id="tide-nav-index" aria-label="文章索引">
     <div class="tide-nav-tools">
       <input type="search" id="tide-nav-search" class="tide-nav-search" placeholder="搜索标题或作者" aria-label="搜索文章标题或作者" autocomplete="off">
-      <p class="tide-nav-count">39 篇文章 · 22 位作者</p>
+      <p class="tide-nav-count">40 篇文章 · 22 位作者</p>
     </div>
       <details class="tide-nav-group" data-group="0xhvdes" data-author="Hades">
         <summary class="tide-sidebar-group-title">Hades<span class="tide-group-count">1</span></summary>
@@ -248,8 +325,9 @@
         <a href="../trq212-20528098/">Using Claude Code: The Unreasonable Effectiveness of HTML</a>
       </details>
       <details class="tide-nav-group" data-group="youtube-com" data-author="YouTube" data-current="1">
-        <summary class="tide-sidebar-group-title">YouTube<span class="tide-group-count">1</span></summary>
+        <summary class="tide-sidebar-group-title">YouTube<span class="tide-group-count">2</span></summary>
         <a href="../extended-interview-anthropic-ceo-dario-amodei/" aria-current="true">Extended Interview: Anthropic CEO Dario Amodei</a>
+        <a href="../extended-interview-anthropic-ceo-dario-amodei-zh/">深度访谈：Anthropic CEO 达里奥·阿莫代</a>
       </details>
     <p class="tide-nav-empty" id="tide-nav-empty" hidden>没有匹配的文章</p>
     </nav>
@@ -494,6 +572,206 @@
   }
 })();
 </script>
+  <div class="tide-share-panel" id="tide-share-panel" hidden>
+  <div class="tide-share-panel-inner" id="tide-share-panel-inner" data-share-url="https://blog.hao123456.cn/article/extended-interview-anthropic-ceo-dario-amodei/" data-share-title="Extended Interview: Anthropic CEO Dario Amodei" data-share-desc="Dario Amodei, the man behind Anthropic&#39;s $1.5 trillion IPO, discusses AI&#39;s risks and benefits, its capacity for medical" data-share-img="https://blog.hao123456.cn/article/extended-interview-anthropic-ceo-dario-amodei/imgs/cover.jpg">
+    <div class="tide-share-qr-wrap"><svg xmlns="http://www.w3.org/2000/svg" class="tide-share-qr" viewBox="0 0 45 45" width="208" height="208" shape-rendering="crispEdges" role="img" aria-label="《Extended Interview: Anthropic CEO Dario Amodei》的二维码"><rect width="45" height="45" fill="#ffffff"/><path transform="translate(4,4)" d="M0 0h7v1h-7zM9 0h1v1h-1zM11 0h1v1h-1zM13 0h1v1h-1zM15 0h6v1h-6zM23 0h1v1h-1zM25 0h1v1h-1zM28 0h1v1h-1zM30 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM12 1h3v1h-3zM17 1h1v1h-1zM20 1h1v1h-1zM22 1h1v1h-1zM25 1h3v1h-3zM30 1h1v1h-1zM36 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM10 2h3v1h-3zM19 2h3v1h-3zM26 2h1v1h-1zM30 2h1v1h-1zM32 2h3v1h-3zM36 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h1v1h-1zM10 3h3v1h-3zM14 3h2v1h-2zM17 3h1v1h-1zM19 3h1v1h-1zM23 3h3v1h-3zM27 3h1v1h-1zM30 3h1v1h-1zM32 3h3v1h-3zM36 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h5v1h-5zM18 4h2v1h-2zM21 4h1v1h-1zM23 4h1v1h-1zM25 4h2v1h-2zM28 4h1v1h-1zM30 4h1v1h-1zM32 4h3v1h-3zM36 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h2v1h-2zM12 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM20 5h3v1h-3zM25 5h4v1h-4zM30 5h1v1h-1zM36 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h7v1h-7zM8 7h1v1h-1zM12 7h2v1h-2zM15 7h2v1h-2zM18 7h1v1h-1zM20 7h2v1h-2zM23 7h2v1h-2zM26 7h2v1h-2zM0 8h1v1h-1zM2 8h5v1h-5zM12 8h1v1h-1zM14 8h4v1h-4zM22 8h1v1h-1zM24 8h5v1h-5zM30 8h5v1h-5zM1 9h1v1h-1zM4 9h2v1h-2zM7 9h2v1h-2zM10 9h6v1h-6zM18 9h3v1h-3zM23 9h2v1h-2zM26 9h1v1h-1zM28 9h2v1h-2zM31 9h1v1h-1zM34 9h2v1h-2zM0 10h1v1h-1zM5 10h3v1h-3zM10 10h1v1h-1zM13 10h4v1h-4zM20 10h1v1h-1zM22 10h1v1h-1zM27 10h1v1h-1zM30 10h2v1h-2zM33 10h4v1h-4zM3 11h1v1h-1zM5 11h1v1h-1zM8 11h2v1h-2zM11 11h2v1h-2zM15 11h1v1h-1zM20 11h4v1h-4zM26 11h2v1h-2zM31 11h1v1h-1zM36 11h1v1h-1zM0 12h2v1h-2zM3 12h5v1h-5zM9 12h2v1h-2zM15 12h1v1h-1zM17 12h1v1h-1zM19 12h1v1h-1zM22 12h4v1h-4zM29 12h2v1h-2zM32 12h1v1h-1zM34 12h3v1h-3zM3 13h1v1h-1zM9 13h1v1h-1zM11 13h2v1h-2zM16 13h1v1h-1zM19 13h3v1h-3zM23 13h1v1h-1zM26 13h1v1h-1zM28 13h1v1h-1zM31 13h1v1h-1zM0 14h2v1h-2zM6 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM12 14h5v1h-5zM21 14h1v1h-1zM24 14h1v1h-1zM27 14h1v1h-1zM29 14h5v1h-5zM35 14h2v1h-2zM1 15h3v1h-3zM5 15h1v1h-1zM8 15h1v1h-1zM11 15h3v1h-3zM15 15h2v1h-2zM20 15h4v1h-4zM27 15h1v1h-1zM29 15h1v1h-1zM31 15h2v1h-2zM35 15h2v1h-2zM0 16h7v1h-7zM8 16h1v1h-1zM11 16h3v1h-3zM15 16h1v1h-1zM17 16h1v1h-1zM19 16h1v1h-1zM22 16h5v1h-5zM30 16h1v1h-1zM32 16h1v1h-1zM34 16h1v1h-1zM0 17h1v1h-1zM3 17h1v1h-1zM7 17h2v1h-2zM11 17h2v1h-2zM15 17h9v1h-9zM28 17h1v1h-1zM31 17h1v1h-1zM35 17h1v1h-1zM0 18h2v1h-2zM4 18h6v1h-6zM11 18h2v1h-2zM18 18h1v1h-1zM20 18h2v1h-2zM25 18h1v1h-1zM27 18h1v1h-1zM29 18h1v1h-1zM31 18h1v1h-1zM33 18h1v1h-1zM35 18h2v1h-2zM0 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM12 19h1v1h-1zM16 19h1v1h-1zM18 19h1v1h-1zM21 19h2v1h-2zM27 19h2v1h-2zM30 19h1v1h-1zM32 19h1v1h-1zM36 19h1v1h-1zM0 20h4v1h-4zM6 20h1v1h-1zM12 20h1v1h-1zM17 20h1v1h-1zM22 20h1v1h-1zM24 20h2v1h-2zM27 20h1v1h-1zM29 20h2v1h-2zM32 20h3v1h-3zM0 21h1v1h-1zM4 21h2v1h-2zM9 21h3v1h-3zM14 21h1v1h-1zM16 21h2v1h-2zM19 21h8v1h-8zM28 21h1v1h-1zM33 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM5 22h2v1h-2zM9 22h1v1h-1zM13 22h3v1h-3zM18 22h1v1h-1zM20 22h1v1h-1zM24 22h1v1h-1zM27 22h1v1h-1zM29 22h1v1h-1zM31 22h3v1h-3zM35 22h2v1h-2zM0 23h6v1h-6zM7 23h2v1h-2zM12 23h5v1h-5zM19 23h1v1h-1zM21 23h1v1h-1zM23 23h1v1h-1zM26 23h1v1h-1zM28 23h5v1h-5zM35 23h2v1h-2zM2 24h8v1h-8zM12 24h2v1h-2zM15 24h4v1h-4zM22 24h1v1h-1zM24 24h3v1h-3zM28 24h3v1h-3zM32 24h1v1h-1zM34 24h2v1h-2zM0 25h6v1h-6zM7 25h2v1h-2zM13 25h1v1h-1zM15 25h1v1h-1zM18 25h4v1h-4zM23 25h1v1h-1zM28 25h1v1h-1zM31 25h1v1h-1zM0 26h1v1h-1zM2 26h2v1h-2zM6 26h1v1h-1zM8 26h2v1h-2zM11 26h1v1h-1zM13 26h4v1h-4zM20 26h1v1h-1zM25 26h1v1h-1zM27 26h1v1h-1zM29 26h1v1h-1zM32 26h1v1h-1zM35 26h2v1h-2zM0 27h1v1h-1zM7 27h1v1h-1zM10 27h1v1h-1zM12 27h4v1h-4zM18 27h1v1h-1zM20 27h2v1h-2zM23 27h2v1h-2zM26 27h1v1h-1zM28 27h2v1h-2zM31 27h1v1h-1zM36 27h1v1h-1zM0 28h1v1h-1zM2 28h2v1h-2zM6 28h1v1h-1zM12 28h1v1h-1zM14 28h2v1h-2zM17 28h1v1h-1zM19 28h1v1h-1zM22 28h1v1h-1zM25 28h1v1h-1zM28 28h5v1h-5zM34 28h1v1h-1zM36 28h1v1h-1zM8 29h1v1h-1zM14 29h1v1h-1zM16 29h5v1h-5zM22 29h3v1h-3zM26 29h3v1h-3zM32 29h2v1h-2zM0 30h7v1h-7zM9 30h1v1h-1zM11 30h1v1h-1zM15 30h1v1h-1zM17 30h1v1h-1zM20 30h2v1h-2zM25 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM34 30h1v1h-1zM36 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM8 31h1v1h-1zM11 31h4v1h-4zM16 31h1v1h-1zM21 31h2v1h-2zM26 31h3v1h-3zM32 31h2v1h-2zM36 31h1v1h-1zM0 32h1v1h-1zM2 32h3v1h-3zM6 32h1v1h-1zM8 32h3v1h-3zM18 32h2v1h-2zM22 32h1v1h-1zM24 32h2v1h-2zM27 32h6v1h-6zM34 32h3v1h-3zM0 33h1v1h-1zM2 33h3v1h-3zM6 33h1v1h-1zM8 33h1v1h-1zM12 33h5v1h-5zM18 33h2v1h-2zM21 33h1v1h-1zM23 33h1v1h-1zM28 33h3v1h-3zM32 33h2v1h-2zM35 33h2v1h-2zM0 34h1v1h-1zM2 34h3v1h-3zM6 34h1v1h-1zM8 34h1v1h-1zM12 34h2v1h-2zM20 34h3v1h-3zM26 34h1v1h-1zM33 34h4v1h-4zM0 35h1v1h-1zM6 35h1v1h-1zM9 35h2v1h-2zM13 35h2v1h-2zM16 35h1v1h-1zM19 35h3v1h-3zM27 35h2v1h-2zM30 35h1v1h-1zM32 35h1v1h-1zM36 35h1v1h-1zM0 36h7v1h-7zM8 36h3v1h-3zM14 36h1v1h-1zM17 36h1v1h-1zM19 36h1v1h-1zM22 36h2v1h-2zM25 36h1v1h-1zM29 36h2v1h-2zM32 36h1v1h-1zM34 36h3v1h-3z" fill="#000000"/></svg></div>
+    <p class="tide-share-title">Extended Interview: Anthropic CEO Dario Amodei</p>
+    <p class="tide-share-url">https://blog.hao123456.cn/article/extended-interview-anthropic-ceo-dario-amodei/</p>
+    <div class="tide-share-actions">
+      <button class="tide-share-act" type="button" data-share-copy>复制链接</button>
+      <button class="tide-share-act" type="button" data-share-native hidden>系统分享</button>
+    </div>
+    <p class="tide-share-note" data-share-note hidden></p>
+  </div>
+</div>
+  <script id="tide-share-script">
+(function () {
+  function panel() { return document.getElementById('tide-share-panel'); }
+  function inner() { return document.getElementById('tide-share-panel-inner'); }
+
+  // 面板里的内容会随文章换（列表页就地打开时），所以每样东西都现读。
+  function shareData() {
+    var box = inner();
+    if (!box) return { url: location.href.split('#')[0], title: document.title, desc: '', img: '' };
+    return {
+      url: box.getAttribute('data-share-url') || location.href.split('#')[0],
+      title: box.getAttribute('data-share-title') || document.title,
+      desc: box.getAttribute('data-share-desc') || '',
+      img: box.getAttribute('data-share-img') || ''
+    };
+  }
+
+  function isWeChat() {
+    return /MicroMessenger/i.test(navigator.userAgent || '');
+  }
+
+  function note(text) {
+    var el = document.querySelector('[data-share-note]');
+    if (!el) return;
+    if (!text) { el.hidden = true; el.textContent = ''; return; }
+    el.hidden = false;
+    el.textContent = text;
+  }
+
+  function place(btn) {
+    var p = panel();
+    if (!p || !btn) return;
+    p.style.top = Math.round(btn.getBoundingClientRect().bottom + 8) + 'px';
+    var left = Math.round(btn.getBoundingClientRect().left);
+    var max = window.innerWidth - p.offsetWidth - 12;
+    p.style.left = Math.max(12, Math.min(left, max)) + 'px';
+  }
+
+  function close() {
+    var p = panel();
+    if (p) p.hidden = true;
+  }
+
+  // ---- 微信 JS-SDK ------------------------------------------------------------
+  //
+  // 只有在微信里、而且服务端配好了公众号凭据时才有这一层。
+  // 脚本按需加载：别的访客不会碰到 res.wx.qq.com。
+
+  function loadWx() {
+    return new Promise(function (resolve) {
+      if (window.wx) return resolve(window.wx);
+      var s = document.createElement('script');
+      s.src = 'https://res.wx.qq.com/open/js/jweixin-1.6.0.js';
+      s.onload = function () { resolve(window.wx || null); };
+      s.onerror = function () { resolve(null); };
+      document.head.appendChild(s);
+    });
+  }
+
+  function configWx(wx, url) {
+    return new Promise(function (resolve) {
+      var settled = false;
+      var done = function (ok) { if (!settled) { settled = true; resolve(ok); } };
+      wx.config({
+        appId: url.appId,
+        timestamp: url.timestamp,
+        nonceStr: url.nonceStr,
+        url: url.url,
+        signature: url.signature,
+        jsApiList: ['updateAppMessageShareData', 'updateTimelineShareData']
+      });
+      wx.ready(function () { done(true); });
+      wx.error(function () { done(false); });
+      // 微信不回调的时候不能一直等着。
+      setTimeout(function () { done(false); }, 3000);
+    });
+  }
+
+  function prepareWeChat() {
+    if (!isWeChat()) return;
+    var pageUrl = location.href.split('#')[0];
+    note('在微信里：点右上角 ··· → 分享到朋友圈');
+    loadWx().then(function (wx) {
+      if (!wx) return null;
+      return fetch('/api/wechat/jsapi?url=' + encodeURIComponent(pageUrl))
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .catch(function () { return null; })
+        .then(function (cfg) {
+          if (!cfg || !cfg.appId) return null;
+          return configWx(wx, cfg).then(function (ok) { return ok ? cfg : null; });
+        });
+    }).then(function (cfg) {
+      if (!cfg) return;
+      var d = shareData();
+      // 朋友圈卡片只认标题、链接与缩略图；摘要只有转发给好友时才有。
+      wx.updateAppMessageShareData({
+        title: d.title, desc: d.desc, link: d.url, imgUrl: d.img
+      });
+      wx.updateTimelineShareData({ title: d.title, link: d.url, imgUrl: d.img });
+      note('卡片已经备好：点右上角 ··· → 分享到朋友圈');
+    }).catch(function () {});
+  }
+
+  function prepareNative() {
+    var btn = document.querySelector('[data-share-native]');
+    if (!btn) return;
+    if (navigator.share) btn.hidden = false;
+  }
+
+  function open(btn) {
+    var p = panel();
+    if (!p) return;
+    p.hidden = false;
+    place(btn);
+    note('');
+    prepareNative();
+    prepareWeChat();
+  }
+
+  function toggle(btn) {
+    var p = panel();
+    if (!p) return;
+    if (p.hidden) open(btn);
+    else close();
+  }
+
+  function copy(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    // 老浏览器没有 clipboard API：用一个临时 textarea 兜底。
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      if (ok) resolve();
+      else reject(new Error('copy failed'));
+    });
+  }
+
+  document.addEventListener('click', function (ev) {
+    var el = ev.target;
+    var toggleBtn = el.closest ? el.closest('[data-share-toggle]') : null;
+    if (toggleBtn) {
+      toggle(toggleBtn);
+      ev.preventDefault();
+      return;
+    }
+    var copyBtn = el.closest ? el.closest('[data-share-copy]') : null;
+    if (copyBtn) {
+      copy(shareData().url).then(function () {
+        note('链接已复制。');
+      }).catch(function () {
+        note('复制没成功 —— 长按上面的地址手动复制。');
+      });
+      ev.preventDefault();
+      return;
+    }
+    var nativeBtn = el.closest ? el.closest('[data-share-native]') : null;
+    if (nativeBtn) {
+      var d = shareData();
+      if (navigator.share) {
+        navigator.share({ title: d.title, text: d.desc || undefined, url: d.url })
+          .catch(function () {});
+      }
+      ev.preventDefault();
+      return;
+    }
+    var p = panel();
+    if (p && !p.hidden && !el.closest('.tide-share-panel')) close();
+  });
+
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') close();
+  });
+
+  window.addEventListener('resize', function () { close(); });
+
+  window.tideShare = { open: open, close: close, toggle: toggle, data: shareData };
+})();
+</script>
   <script>(function () {
   function tideListPane() {
     // 记住本页的真实地址（replaceState 会改 location.href）——后续点击的
@@ -552,6 +830,21 @@
         Array.prototype.slice.call(srcToc.childNodes).forEach(function (n) {
           tocHost.appendChild(document.importNode(n, true));
         });
+      }
+      // 分享面板也在 pane 外面，里面装的是当前这篇文章的二维码与地址。
+      // 打开别的文章时把它一起换掉 —— 不然分享出去的会是上一篇。
+      // 地址、标题、封面在 inner 自己的 data-* 属性上，innerHTML 换不掉，
+      // 得一个个搬过去。
+      var srcShare = doc.getElementById('tide-share-panel-inner');
+      var hostShare = document.getElementById('tide-share-panel-inner');
+      if (srcShare && hostShare) {
+        hostShare.innerHTML = srcShare.innerHTML;
+        ['data-share-url', 'data-share-title', 'data-share-desc', 'data-share-img']
+          .forEach(function (name) {
+            var v = srcShare.getAttribute(name);
+            if (v === null) hostShare.removeAttribute(name);
+            else hostShare.setAttribute(name, v);
+          });
       }
       if (window.tideTocSpy) window.tideTocSpy();
     };

@@ -22,6 +22,13 @@ server {
         proxy_set_header Host $host;
     }
 
+    # 微信 JS-SDK 签名。页面点「分享」时来问一份，公众号凭据没配就返回 404。
+    location /api/wechat/jsapi {
+        proxy_pass http://localhost:3001;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+    }
+
     # Dotfiles: .env, .git/, .github/, .mcp.json, .gitignore.
     # /.well-known/ is excluded so certbot renewals keep working.
     location ~ /\.(?!well-known) {
@@ -91,6 +98,13 @@ server {
     index index.html;
 
     location /api/sync {
+        proxy_pass http://localhost:3001;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+    }
+
+    # 微信 JS-SDK 签名。页面点「分享」时来问一份，公众号凭据没配就返回 404。
+    location /api/wechat/jsapi {
         proxy_pass http://localhost:3001;
         proxy_http_version 1.1;
         proxy_set_header Host $host;
