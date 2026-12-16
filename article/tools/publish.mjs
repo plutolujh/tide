@@ -3,6 +3,7 @@
 //
 //   node article/tools/publish.mjs <source-dir>
 //   node article/tools/publish.mjs --all [<root-dir>]
+//   node article/tools/publish.mjs --republish <root-dir> [<root-dir> ...]
 //
 // 幂等：同一篇再跑一次，结果完全相同。
 // 密钥：这个工具不需要任何密钥，也不在服务器上跑 —— 逻辑全在这里，服务器只存文件。
@@ -30,6 +31,7 @@ import { renderArticlePage } from "./lib/render.mjs";
 import { injectAnchors } from "./lib/toc.mjs";
 import { mergeManifest } from "./lib/manifest.mjs";
 import { renderListPage, renderFeed, renderSitemap, groupByAuthor, unifyAuthorNames } from "./lib/list.mjs";
+import { readChangelog, renderChangelogPage } from "./lib/changelog.mjs";
 import { renderShareCard, cardFoot, CARD_FILE as CARD, CARD_VERSION } from "./share-card.mjs";
 import { dangerousIn } from "./lib/sanitize.mjs";
 
@@ -274,6 +276,10 @@ function writeCollections(articles) {
   writeFileSync(join(ROOT, "sitemap.xml"), renderSitemap(articles));
   // 列表页自己那张卡片 —— 就是首页的样子：品牌、标语、底色。
   buildShareCard({ title: "Stories & Ideas · 故事与思想", foot: ["文章"] }, ROOT);
+  // 调整日志页 —— 源文件是手写的 tools/CHANGELOG.md。
+  const logDir = join(ROOT, "changelog");
+  mkdirSync(logDir, { recursive: true });
+  writeFileSync(join(logDir, "index.html"), withCssVersion(renderChangelogPage(readChangelog())));
 }
 
 function logEntry(entry) {
@@ -341,14 +347,83 @@ function publishAll(rootDir) {
   console.log(`\n共发布 ${entries.length} 篇。`);
 }
 
-const args = process.argv.slice(2);
-try {
+// 源目录：给一个根目录（<handle>/<id>/ 两层），或者直接给一个源目录。
+function sourceDirs(root) {
+  if (!existsSync(root)) return [];
+  if (findOne(root, ".html")) return [root];
+  const out = [];
+  for (const handle of readdirSync(root)) {
+    const hp = join(root, handle);
+    if (!statSync(hp).isDirectory()) continue;
+    for (const id of readdirSync(hp)) {
+      const d = join(hp, id);
+      if (!statSync(d).isDirectory()) continue;
+      out.push(d);
+    }
+  }
+  return out;
+}
+
+// 只看一眼这篇会是哪个 slug —— 不做裁剪、不做校验，为了跳过没上线的源目录。
+function peekSlug(sourceDir) {
+  const mdPath = findOne(sourceDir, ".md");
+  if (!mdPath) return null;
+  try {
+    const { data } = parseFrontmatter(readFileSync(mdPath, "utf8"));
+    const id = sourceDir.replace(/\/+$/, "").split("/").pop();
+    const kind = sourceKind({ sourceUrl: data.url, dirName: id });
+    return slugForSource({ sourceDir, data, kind });
+  } catch {
+    return null;
+  }
+}
+
+// 重新发布已经上线的那几篇 —— 不收新的来源。
+// 站点改版（顶栏换了样子、样式改了）之后用这个：所有页面都跟上新版，
+// 而清单里没有的文章不会因为源目录里多了文件就冒出来。
+function republish(roots) {
+  const manifest = readManifest();
+  if (!manifest || !manifest.articles.length) fail("清单是空的 —— 先发布一轮。");
+  const published = new Set(manifest.articles.map((a) => a.slug));
+
+  const entries = [];
+  const seen = new Set();
+  for (const root of roots) {
+    for (const dir of sourceDirs(resolve(root))) {
+      const slug = peekSlug(dir);
+      if (!slug || !published.has(slug) || seen.has(slug)) continue;
+      seen.add(slug);
+      entries.push(prepare(dir));
+    }
+  }
+
+  // 清单照旧 —— 这次只重画页面，不增不减文章。
+  let merged = manifest;
+  for (const e of entries) merged = mergeManifest(merged, e.meta);
+  const articles = unifyAuthorNames(merged.articles);
+  for (const e of entries) {
+    syncAuthorNames(e, articles);
+    renderEntry(e, articles);
+  }
+  writeCollections(articles);
+  for (const e of entries) logEntry(e);
+  const missing = [...published].filter((s) => !seen.has(s));
+  if (missing.length) console.warn(`  ⚠ 没找到源目录，没重画：${missing.join("、")}`);
+  console.log(`\n重新发布 ${entries.length} 篇（清单里共 ${articles.length} 篇）。`);
+}
+
+const args = process.argv.slice(2);try {
   if (args[0] === "--all") {
     publishAll(args[1]);
+  } else if (args[0] === "--republish") {
+    if (!args[1]) fail("用法：node article/tools/publish.mjs --republish <root-dir> [<root-dir> ...]");
+    republish(args.slice(1));
   } else if (args[0]) {
     publishOne(resolve(args[0]));
   } else {
-    fail("用法：node article/tools/publish.mjs <source-dir> | --all [<root-dir>]");
+    fail(
+      "用法：node article/tools/publish.mjs <source-dir> | --all [<root-dir>] | --republish <root-dir>..."
+    );
   }
 } catch (e) {
   console.error(e.message);

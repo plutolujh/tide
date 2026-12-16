@@ -26,6 +26,9 @@ tide/
 ├── lib/env.js           # 密钥加载器（process.env → /etc/tide/tide.env → ./.env）
 ├── providers/           # AI provider（当前只有 MiniMax）
 ├── sources.json         # 抓取源配置
+├── article/             # 「文章」区（静态页面，生成后提交）
+│   ├── tools/           #   生成工具、模板、日志源文件
+│   └── tests/           #   部署前的测试
 ├── deploy/              # nginx vhost 与 systemd unit
 └── .github/workflows/   # CI：同步发布、服务端配置部署
 ```
@@ -187,3 +190,47 @@ HN Algolia API → Jina AI (提取文章内容)
 - **AI**：MiniMax-M2.7 (Anthropic API 兼容格式)
 - **内容提取**：Jina AI (r.jina.ai)
 - **HN 数据**：Algolia HN API
+
+---
+
+## 文章区
+
+`article/` 是「文章」区：索引页、每篇文章一个目录、RSS、站点地图、样式表，
+外加一页**调整日志**。
+
+页面是**生成后提交**的 —— `article/tools/publish.mjs` 从 `/xbook` 的输出目录
+生成页面，生成物连同工具一起进仓库，部署时直接 rsync 上去（服务器上不跑
+构建）。
+
+```bash
+# 发布一篇
+node article/tools/publish.mjs <source-dir>
+
+# 重新发布已经上线的那几篇 —— 改了站点样式之后用。
+# 只重画清单里有的文章，源目录里新出现的文件不会顺手发布。
+node article/tools/publish.mjs --republish ~/Documents/x-to-markdown
+
+# 改完站点，跑一遍测试（部署流水线跑的是同一条命令）
+node --test article/tests/*.test.mjs
+```
+
+### 调整日志
+
+站点每次改动，都要在 `article/tools/CHANGELOG.md` 里加一条 —— 那个文件是
+手写的，渲染成 <https://blog.hao123456.cn/article/changelog/>。
+
+````markdown
+## 2026-12-16 · 分享卡片改成站点自己的样子
+
+- 每篇文章配一张 900×383 的横幅
+- 转发给好友那张卡改用文章自己的封面
+````
+
+规则：
+
+- 日期倒着排 —— 新的一条写在最上面；
+- 只记**站点的改动**：功能、版式、修掉的问题。**发文章不算**；
+- 解析器只认上面这一小段格式（标题 + `-` 列表 + 段落）。写错了构建会
+  报错，不会悄悄少一条。
+
+改完站点样式，重新发布一遍，页面上的「日志」就会跟着更新。

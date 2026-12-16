@@ -5,8 +5,9 @@ import { escapeHtml } from "./text.mjs";
 import { safeUrl } from "./sanitize.mjs";
 import { sourceLabel } from "./meta.mjs";
 import { TOC_SPY_SCRIPT, PANE_SCRIPT, DIVIDER_SCRIPT } from "./pane.mjs";
-import { READER_STYLE, READER_PANEL, READER_BUTTON, READER_SCRIPT } from "./reader.mjs";
-import { SHARE_STYLE, SHARE_BUTTON, SHARE_SCRIPT, sharePanelHtml, cardUrl } from "./share.mjs";
+import { READER_STYLE, READER_PANEL, READER_SCRIPT } from "./reader.mjs";
+import { SHARE_STYLE, SHARE_SCRIPT, sharePanelHtml, cardUrl } from "./share.mjs";
+import { topbar as siteTopbar } from "./topbar.mjs";
 import { navToolsHtml, NAV_EMPTY_HTML, NAV_SEARCH_SCRIPT } from "./navsearch.mjs";
 
 // 与潮汐主站同一份字体。
@@ -59,16 +60,10 @@ function absoluteShareCard(meta) {
 }
 
 function topbar() {
+  // 顶栏住在 lib/topbar.mjs —— 列表页、日志页用的是同一份。
   // 「阅读」按钮取代了原来的浅色/深色开关 —— 面板里的「背景」一行管三档
   // （夜间/日间/护眼），一个按钮换掉一个按钮。
-  return `<nav class="tide-topbar">
-      <a href="/">← 潮汐 · Tides</a>
-      <a href="/article/">文章</a>
-      <a href="/article/feed.xml">RSS</a>
-      <span class="tide-topbar-spacer"></span>
-      ${SHARE_BUTTON}
-      ${READER_BUTTON}
-    </nav>`;
+  return siteTopbar("article");
 }
 
 function tocLinks(toc) {

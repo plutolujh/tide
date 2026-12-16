@@ -5,7 +5,11 @@ import { readFileSync } from "node:fs";
 const html = readFileSync(new URL("../../index.html", import.meta.url), "utf8");
 
 test("adds the article section link to the site header", () => {
-  assert.ok(html.includes('<nav class="site-nav"><a href="/article/">文章</a><a href="/article/feed.xml">RSS</a></nav>'));
+  assert.ok(
+    html.includes(
+      '<nav class="site-nav"><a href="/article/">文章</a><a href="/article/changelog/">日志</a><a href="/article/feed.xml">RSS</a></nav>'
+    )
+  );
 });
 
 test("adds the link in all three header render sites", () => {

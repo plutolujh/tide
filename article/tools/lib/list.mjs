@@ -8,6 +8,9 @@ import { THEME_SCRIPT } from "./render.mjs";
 import { TOC_SPY_SCRIPT, PANE_SCRIPT, DIVIDER_SCRIPT } from "./pane.mjs";
 import { READER_STYLE, READER_PANEL, READER_BUTTON, READER_SCRIPT } from "./reader.mjs";
 import { SHARE_STYLE, SHARE_BUTTON, SHARE_SCRIPT, sharePanelHtml, cardUrl } from "./share.mjs";
+import { topbar } from "./topbar.mjs";
+import { CHANGELOG_URL, readChangelog } from "./changelog.mjs";
+
 import { navToolsHtml, NAV_EMPTY_HTML, NAV_SEARCH_SCRIPT } from "./navsearch.mjs";
 
 const BLOG = "https://blog.hao123456.cn";
@@ -203,6 +206,7 @@ export function renderListPage(articles) {
     .replace("{{DESCRIPTION}}", () => "潮汐「文章」区 —— X 上的好文，转成静态页面读。")
     .replace("{{OG_TAGS}}", () => ogTags)
     .replace("{{TOOLS}}", () => tools)
+    .replace("{{TOPBAR}}", () => topbar("article"))
     .replace("{{ITEMS}}", () => items)
     .replace("{{NAV_EMPTY}}", () => NAV_EMPTY_HTML)
     .replace("{{THEME_SCRIPT}}", () => THEME_SCRIPT)
@@ -262,9 +266,28 @@ export function renderSitemap(articles) {
     )
     .join("\n");
 
+  // 调整日志页也进站点地图 —— 它是站点的一部分，搜索引擎该看得见。
+  const log = `    <url>
+      <loc>${escapeHtml(CHANGELOG_URL)}</loc>
+      <lastmod>${escapeHtml(changelogLastmod())}</lastmod>
+      <changefreq>weekly</changefreq>
+      <priority>0.5</priority>
+    </url>`;
+
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls}
+${log}
 </urlset>
 `;
+}
+
+// 日志页的最后修改时间 = 源文件里最新一条记录的日期。
+function changelogLastmod() {
+  try {
+    const entries = readChangelog();
+    return entries[0]?.date || "";
+  } catch {
+    return "";
+  }
 }

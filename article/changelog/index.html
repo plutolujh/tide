@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache">
+<title>调整日志 · 潮汐 · 文章</title>
+<meta name="description" content="这个网站改过什么 —— 每次调整的时间和内容。">
+<link rel="canonical" href="https://blog.hao123456.cn/article/changelog/">
+<link rel="alternate" type="application/rss+xml" title="潮汐 · 文章" href="/article/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="调整日志 · 潮汐 · 文章">
+<meta property="og:description" content="这个网站改过什么 —— 每次调整的时间和内容。">
+<meta property="og:url" content="https://blog.hao123456.cn/article/changelog/">
+<meta property="og:site_name" content="潮汐 · Tides">
+<meta property="og:image" content="https://blog.hao123456.cn/article/share-card.jpg?v=1">
+<meta property="og:image:width" content="900">
+<meta property="og:image:height" content="383">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://blog.hao123456.cn/article/share-card.jpg?v=1">
+<link rel="stylesheet" href="/article/assets/tide-theme.css?v=7fd8f4da">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+<script>(function () {
+  var root = document.documentElement;
+  var theme = localStorage.getItem('theme') || 'dark';
+  root.setAttribute('data-theme', theme);
+  root.setAttribute('data-font-size', localStorage.getItem('fontSize') || 'normal');
+  function label(t) { return t === 'light' ? '☾ 深色' : '☀ 浅色'; }
+  window.tideToggleTheme = function () {
+    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    var btn = document.getElementById('tide-theme-btn');
+    if (btn) btn.textContent = label(next);
+    return next;
+  };
+  document.addEventListener('DOMContentLoaded', function () {
+    var btn = document.getElementById('tide-theme-btn');
+    if (btn) btn.textContent = label(root.getAttribute('data-theme'));
+  });
+})();</script>
+<style id="tide-reader-style">
+/* 阅读偏好面板 —— 主站与文章区共用 */
+.tide-reader-btn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  padding: 4px 10px;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+.tide-reader-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+.tide-reader-panel {
+  position: fixed;
+  z-index: 100;
+  min-width: 252px;
+  padding: 14px 16px 16px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 14px 44px rgba(0, 0, 0, 0.35);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.tide-reader-panel[hidden] { display: none; }
+.tide-reader-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.tide-reader-row:last-child { margin-bottom: 0; }
+.tide-reader-label {
+  flex: none;
+  width: 32px;
+  padding-top: 4px;
+  color: var(--text-tertiary);
+  letter-spacing: 0.12em;
+}
+.tide-reader-choices { display: flex; gap: 6px; flex-wrap: wrap; }
+.tide-reader-choices button {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 11px;
+  padding: 3px 8px;
+  transition: color var(--transition-fast), border-color var(--transition-fast),
+    background var(--transition-fast);
+}
+.tide-reader-choices button:hover { color: var(--accent); border-color: var(--accent); }
+.tide-reader-choices button.is-on {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+</style>
+<style id="tide-share-style">
+/* 分享面板 —— 与阅读面板同一套配色 */
+.tide-share-btn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  padding: 4px 10px;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+.tide-share-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+.tide-share-panel {
+  position: fixed;
+  z-index: 100;
+  width: 252px;
+  max-height: calc(100vh - 24px);
+  overflow-y: auto;
+  padding: 16px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 14px 44px rgba(0, 0, 0, 0.35);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-align: center;
+}
+.tide-share-panel[hidden] { display: none; }
+.tide-share-card {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* 先把位置占住 —— 图还没加载时面板的高度也得对，不然会掉出屏幕 */
+  aspect-ratio: 900 / 383;
+  object-fit: cover;
+  background: var(--bg-tertiary);
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.tide-share-qr-wrap {
+  display: inline-block;
+  padding: 8px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  line-height: 0;
+}
+.tide-share-qr { display: block; width: 176px; height: 176px; }
+.tide-share-title {
+  margin: 12px 0 4px;
+  color: var(--text-primary);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.tide-share-url {
+  margin: 0 0 12px;
+  color: var(--text-tertiary);
+  font-size: 10px;
+  line-height: 1.5;
+  word-break: break-all;
+}
+.tide-share-actions { display: flex; gap: 8px; justify-content: center; }
+.tide-share-act {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 11px;
+  padding: 5px 12px;
+  transition: color var(--transition-fast), border-color var(--transition-fast),
+    background var(--transition-fast);
+}
+.tide-share-act:hover { color: var(--accent); border-color: var(--accent); }
+.tide-share-act[hidden] { display: none; }
+.tide-share-note {
+  margin: 12px 0 0;
+  color: var(--text-tertiary);
+  font-size: 10px;
+  line-height: 1.7;
+  text-align: left;
+}
+.tide-share-note[hidden] { display: none; }
+/* 手机上扫不了自己的屏幕 —— 二维码在窄屏上让位给卡片和系统分享 */
+@media (max-width: 520px) {
+  .tide-share-qr-wrap { display: none; }
+}
+</style>
+</head>
+<body class="tide-changelog-page">
+<nav class="tide-topbar">
+      <a href="/">← 潮汐 · Tides</a>
+      <a href="/article/">文章</a>
+      <a href="/article/changelog/" aria-current="page">日志</a>
+      <a href="/article/feed.xml">RSS</a>
+      <span class="tide-topbar-spacer"></span>
+      <button class="tide-share-btn" type="button" data-share-toggle>分享</button>
+      <button class="tide-reader-btn" type="button" data-reader-toggle>阅读</button>
+    </nav>
+<main class="tide-changelog">
+  <header class="tide-changelog-head">
+    <p class="tide-changelog-kicker"><a href="/article/">← 潮汐 · 文章</a></p>
+    <h1 class="tide-changelog-title">调整日志</h1>
+    <p class="tide-changelog-sub">Changelog · 这个网站改过什么</p>
+  </header>
+  <ol class="tide-changelog-entries">
+    <li class="tide-changelog-entry">
+      <h2><time class="tide-changelog-date" datetime="2026-12-16">2026-12-16</time>有了调整日志</h2>
+      <ul>
+      <li>新开一页 <code>/article/changelog/</code>，把这个网站改过什么按时间记下来</li>
+      <li>顶栏和主站导航都加了「日志」入口</li>
+      <li>源文件是手写的 <code>article/tools/CHANGELOG.md</code> —— 改站点的同时加一条，页面跟着更新</li>
+      </ul>
+    </li>
+    <li class="tide-changelog-entry">
+      <h2><time class="tide-changelog-date" datetime="2026-12-16">2026-12-16</time>分享卡片改成站点自己的样子</h2>
+      <ul>
+      <li>转发到朋友圈时，链接卡片带上了首页的背景纹理和站点配色，跟公众号文章一样是大图卡片</li>
+      <li>每篇文章生成一张 900×383 的横幅；字体直接嵌进卡片里，没有网络也画得出来</li>
+      <li>转发给好友那张卡改用文章自己的封面（方形），朋友圈那张用横幅</li>
+      <li>顶栏多了「分享」按钮，点开是卡片预览、二维码和复制链接</li>
+      </ul>
+    </li>
+    <li class="tide-changelog-entry">
+      <h2><time class="tide-changelog-date" datetime="2026-12-09">2026-12-09</time>左栏能搜索了，网页文章也收进来了</h2>
+      <ul>
+      <li>左栏加了搜索框，搜标题和作者；旁边显示一共多少篇、多少人</li>
+      <li>作者分组可以折叠，组多了标题行不再占掉半屏</li>
+      <li>开始收录不是来自 X 的文章 —— 来源链接按域名分组，署名不再一律叫「原文作者」</li>
+      <li>网页文章的日期、slug、作者从 frontmatter 里读；slug 和 url 保持文章本来的样子</li>
+      </ul>
+    </li>
+    <li class="tide-changelog-entry">
+      <h2><time class="tide-changelog-date" datetime="2026-12-07">2026-12-07</time>阅读偏好面板</h2>
+      <ul>
+      <li>顶栏加了「阅读」按钮：字号（正常/大/特大）、正文衬线字体、配色（暗/亮/护眼）</li>
+      <li>窄屏上文章列表改成一行一篇，不再挤成窄窄的一列</li>
+      </ul>
+    </li>
+    <li class="tide-changelog-entry">
+      <h2><time class="tide-changelog-date" datetime="2026-12-06">2026-12-06</time>文章页和列表页用同一套框架</h2>
+      <ul>
+      <li>点开一篇文章就在右栏就地打开，刷新还是同一份 DOM —— 两栏比例不会跳</li>
+      <li>阅读时右栏出现这篇的大纲，滚动时高亮当前小节</li>
+      <li>左栏可以整栏拖宽，鼠标压上去才显出分隔条</li>
+      <li>窄屏上文章列表始终可见，不用先返回索引</li>
+      </ul>
+    </li>
+    <li class="tide-changelog-entry">
+      <h2><time class="tide-changelog-date" datetime="2026-12-04">2026-12-04</time>「文章」区上线</h2>
+      <ul>
+      <li>新开一个 <code>/article/</code> 区：索引页、RSS、站点地图都从同一份清单生成</li>
+      <li>每篇文章一个静态页，带目录、侧栏和 SEO 元数据</li>
+      <li>顶栏和配色跟主站一致；源站的广告和推销段落发布前会去掉</li>
+      </ul>
+    </li>
+    <li class="tide-changelog-entry">
+      <h2><time class="tide-changelog-date" datetime="2026-12-01">2026-12-01</time>同步令牌从页面上撤了下来</h2>
+      <ul>
+      <li>同步令牌不再写进公开页面，随时可以轮换</li>
+      <li>服务只绑 127.0.0.1；密钥文件移出网站根目录，也不再跟着 git 走</li>
+      </ul>
+    </li>
+    <li class="tide-changelog-entry">
+      <h2><time class="tide-changelog-date" datetime="2026-11-25">2026-11-25</time>云端分析代理挪出同步服务</h2>
+      <ul>
+      <li><code>/api/analytics</code> 独立成一个端点，统计转发不再和同步挤在同一个进程里</li>
+      </ul>
+    </li>
+    <li class="tide-changelog-entry">
+      <h2><time class="tide-changelog-date" datetime="2026-11-24">2026-11-24</time>加了站点统计</h2>
+      <ul>
+      <li>新增 <code>/api/analytics</code>，把访问数据送到 Cloudflare Web Analytics</li>
+      </ul>
+    </li>
+    <li class="tide-changelog-entry">
+      <h2><time class="tide-changelog-date" datetime="2026-11-23">2026-11-23</time>改名 tide，补上发布工作流</h2>
+      <ul>
+      <li>项目改名叫 tide，README 重写；顺手撤掉了一个泄露的密钥</li>
+      <li><code>.DS_Store</code>、日志、<code>posts.json</code> 这些本地文件不再进 git</li>
+      </ul>
+    </li>
+    <li class="tide-changelog-entry">
+      <h2><time class="tide-changelog-date" datetime="2026-08-04">2026-08-04</time>字号切换和阅读状态</h2>
+      <ul>
+      <li>控制条加了字号切换：正常 / 大 / 特大</li>
+      <li>读过哪些会被记住；返回时滚动位置和列表状态都还在</li>
+      </ul>
+    </li>
+    <li class="tide-changelog-entry">
+      <h2><time class="tide-changelog-date" datetime="2026-06-25">2026-06-25</time>RSS 摘要的兜底</h2>
+      <ul>
+      <li>源站不提供摘要时改用正文开头；被 Cloudflare 拦下的来源放宽了长度阈值</li>
+      </ul>
+    </li>
+    <li class="tide-changelog-entry">
+      <h2><time class="tide-changelog-date" datetime="2026-05-11">2026-05-11</time>修掉几处转义和乱码</h2>
+      <ul>
+      <li><code>escapeHtml</code> 和 <code>decodeEntities</code> 不再吐出弯引号实体，标题里带引号不再变乱码</li>
+      <li>标题缺失（<code>title_zh</code> 为空）时不再报错</li>
+      </ul>
+    </li>
+    <li class="tide-changelog-entry">
+      <h2><time class="tide-changelog-date" datetime="2026-05-08">2026-05-08</time>列表页改成读 posts.json</h2>
+      <ul>
+      <li><code>index.html</code> 拆成静态外壳 + <code>posts.json</code>，首页不再把全部文章塞进 HTML</li>
+      <li>只把最近 30 篇内嵌进 HTML，首屏秒开；分类数据也一起内嵌</li>
+      </ul>
+    </li>
+    <li class="tide-changelog-entry">
+      <h2><time class="tide-changelog-date" datetime="2026-05-07">2026-05-07</time>分类筛选修好了</h2>
+      <ul>
+      <li>分类筛选不生效的 bug 修掉；隐藏了重复的「科技」分类按钮</li>
+      </ul>
+    </li>
+    <li class="tide-changelog-entry">
+      <h2><time class="tide-changelog-date" datetime="2026-05-03">2026-05-03</time>多模型来源同步</h2>
+      <ul>
+      <li>同步脚本改成 providers 模式：Minimax、DeepSeek、豆包各一个 provider，配一个工厂函数</li>
+      <li>豆包的响应解析、超时和重试（60 秒）修好了</li>
+      </ul>
+    </li>
+    <li class="tide-changelog-entry">
+      <h2><time class="tide-changelog-date" datetime="2026-05-02">2026-05-02</time>第一次提交</h2>
+      <ul>
+      <li>有了第一个版本：一个抓 Hacker News 的同步脚本和一个单页首页</li>
+      </ul>
+    </li>
+  </ol>
+  <p class="tide-changelog-note">
+    这里只记站点的改动 —— 功能、版式、修掉的问题。发文章不算。
+  </p>
+</main>
+<div class="tide-reader-panel" id="tide-reader-panel" hidden>
+  <div class="tide-reader-row">
+    <span class="tide-reader-label">背景</span>
+    <div class="tide-reader-choices">
+      <button type="button" data-reader-choice="theme" data-value="dark">夜间</button>
+      <button type="button" data-reader-choice="theme" data-value="light">日间</button>
+      <button type="button" data-reader-choice="theme" data-value="sepia">护眼</button>
+    </div>
+  </div>
+  <div class="tide-reader-row">
+    <span class="tide-reader-label">字色</span>
+    <div class="tide-reader-choices">
+      <button type="button" data-reader-choice="tone" data-value="normal">标准</button>
+      <button type="button" data-reader-choice="tone" data-value="soft">柔和</button>
+    </div>
+  </div>
+  <div class="tide-reader-row">
+    <span class="tide-reader-label">字号</span>
+    <div class="tide-reader-choices">
+      <button type="button" data-reader-choice="size" data-value="normal">正常</button>
+      <button type="button" data-reader-choice="size" data-value="large">大</button>
+      <button type="button" data-reader-choice="size" data-value="xlarge">特大</button>
+    </div>
+  </div>
+  <div class="tide-reader-row">
+    <span class="tide-reader-label">字体</span>
+    <div class="tide-reader-choices">
+      <button type="button" data-reader-choice="font" data-value="cormorant">Cormorant</button>
+      <button type="button" data-reader-choice="font" data-value="charter">Charter</button>
+      <button type="button" data-reader-choice="font" data-value="georgia">Georgia</button>
+    </div>
+  </div>
+</div>
+<script id="tide-reader-script">
+(function () {
+  var root = document.documentElement;
+  // 四个维度 → (localStorage 键, <html> 上的属性)
+  var DIM = {
+    theme: ['theme', 'data-theme'],
+    size: ['fontSize', 'data-font-size'],
+    font: ['bodyFont', 'data-font-body'],
+    tone: ['textTone', 'data-text-tone']
+  };
+  // 正文字体：没选过时两个区各有各的默认（文章区 Charter，主站 Cormorant），
+  // 所以当前值要从计算样式里读，不能只看有没有存过。
+  var FONTS = ['cormorant', 'charter', 'georgia'];
+
+  function read(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function write(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) {}
+  }
+
+  function currentFont() {
+    var raw = '';
+    try {
+      raw = getComputedStyle(root).getPropertyValue('--font-body') || '';
+    } catch (e) {}
+    var first = raw.split(',')[0].replace(/["']/g, '').trim().toLowerCase();
+    for (var i = 0; i < FONTS.length; i++) {
+      if (first.indexOf(FONTS[i]) === 0) return FONTS[i];
+    }
+    return FONTS[0];
+  }
+
+  function current(kind) {
+    if (kind === 'font') return currentFont();
+    var attr = DIM[kind][1];
+    return root.getAttribute(attr) || (kind === 'theme' ? 'dark' : 'normal');
+  }
+
+  function apply(kind, value) {
+    var d = DIM[kind];
+    if (!d) return;
+    root.setAttribute(d[1], value);
+    write(d[0], value);
+    // 主站页脚有一行主题提示 —— 面板改了主题，那行字要跟上。
+    var label = document.getElementById('theme-label');
+    if (label && kind === 'theme') {
+      // 页脚那行字显示的是「当前是什么主题」—— 面板取代了原来的一键切换，
+      // 没有「点一下会变成什么」可说了。
+      label.textContent = value === 'dark' ? 'Dark Mode'
+        : value === 'light' ? 'Light Mode' : 'Sepia Mode';
+    }
+    mark();
+  }
+
+  // 把当前值标在对应的按钮上。
+  function mark() {
+    var buttons = document.querySelectorAll('[data-reader-choice]');
+    for (var i = 0; i < buttons.length; i++) {
+      var b = buttons[i];
+      var on = b.getAttribute('data-value') === current(b.getAttribute('data-reader-choice'));
+      if (on) b.classList.add('is-on');
+      else b.classList.remove('is-on');
+    }
+  }
+
+  function panel() { return document.getElementById('tide-reader-panel'); }
+
+  function place(btn) {
+    var p = panel();
+    if (!p || !btn) return;
+    var r = btn.getBoundingClientRect();
+    p.style.top = Math.round(r.bottom + 8) + 'px';
+    var left = Math.round(r.left);
+    var max = window.innerWidth - p.offsetWidth - 12;
+    p.style.left = Math.max(12, Math.min(left, max)) + 'px';
+  }
+
+  function open(btn) {
+    var p = panel();
+    if (!p) return;
+    p.hidden = false;
+    place(btn);
+    mark();
+  }
+
+  function close() {
+    var p = panel();
+    if (p) p.hidden = true;
+  }
+
+  function toggle(btn) {
+    var p = panel();
+    if (!p) return;
+    if (p.hidden) open(btn);
+    else close();
+  }
+
+  // 存过的选择要盖到 <html> 上 —— 主题与字号的主题脚本也会写同样的属性，
+  // 值是一样的（同一个键），所以谁先写都一样。
+  function restore() {
+    for (var kind in DIM) {
+      if (!Object.prototype.hasOwnProperty.call(DIM, kind)) continue;
+      var v = read(DIM[kind][0]);
+      if (v) root.setAttribute(DIM[kind][1], v);
+    }
+    mark();
+  }
+
+  document.addEventListener('click', function (ev) {
+    var choice = ev.target.closest ? ev.target.closest('[data-reader-choice]') : null;
+    if (choice) {
+      apply(choice.getAttribute('data-reader-choice'), choice.getAttribute('data-value'));
+      ev.preventDefault();
+      return;
+    }
+    var toggleBtn = ev.target.closest ? ev.target.closest('[data-reader-toggle]') : null;
+    if (toggleBtn) {
+      toggle(toggleBtn);
+      ev.preventDefault();
+      return;
+    }
+    var p = panel();
+    if (p && !p.hidden && !ev.target.closest('.tide-reader-panel')) close();
+  });
+
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') close();
+  });
+
+  window.addEventListener('resize', function () { close(); });
+
+  window.tideReader = { open: open, close: close, toggle: toggle, apply: apply };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', restore);
+  } else {
+    restore();
+  }
+})();
+</script>
+<div class="tide-share-panel" id="tide-share-panel" hidden>
+  <div class="tide-share-panel-inner" id="tide-share-panel-inner" data-share-url="https://blog.hao123456.cn/article/changelog/" data-share-title="调整日志" data-share-desc="这个网站改过什么 —— 每次调整的时间和内容。" data-share-img="https://blog.hao123456.cn/article/share-card.jpg?v=1" data-share-img-chat="https://blog.hao123456.cn/article/share-card.jpg?v=1">
+    <img class="tide-share-card" src="https://blog.hao123456.cn/article/share-card.jpg?v=1" alt="分享出去的样子" loading="lazy">
+    <div class="tide-share-qr-wrap"><svg xmlns="http://www.w3.org/2000/svg" class="tide-share-qr" viewBox="0 0 41 41" width="208" height="208" shape-rendering="crispEdges" role="img" aria-label="《调整日志》的二维码"><rect width="41" height="41" fill="#ffffff"/><path transform="translate(4,4)" d="M0 0h7v1h-7zM9 0h1v1h-1zM12 0h2v1h-2zM16 0h2v1h-2zM19 0h1v1h-1zM23 0h1v1h-1zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM11 1h1v1h-1zM13 1h3v1h-3zM17 1h1v1h-1zM20 1h1v1h-1zM22 1h1v1h-1zM24 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM10 2h4v1h-4zM15 2h4v1h-4zM20 2h1v1h-1zM23 2h1v1h-1zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM14 3h3v1h-3zM20 3h5v1h-5zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h4v1h-4zM15 4h1v1h-1zM18 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM12 5h1v1h-1zM15 5h3v1h-3zM20 5h2v1h-2zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM8 7h1v1h-1zM11 7h2v1h-2zM14 7h2v1h-2zM18 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM0 8h1v1h-1zM2 8h5v1h-5zM9 8h1v1h-1zM11 8h1v1h-1zM13 8h6v1h-6zM20 8h1v1h-1zM22 8h3v1h-3zM26 8h5v1h-5zM2 9h2v1h-2zM5 9h1v1h-1zM7 9h2v1h-2zM11 9h1v1h-1zM16 9h1v1h-1zM18 9h2v1h-2zM21 9h1v1h-1zM23 9h2v1h-2zM26 9h2v1h-2zM29 9h2v1h-2zM32 9h1v1h-1zM0 10h2v1h-2zM5 10h2v1h-2zM8 10h1v1h-1zM12 10h1v1h-1zM15 10h1v1h-1zM18 10h1v1h-1zM21 10h1v1h-1zM25 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM9 11h2v1h-2zM12 11h1v1h-1zM14 11h1v1h-1zM20 11h4v1h-4zM25 11h2v1h-2zM28 11h4v1h-4zM0 12h1v1h-1zM2 12h5v1h-5zM9 12h4v1h-4zM15 12h1v1h-1zM18 12h1v1h-1zM21 12h1v1h-1zM24 12h2v1h-2zM27 12h3v1h-3zM31 12h1v1h-1zM0 13h2v1h-2zM3 13h1v1h-1zM8 13h2v1h-2zM11 13h2v1h-2zM14 13h4v1h-4zM20 13h5v1h-5zM26 13h1v1h-1zM29 13h1v1h-1zM31 13h2v1h-2zM2 14h3v1h-3zM6 14h2v1h-2zM11 14h2v1h-2zM14 14h1v1h-1zM17 14h1v1h-1zM19 14h1v1h-1zM21 14h1v1h-1zM25 14h5v1h-5zM31 14h1v1h-1zM1 15h2v1h-2zM4 15h2v1h-2zM9 15h2v1h-2zM14 15h1v1h-1zM16 15h1v1h-1zM18 15h6v1h-6zM25 15h2v1h-2zM28 15h3v1h-3zM0 16h1v1h-1zM3 16h2v1h-2zM6 16h1v1h-1zM9 16h1v1h-1zM11 16h1v1h-1zM14 16h1v1h-1zM16 16h2v1h-2zM19 16h2v1h-2zM22 16h1v1h-1zM24 16h2v1h-2zM27 16h2v1h-2zM32 16h1v1h-1zM2 17h2v1h-2zM5 17h1v1h-1zM9 17h1v1h-1zM12 17h3v1h-3zM16 17h4v1h-4zM23 17h1v1h-1zM26 17h2v1h-2zM29 17h2v1h-2zM32 17h1v1h-1zM1 18h1v1h-1zM3 18h1v1h-1zM6 18h2v1h-2zM10 18h1v1h-1zM12 18h2v1h-2zM15 18h3v1h-3zM20 18h1v1h-1zM22 18h1v1h-1zM25 18h1v1h-1zM27 18h2v1h-2zM30 18h2v1h-2zM0 19h2v1h-2zM3 19h1v1h-1zM9 19h1v1h-1zM15 19h1v1h-1zM17 19h3v1h-3zM23 19h1v1h-1zM25 19h1v1h-1zM27 19h4v1h-4zM0 20h3v1h-3zM4 20h1v1h-1zM6 20h1v1h-1zM12 20h1v1h-1zM14 20h3v1h-3zM20 20h6v1h-6zM27 20h3v1h-3zM31 20h2v1h-2zM0 21h1v1h-1zM2 21h4v1h-4zM9 21h3v1h-3zM15 21h1v1h-1zM18 21h1v1h-1zM23 21h1v1h-1zM26 21h1v1h-1zM30 21h1v1h-1zM32 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM6 22h1v1h-1zM9 22h4v1h-4zM14 22h5v1h-5zM20 22h1v1h-1zM22 22h1v1h-1zM29 22h1v1h-1zM31 22h1v1h-1zM0 23h1v1h-1zM2 23h1v1h-1zM4 23h2v1h-2zM13 23h3v1h-3zM21 23h3v1h-3zM26 23h2v1h-2zM29 23h2v1h-2zM0 24h1v1h-1zM2 24h1v1h-1zM4 24h4v1h-4zM9 24h2v1h-2zM12 24h2v1h-2zM15 24h1v1h-1zM17 24h1v1h-1zM20 24h1v1h-1zM23 24h6v1h-6zM31 24h2v1h-2zM8 25h1v1h-1zM10 25h1v1h-1zM14 25h1v1h-1zM16 25h1v1h-1zM18 25h2v1h-2zM21 25h2v1h-2zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM32 25h1v1h-1zM0 26h7v1h-7zM9 26h4v1h-4zM14 26h3v1h-3zM18 26h1v1h-1zM21 26h1v1h-1zM23 26h2v1h-2zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h2v1h-2zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM10 27h1v1h-1zM12 27h2v1h-2zM16 27h1v1h-1zM19 27h1v1h-1zM21 27h4v1h-4zM28 27h5v1h-5zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM8 28h1v1h-1zM10 28h3v1h-3zM14 28h1v1h-1zM18 28h1v1h-1zM21 28h1v1h-1zM24 28h6v1h-6zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM8 29h3v1h-3zM15 29h3v1h-3zM20 29h3v1h-3zM24 29h2v1h-2zM28 29h1v1h-1zM32 29h1v1h-1zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM14 30h1v1h-1zM17 30h1v1h-1zM19 30h1v1h-1zM21 30h1v1h-1zM23 30h1v1h-1zM26 30h2v1h-2zM30 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM14 31h1v1h-1zM16 31h1v1h-1zM18 31h5v1h-5zM25 31h2v1h-2zM28 31h3v1h-3zM0 32h7v1h-7zM8 32h2v1h-2zM11 32h1v1h-1zM13 32h2v1h-2zM17 32h4v1h-4zM23 32h2v1h-2zM27 32h1v1h-1zM31 32h1v1h-1z" fill="#000000"/></svg></div>
+    <p class="tide-share-title">调整日志</p>
+    <p class="tide-share-url">https://blog.hao123456.cn/article/changelog/</p>
+    <div class="tide-share-actions">
+      <button class="tide-share-act" type="button" data-share-copy>复制链接</button>
+      <button class="tide-share-act" type="button" data-share-native hidden>系统分享</button>
+    </div>
+    <p class="tide-share-note" data-share-note hidden></p>
+  </div>
+</div>
+<script id="tide-share-script">
+(function () {
+  function panel() { return document.getElementById('tide-share-panel'); }
+  function inner() { return document.getElementById('tide-share-panel-inner'); }
+
+  // 面板里的内容会随文章换（列表页就地打开时），所以每样东西都现读。
+  function shareData() {
+    var box = inner();
+    if (!box) return { url: location.href.split('#')[0], title: document.title, desc: '', img: '', imgChat: '' };
+    var img = box.getAttribute('data-share-img') || '';
+    return {
+      url: box.getAttribute('data-share-url') || location.href.split('#')[0],
+      title: box.getAttribute('data-share-title') || document.title,
+      desc: box.getAttribute('data-share-desc') || '',
+      img: img,
+      // 转发给好友的那张卡是方的 —— 用文章自己的封面当缩略图，
+      // 没有封面就退回横幅。
+      imgChat: box.getAttribute('data-share-img-chat') || img
+    };
+  }
+
+  function isWeChat() {
+    return /MicroMessenger/i.test(navigator.userAgent || '');
+  }
+
+  function note(text) {
+    var el = document.querySelector('[data-share-note]');
+    if (!el) return;
+    if (!text) { el.hidden = true; el.textContent = ''; return; }
+    el.hidden = false;
+    el.textContent = text;
+  }
+
+  function place(btn) {
+    var p = panel();
+    if (!p || !btn) return;
+    var rect = btn.getBoundingClientRect();
+    var top = Math.round(rect.bottom + 8);
+    // 面板比下面的空位还高（矮窗口）时往上挪 —— 别让它掉出屏幕。
+    var maxTop = Math.max(12, window.innerHeight - p.offsetHeight - 12);
+    p.style.top = Math.min(top, maxTop) + 'px';
+    var left = Math.round(rect.left);
+    var max = window.innerWidth - p.offsetWidth - 12;
+    p.style.left = Math.max(12, Math.min(left, max)) + 'px';
+  }
+
+  function close() {
+    var p = panel();
+    if (p) p.hidden = true;
+  }
+
+  // ---- 微信 JS-SDK ------------------------------------------------------------
+  //
+  // 只有在微信里、而且服务端配好了公众号凭据时才有这一层。
+  // 脚本按需加载：别的访客不会碰到 res.wx.qq.com。
+
+  function loadWx() {
+    return new Promise(function (resolve) {
+      if (window.wx) return resolve(window.wx);
+      var s = document.createElement('script');
+      s.src = 'https://res.wx.qq.com/open/js/jweixin-1.6.0.js';
+      s.onload = function () { resolve(window.wx || null); };
+      s.onerror = function () { resolve(null); };
+      document.head.appendChild(s);
+    });
+  }
+
+  function configWx(wx, url) {
+    return new Promise(function (resolve) {
+      var settled = false;
+      var done = function (ok) { if (!settled) { settled = true; resolve(ok); } };
+      wx.config({
+        appId: url.appId,
+        timestamp: url.timestamp,
+        nonceStr: url.nonceStr,
+        url: url.url,
+        signature: url.signature,
+        jsApiList: ['updateAppMessageShareData', 'updateTimelineShareData']
+      });
+      wx.ready(function () { done(true); });
+      wx.error(function () { done(false); });
+      // 微信不回调的时候不能一直等着。
+      setTimeout(function () { done(false); }, 3000);
+    });
+  }
+
+  function prepareWeChat() {
+    if (!isWeChat()) return;
+    var pageUrl = location.href.split('#')[0];
+    note('在微信里：点右上角 ··· → 分享到朋友圈');
+    loadWx().then(function (wx) {
+      if (!wx) return null;
+      return fetch('/api/wechat/jsapi?url=' + encodeURIComponent(pageUrl))
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .catch(function () { return null; })
+        .then(function (cfg) {
+          if (!cfg || !cfg.appId) return null;
+          return configWx(wx, cfg).then(function (ok) { return ok ? cfg : null; });
+        });
+    }).then(function (cfg) {
+      if (!cfg) return;
+      var d = shareData();
+      // 朋友圈卡片只认标题、链接与缩略图；摘要只有转发给好友时才有。
+      // 朋友圈用横幅（大图，公众号那个样式），好友用文章自己的封面（方的卡好看）。
+      wx.updateAppMessageShareData({
+        title: d.title, desc: d.desc, link: d.url, imgUrl: d.imgChat || d.img
+      });
+      wx.updateTimelineShareData({ title: d.title, link: d.url, imgUrl: d.img });
+      note('卡片已经备好：点右上角 ··· → 分享到朋友圈');
+    }).catch(function () {});
+  }
+
+  function prepareNative() {
+    var btn = document.querySelector('[data-share-native]');
+    if (!btn) return;
+    if (navigator.share) btn.hidden = false;
+  }
+
+  function open(btn) {
+    var p = panel();
+    if (!p) return;
+    p.hidden = false;
+    place(btn);
+    note('');
+    prepareNative();
+    prepareWeChat();
+  }
+
+  function toggle(btn) {
+    var p = panel();
+    if (!p) return;
+    if (p.hidden) open(btn);
+    else close();
+  }
+
+  function copy(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    // 老浏览器没有 clipboard API：用一个临时 textarea 兜底。
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      if (ok) resolve();
+      else reject(new Error('copy failed'));
+    });
+  }
+
+  document.addEventListener('click', function (ev) {
+    var el = ev.target;
+    var toggleBtn = el.closest ? el.closest('[data-share-toggle]') : null;
+    if (toggleBtn) {
+      toggle(toggleBtn);
+      ev.preventDefault();
+      return;
+    }
+    var copyBtn = el.closest ? el.closest('[data-share-copy]') : null;
+    if (copyBtn) {
+      copy(shareData().url).then(function () {
+        note('链接已复制。');
+      }).catch(function () {
+        note('复制没成功 —— 长按上面的地址手动复制。');
+      });
+      ev.preventDefault();
+      return;
+    }
+    var nativeBtn = el.closest ? el.closest('[data-share-native]') : null;
+    if (nativeBtn) {
+      var d = shareData();
+      if (navigator.share) {
+        navigator.share({ title: d.title, text: d.desc || undefined, url: d.url })
+          .catch(function () {});
+      }
+      ev.preventDefault();
+      return;
+    }
+    var p = panel();
+    if (p && !p.hidden && !el.closest('.tide-share-panel')) close();
+  });
+
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') close();
+  });
+
+  window.addEventListener('resize', function () { close(); });
+
+  window.tideShare = { open: open, close: close, toggle: toggle, data: shareData };
+})();
+</script>
+</body>
+</html>

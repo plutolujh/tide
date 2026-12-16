@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<link rel="canonical" href="https://blog.hao123456.cn/article/changelog/">
+<link rel="alternate" type="application/rss+xml" title="潮汐 · 文章" href="/article/feed.xml">
+{{OG_TAGS}}
+<link rel="stylesheet" href="/article/assets/tide-theme.css?v=20261204f">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+{{THEME_SCRIPT}}
+{{READER_STYLE}}
+{{SHARE_STYLE}}
+</head>
+<body class="tide-changelog-page">
+{{TOPBAR}}
+<main class="tide-changelog">
+  <header class="tide-changelog-head">
+    <p class="tide-changelog-kicker"><a href="/article/">← 潮汐 · 文章</a></p>
+    <h1 class="tide-changelog-title">调整日志</h1>
+    <p class="tide-changelog-sub">Changelog · 这个网站改过什么</p>
+  </header>
+  <ol class="tide-changelog-entries">
+{{ENTRIES}}
+  </ol>
+  <p class="tide-changelog-note">
+    这里只记站点的改动 —— 功能、版式、修掉的问题。发文章不算。
+  </p>
+</main>
+{{READER_PANEL}}
+{{READER_SCRIPT}}
+{{SHARE_PANEL}}
+{{SHARE_SCRIPT}}
+</body>
+</html>
