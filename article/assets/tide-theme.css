@@ -1069,3 +1069,137 @@ details.toc-collapse {
   .tide-gallery-cards { grid-template-columns: 1fr; }
   .tide-list-controls .tide-nav-count { margin-left: 0; }
 }
+
+/* ── 阅读体验 ─────────────────────────────────────────────
+   进度条、读到哪儿了、接着读。
+   正文在右栏里自己滚（宽屏），浏览器的滚动条一动不动 ——
+   进度条就是补这个：读者随时知道这篇读到百分之几。 */
+
+.tide-progress {
+  position: sticky;
+  /* 负的 top：吸顶时留出右栏的上边距 —— 细线贴着右栏的上沿，不压正文。
+     负 margin 会被 sticky 的吸顶约束抵消，所以这里还得配一个负的 top。 */
+  top: -24px;
+  z-index: 6;
+  height: 2px;
+  margin: -24px 0 0 -48px;
+  pointer-events: none;
+}
+
+.tide-progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.08s linear;
+}
+
+@media (max-width: 1099px) {
+  /* 窄屏整页滚，右栏不滚 —— 细线钉在视口顶端。 */
+  .tide-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    margin: 0;
+    z-index: 40;
+  }
+}
+
+/* 读到哪儿了：左栏链接行尾的一个小百分比。 */
+.tide-sidebar-nav a[data-read]::after {
+  content: attr(data-read) "%";
+  float: right;
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  line-height: 2.2;
+}
+
+/* 继续读：左栏顶上的一条。 */
+.tide-continue {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--accent);
+  border-radius: 3px;
+  font-size: 13px;
+}
+
+.tide-continue-label {
+  flex: none;
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+}
+
+.tide-continue a {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.tide-continue a:hover { color: var(--accent); }
+
+.tide-continue-pct {
+  flex: none;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-style: normal;
+}
+
+/* 文末的上一篇 / 下一篇。 */
+.tide-article-next {
+  display: flex;
+  gap: 18px;
+  max-width: 720px;
+  margin: 0 auto 4em;
+}
+
+.tide-article-next-link {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color var(--transition-fast);
+}
+
+.tide-article-next-link:hover { border-color: var(--accent); }
+.tide-article-next-link.is-next { text-align: right; }
+
+.tide-article-next-label {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+}
+
+.tide-article-next-title {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-style: normal;
+}
+
+@media (max-width: 720px) {
+  .tide-article-next { flex-direction: column; gap: 10px; }
+}

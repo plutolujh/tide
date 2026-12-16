@@ -80,6 +80,8 @@ test("every article has a teaser of a useful length", () => {
 test("the article directory holds only the manifest and the pages", () => {
   const entries = readdirSync(root);
   for (const e of entries) {
+    // .DS_Store 之类的 macOS 杂物不算 —— 它们不进仓库，也不该被部署上去。
+    if (e.startsWith(".")) continue;
     assert.ok(
       ["articles.json", "index.html", "feed.xml", "sitemap.xml", "share-card.jpg", "assets", "tools", "tests", "changelog"].includes(e) ||
         manifest.articles.some((a) => a.slug === e),

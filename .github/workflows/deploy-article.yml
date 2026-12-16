@@ -82,7 +82,7 @@ jobs:
           ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts \
             "$VPS_USER@$VPS_HOST" "mkdir -p $VPS_DEPLOY_PATH/article"
           rsync -az --checksum --delete \
-            --exclude '/tools/' --exclude '/tests/' \
+            --exclude '/tools/' --exclude '/tests/' --exclude '.DS_Store' \
             -e "$RSYNC_RSH" \
             article/ "$VPS_USER@$VPS_HOST:$VPS_DEPLOY_PATH/article/"
 

@@ -11,6 +11,7 @@ import { topbar as siteTopbar } from "./topbar.mjs";
 import { sectionFooter } from "./footer.mjs";
 import { navToolsHtml, NAV_EMPTY_HTML } from "./navsearch.mjs";
 import { INDEX_SCRIPT, articleDataAttrs } from "./index.mjs";
+import { READING_SCRIPT } from "./reading.mjs";
 
 // 与潮汐主站同一份字体。
 const FONTS = `<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -273,7 +274,7 @@ export function renderArticlePage({ html, meta, toc = null, groups = [], total =
   out = out.replace(
     "</body>",
     () =>
-      `      ${footer(meta)}\n      </div>\n    </section>\n  </div>\n  ${sectionFooter("article")}\n  ${onPage}\n  ${READER_PANEL}\n  ${READER_SCRIPT}\n  ${sharePanel}\n  ${SHARE_SCRIPT}\n  ${PANE_SCRIPT}\n  ${DIVIDER_SCRIPT}\n  ${INDEX_SCRIPT}\n</body>`
+      `      ${footer(meta)}\n      </div>\n    </section>\n  </div>\n  ${sectionFooter("article")}\n  ${onPage}\n  ${READER_PANEL}\n  ${READER_SCRIPT}\n  ${sharePanel}\n  ${SHARE_SCRIPT}\n  ${PANE_SCRIPT}\n  ${DIVIDER_SCRIPT}\n  ${INDEX_SCRIPT}\n  ${READING_SCRIPT}\n</body>`
   );
 
   out = out.replace(/<html\b([^>]*)>/, (m, attrs) =>

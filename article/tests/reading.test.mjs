@@ -1,0 +1,119 @@
+// 阅读体验 —— 进度条、位置记忆、接着读、后退键。
+//
+// 正文在右栏里自己滚，浏览器的滚动条一动不动 —— 这几件事都是补这个。
+
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { renderListPage } from "../tools/lib/list.mjs";
+import { renderArticlePage } from "../tools/lib/render.mjs";
+import { PANE_SCRIPT } from "../tools/lib/pane.mjs";
+import { READING_SCRIPT } from "../tools/lib/reading.mjs";
+
+const css = () => readFileSync(new URL("../assets/tide-theme.css", import.meta.url), "utf8");
+
+const a1 = { slug: "addyosmani-1", author: "Addy Osmani", authorUrl: "https://x.com/addyosmani", title: "How to ship", url: "/article/addyosmani-1/", published: "2026-01-01T00:00:00+08:00", excerpt: "e", readingMinutes: 5, source: "X" };
+const a2 = { slug: "addyosmani-2", author: "Addy Osmani", authorUrl: "https://x.com/addyosmani", title: "Verification", url: "/article/addyosmani-2/", published: "2026-02-01T00:00:00+08:00", excerpt: "e", readingMinutes: 9, source: "X" };
+
+const baseHtml = `<html><head><title>x</title></head><body><section class="container"><h1>T</h1><p>正文</p></section></body></html>`;
+const meta = { slug: "addyosmani-1", title: "How to ship", url: "https://blog.hao123456.cn/article/addyosmani-1/", author: "Addy Osmani", authorUrl: "https://x.com/addyosmani", published: "2026-01-01T00:00:00+08:00", excerpt: "e", readingMinutes: 5 };
+
+// ---- 进度条 ----
+
+test("the reading script goes on both the index page and the article page", () => {
+  const list = renderListPage([a1, a2]);
+  assert.ok(list.includes("tide-progress"), "列表页有阅读脚本");
+  const art = renderArticlePage({ html: baseHtml, meta, toc: [], groups: [] });
+  assert.ok(art.includes("tide-progress"), "文章页有阅读脚本");
+});
+
+test("the progress bar lives inside the scrolling pane", () => {
+  assert.ok(READING_SCRIPT.includes("getElementById('tide-pane')"), "脚本找的是右栏");
+  assert.ok(READING_SCRIPT.includes("pane.insertBefore(bar, pane.firstChild)"), "进度条插在右栏最前");
+});
+
+test("the progress bar is a thin line at the top of the pane", () => {
+  const c = css();
+  assert.ok(c.includes(".tide-progress {"), "进度条有样式");
+  assert.ok(/\.tide-progress \{[^}]*position: sticky/.test(c), "宽屏钉在右栏上沿");
+  assert.ok(/\.tide-progress \{[^}]*height: 2px/.test(c), "两像素的细线");
+  assert.ok(/@media \(max-width: 1099px\)[\s\S]*?\.tide-progress \{[\s\S]*?position: fixed/.test(c), "窄屏钉在视口顶上");
+});
+
+// ---- 位置 ----
+
+test("the reading position is kept in local storage", () => {
+  assert.ok(READING_SCRIPT.includes("localStorage"), "存本地");
+  assert.ok(READING_SCRIPT.includes("'tide-read'"), "有确定的键名");
+});
+
+test("the position is a percentage, not a pixel offset", () => {
+  // 存像素的话，换个屏幕宽度就找不回来了。
+  assert.ok(READING_SCRIPT.includes("Math.round(p * 100)"), "存的是百分比");
+  assert.ok(READING_SCRIPT.includes("rec.p / 100"), "恢复时换算回比例");
+});
+
+test("an article that was read to the end is remembered as finished", () => {
+  assert.ok(READING_SCRIPT.includes("done: 1"), "读完的记下来");
+  assert.ok(READING_SCRIPT.includes("p >= 0.97"), "读到 97% 就算完");
+});
+
+test("the sidebar says how far you got", () => {
+  assert.ok(READING_SCRIPT.includes("data-read"), "链接上写进度");
+  assert.ok(css().includes("a[data-read]::after"), "样式把百分比显示出来");
+});
+
+// ---- 接着读 ----
+
+test("the sidebar offers the article you were last reading", () => {
+  assert.ok(READING_SCRIPT.includes("tide-continue"), "有「继续读」");
+  assert.ok(READING_SCRIPT.includes("继续读"), "上面写着「继续读」");
+});
+
+test("the article ends with a way to carry on to the next one", () => {
+  assert.ok(READING_SCRIPT.includes("tide-article-next"), "文末有上下篇");
+  assert.ok(READING_SCRIPT.includes("上一篇"), "上一篇");
+  assert.ok(READING_SCRIPT.includes("下一篇"), "下一篇");
+});
+
+test("the next article follows the order the reader picked", () => {
+  // 上下篇取自左栏链接的顺序 —— 也就是当前的排列（作者 / 来源 / 时间 / 标题）。
+  assert.ok(READING_SCRIPT.includes("aria-current"), "先找到当前这一篇");
+  assert.ok(READING_SCRIPT.includes("links[i - 1]"), "上一篇是上一条");
+  assert.ok(READING_SCRIPT.includes("links[i + 1]"), "下一篇是下一条");
+});
+
+test("the continue link is not mistaken for an article in the index", () => {
+  // 「继续读」链的也是一篇文章，但它不是索引里的条目 —— 混进去的话，
+  // 高亮、上下篇、后退键都会找错那一条。
+  assert.ok(READING_SCRIPT.includes("a[data-slug]:not(.tide-continue-link)"), "脚本排除它");
+  assert.ok(PANE_SCRIPT.includes("a:not(.tide-continue-link)"), "右栏脚本也排除它");
+});
+
+// ---- 后退键 ----
+
+test("opening an article leaves a history entry to go back to", () => {
+  assert.ok(PANE_SCRIPT.includes("history.pushState"), "用 pushState 留一条历史");
+  assert.ok(!PANE_SCRIPT.includes("history.replaceState"), "不再用 replaceState 抹掉历史");
+  assert.ok(PANE_SCRIPT.includes("popstate"), "听着后退键");
+});
+
+test("going back restores the article that was open", () => {
+  assert.ok(PANE_SCRIPT.includes("initialPaneHtml"), "初始右栏留了快照");
+  assert.ok(PANE_SCRIPT.includes("tide:shown"), "恢复完通知阅读脚本");
+});
+
+// ---- 事件 ----
+
+test("the pane tells the reading script when an article is on screen", () => {
+  assert.ok(PANE_SCRIPT.includes("tide:leaving"), "换之前说一声");
+  assert.ok(PANE_SCRIPT.includes("tide:shown"), "换之后说一声");
+  assert.ok(READING_SCRIPT.includes("tide:leaving"), "脚本在听");
+  assert.ok(READING_SCRIPT.includes("tide:shown"), "脚本在听");
+});
+
+test("the position of the article being left is saved before the switch", () => {
+  // 点开下一篇之前，左栏的高亮已经换成新文章了 —— 存位置得用开着的那篇。
+  assert.ok(READING_SCRIPT.includes("shownSlug"), "记住开着的是哪一篇");
+  assert.ok(READING_SCRIPT.includes("savePosition(shownSlug)"), "存的是开着的那篇");
+});

@@ -54,11 +54,16 @@ export const PANE_SCRIPT = `<script>(function () {
     var pane = document.getElementById('tide-pane');
     var list = document.querySelector('.tide-sidebar');
     if (!pane || !list) return;
+    // 初始右栏的内容（列表页是说明页，文章页是那篇全文）留一份快照 ——
+    // 后退键回到初始地址时原样放回去，不必再取一次。
+    var initialPaneHtml = pane.innerHTML;
     // 目录高亮：两个页面共用一份实现。
     if (window.tideTocSpy) window.tideTocSpy();
     // 只在宽屏就地取回正文；窄屏点击仍是普通导航。
     if (!window.matchMedia || !window.matchMedia('(min-width: 1100px)').matches) return;
-    var links = function () { return Array.prototype.slice.call(list.querySelectorAll('.tide-sidebar-nav a')); };
+    // 「继续读」那条链的也是一篇文章，但它不是索引里的条目 —— 索引的顺序、
+    // 高亮、上下篇都只算它自己那条。
+    var links = function () { return Array.prototype.slice.call(list.querySelectorAll('.tide-sidebar-nav a:not(.tide-continue-link)')); };
     var clear = function () { while (pane.firstChild) pane.removeChild(pane.firstChild); };
     var placeholder = function () {
       var p = document.createElement('p');
@@ -88,6 +93,8 @@ export const PANE_SCRIPT = `<script>(function () {
     // 一起），这里整段搬过去 —— 点开看到的就是刷新后看到的，一个像素都不差。
     // 跨文档搬节点用 importNode。
     var show = function (doc, articleUrl) {
+      // 走之前先把上一篇的位置存下来（阅读脚本在听这个事件）。
+      pane.dispatchEvent(new CustomEvent('tide:leaving'));
       clear();
       absolutize(doc.body, articleUrl);
       var src = doc.getElementById('tide-pane');
@@ -121,11 +128,12 @@ export const PANE_SCRIPT = `<script>(function () {
           });
       }
       if (window.tideTocSpy) window.tideTocSpy();
+      pane.dispatchEvent(new CustomEvent('tide:shown', { detail: { url: articleUrl } }));
     };
-    var load = function (el) {
+    var load = function (el, push) {
       var url = el.getAttribute('href');
-      // 用脚本启动时的页面 URL 做基数：replaceState 会把文档 URL 改成已打开
-      // 的文章，后续点击的相对链接就解析错（/article/A/B/ → 404「没能加载」）。
+      // 用脚本启动时的页面 URL 做基数：地址栏会改成已打开的文章，
+      // 后续点击的相对链接就解析错（/article/A/B/ → 404「没能加载」）。
       var absUrl = new URL(url, pageUrl).href;
       fetch(absUrl).then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -133,7 +141,9 @@ export const PANE_SCRIPT = `<script>(function () {
       }).then(function (html) {
         var doc = new DOMParser().parseFromString(html, 'text/html');
         show(doc, absUrl);
-        history.replaceState(null, '', absUrl);
+        // pushState 而不是 replaceState —— 后退键要能一篇篇退回去，
+        // 而不是直接离开站点。
+        if (push !== false) history.pushState({ tide: 1 }, '', absUrl);
       }).catch(function () {
         clear();
         pane.appendChild(placeholder());
@@ -146,8 +156,45 @@ export const PANE_SCRIPT = `<script>(function () {
       var a = ev.target.closest ? ev.target.closest('.tide-sidebar-nav a') : null;
       if (!a) return;
       ev.preventDefault();
-      setActive(a);
-      load(a);
+      // 点的是「继续读」那条：找左栏里对应的那篇，标记它、打开它。
+      var target = a;
+      if (a.classList.contains('tide-continue-link')) {
+        var items = links();
+        for (var i = 0; i < items.length; i++) {
+          if (items[i].getAttribute('href') === a.getAttribute('href')) { target = items[i]; break; }
+        }
+      }
+      setActive(target);
+      load(target);
+    });
+
+    // 后退键：回到初始地址就把右栏恢复成初始样子（列表页的说明页，
+    // 或文章页自己那篇全文）；回到别的文章就把它取回来。
+    window.addEventListener('popstate', function () {
+      var url = location.href.split('#')[0];
+      if (url === pageUrl) {
+        pane.dispatchEvent(new CustomEvent('tide:leaving'));
+        pane.innerHTML = initialPaneHtml;
+        setActive(null);
+        pane.dispatchEvent(new CustomEvent('tide:shown', { detail: { url: url } }));
+        return;
+      }
+      var el = null;
+      var items = links();
+      for (var i = 0; i < items.length; i++) {
+        var abs = new URL(items[i].getAttribute('href'), pageUrl).href;
+        if (abs === url) { el = items[i]; break; }
+      }
+      if (el) setActive(el);
+      fetch(url).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.text();
+      }).then(function (html) {
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        show(doc, url);
+      }).catch(function () {
+        window.location.href = url;
+      });
     });
   }
   document.addEventListener('DOMContentLoaded', tideListPane);

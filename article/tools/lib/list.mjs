@@ -11,6 +11,7 @@ import { SHARE_STYLE, SHARE_BUTTON, SHARE_SCRIPT, sharePanelHtml, cardUrl } from
 import { topbar } from "./topbar.mjs";
 import { groupByAuthor, unifyAuthorNames, newestFirst } from "./group.mjs";
 import { ARRANGEMENTS, arrangeArticles, INDEX_SCRIPT, articleDataAttrs } from "./index.mjs";
+import { READING_SCRIPT } from "./reading.mjs";
 import { galleryHtml } from "./gallery.mjs";
 
 // 分组函数住在 group.mjs —— 这里转出去，引用它的地方不用改。
@@ -145,7 +146,8 @@ export function renderListPage(articles) {
     .replace("{{TOC_SPY}}", () => TOC_SPY_SCRIPT)
     .replace("{{PANE_SCRIPT}}", () => PANE_SCRIPT)
     .replace("{{DIVIDER_SCRIPT}}", () => DIVIDER_SCRIPT)
-    .replace("{{INDEX_SCRIPT}}", () => INDEX_SCRIPT);
+    .replace("{{INDEX_SCRIPT}}", () => INDEX_SCRIPT)
+    .replace("{{READING_SCRIPT}}", () => READING_SCRIPT);
 }
 
 export function renderFeed(articles) {
