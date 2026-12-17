@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="383">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://blog.hao123456.cn/article/share-card.jpg?v=1">
-<link rel="stylesheet" href="/article/assets/tide-theme.css?v=c66addae">
+<link rel="stylesheet" href="/article/assets/tide-theme.css?v=e5df13c3">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" media="print" onload="this.media='all'">
 <script>(function () {
@@ -221,6 +221,7 @@
       <a href="/">← 潮汐 · Tides</a>
       <a href="/article/">文章</a>
       <a href="/article/feed.xml">RSS</a>
+      
       <span class="tide-topbar-spacer"></span>
       <button class="tide-share-btn" type="button" data-share-toggle>分享</button>
       <button class="tide-reader-btn" type="button" data-reader-toggle>阅读</button>
@@ -231,6 +232,16 @@
     <p class="tide-changelog-sub">Changelog · 这个网站改过什么</p>
   </header>
   <ol class="tide-changelog-entries">
+    <li class="tide-changelog-entry">
+      <h2><time class="tide-changelog-date" datetime="2026-12-17">2026-12-17</time>文章页拆掉了左栏索引，多了「目录」抽屉</h2>
+      <ul>
+      <li>每篇文章页以前都内联一份全站文章清单（45 篇时 gzip 4.1 KB，平均占整页 11.7%，2000 篇时每页 160 KB）。现在文章页不再带索引，目录一份就够了：<code>/article/nav.json</code>，抽屉按需取，文章页的体积与文章总数无关。</li>
+      <li>顶栏上多了一个「目录」按钮，点一下从左边滑出一个抽屉，按作者分组列出全部文章，当前文章高亮，支持 Escape、点遮罩关闭，窄屏占满宽度，链接 44px 以上。</li>
+      <li>文章页改成单栏：正文自适应宽度（最宽 720px），顶栏和页脚跟着这条栏宽，右边是浮动大纲面板，不再跟文字挤在一起。</li>
+      <li>「上一篇 / 下一篇」由构建期算好直接写进页面，不再从左栏 DOM 里找。</li>
+      <li>读到哪儿 / 继续读 / 回到顶部这些功能不变。</li>
+      </ul>
+    </li>
     <li class="tide-changelog-entry">
       <h2><time class="tide-changelog-date" datetime="2026-12-17">2026-12-17</time>有了回到顶部</h2>
       <ul>

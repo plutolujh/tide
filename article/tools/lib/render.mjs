@@ -4,13 +4,12 @@
 import { escapeHtml } from "./text.mjs";
 import { safeUrl } from "./sanitize.mjs";
 import { sourceLabel } from "./meta.mjs";
-import { TOC_SPY_SCRIPT, PANE_SCRIPT, DIVIDER_SCRIPT } from "./pane.mjs";
+import { TOC_SPY_SCRIPT } from "./pane.mjs";
 import { READER_STYLE, READER_PANEL, READER_SCRIPT } from "./reader.mjs";
 import { SHARE_STYLE, SHARE_SCRIPT, sharePanelHtml, cardUrl } from "./share.mjs";
 import { topbar as siteTopbar } from "./topbar.mjs";
 import { sectionFooter } from "./footer.mjs";
-import { navToolsHtml, NAV_EMPTY_HTML } from "./navsearch.mjs";
-import { INDEX_SCRIPT, articleDataAttrs } from "./index.mjs";
+import { DRAWER_BUTTON, DRAWER_PANEL, DRAWER_STYLE, DRAWER_SCRIPT } from "./drawer.mjs";
 import { READING_SCRIPT } from "./reading.mjs";
 
 // 与潮汐主站同一份字体。
@@ -62,11 +61,14 @@ function absoluteShareCard(meta) {
   return cardUrl(meta.url, rel);
 }
 
-function topbar() {
+function topbar(extra = "") {
   // 顶栏住在 lib/topbar.mjs —— 列表页、日志页用的是同一份。
   // 「阅读」按钮取代了原来的浅色/深色开关 —— 面板里的「背景」一行管三档
   // （夜间/日间/护眼），一个按钮换掉一个按钮。
-  return siteTopbar("article");
+  //
+  // extra 是文章页专用的「目录」按钮 —— 文章页没有左栏索引了，读者总得有个
+  // 地方跳去别的文章。列表页不用它（那边本来就有整份目录）。
+  return siteTopbar("article", extra);
 }
 
 function tocLinks(toc) {
@@ -75,46 +77,47 @@ function tocLinks(toc) {
     .join("\n");
 }
 
-// 左栏导航：全部文章按作者分组（GitHub Docs 的左侧导航树形制），当前文章也在
-// 列表里并标 aria-current；列表用相对路径链接（itemPath 风格），读者留在当前域。
-// 作者分组是可折叠的 <details> —— 组多了以后标题行本身占掉半屏。
-// 与列表页共用同一份左栏：搜索框、篇数统计、折叠状态都一致。
-function sidebar({ toc = null, groups = [], current = null, total = 0 } = {}) {
-  // 总数没给就按组里的条目数算 —— 免得调用方忘了传，页面上写着「0 篇文章」。
-  const count = total || groups.reduce((n, g) => n + g.items.length, 0);
-  const navHtml = groups.length
-    ? `<nav class="tide-sidebar-nav" id="tide-nav-index" aria-label="文章索引">\n${navToolsHtml({
-        total: count,
-        authors: groups.length,
-      })}\n${groups
-        .map(
-          (g) =>
-            `      <details class="tide-nav-group" data-group="${escapeHtml(g.handle)}" data-author="${escapeHtml(g.name)}"${
-              current != null && g.items.some((it) => it.slug === current) ? ' data-current="1"' : ""
-            }>\n        <summary class="tide-sidebar-group-title">${escapeHtml(g.name)}<span class="tide-group-count">${g.items.length}</span></summary>\n${g.items
-              .map(
-                (it) =>
-                  `        <a href="${escapeHtml(safeUrl(it.href))}"${
-                    current != null && it.slug === current ? ' aria-current="true"' : ""
-                  } ${articleDataAttrs(it, g.name, g.handle)}>${escapeHtml(it.title)}</a>`
-              )
-              .join("\n")}\n      </details>`
-        )
-        .join("\n")}\n${NAV_EMPTY_HTML}\n    </nav>`
-    : "";
-  // 左栏是文章导航树（GitHub Docs 形制）；目录搬到右侧浮动的「On this page」面板。
-  const aside = `<aside class="tide-sidebar">\n${navHtml}\n    </aside>`;
-  // details 是窄屏那份目录（宽屏藏起来，窄屏 aside 被藏起来时顶上）。
-  // 链接套在 .toc 里 —— 与浮动面板同一套样式，滚动高亮也认它。
+// 文末的「上一篇 / 下一篇」。
+//
+// 以前是从左栏 DOM 里找前后邻居 —— 文章页没有左栏了（每页都背着全站
+// 那份清单太臃肿：45 篇时 4.1 KB/页，平均占整页 11.7%），那条路断了。
+// 现在构建期就算好，直接写进页面（publish.mjs 的 neighboursOf）。
+//
+// 链接用绝对路径（/article/<slug>/）—— 文章页在 /article/<slug>/ 里，
+// 相对路径 ../<slug>/ 在少一层目录的站点上会解析到站点根下面去。
+function neighboursHtml(neighbours) {
+  const prev = (neighbours && neighbours.prev) || null;
+  const next = (neighbours && neighbours.next) || null;
+  if (!prev && !next) return "";
+  const one = (a, label, cls) => {
+    if (!a) return "";
+    return `      <a class="tide-article-next-link ${cls}" href="${escapeHtml(safeUrl(a.href))}">
+        <span class="tide-article-next-label">${label}</span>
+        <em class="tide-article-next-title">${escapeHtml(a.title || "")}</em>
+      </a>`;
+  };
+  return `    <nav class="tide-article-next" aria-label="接着读">
+${one(prev, "上一篇", "is-prev")}
+${one(next, "下一篇", "is-next")}
+    </nav>`;
+}
+
+// 文章页的两份目录：
+//
+//   · details —— 窄屏那份（宽屏藏起来）。
+//     链接套在 .toc 里 —— 与浮动面板同一套样式，滚动高亮也认它。
+//   · onPage  —— 右侧浮动大纲，与列表页同一个面板（同一个 id、同一套样式）。
+//     列表页点开文章时把文章页这一段原样搬过去，所以两边必须长得一样。
+//
+// 文章页**不再有左栏索引**。目录改成一个按钮，按需去取 /article/nav.json。
+function articleDirs({ toc = null, neighbours = null } = {}) {
   const details = toc && toc.length
     ? `<details class="toc-collapse">\n      <summary>本文目录</summary>\n      <nav class="toc">\n${tocLinks(toc)}\n      </nav>\n    </details>`
     : "";
-  // 右侧浮动大纲 —— 与列表页同一个面板（同一个 id、同一套样式）。
-  // 列表页点开文章时把文章页这一段原样搬过去，所以两边必须长得一样。
   const onPage = `<nav class="toc tide-pane-toc" id="tide-pane-toc" aria-label="On this page">${
     toc && toc.length ? `\n${tocLinks(toc)}\n    ` : ""
   }</nav>`;
-  return { aside, details, onPage };
+  return { details, onPage, next: neighboursHtml(neighbours) };
 }
 
 function footer(meta) {
@@ -153,7 +156,7 @@ function footer(meta) {
     </footer>`;
 }
 
-export function renderArticlePage({ html, meta, toc = null, groups = [], total = 0 }) {
+export function renderArticlePage({ html, meta, toc = null, neighbours = null }) {
   const title = escapeHtml(meta.title || "");
   const excerpt = escapeHtml(meta.excerpt || "");
   const url = escapeHtml(meta.url || "");
@@ -214,6 +217,7 @@ export function renderArticlePage({ html, meta, toc = null, groups = [], total =
     THEME_SCRIPT,
     READER_STYLE,
     SHARE_STYLE,
+    DRAWER_STYLE,
     TOC_SPY_SCRIPT,
   ]
     .filter(Boolean)
@@ -229,7 +233,7 @@ export function renderArticlePage({ html, meta, toc = null, groups = [], total =
 
   out = out.replace("</head>", () => `    ${head}\n  </head>`);
 
-  const { aside, details, onPage } = sidebar({ toc, groups, current: meta.slug, total });
+  const { details, onPage, next } = articleDirs({ toc, neighbours });
 
   // 源文档的 body 自带 max-width: 720px 内联样式 —— 会夹住整个网格，正文列只剩
   // 356px。剥掉宽度类声明（留字体），让 .tide-layout 的宽度生效。
@@ -252,17 +256,23 @@ export function renderArticlePage({ html, meta, toc = null, groups = [], total =
     const withClass = /\bclass=/.test(cleaned)
       ? cleaned.replace(/\bclass="([^"]*)"/, 'class="$1 tide-article-page"')
       : `${cleaned} class="tide-article-page"`;
-    // 与列表页同一套两栏框架：左导航 + 分隔条 + 右栏正文。
-    // 全文装在 #tide-pane 里，列表页点开文章时把这一段原样搬过去 ——
+    // 单栏：没有左栏了，正文自己占一列。
+    // 全文仍装在 #tide-pane 里 —— 列表页点开文章时把这一段原样搬过去，
     // 点开与刷新看到的是同一份 DOM。
-    return `<body${withClass}>\n  ${topbar()}\n  <div class="tide-layout two-column">${aside}\n    <div class="tide-divider" id="tide-divider" role="separator" aria-label="拖动调整左右栏比例"></div>\n    <section class="tide-pane" id="tide-pane" aria-live="polite">\n      <div class="tide-pane-body">${details}`;
+    //
+    // 顶栏上多一个「目录」按钮 —— 文章页没有索引了，读者得有个地方跳去别的文章。
+    //
+    // 这篇的 slug 写在 body 上 —— 阅读脚本靠它认出「现在读的是哪一篇」，
+    // 抽屉靠它标出当前那一条。以前是从左栏里那条高亮的链接取的，
+    // 左栏拆了就没了。
+    return `<body${withClass} data-slug="${escapeHtml(meta.slug || "")}">\n  ${topbar(DRAWER_BUTTON)}\n  <div class="tide-layout tide-article-layout">\n    <section class="tide-pane" id="tide-pane" aria-live="polite">\n      <div class="tide-pane-body">${details}`;
   });
 
   // 面板与它们的脚本放在页脚之后 —— 页脚之前那一段是安全闸的扫描区间，
   // 面板里的 <button> 落在那里会被当成第三方内容拦下来。
   //
   // 分享面板装的是这篇文章自己的东西：标题、地址、二维码、封面。
-  // 列表页就地打开一篇文章时，lib/pane.mjs 会把文章页这块内容换过去。
+  // 列表页就地打开一篇文章时，lib/pane.mjs 会把文章页那块内容换过去。
   const sharePanel = sharePanelHtml({
     title: meta.title || "",
     url: meta.url || "",
@@ -271,10 +281,14 @@ export function renderArticlePage({ html, meta, toc = null, groups = [], total =
     imgChat: cover || shareImage || "",
   });
 
+  // 文章页**不**带 pane / divider 脚本：那两个脚本一个要左栏、一个要分隔条，
+  // 文章页都没有（单栏了）。带着只是白占体积 —— 每页 3 KB gzip。
+  //
+  // 列表页点开文章时搬的是 #tide-pane 里那一段，不是脚本 —— 所以不影响。
   out = out.replace(
     "</body>",
     () =>
-      `      ${footer(meta)}\n      </div>\n    </section>\n  </div>\n  ${sectionFooter("article")}\n  ${onPage}\n  ${READER_PANEL}\n  ${READER_SCRIPT}\n  ${sharePanel}\n  ${SHARE_SCRIPT}\n  ${PANE_SCRIPT}\n  ${DIVIDER_SCRIPT}\n  ${INDEX_SCRIPT}\n  ${READING_SCRIPT}\n</body>`
+      `      ${footer(meta)}\n      ${next}\n      </div>\n    </section>\n  </div>\n  ${sectionFooter("article")}\n  ${onPage}\n  ${READER_PANEL}\n  ${READER_SCRIPT}\n  ${sharePanel}\n  ${SHARE_SCRIPT}\n  ${DRAWER_PANEL}\n  ${DRAWER_SCRIPT}\n  ${READING_SCRIPT}\n</body>`
   );
 
   out = out.replace(/<html\b([^>]*)>/, (m, attrs) =>

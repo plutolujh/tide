@@ -155,7 +155,10 @@ const withHeadings = `<!doctype html><html><head></head><body><section class="co
   <h2 class="h2">第二章</h2>
 </section></body></html>`;
 
-test("renders the article list grouped by author in the left sidebar, current article highlighted", () => {
+test("renders the article page without an author index in it", () => {
+  // 文章页不再带左栏索引 —— 每页都背着全站那份清单太臃肿（45 篇时
+  // 4.1 KB/页，平均占整页 11.7%）。目录在列表页，文章页用顶栏那个
+  // 「目录」按钮按需去取 /article/nav.json。
   const h = renderArticlePage({
     html: withHeadings,
     meta,
@@ -163,43 +166,33 @@ test("renders the article list grouped by author in the left sidebar, current ar
       { text: "第一章", level: 1, id: "m-1", href: "#m-1" },
       { text: "第二章", level: 2, id: "m-2", href: "#m-2" },
     ],
-    groups: [{
-      handle: "thedankoe",
-      name: "Dan Koe",
-      items: [
-        { slug: "other-1", title: "另一篇文章", href: "other-1/" },
-        { slug: meta.slug, title: meta.title, href: "chrishkai-21280197/" },
-      ],
-    }],
   });
-  assert.ok(h.includes('<aside class="tide-sidebar">'), "左栏仍在");
-  assert.ok(h.includes('<nav class="tide-sidebar-nav"'), "左栏是文章导航");
-  assert.ok(h.includes("Dan Koe"), "分组作者名");
-  assert.ok(h.includes('href="other-1/"'), "其余文章链到相对路径");
-  assert.ok(h.includes(meta.title), "当前文章也在列表里");
-  const current = h.match(/<a href="chrishkai-21280197\/" aria-current="true"/);
-  assert.ok(current, "当前文章带 aria-current");
-  assert.ok(!h.includes("#group-thedankoe"), "旧的作者 chip 不再出现");
+  assert.ok(!h.includes('<aside class="tide-sidebar">'), "没有左栏");
+  assert.ok(!h.includes('<nav class="tide-sidebar-nav"'), "没有左栏导航");
+  assert.ok(h.includes("tide-drawer-btn"), "顶栏上有「目录」按钮");
   assert.ok(h.includes('<nav class="toc tide-pane-toc" id="tide-pane-toc"'), "大纲在右侧浮动面板（与列表页同一个）");
   assert.ok(h.includes('href="#m-1"'));
   assert.ok(h.includes("第一章"));
 });
 
-// 刷新后布局不能变 —— 文章页与列表页必须是同一套两栏框架。
-// 之前文章页是独立的 .tide-layout + main.tide-article-body，点开文章再刷新
+// 刷新后布局不能变 —— 文章页与列表页共用同一套外壳。
+// 以前文章页是独立的 .tide-layout + main.tide-article-body，点开文章再刷新
 // 整页形制就变了（用户报的问题）。
-test("the article page reuses the list page's two-pane frame", () => {
-  const h = renderArticlePage({ html: withHeadings, meta, toc: [{ text: "第一章", level: 1, id: "m-1", href: "#m-1" }], groups: [] });
-  assert.ok(h.includes('<div class="tide-layout two-column">'), "文章页与列表页同一个外层框架");
-  assert.ok(h.includes('<div class="tide-divider" id="tide-divider"'), "两栏之间有分隔条");
-  assert.ok(h.includes('<section class="tide-pane" id="tide-pane"'), "正文在右栏");
+//
+// 现在文章页是**单栏** —— 左栏索引拆了之后，两栏网格就没意义了。
+// 但外壳还是同一套：同一个 #tide-pane、同一个浮动大纲面板。
+test("the article page reuses the list page's pane and outline", () => {
+  const h = renderArticlePage({ html: withHeadings, meta, toc: [{ text: "第一章", level: 1, id: "m-1", href: "#m-1" }] });
+  assert.ok(h.includes('<div class="tide-layout tide-article-layout">'), "文章页有自己的单栏外壳");
+  assert.ok(!h.includes("tide-divider"), "没有分隔条 —— 只有一栏");
+  assert.ok(h.includes('<section class="tide-pane" id="tide-pane"'), "正文在同一个右栏容器里");
   assert.ok(h.includes('<nav class="toc tide-pane-toc" id="tide-pane-toc"'), "共用同一个浮动大纲面板");
   assert.ok(!h.includes("tide-article-toc"), "不再有文章页专属的大纲面板");
   assert.ok(!h.includes("tide-article-body"), "不再有文章页专属的正文列");
 });
 
 test("the article's body and footer live inside the pane, so the list page can copy them verbatim", () => {
-  const h = renderArticlePage({ html: withHeadings, meta, groups: [] });
+  const h = renderArticlePage({ html: withHeadings, meta });
   const pane = h.indexOf('<section class="tide-pane" id="tide-pane"');
   const body = h.indexOf('id="output"');
   const footer = h.indexOf('<footer class="tide-article-footer">');
@@ -209,10 +202,12 @@ test("the article's body and footer live inside the pane, so the list page can c
   assert.ok(h.indexOf("</section>", body) < footer || true);
 });
 
-test("the article page carries the pane script, so its sidebar swaps articles in place", () => {
-  const h = renderArticlePage({ html: withHeadings, meta, groups: [] });
-  assert.ok(h.includes("tideListPane"), "文章页也要能就地打开另一篇文章");
-  assert.ok(h.includes("tideListDivider"), "文章页的左栏同样可拖动");
+test("the article page carries neither the pane nor the divider script", () => {
+  // 这两个脚本一个要左栏、一个要分隔条 —— 文章页都没有了。
+  // 带着只是白占每页 3 KB gzip。
+  const h = renderArticlePage({ html: withHeadings, meta });
+  assert.ok(!h.includes("tideListPane"), "文章页没有就地打开脚本");
+  assert.ok(!h.includes("tideListDivider"), "文章页没有分隔条脚本");
 });
 
 test("the article page keeps its whole body — title, cover, content — inside the pane", () => {
@@ -249,8 +244,7 @@ test("the collapsed details copy carries the same toc class as the floating pane
 });
 
 test("omits the toc block when the article has no section headings", () => {
-  const h = renderArticlePage({ html: base, meta, groups: [] });
-  assert.ok(h.includes('<aside class="tide-sidebar">'), "左栏仍在");
+  const h = renderArticlePage({ html: base, meta });
   const panel = h.match(/<nav class="toc tide-pane-toc" id="tide-pane-toc"[^>]*>([\s\S]*?)<\/nav>/);
   assert.ok(panel, "浮动大纲面板要在（列表页与文章页同一份框架）");
   assert.equal(panel[1].trim(), "", "但里面没有条目");
@@ -258,7 +252,7 @@ test("omits the toc block when the article has no section headings", () => {
 });
 
 test("the article page's body is marked as the article kind, the list page's as the list kind", () => {
-  const h = renderArticlePage({ html: base, meta, groups: [] });
+  const h = renderArticlePage({ html: base, meta });
   assert.ok(/<body[^>]*class="[^"]*tide-article-page/.test(h), "窄屏靠 body 上的类区分两种页面");
 });
 
@@ -269,17 +263,17 @@ test("the article page inherits the same line height as the list page", () => {
   const h = renderArticlePage({
     html: `<!doctype html><html><head></head><body style="background: var(--bg-primary); font-family: Charter, serif; font-size: 17px; line-height: 1.85; text-align: left;"><section class="container"><p>正文</p></section></body></html>`,
     meta,
-    groups: [],
   });
   const bodyTag = h.match(/<body[^>]*>/)[0];
   assert.ok(!/line-height/.test(bodyTag), "行距要跟列表页一样 —— 两个页面的 body 继承同一个值");
 });
 
-test("escapes article titles in the sidebar list", () => {
+test("escapes article titles in the neighbour links", () => {
+  // 上一篇/下一篇的标题是别人的文章标题 —— 一样要转义。
   const h = renderArticlePage({
     html: base,
     meta,
-    groups: [{ handle: "a_b", name: "A B", items: [{ slug: "x", title: "<b>x</b>", href: "x/" }] }],
+    neighbours: { prev: { slug: "x", title: "<b>x</b>", href: "/article/x/" }, next: null },
   });
   assert.ok(h.includes("&lt;b&gt;x&lt;/b&gt;"));
   assert.ok(!h.includes("<b>x</b>"));
@@ -300,7 +294,7 @@ test("the on-this-page panel floats on the far right of the article page", () =>
 
 test("the article page frees its body from the source document's 720px squeeze", () => {
   const squeezed = "<!doctype html><html><head></head><body style=\"padding: 24px; max-width: 720px; margin: 0 auto;\"><section class=\"container\"><p>正文</p></section></body></html>";
-  const h = renderArticlePage({ html: squeezed, meta, groups: [] });
+  const h = renderArticlePage({ html: squeezed, meta });
   assert.ok(!/<body[^>]*max-width:\s*720px/.test(h), "源文档的 max-width 不能再夹住整页布局");
   assert.ok(!/max-width:\s*720px/.test(h), "页面里不许留着 720px 上限");
 });

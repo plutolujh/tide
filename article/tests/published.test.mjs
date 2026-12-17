@@ -83,36 +83,24 @@ test("the article directory holds only the manifest and the pages", () => {
     // .DS_Store 之类的 macOS 杂物不算 —— 它们不进仓库，也不该被部署上去。
     if (e.startsWith(".")) continue;
     assert.ok(
-      ["articles.json", "index.html", "feed.xml", "sitemap.xml", "share-card.jpg", "assets", "tools", "tests", "changelog"].includes(e) ||
+      ["articles.json", "index.html", "feed.xml", "sitemap.xml", "share-card.jpg", "assets", "tools", "tests", "changelog", "nav.json"].includes(e) ||
         manifest.articles.some((a) => a.slug === e),
       `多出来的目录：${e}`
     );
   }
 });
 
-test("every published page carries a sidebar whose TOC links land on anchors", () => {
-  const handlesOf = (a) => {
-    const m = String(a.authorUrl || "").match(/\/x\.com\/([^\/?#]+)/i);
-    return m ? m[1].toLowerCase() : null;
-  };
+test("every published page's TOC links land on anchors", () => {
   for (const a of manifest.articles) {
     const page = readFileSync(join(root, a.slug, "index.html"), "utf8");
-    assert.ok(page.includes('<aside class="tide-sidebar">'), `${a.slug} 缺侧栏`);
+    // 文章页现在没有左栏索引了 —— 目录在顶栏那个「目录」按钮里，
+    // 按需从 /article/nav.json 取。
+    assert.ok(page.includes("tide-drawer-btn"), `${a.slug} 缺「目录」按钮`);
+    assert.ok(page.includes("/article/nav.json"), `${a.slug} 的抽屉不知道去哪儿取索引`);
     // 没有标题的文章（标题全在 trim 裁掉的 Thread 段里）合法地没有目录条目。
     const hrefs = [...page.matchAll(/<a href="(#[^"]+)" data-toc="\d">/g)].map((m) => m[1]);
     for (const href of hrefs) {
       assert.ok(page.includes(`id="${href.slice(1)}"`), `${a.slug} 的目录条目 ${href} 没有落点`);
-    }
-    // 侧栏导航直接链到其他作者的文章（旧的作者 chip 已随侧栏重设计去掉）。
-    const own = handlesOf(a);
-    for (const b of manifest.articles) {
-      if (b.slug === a.slug) continue;
-      const other = handlesOf(b);
-      if (!other || other === own) continue;
-      assert.ok(
-        page.includes(`href="../${b.slug}/"`),
-        `${a.slug} 的侧栏应链到 ${other} 的文章 ${b.slug}`
-      );
     }
   }
 });

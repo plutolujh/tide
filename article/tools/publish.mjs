@@ -30,6 +30,7 @@ import { reskin } from "./lib/reskin.mjs";
 import { renderArticlePage } from "./lib/render.mjs";
 import { injectAnchors } from "./lib/toc.mjs";
 import { mergeManifest } from "./lib/manifest.mjs";
+import { buildNavIndex, neighboursOf } from "./lib/nav.mjs";
 import { renderListPage, renderFeed, renderSitemap, groupByAuthor, unifyAuthorNames } from "./lib/list.mjs";
 import { readChangelog, renderChangelogPage } from "./lib/changelog.mjs";
 import { renderShareCard, cardFoot, CARD_FILE as CARD, CARD_VERSION } from "./share-card.mjs";
@@ -217,25 +218,10 @@ function renderEntry(entry, allArticles) {
   const { slug, meta, anchored, toc, localImgs, sourceDir } = entry;
   const dir = join(ROOT, slug);
 
-  // 左栏导航（GitHub Docs 形制）：全部文章按作者分组，当前文章也在列表里。
-  // 组内链接用相对路径 ../<slug>/ —— 与列表页 itemPath 的原则一致，读者留在当前域。
-  const navGroups = groupByAuthor(allArticles)
-    .map((g) => ({
-      handle: g.handle,
-      name: g.name,
-      items: g.items
-        .filter((m) => m.slug && /^[\w-]+$/.test(m.slug))
-        // 排序键（作者/来源/日期/标题）也带上 —— 页面上的重排脚本靠它们。
-        .map((m) => ({
-          slug: m.slug,
-          title: m.title,
-          href: `../${m.slug}/`,
-          author: m.author,
-          source: m.source,
-          published: m.published,
-        })),
-    }))
-    .filter((g) => g.items.length);
+  // 上一篇 / 下一篇：构建期算好，直接写进页面。
+  // 以前是从左栏 DOM 里找前后邻居 —— 文章页没有左栏了（每页都背着全站
+  // 那份清单太臃肿），所以改成构建期定下来。
+  const neighbours = neighboursOf(allArticles, slug);
 
   mkdirSync(dir, { recursive: true });
 
@@ -243,7 +229,7 @@ function renderEntry(entry, allArticles) {
   // og:image 会退回文章自己的封面。
   meta.shareCard = buildShareCard({ title: meta.title || "", foot: cardFoot(meta) }, dir);
 
-  const page = renderArticlePage({ html: anchored, meta, toc, groups: navGroups, total: allArticles.length });
+  const page = renderArticlePage({ html: anchored, meta, toc, neighbours });
 
   writeFileSync(join(dir, "index.html"), withCssVersion(page));
 
@@ -282,6 +268,9 @@ function writeCollections(articles) {
   writeFileSync(join(ROOT, "index.html"), withCssVersion(renderListPage(articles)));
   writeFileSync(join(ROOT, "feed.xml"), renderFeed(articles));
   writeFileSync(join(ROOT, "sitemap.xml"), renderSitemap(articles));
+  // 目录索引 —— 文章页顶栏上那个「目录」抽屉按需来取它。
+  // 一份就够：全站共用，文章页的体积与文章总数无关。
+  writeFileSync(join(ROOT, "nav.json"), buildNavIndex(articles) + "\n");
   // 列表页自己那张卡片 —— 就是首页的样子：品牌、标语、底色。
   buildShareCard({ title: "Stories & Ideas · 故事与思想", foot: ["文章"] }, ROOT);
   // 调整日志页 —— 源文件是手写的 tools/CHANGELOG.md。

@@ -28,14 +28,16 @@ test("the list page's search box sits in the control bar, not the sidebar", () =
   assert.ok(!h.includes('id="tide-nav-search"'), "列表页的左栏不再有搜索框");
 });
 
-test("the article page keeps its own search box in the sidebar", () => {
+test("the article page has no sidebar, so it has no search box either", () => {
+  // 文章页的左栏拆了 —— 索引改成顶栏上那个「目录」按钮，按需去取
+  // /article/nav.json。搜索框留在列表页的控制条上。
   const h = renderArticlePage({
     html: baseHtml,
     meta,
     toc: [],
-    groups: [{ handle: "addyosmani", name: "Addy Osmani", items: [{ slug: meta.slug, title: meta.title, href: "addyosmani-1/" }] }],
   });
-  assert.ok(h.includes('id="tide-nav-search"'), "文章页左栏有搜索框");
+  assert.ok(!h.includes('id="tide-nav-search"'), "文章页没有搜索框");
+  assert.ok(h.includes("tide-drawer-btn"), "文章页有「目录」按钮");
 });
 
 test("the nav says how many articles and authors there are", () => {
@@ -83,15 +85,17 @@ test("the collapsed state is remembered across pages", () => {
   assert.ok(h.includes("tide-nav-collapsed"), "有确定的键名");
 });
 
-test("the article page's sidebar has the same search box and count", () => {
-  const h = renderArticlePage({ html: baseHtml, meta, groups: [{ handle: "addyosmani", name: "Addy Osmani", items: [{ slug: "addyosmani-1", title: "How to ship", href: "../addyosmani-1/" }] }] });
-  assert.ok(h.includes('id="tide-nav-search"'), "文章页左栏也有搜索框");
-  assert.ok(h.includes("1 篇文章"), "文章页左栏也报总数");
+test("the article page's sidebar is gone, so the count moved to the drawer", () => {
+  // 左栏拆了，「N 篇文章」那句也跟着没了 —— 抽屉里按作者分组列出每一篇。
+  const h = renderArticlePage({ html: baseHtml, meta });
+  assert.ok(!h.includes("1 篇文章"), "文章页不再报总数");
+  assert.ok(h.includes('id="tide-drawer"'), "文章页有抽屉");
 });
 
-test("the article page opens the group the current article is in", () => {
-  const h = renderArticlePage({ html: baseHtml, meta, groups: [{ handle: "addyosmani", name: "Addy Osmani", items: [{ slug: "addyosmani-1", title: "How to ship", href: "../addyosmani-1/" }] }] });
-  assert.ok(h.includes('data-current="1"'), "当前文章所在的组要标出来");
+test("the article page does not mark any group as current", () => {
+  // 没有分组了，也就没有「当前文章所在的组」。
+  const h = renderArticlePage({ html: baseHtml, meta });
+  assert.ok(!h.includes('data-current="1"'), "文章页没有分组高亮");
 });
 
 test("a filtered-out link really disappears (the nav's display:block would beat [hidden])", () => {

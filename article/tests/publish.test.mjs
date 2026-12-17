@@ -147,10 +147,10 @@ test("refuses to copy an image from outside the article directory", () => {
   assert.ok(!existsSync(join(out, "b-21280197/index.html")), "不该留下半发布的文章");
 });
 
-test("gives every heading a publish-time anchor and renders the sidebar", () => {
+test("gives every heading a publish-time anchor", () => {
   const out = tmpRepo();
   // chrishkai 原稿的标题都住在 trim 会整节裁掉的 Thread 段里 —— 在副本里补两个
-  // 标题，验证「有标题就有发布时锚点，正文左边有侧栏」。
+  // 标题，验证「有标题就有发布时锚点」。
   const src = join(mkdtempSync(join(tmpdir(), "tide-")), "chrishkai", "2128019785435000973");
   cpSync(fixture, src, { recursive: true });
   const htmlPath = join(src, "dan-koe.html");
@@ -166,7 +166,7 @@ test("gives every heading a publish-time anchor and renders the sidebar", () => 
   const page = readFileSync(join(out, "chrishkai-21280197/index.html"), "utf8");
   assert.ok(page.includes('id="chrishkai-21280197-1"'), "标题要有发布时锚点，目录才有落点");
   assert.ok(page.includes("<h3"), "补的 h3 标题要在");
-  assert.ok(page.includes('<aside class="tide-sidebar">'), "正文左边要有侧栏");
+  assert.ok(page.includes("tide-drawer-btn"), "顶栏上有「目录」按钮");
 });
 
 test("refuses to publish an image file that is truncated", () => {
@@ -185,7 +185,7 @@ test("refuses to publish an image file that is truncated", () => {
   assert.ok(!existsSync(join(out, "chrishkai-21280197/index.html")), "不该留下半发布的文章");
 });
 
-test("a cold --all run gives every article the full grouped nav, current one highlighted", () => {
+test("a cold --all run writes a shared index and gives each article its neighbours", () => {
   const out = tmpRepo();
   const srcRoot = mkdtempSync(join(tmpdir(), "tide-src-"));
   // 两篇不同作者的文章放进同一个源根，走 --all 冷跑一遍。
@@ -203,13 +203,23 @@ test("a cold --all run gives every article the full grouped nav, current one hig
     env: { ...process.env, TIDE_ARTICLE_ROOT: out },
   });
   assert.equal(r.status, 0, r.stderr);
+
+  // 一份索引，全站共用 —— 文章页顶栏那个「目录」抽屉按需来取它。
+  const idx = JSON.parse(readFileSync(join(out, "nav.json"), "utf8"));
+  assert.equal(idx.total, 2, "索引里有两篇");
+  const slugs = idx.groups.flatMap((g) => g.items.map((i) => i.slug));
+  assert.deepEqual(slugs.sort(), ["chrishkai-21280197", "secondauthor-88888888"]);
+
+  // 文章页自己不带索引 —— 只带一个按需取它的按钮。
   const pageA = readFileSync(join(out, "chrishkai-21280197/index.html"), "utf8");
   const pageB = readFileSync(join(out, "secondauthor-88888888/index.html"), "utf8");
-  assert.ok(pageA.includes('<nav class="tide-sidebar-nav"'), "先发布的这篇也要有左栏导航");
-  assert.ok(pageA.includes('href="../secondauthor-88888888/"'), "左栏要链到另一作者的文章");
-  assert.ok(pageA.includes('href="../chrishkai-21280197/" aria-current="true"'), "当前文章高亮");
-  assert.ok(pageB.includes('href="../chrishkai-21280197/"'), "后发布的那篇要链到先那篇");
-  assert.ok(pageB.includes('href="../secondauthor-88888888/" aria-current="true"'), "当前文章高亮");
+  assert.ok(!pageA.includes('<nav class="tide-sidebar-nav"'), "文章页没有左栏导航");
+  assert.ok(pageA.includes("tide-drawer-btn"), "文章页有「目录」按钮");
+  assert.ok(pageA.includes("/article/nav.json"), "抽屉知道去哪儿取索引");
+
+  // 上下篇是构建期算好的，写在页面里。
+  assert.ok(pageA.includes("/article/secondauthor-88888888/"), "先发布的那篇链到另一篇");
+  assert.ok(pageB.includes("/article/chrishkai-21280197/"), "后发布的那篇也链到另一篇");
 });
 
 const webFixture = new URL("./fixtures/source/claude/how-anthropics-engineers-turn-ideas-into-ai-agents", import.meta.url).pathname;
