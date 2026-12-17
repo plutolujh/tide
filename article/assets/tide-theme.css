@@ -1237,3 +1237,106 @@ details.toc-collapse {
 @media (max-width: 720px) {
   .tide-article-next { flex-direction: column; gap: 10px; }
 }
+
+/* 回到顶部 —— 读到一半想回顶，得有个一直能按的东西。
+   位置由脚本按正文列的右缘算好（见 lib/reading.mjs 的 placeTopBtn），
+   这里的 right 只是初值，脚本会改写。 */
+.tide-top-btn {
+  position: fixed;
+  right: 24px;
+  bottom: 28px;
+  z-index: 30;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  /* 默认藏着 —— 读过一段才出现（脚本加 .is-on）。 */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity var(--transition-fast), transform var(--transition-fast),
+    visibility var(--transition-fast), color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.tide-top-btn.is-on {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.tide-top-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.tide-top-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* 窄屏：钉在视口右下角 —— 那边本来就是空的。
+   宽屏时脚本会按正文列的右缘把它挪过去。
+
+   手机上这两件事要多做：
+   · 按钮放大到 44px —— 38px 差的那几像素，手指就是按不准；
+   · 底边让开安全区 —— iPhone 底下那条 home 条压着就点不着。 */
+@media (max-width: 1099px) {
+  .tide-top-btn {
+    right: 20px;
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    width: 44px;
+    height: 44px;
+    font-size: 17px;
+  }
+}
+
+/* 读者说了「少动效」—— 按钮别做位移动画。 */
+@media (prefers-reduced-motion: reduce) {
+  .tide-top-btn { transition: opacity var(--transition-fast), visibility var(--transition-fast); }
+  .tide-top-btn.is-on { transform: none; }
+}
+
+/* 手机上的手感 —— 见 tests/mobile.test.mjs。
+
+   1. 点击高亮：手机上按一下会有一层半透明蓝灰，那是从桌面时代留下来的，
+      在深色底上很脏，而且延迟 300ms 才消失。
+   2. touch-action: manipulation —— 滚动照旧，但双击不再放大页面，
+      按住拖动也不会选中文字。
+   3. 安全区：页面底部要能伸到 home 条后面去（内容区自己让开，
+      见下面 .tide-pane-body 的 padding）。 */
+@media (hover: none) and (pointer: coarse) {
+  a,
+  button,
+  [role="button"] {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+body {
+  touch-action: manipulation;
+}
+
+/* 刘海屏：正文底部留出 home 条那条缝。
+   不用 safe-area-inset-bottom 直接加 padding，而是用 max() 兜底 ——
+   没有安全区的手机（大部分安卓）加个 0px 不影响版心。 */
+.tide-pane-body,
+.tide-list-page {
+  padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+}
+
+/* 顶栏也要避开刘海（横屏时刘海在左边或右边）。
+   窄屏时顶栏是通栏的 —— 让开一下。 */
+@media (max-width: 1099px) {
+  .tide-topbar {
+    padding-left: calc(16px + env(safe-area-inset-left, 0px));
+    padding-right: calc(16px + env(safe-area-inset-right, 0px));
+  }
+}

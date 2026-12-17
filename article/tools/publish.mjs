@@ -326,22 +326,21 @@ function syncAuthorNames(entry, articles) {
   if (self && self.author) entry.meta.author = self.author;
 }
 
-// root 下的 <handle>/<id>/ 目录，只要里面有 .html 就发布一篇。
-function publishAll(rootDir) {
-  const root = resolve(rootDir || "~/Documents/x-to-markdown".replace("~", process.env.HOME));
+// root 下的源目录（递归找），每一篇发布一篇。
+// 源根可以给多个 —— 文章来自不同流水线（X / YouTube / 网页），
+// 源目录不在同一个根下。
+function publishAll(rootDirs) {
+  const roots = (rootDirs && rootDirs.length ? rootDirs : ["~/Documents/x-to-markdown"])
+    .map((d) => resolve(d.replace("~", process.env.HOME)));
   // Pass 1 先把每篇都校验完：任一篇不合格就整体不动手，--all 不会留下半发布状态。
   const entries = [];
-  for (const handle of readdirSync(root)) {
-    const hp = join(root, handle);
-    if (!statSync(hp).isDirectory()) continue;
-    for (const id of readdirSync(hp)) {
-      const d = join(hp, id);
-      if (!statSync(d).isDirectory()) continue;
-      if (!findOne(d, ".html")) continue;
+  for (const root of roots) {
+    if (!existsSync(root)) fail(`源根不存在：${root}`);
+    for (const d of sourceDirs(root)) {
       entries.push(prepare(d));
     }
   }
-  if (!entries.length) fail(`没有找到可发布的文章：${root}`);
+  if (!entries.length) fail(`没有找到可发布的文章：${roots.join("、")}`);
   // Pass 2 清单齐了再渲染：冷启动 --all 时先发布的篇也能看见后写的作者。
   let manifest = { articles: [] };
   for (const e of entries) manifest = mergeManifest(manifest, e.meta);
@@ -355,20 +354,42 @@ function publishAll(rootDir) {
   console.log(`\n共发布 ${entries.length} 篇。`);
 }
 
-// 源目录：给一个根目录（<handle>/<id>/ 两层），或者直接给一个源目录。
+// 源目录：递归找「恰好有一个 .html 和一个 .md」的目录。
+//
+// 以前只扫两层（<handle>/<id>/），但文章来自不同的流水线：
+// X 的在 x-to-markdown/<handle>/<id>/，YouTube 的在
+// youtube-transcript/<channel>/<slug>/publish/<lang>/ —— 层级深得多。
+// 只扫两层的话，YouTube 那几篇永远找不到，页面会停在旧版本上。
+//
+// imgs/ 跳过 —— 那是图片目录，不是源目录。
 function sourceDirs(root) {
   if (!existsSync(root)) return [];
-  if (findOne(root, ".html")) return [root];
   const out = [];
-  for (const handle of readdirSync(root)) {
-    const hp = join(root, handle);
-    if (!statSync(hp).isDirectory()) continue;
-    for (const id of readdirSync(hp)) {
-      const d = join(hp, id);
-      if (!statSync(d).isDirectory()) continue;
-      out.push(d);
+  const walk = (dir, depth) => {
+    // 够深了：再往下不是文章（文章都在前几层里）。
+    if (depth > 6) return;
+    // 一个 .html 加一个 .md —— 那就是源目录。
+    if (findOne(dir, ".html") && findOne(dir, ".md")) {
+      out.push(dir);
+      return;
     }
-  }
+    let names;
+    try {
+      names = readdirSync(dir);
+    } catch {
+      return;
+    }
+    for (const name of names) {
+      if (name === "imgs" || name.startsWith(".")) continue;
+      const p = join(dir, name);
+      try {
+        if (statSync(p).isDirectory()) walk(p, depth + 1);
+      } catch {
+        // 读不了的目录 —— 跳过。
+      }
+    }
+  };
+  walk(root, 0);
   return out;
 }
 
@@ -389,6 +410,9 @@ function peekSlug(sourceDir) {
 // 重新发布已经上线的那几篇 —— 不收新的来源。
 // 站点改版（顶栏换了样子、样式改了）之后用这个：所有页面都跟上新版，
 // 而清单里没有的文章不会因为源目录里多了文件就冒出来。
+//
+// 源根可以给多个：文章来自不同流水线（X / YouTube / 网页），
+// 源目录不在同一个根下 —— 只扫一个根的话，另一边的文章会静默地留在旧版本上。
 function republish(roots) {
   const manifest = readManifest();
   if (!manifest || !manifest.articles.length) fail("清单是空的 —— 先发布一轮。");
@@ -397,11 +421,15 @@ function republish(roots) {
   const entries = [];
   const seen = new Set();
   for (const root of roots) {
-    for (const dir of sourceDirs(resolve(root))) {
-      const slug = peekSlug(dir);
+    const dir = resolve(root);
+    if (!existsSync(dir)) {
+      fail(`源根不存在：${root}`);
+    }
+    for (const sourceDir of sourceDirs(dir)) {
+      const slug = peekSlug(sourceDir);
       if (!slug || !published.has(slug) || seen.has(slug)) continue;
       seen.add(slug);
-      entries.push(prepare(dir));
+      entries.push(prepare(sourceDir));
     }
   }
 
@@ -415,14 +443,27 @@ function republish(roots) {
   }
   writeCollections(articles);
   for (const e of entries) logEntry(e);
+
+  // 清单里有、源目录没找到 —— 页面会停在旧版本上，站点改了什么都不知道。
+  // 以前只打一行警告就放过；现在报错，退出码非零。
   const missing = [...published].filter((s) => !seen.has(s));
-  if (missing.length) console.warn(`  ⚠ 没找到源目录，没重画：${missing.join("、")}`);
+  if (missing.length) {
+    console.error(
+      `\n✖ 有 ${missing.length} 篇找不到源目录，没重画：\n` +
+        missing.map((s) => `    ${s}`).join("\n") +
+        `\n\n  这些文章的页面还是旧版本 —— 站点改了它们不知道。` +
+        `\n  源目录在别的根下的话，把那个根也传进来：` +
+        `\n    node article/tools/publish.mjs --republish <根1> <根2> ...`
+    );
+    process.exitCode = 1;
+    return;
+  }
   console.log(`\n重新发布 ${entries.length} 篇（清单里共 ${articles.length} 篇）。`);
 }
 
 const args = process.argv.slice(2);try {
   if (args[0] === "--all") {
-    publishAll(args[1]);
+    publishAll(args.slice(1));
   } else if (args[0] === "--republish") {
     if (!args[1]) fail("用法：node article/tools/publish.mjs --republish <root-dir> [<root-dir> ...]");
     republish(args.slice(1));
@@ -430,7 +471,7 @@ const args = process.argv.slice(2);try {
     publishOne(resolve(args[0]));
   } else {
     fail(
-      "用法：node article/tools/publish.mjs <source-dir> | --all [<root-dir>] | --republish <root-dir>..."
+      "用法：node article/tools/publish.mjs <source-dir> | --all [<root-dir>...] | --republish <root-dir>..."
     );
   }
 } catch (e) {

@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="383">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://blog.hao123456.cn/article/share-card.jpg?v=1">
-<link rel="stylesheet" href="/article/assets/tide-theme.css?v=8e1ea467">
+<link rel="stylesheet" href="/article/assets/tide-theme.css?v=c66addae">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" media="print" onload="this.media='all'">
 <script>(function () {
@@ -55,6 +55,15 @@
   transition: color var(--transition-fast), border-color var(--transition-fast);
 }
 .tide-reader-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+/* 窄屏：触摸目标至少 44px。阅读按钮在顶栏里，横向空间够，只要高度达标。 */
+@media (max-width: 1099px) {
+  .tide-reader-btn {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 10px 16px;
+  }
+}
 
 .tide-reader-panel {
   position: fixed;
@@ -196,6 +205,15 @@
 @media (max-width: 520px) {
   .tide-share-qr-wrap { display: none; }
 }
+
+/* 窄屏：触摸目标至少 44px。分享按钮在顶栏里，横向空间够，只要高度达标。 */
+@media (max-width: 1099px) {
+  .tide-share-btn {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 10px 16px;
+  }
+}
 </style>
 </head>
 <body class="tide-changelog-page">
@@ -213,6 +231,15 @@
     <p class="tide-changelog-sub">Changelog · 这个网站改过什么</p>
   </header>
   <ol class="tide-changelog-entries">
+    <li class="tide-changelog-entry">
+      <h2><time class="tide-changelog-date" datetime="2026-12-17">2026-12-17</time>有了回到顶部</h2>
+      <ul>
+      <li>读到一半想回顶，现在有个一直能按的按钮 —— 读过了 10% 才出现，回到顶就消失</li>
+      <li>宽屏上它贴在正文那一列的右边，不挡着右边的大纲面板；窄屏上贴在屏幕右下角</li>
+      <li>按下去就回到这篇的开头，并且把记着的阅读位置一起清掉 —— 一刷新不会又跳回读到的地方</li>
+      <li>读者在系统里说了「少动效」的话，按钮就不做位移动画</li>
+      </ul>
+    </li>
     <li class="tide-changelog-entry">
       <h2><time class="tide-changelog-date" datetime="2026-12-16">2026-12-16</time>左栏不再压到正文</h2>
       <ul>

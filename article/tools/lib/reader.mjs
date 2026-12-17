@@ -25,6 +25,15 @@ export const READER_STYLE = `<style id="tide-reader-style">
 }
 .tide-reader-btn:hover { color: var(--accent); border-color: var(--accent); }
 
+/* 窄屏：触摸目标至少 44px。阅读按钮在顶栏里，横向空间够，只要高度达标。 */
+@media (max-width: 1099px) {
+  .tide-reader-btn {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 10px 16px;
+  }
+}
+
 .tide-reader-panel {
   position: fixed;
   z-index: 100;
