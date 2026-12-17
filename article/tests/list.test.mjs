@@ -340,15 +340,17 @@ test("narrow screens stack the article links one per row", () => {
 
 test("narrow screens keep the list page's left column visible", () => {
   const css = readFileSync(new URL("../assets/tide-theme.css", import.meta.url), "utf8");
-  // 窄屏隐藏桌面侧栏的规则本意只针对文章页（那里有 <details> 代替）。
-  // 列表页的 aside 就是全部文章链接 —— 一起藏掉，手机上文章区是空的。
-  assert.ok(
-    /\.tide-article-page aside\.tide-sidebar\s*\{[^}]*display:\s*none/.test(css),
-    "隐藏桌面侧栏的规则要限定在文章页（.tide-article-page）"
-  );
+  // 列表页的 aside 就是全部文章链接 —— 窄屏也得留着（手机上是主要入口）。
+  //
+  // 文章页现在**根本没有** aside（左栏索引拆了）—— 所以那条
+  // 「窄屏藏掉桌面侧栏」的规则跟着一起没了，不需要再限定在文章页上。
   assert.ok(
     !/@media \(max-width: 1099px\)\s*\{\s*aside\.tide-sidebar\s*\{/.test(css),
     "不能有无差别隐藏所有 aside 的窄屏规则"
+  );
+  assert.ok(
+    !/\.tide-article-page aside\.tide-sidebar\s*\{[^}]*display:\s*none/.test(css),
+    "文章页没有侧栏了 —— 那条藏侧栏的规则该跟着一起删掉"
   );
   assert.ok(
     /\.tide-list-page \.tide-pane\s*\{[^}]*display:\s*none/.test(css),

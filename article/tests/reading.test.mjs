@@ -23,7 +23,7 @@ const meta = { slug: "addyosmani-1", title: "How to ship", url: "https://blog.ha
 test("the reading script goes on both the index page and the article page", () => {
   const list = renderListPage([a1, a2]);
   assert.ok(list.includes("tide-progress"), "列表页有阅读脚本");
-  const art = renderArticlePage({ html: baseHtml, meta, toc: [], groups: [] });
+  const art = renderArticlePage({ html: baseHtml, meta, toc: [] });
   assert.ok(art.includes("tide-progress"), "文章页有阅读脚本");
 });
 
@@ -71,16 +71,23 @@ test("the sidebar offers the article you were last reading", () => {
 });
 
 test("the article ends with a way to carry on to the next one", () => {
-  assert.ok(READING_SCRIPT.includes("tide-article-next"), "文末有上下篇");
-  assert.ok(READING_SCRIPT.includes("上一篇"), "上一篇");
-  assert.ok(READING_SCRIPT.includes("下一篇"), "下一篇");
+  // 上下篇现在是构建期算好写进页面里的 —— 脚本不管它。
+  const art = renderArticlePage({
+    html: baseHtml,
+    meta,
+    toc: [],
+    neighbours: { prev: { slug: "older", title: "更旧的一篇", href: "/article/older/" }, next: null },
+  });
+  assert.ok(art.includes("tide-article-next"), "文末有上下篇");
+  assert.ok(art.includes("上一篇"), "上一篇");
+  assert.ok(art.includes("更旧的一篇"), "上一篇的标题写在页面里");
 });
 
-test("the next article follows the order the reader picked", () => {
-  // 上下篇取自左栏链接的顺序 —— 也就是当前的排列（作者 / 来源 / 时间 / 标题）。
-  assert.ok(READING_SCRIPT.includes("aria-current"), "先找到当前这一篇");
-  assert.ok(READING_SCRIPT.includes("links[i - 1]"), "上一篇是上一条");
-  assert.ok(READING_SCRIPT.includes("links[i + 1]"), "下一篇是下一条");
+test("the next article is decided at build time, not in the browser", () => {
+  // 文章页没有左栏了 —— 以前上下篇是从左栏链接的顺序里找的。
+  // 现在构建期定下来（lib/nav.mjs 的 neighboursOf），脚本不再自己找。
+  assert.ok(!/links\[i - 1\]/.test(READING_SCRIPT), "脚本不再按链接顺序找邻居");
+  assert.ok(!READING_SCRIPT.includes("paintNeighbours"), "没有自己画上下篇那段");
 });
 
 test("the continue link is not mistaken for an article in the index", () => {
@@ -150,7 +157,7 @@ test("there is a way back to the top while reading", () => {
 test("the back-to-top button is on both the index page and the article page", () => {
   const list = renderListPage([a1, a2]);
   assert.ok(list.includes("tide-top-btn"), "列表页有");
-  const art = renderArticlePage({ html: baseHtml, meta, toc: [], groups: [] });
+  const art = renderArticlePage({ html: baseHtml, meta, toc: [] });
   assert.ok(art.includes("tide-top-btn"), "文章页有");
 });
 

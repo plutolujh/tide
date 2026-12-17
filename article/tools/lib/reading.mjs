@@ -5,7 +5,9 @@
 //
 //   · 进度条：右栏顶上一条细线，显示这篇读到百分之几；
 //   · 位置：每篇读到哪儿记在本地，下次打开回到原处，左栏标一句「42%」；
-//   · 接着读：左栏顶上给一条「继续读」，文末给「上一篇 / 下一篇」。
+//   · 接着读：左栏顶上给一条「继续读」（列表页有左栏，文章页没有）。
+//
+// 文末的「上一篇 / 下一篇」是构建期算好写进页面里的 —— 这份脚本不管它。
 //
 // 位置存百分比不存像素 —— 换个屏幕宽度、字号，百分比还能对上。
 
@@ -28,7 +30,11 @@ export const READING_SCRIPT = `<script>(function () {
     try { localStorage.setItem(STORE, JSON.stringify(s)); } catch (e) {}
   }
 
-  // 当前这篇文章：左栏里高亮的那条（点开哪篇就是哪篇）。
+  // 当前这篇文章：文章页是页面自己（<body data-slug>），列表页是左栏里
+  // 高亮的那条（点开哪篇就是哪篇）。
+  //
+  // 文章页以前也有左栏，slug 从那儿取的 —— 现在文章页没有左栏了，
+  // slug 由页面自己带着（render.mjs 写在 body 上）。
   function currentLink() {
     if (!nav) return null;
     var links = nav.querySelectorAll('a[data-slug]:not(.tide-continue-link)');
@@ -38,6 +44,10 @@ export const READING_SCRIPT = `<script>(function () {
     return null;
   }
   function currentSlug() {
+    // 页面自己带着 slug（文章页）。
+    var own = document.body.getAttribute('data-slug');
+    if (own) return own;
+    // 左栏里高亮的那条（列表页）。
     var a = currentLink();
     return a ? (a.getAttribute('data-slug') || '') : '';
   }
@@ -325,48 +335,15 @@ export const READING_SCRIPT = `<script>(function () {
   }
 
   // ---- 文末：上一篇 / 下一篇 ----
-
-  function paintNeighbours() {
-    var old = pane.querySelector('.tide-article-next');
-    if (old) old.remove();
-    var footer = pane.querySelector('.tide-article-footer');
-    var links = nav ? nav.querySelectorAll('a[data-slug]:not(.tide-continue-link)') : [];
-    var i = -1;
-    for (var k = 0; k < links.length; k++) {
-      if (links[k].getAttribute('aria-current') === 'true') { i = k; break; }
-    }
-    if (i < 0 || !footer) return;
-    var prev = i > 0 ? links[i - 1] : null;
-    var next = i < links.length - 1 ? links[i + 1] : null;
-    if (!prev && !next) return;
-    var el = document.createElement('nav');
-    el.className = 'tide-article-next';
-    el.setAttribute('aria-label', '接着读');
-    var one = function (a, label, cls) {
-      if (!a) return;
-      var link = document.createElement('a');
-      link.className = 'tide-article-next-link ' + cls;
-      link.setAttribute('href', a.getAttribute('href'));
-      var cap = document.createElement('span');
-      cap.className = 'tide-article-next-label';
-      cap.textContent = label;
-      var title = document.createElement('em');
-      title.className = 'tide-article-next-title';
-      title.textContent = a.textContent;
-      link.appendChild(cap);
-      link.appendChild(title);
-      el.appendChild(link);
-    };
-    one(prev, '上一篇', 'is-prev');
-    one(next, '下一篇', 'is-next');
-    footer.parentNode.insertBefore(el, footer.nextSibling);
-  }
+  //
+  // 以前是从左栏 DOM 里找前后邻居 —— 左栏拆了就没了。
+  // 现在构建期就算好，直接写进页面里（render.mjs 的 neighboursHtml）。
+  // 脚本不用管它。
 
   // ---- 一篇文章显示出来了 ----
 
   function onShown() {
     attachBar();
-    paintNeighbours();
     paintSidebar();
     // 图片没加载时正文高度是错的 —— 按百分比恢复会偏。加载完再恢复一次。
     restorePosition(currentSlug());

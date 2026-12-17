@@ -18,7 +18,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://blog.hao123456.cn/article/addyosmani-21327371/share-card.jpg?v=1">
     <meta http-equiv="Cache-Control" content="no-cache">
-    <link rel="stylesheet" href="/article/assets/tide-theme.css?v=c66addae">
+    <link rel="stylesheet" href="/article/assets/tide-theme.css?v=e5df13c3">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" media="print" onload="this.media='all'">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How I use Claude Code to build apps","description":"TL;DR: Be ambitious. Pick the task you think is too big for Claude and ask for all of it.","author":{"@type":"Person","name":"Addy Osmani","url":"https://x.com/addyosmani"},"source":{"@type":"SocialMediaPosting","name":"X","url":"https://x.com/addyosmani/status/2132737146096353512"},"datePublished":"2026-12-15T15:18:54+08:00","dateModified":"2026-12-15T15:18:54+08:00","mainEntityOfPage":"https://blog.hao123456.cn/article/addyosmani-21327371/","publisher":{"@type":"Organization","name":"潮汐 · Tides"},"image":"https://blog.hao123456.cn/article/addyosmani-21327371/imgs/img-0.png"}</script>
@@ -216,6 +216,142 @@
   }
 }
 </style>
+    <style id="tide-drawer-style">
+.tide-drawer-btn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  padding: 4px 10px;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+.tide-drawer-btn:hover { color: var(--accent); border-color: var(--accent); }
+.tide-drawer-btn[aria-expanded="true"] { color: var(--accent); border-color: var(--accent); }
+
+/* 抽屉：从左边滑出来，压在正文上面。 */
+.tide-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(0, 0, 0, 0.45);
+}
+.tide-drawer[hidden] { display: none; }
+
+.tide-drawer-panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: min(340px, 88vw);
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-primary);
+  border-right: 1px solid var(--border);
+  box-shadow: 14px 0 44px rgba(0, 0, 0, 0.35);
+}
+
+.tide-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 14px 12px;
+  border-bottom: 1px solid var(--border);
+}
+.tide-drawer-title {
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.tide-drawer-close {
+  background: none;
+  border: 0;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  font-size: 20px;
+  line-height: 1;
+  padding: 4px 8px;
+}
+.tide-drawer-close:hover { color: var(--accent); }
+
+.tide-drawer-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 8px 0 40px;
+}
+
+.tide-drawer-status {
+  padding: 16px 14px;
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.tide-drawer-group {
+  padding: 0;
+  margin: 0;
+}
+.tide-drawer-group-title {
+  display: block;
+  padding: 14px 14px 6px;
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.tide-drawer-group-count { margin-left: 6px; }
+.tide-drawer-link {
+  display: block;
+  padding: 7px 14px;
+  color: var(--text-secondary);
+  font-family: var(--font-display);
+  font-size: 15px;
+  line-height: 1.45;
+  text-decoration: none;
+}
+.tide-drawer-link:hover {
+  color: var(--accent);
+  background: var(--accent-dim);
+}
+.tide-drawer-link[aria-current="page"] {
+  color: var(--accent);
+  border-left: 2px solid var(--accent);
+  padding-left: 12px;
+}
+.tide-drawer-empty {
+  padding: 16px 14px;
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+/* 窄屏：抽屉占满宽度 —— 手指头要点得到。 */
+@media (max-width: 520px) {
+  .tide-drawer-panel { width: 100vw; }
+  .tide-drawer-link { padding: 12px 14px; font-size: 16px; }
+}
+
+/* 触摸目标别太小 —— 手机上「目录」按钮是手指按的。 */
+@media (max-width: 1099px) {
+  .tide-drawer-btn {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 10px 16px;
+  }
+  .tide-drawer-close {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+</style>
     <script>(function () {
   function init() {
     if (window.tideTocObserver) {
@@ -248,145 +384,17 @@
   document.addEventListener('DOMContentLoaded', init);
 })();</script>
   </head>
-<body style="background: var(--bg-primary); font-family: Charter, 'Bitstream Charter', 'Songti SC', 'Source Han Serif SC', Georgia, serif; font-size: 17px; text-align: left;" class="tide-article-page">
+<body style="background: var(--bg-primary); font-family: Charter, 'Bitstream Charter', 'Songti SC', 'Source Han Serif SC', Georgia, serif; font-size: 17px; text-align: left;" class="tide-article-page" data-slug="addyosmani-21327371">
   <nav class="tide-topbar">
       <a href="/">← 潮汐 · Tides</a>
       <a href="/article/" aria-current="page">文章</a>
       <a href="/article/feed.xml">RSS</a>
+      <button class="tide-drawer-btn" type="button" data-drawer-toggle aria-expanded="false" aria-controls="tide-drawer">目录</button>
       <span class="tide-topbar-spacer"></span>
       <button class="tide-share-btn" type="button" data-share-toggle>分享</button>
       <button class="tide-reader-btn" type="button" data-reader-toggle>阅读</button>
     </nav>
-  <div class="tide-layout two-column"><aside class="tide-sidebar">
-<nav class="tide-sidebar-nav" id="tide-nav-index" aria-label="文章索引">
-    <div class="tide-nav-tools">
-      <input type="search" id="tide-nav-search" class="tide-nav-search" data-tide-search placeholder="搜索标题或作者" aria-label="搜索文章标题或作者" autocomplete="off">
-      <p class="tide-nav-count">45 篇文章 · 25 位作者</p>
-    </div>
-      <details class="tide-nav-group" data-group="addyosmani" data-author="Addy Osmani" data-current="1">
-        <summary class="tide-sidebar-group-title">Addy Osmani<span class="tide-group-count">6</span></summary>
-        <a href="../addyosmani-21327371/" aria-current="true" data-slug="addyosmani-21327371" data-title="How I use Claude Code to build apps" data-handle="addyosmani" data-author="Addy Osmani" data-site="X" data-date="2026-12-15T15:18:54+08:00">How I use Claude Code to build apps</a>
-        <a href="../addyosmani-21301987/" data-slug="addyosmani-21301987" data-title="Good writing, with or without an agent" data-handle="addyosmani" data-author="Addy Osmani" data-site="X" data-date="2026-12-08T15:12:24+08:00">Good writing, with or without an agent</a>
-        <a href="../addyosmani-21280263/" data-slug="addyosmani-21280263" data-title="Your Ambition is your Agent&#39;s Bottleneck." data-handle="addyosmani" data-author="Addy Osmani" data-site="X" data-date="2026-12-02T15:19:48+08:00">Your Ambition is your Agent&#39;s Bottleneck.</a>
-        <a href="../addyosmani-21254922/" data-slug="addyosmani-21254922" data-title="A practical guide to shipping with Claude Code" data-handle="addyosmani" data-author="Addy Osmani" data-site="X" data-date="2026-11-25T15:30:08+08:00">A practical guide to shipping with Claude Code</a>
-        <a href="../addyosmani-21225906/" data-slug="addyosmani-21225906" data-title="How the Claude Code team thinks about verification" data-handle="addyosmani" data-author="Addy Osmani" data-site="X" data-date="2026-11-17T15:20:29+08:00">How the Claude Code team thinks about verification</a>
-        <a href="../addyosmani-21146049/" data-slug="addyosmani-21146049" data-title="How the Claude Code team does code review" data-handle="addyosmani" data-author="Addy Osmani" data-site="X" data-date="2026-10-26T14:27:53+08:00">How the Claude Code team does code review</a>
-      </details>
-      <details class="tide-nav-group" data-group="alexandr_wang" data-author="Alexandr Wang">
-        <summary class="tide-sidebar-group-title">Alexandr Wang<span class="tide-group-count">1</span></summary>
-        <a href="../alexandr-wang-21246366/" data-slug="alexandr-wang-21246366" data-title="Superintelligence is Arriving" data-handle="alexandr_wang" data-author="Alexandr Wang" data-site="X" data-date="2026-11-23T06:50:15+08:00">Superintelligence is Arriving</a>
-      </details>
-      <details class="tide-nav-group" data-group="alexeixbt" data-author="alexei">
-        <summary class="tide-sidebar-group-title">alexei<span class="tide-group-count">1</span></summary>
-        <a href="../alexeixbt-20860512/" data-slug="alexeixbt-20860512" data-title="Neuroplasticity: How Repetition Quietly Decides Who You Become" data-handle="alexeixbt" data-author="alexei" data-site="X" data-date="2026-08-08T19:25:40+08:00">Neuroplasticity: How Repetition Quietly Decides Who You Become</a>
-      </details>
-      <details class="tide-nav-group" data-group="anatolikopadze" data-author="Anatoli Kopadze">
-        <summary class="tide-sidebar-group-title">Anatoli Kopadze<span class="tide-group-count">1</span></summary>
-        <a href="../anatolikopadze-20578132/" data-slug="anatolikopadze-20578132" data-title="Claude Can Do All of This. Most People Have No Idea." data-handle="anatolikopadze" data-author="Anatoli Kopadze" data-site="X" data-date="2026-05-22T21:18:06+08:00">Claude Can Do All of This. Most People Have No Idea.</a>
-      </details>
-      <details class="tide-nav-group" data-group="anthropic-com" data-author="Anthropic">
-        <summary class="tide-sidebar-group-title">Anthropic<span class="tide-group-count">2</span></summary>
-        <a href="../migrating-api-to-rust/" data-slug="migrating-api-to-rust" data-title="Migrating our Messages API to Rust" data-handle="anthropic-com" data-author="Anthropic" data-site="Anthropic" data-date="2026-11-25T00:00:00+08:00">Migrating our Messages API to Rust</a>
-        <a href="../building-effective-agents/" data-slug="building-effective-agents" data-title="Building effective AI agents" data-handle="anthropic-com" data-author="Anthropic" data-site="Anthropic" data-date="2024-12-19T00:00:00+08:00">Building effective AI agents</a>
-      </details>
-      <details class="tide-nav-group" data-group="claude-com" data-author="Claude">
-        <summary class="tide-sidebar-group-title">Claude<span class="tide-group-count">2</span></summary>
-        <a href="../how-anthropics-engineers-turn-ideas-into-ai-agents/" data-slug="how-anthropics-engineers-turn-ideas-into-ai-agents" data-title="How Anthropic&#39;s engineers turn ideas into AI agents" data-handle="claude-com" data-author="Claude" data-site="Claude" data-date="2026-12-07T00:00:00+08:00">How Anthropic&#39;s engineers turn ideas into AI agents</a>
-        <a href="../building-always-on-agents/" data-slug="building-always-on-agents" data-title="Building always-on agents" data-handle="claude-com" data-author="Claude" data-site="Claude" data-date="2026-11-13T00:00:00+08:00">Building always-on agents</a>
-      </details>
-      <details class="tide-nav-group" data-group="thedankoe" data-author="DAN KOE">
-        <summary class="tide-sidebar-group-title">DAN KOE<span class="tide-group-count">8</span></summary>
-        <a href="../thedankoe-21321591/" data-slug="thedankoe-21321591" data-title="I&#39;m 30. If you feel lost in your 20s, read this" data-handle="thedankoe" data-author="DAN KOE" data-site="X" data-date="2026-12-14T01:02:09+08:00">I&#39;m 30. If you feel lost in your 20s, read this</a>
-        <a href="../chrishkai-21280197/" data-slug="chrishkai-21280197" data-title="如何变得自律到令人发指 － Dan Koe 中文翻译" data-handle="thedankoe" data-author="DAN KOE" data-site="X" data-date="2026-12-02T14:53:48+08:00">如何变得自律到令人发指 － Dan Koe 中文翻译</a>
-        <a href="../leo-xiaolei-21177792/" data-slug="leo-xiaolei-21177792" data-title="【译文】2027 年最赚钱的 AI 创业方向 -- By Dan Koe" data-handle="thedankoe" data-author="DAN KOE" data-site="X" data-date="2026-11-04T08:41:35+08:00">【译文】2027 年最赚钱的 AI 创业方向 -- By Dan Koe</a>
-        <a href="../thedankoe-21176647/" data-slug="thedankoe-21176647" data-title="The most lucrative AI business to start in 2027" data-handle="thedankoe" data-author="DAN KOE" data-site="X" data-date="2026-11-04T01:06:26+08:00">The most lucrative AI business to start in 2027</a>
-        <a href="../thedankoe-20237792/" data-slug="thedankoe-20237792" data-title="Human 3.0 – A Map To Reach The Top 1%" data-handle="thedankoe" data-author="DAN KOE" data-site="X" data-date="2026-02-17T23:19:19+08:00">Human 3.0 – A Map To Reach The Top 1%</a>
-        <a href="../thedankoe-20118273/" data-slug="thedankoe-20118273" data-title="How to articulate yourself intelligently" data-handle="thedankoe" data-author="DAN KOE" data-site="X" data-date="2026-01-15T23:46:21+08:00">How to articulate yourself intelligently</a>
-        <a href="../thedankoe-20107515/" data-slug="thedankoe-20107515" data-title="How to fix your entire life in 1 day" data-handle="thedankoe" data-author="DAN KOE" data-site="X" data-date="2026-01-13T00:31:52+08:00">How to fix your entire life in 1 day</a>
-        <a href="../thedankoe-20100421/" data-slug="thedankoe-20100421" data-title="If you have multiple interests, do not waste the next 2-3 years" data-handle="thedankoe" data-author="DAN KOE" data-site="X" data-date="2026-01-11T01:32:40+08:00">If you have multiple interests, do not waste the next 2-3 years</a>
-      </details>
-      <details class="tide-nav-group" data-group="ftda_us" data-author="Franklin Templeton Digital Assets">
-        <summary class="tide-sidebar-group-title">Franklin Templeton Digital Assets<span class="tide-group-count">1</span></summary>
-        <a href="../ftda-us-21306630/" data-slug="ftda-us-21306630" data-title="The New Triad: Technologies That Will Define the 21st Century" data-handle="ftda_us" data-author="Franklin Templeton Digital Assets" data-site="X" data-date="2026-12-09T21:57:06+08:00">The New Triad: Technologies That Will Define the 21st Century</a>
-      </details>
-      <details class="tide-nav-group" data-group="gregisenberg" data-author="GREG ISENBERG">
-        <summary class="tide-sidebar-group-title">GREG ISENBERG<span class="tide-group-count">2</span></summary>
-        <a href="../gregisenberg-21285468/" data-slug="gregisenberg-21285468" data-title="How to get dangerously good with AI agents (Claude, Grok Bot, Gemini etc)" data-handle="gregisenberg" data-author="GREG ISENBERG" data-site="X" data-date="2026-12-04T01:48:12+08:00">How to get dangerously good with AI agents (Claude, Grok Bot, Gemini etc)</a>
-        <a href="../gregisenberg-20123165/" data-slug="gregisenberg-20123165" data-title="How to win in your 20s (this applies to anyone ANY age)" data-handle="gregisenberg" data-author="GREG ISENBERG" data-site="X" data-date="2026-01-17T08:10:18+08:00">How to win in your 20s (this applies to anyone ANY age)</a>
-      </details>
-      <details class="tide-nav-group" data-group="0xhvdes" data-author="Hades">
-        <summary class="tide-sidebar-group-title">Hades<span class="tide-group-count">1</span></summary>
-        <a href="../0xhvdes-20940751/" data-slug="0xhvdes-20940751" data-title="The Principles of Learning Faster." data-handle="0xhvdes" data-author="Hades" data-site="X" data-date="2026-08-30T22:49:45+08:00">The Principles of Learning Faster.</a>
-      </details>
-      <details class="tide-nav-group" data-group="hussainibarra" data-author="Hussain Ibarra">
-        <summary class="tide-sidebar-group-title">Hussain Ibarra<span class="tide-group-count">2</span></summary>
-        <a href="../hussainibarra-21274282/" data-slug="hussainibarra-21274282" data-title="How smart people will succeed in the next 10 years (do this to stay relevant)" data-handle="hussainibarra" data-author="Hussain Ibarra" data-site="X" data-date="2026-11-30T23:43:22+08:00">How smart people will succeed in the next 10 years (do this to stay relevant)</a>
-        <a href="../hussainibarra-21223596/" data-slug="hussainibarra-21223596" data-title="How to become dangerously well-spoken (use these 5 strategies)" data-handle="hussainibarra" data-author="Hussain Ibarra" data-site="X" data-date="2026-11-17T00:02:15+08:00">How to become dangerously well-spoken (use these 5 strategies)</a>
-      </details>
-      <details class="tide-nav-group" data-group="lk9866" data-author="Links">
-        <summary class="tide-sidebar-group-title">Links<span class="tide-group-count">1</span></summary>
-        <a href="../lk9866-21330703/" data-slug="lk9866-21330703" data-title="人大附中家长讲座：AI时代，我们到底要把孩子培养成什么样的人？（完整视频+全文）" data-handle="lk9866" data-author="Links" data-site="X" data-date="2026-12-16T13:22:50+08:00">人大附中家长讲座：AI时代，我们到底要把孩子培养成什么样的人？（完整视频+全文）</a>
-      </details>
-      <details class="tide-nav-group" data-group="lotte_verheyden" data-author="Lotte">
-        <summary class="tide-sidebar-group-title">Lotte<span class="tide-group-count">1</span></summary>
-        <a href="../lotte-verheyden-21277866/" data-slug="lotte-verheyden-21277866" data-title="How to evaluate an agent skill" data-handle="lotte_verheyden" data-author="Lotte" data-site="X" data-date="2026-12-01T23:27:16+08:00">How to evaluate an agent skill</a>
-      </details>
-      <details class="tide-nav-group" data-group="ogmayank" data-author="Mayank">
-        <summary class="tide-sidebar-group-title">Mayank<span class="tide-group-count">1</span></summary>
-        <a href="../ogmayank-21287253/" data-slug="ogmayank-21287253" data-title="How to rewire your vrain to enjoy difficult things in 30 days (The 5 stage dopamine reset)" data-handle="ogmayank" data-author="Mayank" data-site="X" data-date="2026-12-04T13:37:28+08:00">How to rewire your vrain to enjoy difficult things in 30 days (The 5 stage dopamine reset)</a>
-      </details>
-      <details class="tide-nav-group" data-group="birmeya" data-author="meya.">
-        <summary class="tide-sidebar-group-title">meya.<span class="tide-group-count">1</span></summary>
-        <a href="../birmeya-21307263/" data-slug="birmeya-21307263" data-title="Claude Second Brain: Folder Workflow &amp; Proof (Complete Guide)" data-handle="birmeya" data-author="meya." data-site="X" data-date="2026-12-10T02:08:38+08:00">Claude Second Brain: Folder Workflow &amp; Proof (Complete Guide)</a>
-      </details>
-      <details class="tide-nav-group" data-group="mscizzz" data-author="msclz">
-        <summary class="tide-sidebar-group-title">msclz<span class="tide-group-count">1</span></summary>
-        <a href="../mscizzz-21271387/" data-slug="mscizzz-21271387" data-title="Learn Anything So Fast People Think You’re Cheating" data-handle="mscizzz" data-author="msclz" data-site="X" data-date="2026-11-30T04:32:45+08:00">Learn Anything So Fast People Think You’re Cheating</a>
-      </details>
-      <details class="tide-nav-group" data-group="antibearthesis" data-author="Noah">
-        <summary class="tide-sidebar-group-title">Noah<span class="tide-group-count">2</span></summary>
-        <a href="../antibearthesis-21303697/" data-slug="antibearthesis-21303697" data-title="How to master the game of money" data-handle="antibearthesis" data-author="Noah" data-site="X" data-date="2026-12-09T02:31:45+08:00">How to master the game of money</a>
-        <a href="../antibearthesis-zh-21303697/" data-slug="antibearthesis-zh-21303697" data-title="如何掌控金钱这场游戏" data-handle="antibearthesis" data-author="Noah" data-site="X" data-date="2026-12-09T02:31:45+08:00">如何掌控金钱这场游戏</a>
-      </details>
-      <details class="tide-nav-group" data-group="dotcomparker" data-author="Parker 🐐">
-        <summary class="tide-sidebar-group-title">Parker 🐐<span class="tide-group-count">2</span></summary>
-        <a href="../dotcomparker-21325347/" data-slug="dotcomparker-21325347" data-title="We&#39;re in the middle of the AI gold rush. Here&#39;s how to get rich from it." data-handle="dotcomparker" data-author="Parker 🐐" data-site="X" data-date="2026-12-15T01:54:50+08:00">We&#39;re in the middle of the AI gold rush. Here&#39;s how to get rich from it.</a>
-        <a href="../dotcomparker-21313905/" data-slug="dotcomparker-21313905" data-title="10 best ways to make money with AI" data-handle="dotcomparker" data-author="Parker 🐐" data-site="X" data-date="2026-12-11T22:07:53+08:00">10 best ways to make money with AI</a>
-      </details>
-      <details class="tide-nav-group" data-group="rwayne" data-author="Roland.W">
-        <summary class="tide-sidebar-group-title">Roland.W<span class="tide-group-count">2</span></summary>
-        <a href="../rwayne-21301654/" data-slug="rwayne-21301654" data-title="为什么 Anthropic 企业 Agent 实战手册是一份极好的 FDE 教材（含全文翻译）" data-handle="rwayne" data-author="Roland.W" data-site="X" data-date="2026-12-08T12:59:57+08:00">为什么 Anthropic 企业 Agent 实战手册是一份极好的 FDE 教材（含全文翻译）</a>
-        <a href="../rwayne-21295429/" data-slug="rwayne-21295429" data-title="垂直领域小模型，将成为主流" data-handle="rwayne" data-author="Roland.W" data-site="X" data-date="2026-12-06T19:46:10+08:00">垂直领域小模型，将成为主流</a>
-      </details>
-      <details class="tide-nav-group" data-group="satyanadella" data-author="Satya Nadella">
-        <summary class="tide-sidebar-group-title">Satya Nadella<span class="tide-group-count">1</span></summary>
-        <a href="../satyanadella-21296017/" data-slug="satyanadella-21296017" data-title="The Two Frontiers of Intelligence" data-handle="satyanadella" data-author="Satya Nadella" data-site="X" data-date="2026-12-06T23:39:46+08:00">The Two Frontiers of Intelligence</a>
-      </details>
-      <details class="tide-nav-group" data-group="trq212" data-author="Thariq">
-        <summary class="tide-sidebar-group-title">Thariq<span class="tide-group-count">1</span></summary>
-        <a href="../trq212-20528098/" data-slug="trq212-20528098" data-title="Using Claude Code: The Unreasonable Effectiveness of HTML" data-handle="trq212" data-author="Thariq" data-site="X" data-date="2026-05-09T01:56:30+08:00">Using Claude Code: The Unreasonable Effectiveness of HTML</a>
-      </details>
-      <details class="tide-nav-group" data-group="youtube-com" data-author="YouTube">
-        <summary class="tide-sidebar-group-title">YouTube<span class="tide-group-count">2</span></summary>
-        <a href="../extended-interview-anthropic-ceo-dario-amodei/" data-slug="extended-interview-anthropic-ceo-dario-amodei" data-title="Extended Interview: Anthropic CEO Dario Amodei" data-handle="youtube-com" data-author="YouTube" data-site="YouTube" data-date="2026-12-13T00:00:00+08:00">Extended Interview: Anthropic CEO Dario Amodei</a>
-        <a href="../extended-interview-anthropic-ceo-dario-amodei-zh/" data-slug="extended-interview-anthropic-ceo-dario-amodei-zh" data-title="深度访谈：Anthropic CEO 达里奥·阿莫代" data-handle="youtube-com" data-author="YouTube" data-site="YouTube" data-date="2026-12-13T00:00:00+08:00">深度访谈：Anthropic CEO 达里奥·阿莫代</a>
-      </details>
-      <details class="tide-nav-group" data-group="re7_ai" data-author="睿奇Re7">
-        <summary class="tide-sidebar-group-title">睿奇Re7<span class="tide-group-count">1</span></summary>
-        <a href="../re7-ai-21291027/" data-slug="re7-ai-21291027" data-title="从哑巴英语到雅思口语 7 分水平：Gemini 4 Live 每天 20 分钟的完整练法" data-handle="re7_ai" data-author="睿奇Re7" data-site="X" data-date="2026-12-05T14:37:08+08:00">从哑巴英语到雅思口语 7 分水平：Gemini 4 Live 每天 20 分钟的完整练法</a>
-      </details>
-      <details class="tide-nav-group" data-group="aihuman_37" data-author="三年七班班长">
-        <summary class="tide-sidebar-group-title">三年七班班长<span class="tide-group-count">1</span></summary>
-        <a href="../aihuman-37-21291444/" data-slug="aihuman-37-21291444" data-title="一周啃完一本书： 7 天深度阅读 SOP（附全套 Prompt ）" data-handle="aihuman_37" data-author="三年七班班长" data-site="X" data-date="2026-12-05T17:22:53+08:00">一周啃完一本书： 7 天深度阅读 SOP（附全套 Prompt ）</a>
-      </details>
-      <details class="tide-nav-group" data-group="xaiwind" data-author="想风">
-        <summary class="tide-sidebar-group-title">想风<span class="tide-group-count">1</span></summary>
-        <a href="../xaiwind-21040395/" data-slug="xaiwind-21040395" data-title="万字长文 ｜超详细的 GitHub 教程，从入门到精通" data-handle="xaiwind" data-author="想风" data-site="X" data-date="2026-09-27T10:44:57+08:00">万字长文 ｜超详细的 GitHub 教程，从入门到精通</a>
-      </details>
-    <p class="tide-nav-empty" id="tide-nav-empty" hidden>没有匹配的文章</p>
-    </nav>
-    </aside>
-    <div class="tide-divider" id="tide-divider" role="separator" aria-label="拖动调整左右栏比例"></div>
+  <div class="tide-layout tide-article-layout">
     <section class="tide-pane" id="tide-pane" aria-live="polite">
       <div class="tide-pane-body"><details class="toc-collapse">
       <summary>本文目录</summary>
@@ -448,6 +456,16 @@ with a repro and a fix. Otherwise stop.
       <p>作者：<a href="https://x.com/addyosmani" rel="noopener">Addy Osmani</a></p>
       <p><a href="https://x.com/addyosmani/status/2132737146096353512" rel="noopener">X 原帖</a>　2026-12-15　17 分钟</p>
     </footer>
+          <nav class="tide-article-next" aria-label="接着读">
+      <a class="tide-article-next-link is-prev" href="/article/lk9866-21330703/">
+        <span class="tide-article-next-label">上一篇</span>
+        <em class="tide-article-next-title">人大附中家长讲座：AI时代，我们到底要把孩子培养成什么样的人？（完整视频+全文）</em>
+      </a>
+      <a class="tide-article-next-link is-next" href="/article/dotcomparker-21325347/">
+        <span class="tide-article-next-label">下一篇</span>
+        <em class="tide-article-next-title">We&#39;re in the middle of the AI gold rush. Here&#39;s how to get rich from it.</em>
+      </a>
+    </nav>
       </div>
     </section>
   </div>
@@ -855,487 +873,108 @@ with a repro and a fix. Otherwise stop.
   window.tideShare = { open: open, close: close, toggle: toggle, data: shareData };
 })();
 </script>
-  <script>(function () {
-  function tideListPane() {
-    // 记住本页的真实地址（replaceState 会改 location.href）——后续点击的
-    // 相对链接按它解析，不再受已打开文章 URL 污染。
-    var pageUrl = location.href.split('#')[0];
-    var pane = document.getElementById('tide-pane');
-    var list = document.querySelector('.tide-sidebar');
-    if (!pane || !list) return;
-    // 初始右栏的内容（列表页是说明页，文章页是那篇全文）留一份快照 ——
-    // 后退键回到初始地址时原样放回去，不必再取一次。
-    var initialPaneHtml = pane.innerHTML;
-    // 目录高亮：两个页面共用一份实现。
-    if (window.tideTocSpy) window.tideTocSpy();
-    // 只在宽屏就地取回正文；窄屏点击仍是普通导航。
-    if (!window.matchMedia || !window.matchMedia('(min-width: 1100px)').matches) return;
-    // 「继续读」那条链的也是一篇文章，但它不是索引里的条目 —— 索引的顺序、
-    // 高亮、上下篇都只算它自己那条。
-    var links = function () { return Array.prototype.slice.call(list.querySelectorAll('.tide-sidebar-nav a:not(.tide-continue-link)')); };
-    var clear = function () { while (pane.firstChild) pane.removeChild(pane.firstChild); };
-    var placeholder = function () {
-      var p = document.createElement('p');
-      p.className = 'tide-pane-placeholder';
-      p.textContent = '← 在左边选一篇文章';
-      return p;
-    };
-    var setActive = function (el) {
-      links().forEach(function (a) {
-        if (a === el) a.setAttribute('aria-current', 'true');
-        else a.removeAttribute('aria-current');
-      });
-    };
-    // 正文里的相对路径（封面 imgs/…）是按文章页 URL 写的；注入到另一个文档里
-    // 会解析到错误的地址 —— 404 就是封面不见的原因。注入前按文章自己的 URL
-    // 补全，与刷新直开文章页的表现一致。
-    var absolutize = function (source, articleUrl) {
-      Array.prototype.forEach.call(source.querySelectorAll('img[src]'), function (img) {
-        var src = img.getAttribute('src');
-        if (!src || /^[a-z]+:/i.test(src) || src[0] === '#' || src[0] === '/') return;
-        try {
-          img.setAttribute('src', new URL(src, articleUrl).href);
-        } catch (e) {}
-      });
-    };
-    // 文章页与列表页是同一套框架：文章页的 #tide-pane 里装的就是全文（连页脚
-    // 一起），这里整段搬过去 —— 点开看到的就是刷新后看到的，一个像素都不差。
-    // 跨文档搬节点用 importNode。
-    var show = function (doc, articleUrl) {
-      // 走之前先把上一篇的位置存下来（阅读脚本在听这个事件）。
-      pane.dispatchEvent(new CustomEvent('tide:leaving'));
-      clear();
-      absolutize(doc.body, articleUrl);
-      var src = doc.getElementById('tide-pane');
-      if (src) {
-        Array.prototype.slice.call(src.childNodes).forEach(function (n) {
-          pane.appendChild(document.importNode(n, true));
-        });
-      }
-      // 大纲面板在 pane 外面，切文章时 clear() 清不到它 —— 自己清，防止叠加。
-      var tocHost = document.getElementById('tide-pane-toc');
-      if (tocHost) while (tocHost.firstChild) tocHost.removeChild(tocHost.firstChild);
-      var srcToc = doc.getElementById('tide-pane-toc');
-      if (srcToc && tocHost) {
-        Array.prototype.slice.call(srcToc.childNodes).forEach(function (n) {
-          tocHost.appendChild(document.importNode(n, true));
-        });
-      }
-      // 分享面板也在 pane 外面，里面装的是当前这篇文章的二维码与地址。
-      // 打开别的文章时把它一起换掉 —— 不然分享出去的会是上一篇。
-      // 地址、标题、封面在 inner 自己的 data-* 属性上，innerHTML 换不掉，
-      // 得一个个搬过去。
-      var srcShare = doc.getElementById('tide-share-panel-inner');
-      var hostShare = document.getElementById('tide-share-panel-inner');
-      if (srcShare && hostShare) {
-        hostShare.innerHTML = srcShare.innerHTML;
-        ['data-share-url', 'data-share-title', 'data-share-desc', 'data-share-img', 'data-share-img-chat']
-          .forEach(function (name) {
-            var v = srcShare.getAttribute(name);
-            if (v === null) hostShare.removeAttribute(name);
-            else hostShare.setAttribute(name, v);
-          });
-      }
-      if (window.tideTocSpy) window.tideTocSpy();
-      pane.dispatchEvent(new CustomEvent('tide:shown', { detail: { url: articleUrl } }));
-    };
-    var load = function (el, push) {
-      var url = el.getAttribute('href');
-      // 用脚本启动时的页面 URL 做基数：地址栏会改成已打开的文章，
-      // 后续点击的相对链接就解析错（/article/A/B/ → 404「没能加载」）。
-      var absUrl = new URL(url, pageUrl).href;
-      fetch(absUrl).then(function (r) {
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        return r.text();
-      }).then(function (html) {
-        var doc = new DOMParser().parseFromString(html, 'text/html');
-        show(doc, absUrl);
-        // pushState 而不是 replaceState —— 后退键要能一篇篇退回去，
-        // 而不是直接离开站点。
-        if (push !== false) history.pushState({ tide: 1 }, '', absUrl);
-      }).catch(function () {
-        clear();
-        pane.appendChild(placeholder());
-        var p = document.createElement('p');
-        p.textContent = '这篇文章没能加载出来。';
-        pane.appendChild(p);
-      });
-    };
-    list.addEventListener('click', function (ev) {
-      var a = ev.target.closest ? ev.target.closest('.tide-sidebar-nav a') : null;
-      if (!a) return;
-      ev.preventDefault();
-      // 点的是「继续读」那条：找左栏里对应的那篇，标记它、打开它。
-      var target = a;
-      if (a.classList.contains('tide-continue-link')) {
-        var items = links();
-        for (var i = 0; i < items.length; i++) {
-          if (items[i].getAttribute('href') === a.getAttribute('href')) { target = items[i]; break; }
-        }
-      }
-      setActive(target);
-      load(target);
-    });
-
-    // 后退键：回到初始地址就把右栏恢复成初始样子（列表页的说明页，
-    // 或文章页自己那篇全文）；回到别的文章就把它取回来。
-    window.addEventListener('popstate', function () {
-      var url = location.href.split('#')[0];
-      if (url === pageUrl) {
-        pane.dispatchEvent(new CustomEvent('tide:leaving'));
-        pane.innerHTML = initialPaneHtml;
-        setActive(null);
-        pane.dispatchEvent(new CustomEvent('tide:shown', { detail: { url: url } }));
-        return;
-      }
-      var el = null;
-      var items = links();
-      for (var i = 0; i < items.length; i++) {
-        var abs = new URL(items[i].getAttribute('href'), pageUrl).href;
-        if (abs === url) { el = items[i]; break; }
-      }
-      if (el) setActive(el);
-      fetch(url).then(function (r) {
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        return r.text();
-      }).then(function (html) {
-        var doc = new DOMParser().parseFromString(html, 'text/html');
-        show(doc, url);
-      }).catch(function () {
-        window.location.href = url;
-      });
-    });
-  }
-  document.addEventListener('DOMContentLoaded', tideListPane);
-})();</script>
-  <script>(function () {
-  function tideListDivider() {
-    var divider = document.getElementById('tide-divider');
-    var layout = document.querySelector('.tide-layout.two-column');
-    if (!divider || !layout) return;
-    if (!window.matchMedia || !window.matchMedia('(min-width: 1100px)').matches) return;
-    var MIN = 240, MAX_RATIO = 0.7, dragging = false, moved = false, startX = 0;
-    var clamp = function (px) {
-      var max = Math.round(layout.clientWidth * MAX_RATIO);
-      return Math.max(MIN, Math.min(max, px));
-    };
-    function onMove(ev) {
-      if (!dragging) return;
-      if (Math.abs(ev.clientX - startX) > 5) moved = true;
-      if (moved && !layout.classList.contains('collapsed')) {
-        var rect = layout.getBoundingClientRect();
-        layout.style.setProperty('--tide-col-left', clamp(ev.clientX - rect.left) + 'px');
-      }
-    }
-    function onUp() {
-      dragging = false;
-      document.body.style.cursor = '';
-      document.removeEventListener('mousemove', onMove);
-      document.removeEventListener('mouseup', onUp);
-      // 没拖动过就是点击：左栏整栏折叠/翻回，正文独占全宽。
-      if (!moved) layout.classList.toggle('collapsed');
-    }
-    divider.addEventListener('mousedown', function (ev) {
-      ev.preventDefault();
-      dragging = true; moved = false; startX = ev.clientX;
-      document.body.style.cursor = 'col-resize';
-      document.addEventListener('mousemove', onMove);
-      document.addEventListener('mouseup', onUp);
-    });
-  }
-  document.addEventListener('DOMContentLoaded', tideListDivider);
-})();</script>
-  <script>
+  <div class="tide-drawer" id="tide-drawer" hidden>
+  <div class="tide-drawer-panel" role="dialog" aria-label="文章目录">
+    <div class="tide-drawer-head">
+      <span class="tide-drawer-title">目录</span>
+      <button class="tide-drawer-close" type="button" data-drawer-close aria-label="关闭目录">×</button>
+    </div>
+    <div class="tide-drawer-body" data-drawer-body>
+      <p class="tide-drawer-status" data-drawer-status>正在取…</p>
+    </div>
+  </div>
+</div>
+  <script id="tide-drawer-script">
 (function () {
-  var LOCALE = "zh-Hans-CN-u-co-pinyin";
-  var STYLE_KEY = 'tide-list-style';
-  var ARRANGE_KEY = 'tide-list-arrange';
+  var INDEX_URL = "/article/nav.json";
+  var root = document.getElementById('tide-drawer');
+  var btn = document.querySelector('[data-drawer-toggle]');
+  var body = document.querySelector('[data-drawer-body]');
+  var closeBtn = document.querySelector('[data-drawer-close]');
+  if (!root || !btn || !body) return;
 
-  var nav = document.getElementById('tide-nav-index');
-  var gallery = document.getElementById('tide-gallery');
-  var controls = document.getElementById('tide-list-controls');
-  var layout = document.getElementById('tide-default-layout');
-  var empty = document.getElementById('tide-nav-empty');
-  var groups = nav ? nav.querySelectorAll('.tide-nav-group') : [];
+  // 现在读的是哪一篇 —— 用来在抽屉里标出当前这条。
+  var here = document.body.getAttribute('data-slug') || '';
+  var cache = null;      // 取过的索引 —— 开着抽屉翻两次不用再取。
+  var loading = null;    // 正在取的 promise —— 别连开两次就发两个请求。
 
-  function read(key, fallback) {
-    try { return localStorage.getItem(key) || fallback; } catch (e) { return fallback; }
-  }
-  function write(key, value) {
-    try { localStorage.setItem(key, value); } catch (e) {}
-  }
-  var LEAD_PUNCT = /^[s"'“”‘’「」『』（）()【】《》[]·、,.:;!?—…-]+/;
-  function scriptRank(s) {
-    var t = String(s).trim().replace(LEAD_PUNCT, "");
-    return /[㐀-鿿豈-﫿]/.test(t.charAt(0)) ? 1 : 0;
-  }
-  function byName(a, b) {
-    // 拉丁字母在前，中文按拼音在后 —— 跟构建时同一套规则。
-    var ra = scriptRank(a);
-    var rb = scriptRank(b);
-    if (ra !== rb) return ra - rb;
-    return String(a).localeCompare(String(b), LOCALE);
-  }
-
-  // ---- 折叠状态（老功能，从 navsearch 搬过来的）----
-
-  function readCollapsed() {
-    try {
-      var raw = JSON.parse(localStorage.getItem('tide-nav-collapsed') || '[]');
-      return Array.isArray(raw) ? raw : [];
-    } catch (e) { return []; }
-  }
-  function writeCollapsed() {
-    var ids = [];
-    if (nav) {
-      Array.prototype.slice.call(nav.querySelectorAll('.tide-nav-group')).forEach(function (g) {
-        if (g.getAttribute('data-collapsed') === '1') ids.push(g.getAttribute('data-group'));
+  function open() {
+    root.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+    if (cache) { paint(cache); return; }
+    if (loading) return;
+    loading = fetch(INDEX_URL, { credentials: 'same-origin' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function (data) {
+        cache = data;
+        loading = null;
+        paint(data);
+      })
+      .catch(function (e) {
+        loading = null;
+        body.innerHTML = '';
+        var p = document.createElement('p');
+        p.className = 'tide-drawer-empty';
+        p.textContent = '目录没取到 —— 点「文章」去列表页看看。';
+        body.appendChild(p);
       });
-    }
-    try { localStorage.setItem('tide-nav-collapsed', JSON.stringify(ids)); } catch (e) {}
   }
-  function applyCollapsed() {
-    groups = nav ? nav.querySelectorAll('.tide-nav-group') : [];
-    var collapsed = readCollapsed();
+
+  function close() {
+    root.hidden = true;
+    btn.setAttribute('aria-expanded', 'false');
+  }
+
+  function paint(data) {
+    body.innerHTML = '';
+    var groups = (data && data.groups) || [];
+    if (!groups.length) {
+      var empty = document.createElement('p');
+      empty.className = 'tide-drawer-empty';
+      empty.textContent = '还没有文章。';
+      body.appendChild(empty);
+      return;
+    }
     groups.forEach(function (g) {
-      var id = g.getAttribute('data-group');
-      if (collapsed.indexOf(id) !== -1) g.setAttribute('data-collapsed', '1');
-      else g.removeAttribute('data-collapsed');
-      if (g.getAttribute('data-current') === '1') { g.open = true; return; }
-      g.open = g.getAttribute('data-collapsed') !== '1';
-    });
-  }
-
-  // ---- 分组与排序（跟构建时同一套规则）----
-
-  function groupKey(el, mode) {
-    if (mode === 'author') return el.getAttribute('data-handle') || '';
-    if (mode === 'site') return el.getAttribute('data-site') || '';
-    return '';
-  }
-  function groupName(el, mode) {
-    if (mode === 'author') return el.getAttribute('data-author') || '';
-    if (mode === 'site') return el.getAttribute('data-site') || '';
-    return '';
-  }
-  function sortedItems(items, mode) {
-    if (mode === 'title') {
-      return items.slice().sort(function (a, b) {
-        return byName(a.getAttribute('data-title') || '', b.getAttribute('data-title') || '');
-      });
-    }
-    return items.slice().sort(function (a, b) {
-      var da = a.getAttribute('data-date') || '';
-      var db = b.getAttribute('data-date') || '';
-      if (da === db) return 0;
-      return da < db ? 1 : -1;
-    });
-  }
-  function groupElements(elements, mode) {
-    var map = {};
-    var order = [];
-    elements.forEach(function (el) {
-      var key = groupKey(el, mode);
-      if (!map[key]) {
-        map[key] = { key: key, name: groupName(el, mode), items: [] };
-        order.push(key);
-      }
-      map[key].items.push(el);
-    });
-    var out = order.map(function (key) {
-      return { key: key, name: map[key].name, items: sortedItems(map[key].items, mode) };
-    });
-    out.sort(function (a, b) { return byName(a.name, b.name); });
-    return out;
-  }
-
-  // ---- 左栏重排 ----
-
-  function rebuildNav(mode) {
-    if (!nav) return;
-    var links = Array.prototype.slice.call(nav.querySelectorAll('a[data-slug]'));
-    if (!links.length) return;
-    var list = groupElements(links, mode);
-    Array.prototype.slice.call(nav.querySelectorAll('details.tide-nav-group')).forEach(function (d) {
-      d.remove();
-    });
-    list.forEach(function (g) {
-      var d = document.createElement('details');
-      d.className = 'tide-nav-group';
-      d.setAttribute('data-group', g.key);
-      d.setAttribute('data-author', g.name);
-      var s = document.createElement('summary');
-      s.className = 'tide-sidebar-group-title';
-      s.appendChild(document.createTextNode(g.name));
-      var c = document.createElement('span');
-      c.className = 'tide-group-count';
-      c.textContent = String(g.items.length);
-      s.appendChild(c);
-      d.appendChild(s);
-      var current = false;
-      g.items.forEach(function (el) {
-        d.appendChild(el);
-        if (el.getAttribute('aria-current') === 'true') current = true;
-      });
-      if (current) { d.setAttribute('data-current', '1'); d.open = true; }
-      if (empty) nav.insertBefore(d, empty);
-      else nav.appendChild(d);
-    });
-    applyCollapsed();
-  }
-
-  // ---- 卡片墙重排 ----
-
-  function rebuildGallery(mode) {
-    if (!gallery) return;
-    var cards = Array.prototype.slice.call(gallery.querySelectorAll('.tide-card[data-slug]'));
-    if (!cards.length) return;
-    var list = groupElements(cards, mode);
-    Array.prototype.slice.call(gallery.querySelectorAll('.tide-gallery-group')).forEach(function (s) {
-      s.remove();
-    });
-    list.forEach(function (g) {
       var sec = document.createElement('section');
-      sec.className = 'tide-gallery-group';
-      sec.setAttribute('data-group', g.key);
-      if (g.name) {
-        var h = document.createElement('h2');
-        h.className = 'tide-gallery-group-title';
-        h.appendChild(document.createTextNode(g.name));
-        var c = document.createElement('span');
-        c.className = 'tide-gallery-group-count';
-        c.textContent = String(g.items.length);
-        h.appendChild(c);
-        sec.appendChild(h);
-      }
-      var grid = document.createElement('div');
-      grid.className = 'tide-gallery-cards';
-      g.items.forEach(function (el) { grid.appendChild(el); });
-      sec.appendChild(grid);
-      gallery.appendChild(sec);
+      sec.className = 'tide-drawer-group';
+      var h = document.createElement('span');
+      h.className = 'tide-drawer-group-title';
+      h.appendChild(document.createTextNode(g.name || ''));
+      var c = document.createElement('span');
+      c.className = 'tide-drawer-group-count';
+      c.textContent = String((g.items || []).length);
+      h.appendChild(c);
+      sec.appendChild(h);
+      (g.items || []).forEach(function (it) {
+        var a = document.createElement('a');
+        a.className = 'tide-drawer-link';
+        // 索引里带的是绝对路径（/article/<slug>/）。用相对路径的话，
+        // 在「/article」这种没有末尾斜杠的地址上会解析到站点根下面去。
+        a.href = it.href || ('/article/' + it.slug + '/');
+        a.textContent = it.title || it.slug;
+        a.setAttribute('data-slug', it.slug || '');
+        if (here && here === it.slug) a.setAttribute('aria-current', 'page');
+        sec.appendChild(a);
+      });
+      body.appendChild(sec);
     });
   }
 
-  // ---- 搜索 ----
-
-  var query = '';
-
-  function applyFilter() {
-    var q = query.trim().toLowerCase();
-    if (nav) {
-      var hits = 0;
-      Array.prototype.slice.call(nav.querySelectorAll('.tide-nav-group')).forEach(function (g) {
-        var author = (g.getAttribute('data-author') || '').toLowerCase();
-        var authorHit = q !== '' && author.indexOf(q) !== -1;
-        var shown = 0;
-        Array.prototype.slice.call(g.querySelectorAll('a[data-slug]')).forEach(function (a) {
-          var text = (a.textContent || '').toLowerCase();
-          var ok = q === '' || authorHit || text.indexOf(q) !== -1;
-          a.hidden = !ok;
-          if (ok) shown++;
-        });
-        if (q === '') {
-          g.hidden = false;
-        } else if (shown > 0) {
-          g.hidden = false;
-          g.open = true;
-        } else {
-          g.hidden = true;
-        }
-        hits += shown;
-      });
-      if (empty) empty.hidden = !(q !== '' && hits === 0);
-    }
-    if (gallery) {
-      Array.prototype.slice.call(gallery.querySelectorAll('.tide-card[data-slug]')).forEach(function (c) {
-        var text = (c.getAttribute('data-title') || '').toLowerCase();
-        var author = (c.getAttribute('data-author') || '').toLowerCase();
-        c.hidden = !(q === '' || text.indexOf(q) !== -1 || author.indexOf(q) !== -1);
-      });
-      Array.prototype.slice.call(gallery.querySelectorAll('.tide-gallery-group')).forEach(function (s) {
-        var visible = s.querySelectorAll('.tide-card[data-slug]:not([hidden])').length;
-        s.hidden = q !== '' && visible === 0;
-      });
-    }
-  }
-
-  // ---- 样式 ----
-
-  function applyStyle(style) {
-    if (!controls) return;
-    if (layout) layout.hidden = style !== 'default';
-    if (gallery) gallery.hidden = style !== 'gallery';
-    Array.prototype.slice.call(controls.querySelectorAll('[data-style]')).forEach(function (b) {
-      b.setAttribute('aria-pressed', b.getAttribute('data-style') === style ? 'true' : 'false');
-    });
-  }
-
-  // ---- 排列 ----
-
-  function applyArrange(mode) {
-    // 左栏在文章页也有 —— 那里没有控制条，但排列照样要跟着走。
-    rebuildNav(mode);
-    rebuildGallery(mode);
-    if (controls) {
-      Array.prototype.slice.call(controls.querySelectorAll('[data-arrange]')).forEach(function (b) {
-        b.setAttribute('aria-pressed', b.getAttribute('data-arrange') === mode ? 'true' : 'false');
-      });
-    }
-    applyFilter();
-  }
-
-  // ---- 接线 ----
-
-  if (nav) {
-    nav.addEventListener('click', function (ev) {
-      var summary = ev.target && ev.target.closest ? ev.target.closest('summary') : null;
-      if (!summary) return;
-      var group = summary.parentElement;
-      if (!group || !group.classList.contains('tide-nav-group')) return;
-      setTimeout(function () {
-        if (group.open) group.removeAttribute('data-collapsed');
-        else group.setAttribute('data-collapsed', '1');
-        writeCollapsed();
-      }, 0);
-    });
-  }
-
-  Array.prototype.slice.call(document.querySelectorAll('[data-tide-search]')).forEach(function (input) {
-    input.addEventListener('input', function () {
-      query = input.value;
-      // 两个搜索框（控制条上的、左栏里的）共用一个查询词。
-      Array.prototype.slice.call(document.querySelectorAll('[data-tide-search]')).forEach(function (other) {
-        if (other !== input && other.value !== input.value) other.value = input.value;
-      });
-      applyFilter();
-    });
+  btn.addEventListener('click', function () {
+    if (root.hidden) open(); else close();
   });
-
-  if (controls) {
-    controls.addEventListener('click', function (ev) {
-      var btn = ev.target && ev.target.closest ? ev.target.closest('button') : null;
-      if (!btn) return;
-      var style = btn.getAttribute('data-style');
-      if (style) {
-        write(STYLE_KEY, style);
-        applyStyle(style);
-        return;
-      }
-      var mode = btn.getAttribute('data-arrange');
-      if (mode) {
-        write(ARRANGE_KEY, mode);
-        applyArrange(mode);
-      }
-    });
-  }
-
-  // ---- 起手 ----
-
-  var style = read(STYLE_KEY, 'default');
-  var mode = read(ARRANGE_KEY, 'author');
-  applyStyle(style);
-  applyArrange(mode);
-  applyCollapsed();
+  if (closeBtn) closeBtn.addEventListener('click', close);
+  // 点遮罩（面板以外的地方）也关。
+  root.addEventListener('click', function (ev) {
+    if (ev.target === root) close();
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && !root.hidden) close();
+  });
 })();
 </script>
   <script>(function () {
@@ -1357,7 +996,11 @@ with a repro and a fix. Otherwise stop.
     try { localStorage.setItem(STORE, JSON.stringify(s)); } catch (e) {}
   }
 
-  // 当前这篇文章：左栏里高亮的那条（点开哪篇就是哪篇）。
+  // 当前这篇文章：文章页是页面自己（<body data-slug>），列表页是左栏里
+  // 高亮的那条（点开哪篇就是哪篇）。
+  //
+  // 文章页以前也有左栏，slug 从那儿取的 —— 现在文章页没有左栏了，
+  // slug 由页面自己带着（render.mjs 写在 body 上）。
   function currentLink() {
     if (!nav) return null;
     var links = nav.querySelectorAll('a[data-slug]:not(.tide-continue-link)');
@@ -1367,6 +1010,10 @@ with a repro and a fix. Otherwise stop.
     return null;
   }
   function currentSlug() {
+    // 页面自己带着 slug（文章页）。
+    var own = document.body.getAttribute('data-slug');
+    if (own) return own;
+    // 左栏里高亮的那条（列表页）。
     var a = currentLink();
     return a ? (a.getAttribute('data-slug') || '') : '';
   }
@@ -1654,48 +1301,15 @@ with a repro and a fix. Otherwise stop.
   }
 
   // ---- 文末：上一篇 / 下一篇 ----
-
-  function paintNeighbours() {
-    var old = pane.querySelector('.tide-article-next');
-    if (old) old.remove();
-    var footer = pane.querySelector('.tide-article-footer');
-    var links = nav ? nav.querySelectorAll('a[data-slug]:not(.tide-continue-link)') : [];
-    var i = -1;
-    for (var k = 0; k < links.length; k++) {
-      if (links[k].getAttribute('aria-current') === 'true') { i = k; break; }
-    }
-    if (i < 0 || !footer) return;
-    var prev = i > 0 ? links[i - 1] : null;
-    var next = i < links.length - 1 ? links[i + 1] : null;
-    if (!prev && !next) return;
-    var el = document.createElement('nav');
-    el.className = 'tide-article-next';
-    el.setAttribute('aria-label', '接着读');
-    var one = function (a, label, cls) {
-      if (!a) return;
-      var link = document.createElement('a');
-      link.className = 'tide-article-next-link ' + cls;
-      link.setAttribute('href', a.getAttribute('href'));
-      var cap = document.createElement('span');
-      cap.className = 'tide-article-next-label';
-      cap.textContent = label;
-      var title = document.createElement('em');
-      title.className = 'tide-article-next-title';
-      title.textContent = a.textContent;
-      link.appendChild(cap);
-      link.appendChild(title);
-      el.appendChild(link);
-    };
-    one(prev, '上一篇', 'is-prev');
-    one(next, '下一篇', 'is-next');
-    footer.parentNode.insertBefore(el, footer.nextSibling);
-  }
+  //
+  // 以前是从左栏 DOM 里找前后邻居 —— 左栏拆了就没了。
+  // 现在构建期就算好，直接写进页面里（render.mjs 的 neighboursHtml）。
+  // 脚本不用管它。
 
   // ---- 一篇文章显示出来了 ----
 
   function onShown() {
     attachBar();
-    paintNeighbours();
     paintSidebar();
     // 图片没加载时正文高度是错的 —— 按百分比恢复会偏。加载完再恢复一次。
     restorePosition(currentSlug());

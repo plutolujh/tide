@@ -339,6 +339,60 @@ pre code { background: none; padding: 0; }
     min-width: 0;
   }
 
+  /* 文章页：单栏。
+     左栏索引拆了 —— 每篇文章页都内联一份全站清单太臃肿（45 篇时
+     4.1 KB/页，平均占整页 11.7%）。目录改成顶栏上一个按钮，按需取。
+
+     正文自己占一列，宽度限在读得舒服的范围里 —— 太宽了眼睛要来回扫。
+     大纲面板不再浮在视口右边（正文宽了以后离文字太远），改成贴在正文
+     右边的一条「边栏」：正文列 + 48 间距 + 232 面板 = 一条栅栏，
+     栅栏整体居中。顶栏宽度跟着这条栅栏 —— 站名那一行要跟正文左边对齐。 */
+  .tide-article-page {
+    /* 栅栏总宽：正文 720 + 间距 48 + 大纲 232 = 1000。 */
+    --tide-article-rail: min(1000px, calc(100vw - 48px));
+    /* 正文列宽：栅栏减去间距和大纲。窄了就跟着窄 —— 不能压住大纲。 */
+    --tide-read-width: min(720px, calc(var(--tide-article-rail) - 280px));
+  }
+  .tide-article-page .tide-topbar {
+    max-width: var(--tide-article-rail);
+  }
+
+  .tide-layout.tide-article-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0 auto;
+    max-width: var(--tide-article-rail);
+    padding: 0;
+    position: relative;
+  }
+
+  .tide-layout.tide-article-layout .tide-pane {
+    padding: 24px 0 48px;
+    position: sticky;
+    top: 24px;
+    height: calc(100vh - 48px);
+    overflow-y: auto;
+  }
+
+  /* 正文自己的宽度 —— 满了眼。 */
+  .tide-layout.tide-article-layout .tide-pane-body {
+    max-width: var(--tide-read-width);
+  }
+
+  /* 文末的页脚与上一篇/下一篇：跟着正文列的宽度。
+     它们自己写死了 720px —— 窄一点的桌面上正文列不到 720，
+     这两行会探出正文列外面。 */
+  .tide-layout.tide-article-layout .tide-article-footer,
+  .tide-layout.tide-article-layout .tide-article-next {
+    max-width: var(--tide-read-width);
+  }
+
+  /* 大纲面板：贴在栅栏的右缘（栅栏居中，右缘 = 视口中心 + 半栅栏宽）。
+     面板自己宽 232，正好落在正文列右边那块 48+232 的空当里。 */
+  .tide-article-page .tide-pane-toc {
+    right: calc(50% - var(--tide-article-rail) / 2);
+  }
+
   /* 右栏初始说明页 —— 取 Claude Code 文档 overview 的形状：kicker + 大标题 + 两段说明。 */
   .tide-pane-welcome {
     max-width: 640px;
@@ -714,10 +768,27 @@ details.toc-collapse {
 }
 
 @media (max-width: 1099px) {
-  /* 只藏文章页的桌面侧栏（窄屏用 <details> 代替）。
-     列表页的 aside 就是全部文章链接 —— 一起藏掉的话手机上文章区是空的。 */
-  .tide-article-page aside.tide-sidebar {
-    display: none;
+  /* 文章页单栏 —— 窄屏本来就是整页滚，不需要网格。
+     版心限在 720px，跟宽屏一样宽。
+     窄屏没有大纲面板（窄屏那份 <details> 顶上来），栅栏宽度就是版心宽。 */
+  .tide-article-page {
+    --tide-article-rail: 720px;
+    --tide-read-width: 720px;
+  }
+  .tide-layout.tide-article-layout {
+    padding: 0;
+    max-width: none;
+  }
+  .tide-layout.tide-article-layout .tide-pane {
+    padding: 0;
+    position: static;
+    height: auto;
+    overflow-y: visible;
+  }
+  .tide-layout.tide-article-layout .tide-pane-body {
+    margin: 0 auto;
+    padding: 0 24px;
+    max-width: 768px;
   }
 
   details.toc-collapse {

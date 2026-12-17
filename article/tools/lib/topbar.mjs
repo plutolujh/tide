@@ -10,13 +10,15 @@ import { SHARE_BUTTON } from "./share.mjs";
 import { READER_BUTTON } from "./reader.mjs";
 
 // current: "article" | "changelog" | "" —— 当前在哪一节，链接就标出来。
-export function topbar(current = "") {
+// extra: 插在 RSS 后面、靠右那一组之前的额外内容（文章页的「目录」按钮）。
+export function topbar(current = "", extra = "") {
   const mark = (key, href, label) =>
     `<a href="${href}"${current === key ? ' aria-current="page"' : ""}>${label}</a>`;
   return `<nav class="tide-topbar">
       <a href="/">← 潮汐 · Tides</a>
       ${mark("article", "/article/", "文章")}
       <a href="/article/feed.xml">RSS</a>
+      ${extra}
       <span class="tide-topbar-spacer"></span>
       ${SHARE_BUTTON}
       ${READER_BUTTON}
