@@ -42,6 +42,108 @@ export const READING_SCRIPT = `<script>(function () {
     return a ? (a.getAttribute('data-slug') || '') : '';
   }
 
+  // ---- 回到顶部 ----
+  //
+  // 读到一半想回顶 —— 得有个一直能按的东西。文中没有「上」这个方向，
+  // 光靠滚轮和拖滚动条回去要很久。
+  //
+  // 按钮挂在 body 上，不挂在右栏里：右栏换文章时会被清空（见 lib/pane.mjs），
+  // 挂在那儿按一下它自己就没了。
+  //
+  // 宽屏正文在右栏里滚、窄屏整页滚 —— scroller() 分得清这两种，
+  // 回顶也得滚对的那个。
+  var topBtn = document.createElement('button');
+  topBtn.type = 'button';
+  topBtn.className = 'tide-top-btn';
+  topBtn.setAttribute('aria-label', '回到顶部');
+  topBtn.title = '回到顶部';
+  topBtn.textContent = '\u2191';
+  document.body.appendChild(topBtn);
+
+  // 点了回顶就清掉这篇记着的位置 —— 主动回顶是「从头再读一遍」的意思。
+  // 不清的话，一刷新又被拽回原来读到的地方，白按了。
+  //
+  // clearing 这段时间里不存位置：回顶的滚动过程一路触发 scroll 事件，
+  // 存下来的会是「滚到一半」的那个位置。
+  var clearing = false;
+  var clearTimer = null;
+
+  function clearPosition(slug) {
+    slug = slug || currentSlug();
+    if (!slug) return;
+    var store = readStore();
+    if (!store[slug]) return;
+    delete store[slug];
+    writeStore(store);
+    // 左栏那条百分比和「继续读」都要跟着变。
+    paintSidebar();
+  }
+
+  function scrollToTop() {
+    var el = scroller();
+    // 读者说了「少动效」就直接跳 —— 别替他们决定。
+    var smooth = true;
+    try {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) smooth = false;
+    } catch (e) {}
+    if (el === pane) {
+      if (el.scrollTo) el.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+      else el.scrollTop = 0;
+    } else {
+      window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+    }
+  }
+
+  topBtn.addEventListener('click', function () {
+    clearing = true;
+    // 存位置的定时器还挂着的话，先撤掉 —— 不然它会在回顶之后
+    // 把「滚到一半」的位置又存回去。
+    if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; }
+    clearPosition(shownSlug || currentSlug());
+    scrollToTop();
+    // 滚到顶了就把标志放下来 —— 标志是用来拦滚动过程中的位置存储的，
+    // 回到顶之后就该恢复正常的存储。
+    //
+    // 兜底：读者中途打断滚动（或者浏览器压根没滚），标志也得放下来，
+    // 否则这篇以后都不记位置了。
+    if (clearTimer) clearTimeout(clearTimer);
+    var release = function () {
+      if (progress() <= 0.001) {
+        clearing = false;
+        return;
+      }
+      clearTimer = setTimeout(release, 200);
+    };
+    clearTimer = setTimeout(release, 200);
+  });
+
+  // 按钮钉在正文列的右缘 —— 不是视口的右缘。
+  //
+  // 宽屏上布局是居中的（最宽 1560px），视口右边空着的地方不是正文；
+  // 正文右边还有一个浮动的大纲面板。按视口定位会把按钮甩到站点外面去。
+  //
+  // 量一下正文容器的右缘 —— 宽屏窄屏一个规则管住：
+  // 宽屏时正文列靠左，右缘就是列的右边；窄屏时正文列撑满，右缘就是版心右边。
+  function placeTopBtn() {
+    // 列表页刚打开时右栏里还没有正文 —— 量右栏本身。
+    var el = pane.querySelector('.container') || pane.querySelector('.tide-pane-body') || pane;
+    if (!el) return;
+    var r = el.getBoundingClientRect();
+    if (!r.width) return;
+    var right = Math.round(window.innerWidth - r.right);
+    // 别贴到屏幕边上 —— 至少留 16px。
+    topBtn.style.right = Math.max(16, right) + 'px';
+  }
+
+  // 读过一段才出现 —— 一进页面就杵着一个按钮没有意义。
+  function paintTop() {
+    var on = !!shownSlug && progress() > 0.1;
+    if (on !== topBtn.classList.contains('is-on')) {
+      topBtn.classList.toggle('is-on', on);
+      if (on) placeTopBtn();
+    }
+  }
+
   // ---- 进度条 ----
 
   var bar = document.createElement('div');
@@ -275,6 +377,7 @@ export const READING_SCRIPT = `<script>(function () {
       }
     }
     paint();
+    paintTop();
   }
 
   // 换文章的当口，右栏的滚动位置还是上一篇的 —— 这段时间里的滚动事件
@@ -286,6 +389,8 @@ export const READING_SCRIPT = `<script>(function () {
     if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; }
     savePosition(shownSlug);
     shownSlug = '';
+    // 上一篇的按钮状态别留给下一篇。
+    topBtn.classList.remove('is-on');
   });
   pane.addEventListener('tide:shown', function () {
     settling = false;
@@ -297,10 +402,17 @@ export const READING_SCRIPT = `<script>(function () {
 
   var onScroll = function () {
     paint();
-    if (!settling) scheduleSave();
+    paintTop();
+    // 回顶的那段时间里不存位置 —— 滚动的中间态不是读者读到的地方。
+    if (!settling && !clearing) scheduleSave();
   };
   pane.addEventListener('scroll', onScroll);
   window.addEventListener('scroll', onScroll, { passive: true });
+
+  // 窗口尺寸变了，正文列的宽度也跟着变 —— 按钮得重新贴一次右缘。
+  window.addEventListener('resize', function () {
+    if (topBtn.classList.contains('is-on')) placeTopBtn();
+  });
 
   // ---- 起手 ----
 

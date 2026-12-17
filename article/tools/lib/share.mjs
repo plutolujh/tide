@@ -129,6 +129,15 @@ export const SHARE_STYLE = `<style id="tide-share-style">
 @media (max-width: 520px) {
   .tide-share-qr-wrap { display: none; }
 }
+
+/* 窄屏：触摸目标至少 44px。分享按钮在顶栏里，横向空间够，只要高度达标。 */
+@media (max-width: 1099px) {
+  .tide-share-btn {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 10px 16px;
+  }
+}
 </style>`;
 
 // 顶栏上的触发按钮。文章页放在 topbar 里（安全闸的扫描区间从 topbar 的

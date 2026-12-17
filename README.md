@@ -208,7 +208,11 @@ node article/tools/publish.mjs <source-dir>
 
 # 重新发布已经上线的那几篇 —— 改了站点样式之后用。
 # 只重画清单里有的文章，源目录里新出现的文件不会顺手发布。
-node article/tools/publish.mjs --republish ~/Documents/x-to-markdown
+#
+# 源根可以给多个：文章来自不同流水线（X / YouTube / 网页），
+# 源目录不在同一个根下。只给一个根的话，另一边的文章会留在旧版本上，
+# 而工具会报错说清楚是哪几篇找不到源目录。
+node article/tools/publish.mjs --republish ~/Documents/x-to-markdown ~/Documents/youtube-transcript
 
 # 改完站点，跑一遍测试（部署流水线跑的是同一条命令）
 node --test article/tests/*.test.mjs

@@ -98,8 +98,10 @@ test("the continue bar can be dismissed", () => {
 
 test("dismissing the continue bar keeps the reading position", () => {
   // 只是收起这一条 —— 位置还留着，左栏那篇文章后面仍写着百分比。
+  // 删位置的是「回到顶部」那条路（读者主动从头再读），
+  // 收起的按钮只写 hide 标记，不碰位置。
   assert.ok(READING_SCRIPT.includes("rec.hide = 1"), "记一个收起的标记");
-  assert.ok(!/delete store\[/.test(READING_SCRIPT), "不删位置");
+  assert.ok(!/rec\.hide = 1;[\s\S]{0,120}delete store/.test(READING_SCRIPT), "收起不删位置");
   assert.ok(READING_SCRIPT.includes("rec.done || rec.hide"), "收起的、不再提");
 });
 
@@ -134,4 +136,57 @@ test("the position of the article being left is saved before the switch", () => 
   // 点开下一篇之前，左栏的高亮已经换成新文章了 —— 存位置得用开着的那篇。
   assert.ok(READING_SCRIPT.includes("shownSlug"), "记住开着的是哪一篇");
   assert.ok(READING_SCRIPT.includes("savePosition(shownSlug)"), "存的是开着的那篇");
+});
+
+// ---- 回到顶部 ----
+
+test("there is a way back to the top while reading", () => {
+  // 读到一半想回顶 —— 得有个一直能按的东西，不是滚到底才有。
+  assert.ok(READING_SCRIPT.includes("tide-top-btn"), "有回顶按钮");
+  assert.ok(READING_SCRIPT.includes("'aria-label', '回到顶部'"), "按钮有名字");
+  assert.ok(css().includes(".tide-top-btn"), "按钮有样式");
+});
+
+test("the back-to-top button is on both the index page and the article page", () => {
+  const list = renderListPage([a1, a2]);
+  assert.ok(list.includes("tide-top-btn"), "列表页有");
+  const art = renderArticlePage({ html: baseHtml, meta, toc: [], groups: [] });
+  assert.ok(art.includes("tide-top-btn"), "文章页有");
+});
+
+test("the button is hidden until the reader has scrolled in", () => {
+  // 一进页面就杵着一个按钮没有意义。
+  assert.ok(READING_SCRIPT.includes("progress() > 0.1"), "滚过一点才出现");
+  assert.ok(css().includes(".tide-top-btn.is-on"), "出现时有个状态");
+  assert.ok(/\.tide-top-btn \{[^}]*opacity: 0/.test(css()), "默认是藏着的");
+});
+
+test("the button scrolls the container the reader is actually scrolling", () => {
+  // 宽屏正文在右栏里滚、窄屏整页滚 —— 回顶得滚对的那个。
+  assert.ok(READING_SCRIPT.includes("var el = scroller()"), "先分清滚的是谁");
+  assert.ok(READING_SCRIPT.includes("el.scrollTo({ top: 0"), "滚那个容器到顶");
+  assert.ok(READING_SCRIPT.includes("window.scrollTo({ top: 0"), "整页时滚整页");
+});
+
+test("going back to the top clears the reading position of that article", () => {
+  // 主动回顶是「从头再读一遍」的意思 —— 不清的话，一刷新又被拽回原处。
+  assert.ok(READING_SCRIPT.includes("delete store[slug]"), "删掉这篇的位置");
+  assert.ok(READING_SCRIPT.includes("clearPosition(shownSlug || currentSlug())"), "删的是开着的那篇");
+});
+
+test("the position is not saved while scrolling back to the top", () => {
+  // 回顶的滚动过程一路触发 scroll 事件 —— 存下来的会是「滚到一半」的位置。
+  assert.ok(READING_SCRIPT.includes("if (!settling && !clearing) scheduleSave()"), "回顶时不存");
+  assert.ok(READING_SCRIPT.includes("clearing = true"), "按下去就开始拦");
+});
+
+test("the button follows the text column instead of the window edge", () => {
+  // 宽屏布局是居中的，视口右缘不是正文 —— 按视口定位会把按钮甩到站点外面。
+  assert.ok(READING_SCRIPT.includes("getBoundingClientRect()"), "量正文列");
+  assert.ok(READING_SCRIPT.includes("topBtn.style.right"), "按量出来的右缘摆");
+});
+
+test("the reader's motion preference is respected", () => {
+  assert.ok(READING_SCRIPT.includes("prefers-reduced-motion"), "问一句读者要不要动效");
+  assert.ok(css().includes("prefers-reduced-motion"), "样式里也照顾到了");
 });
