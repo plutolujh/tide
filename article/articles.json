@@ -18,6 +18,23 @@
       "promo_cut": []
     },
     {
+      "slug": "rethinking-claude-code-best-practices",
+      "title": "Rethinking Claude Code best practices",
+      "url": "https://blog.hao123456.cn/article/rethinking-claude-code-best-practices/",
+      "author": "Lydia Hallie",
+      "authorUrl": null,
+      "translator": null,
+      "translatorUrl": null,
+      "source": "claude.dev",
+      "sourceUrl": "https://claude.dev/blog/rethinking-claude-code-best-practices/",
+      "published": "2026-12-16T00:00:00+08:00",
+      "excerpt": "Our best practices for Claude Code have shifted a lot this year.",
+      "readingMinutes": 58,
+      "words": 63149,
+      "cover": "imgs/img-013-og.png",
+      "promo_cut": []
+    },
+    {
       "slug": "addyosmani-21327371",
       "title": "How I use Claude Code to build apps",
       "url": "https://blog.hao123456.cn/article/addyosmani-21327371/",
