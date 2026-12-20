@@ -86,6 +86,23 @@
       "promo_cut": []
     },
     {
+      "slug": "ngrok-open-weight-models",
+      "title": "3 million open-weight models, and what's inside one",
+      "url": "https://blog.hao123456.cn/article/ngrok-open-weight-models/",
+      "author": "Rajat Khanduri",
+      "authorUrl": "https://ngrok.com/blog/author/rajat-khanduri",
+      "translator": null,
+      "translatorUrl": null,
+      "source": "ngrok",
+      "sourceUrl": "https://ngrok.com/blog/open-weight-models",
+      "published": "2026-12-14T00:00:00+08:00",
+      "excerpt": "When you use Claude or ChatGPT, the model itself stays with the company that made it.",
+      "readingMinutes": 58,
+      "words": 74780,
+      "cover": null,
+      "promo_cut": []
+    },
+    {
       "slug": "extended-interview-anthropic-ceo-dario-amodei",
       "title": "Extended Interview: Anthropic CEO Dario Amodei",
       "url": "https://blog.hao123456.cn/article/extended-interview-anthropic-ceo-dario-amodei/",
