@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { renderArticlePage } from "../tools/lib/render.mjs";
 import { renderListPage } from "../tools/lib/list.mjs";
+import { AI_SCRIPT } from "../tools/lib/ai.mjs";
 
 const baseHtml = `<html><head><title>x</title></head><body><section class="container"><h1>T</h1><p>正文</p></section></body></html>`;
 const meta = {
@@ -35,4 +36,19 @@ test("list page does not include the AI assistant", () => {
   const list = renderListPage([meta]);
   assert.ok(!list.includes("data-ai-toggle"), "列表页不带 AI 按钮");
   assert.ok(!list.includes('id="tide-ai"'), "列表页不带 AI 面板");
+});
+
+test("the panel turns stray LaTeX arrows into plain symbols", () => {
+  // 从生成的脚本里抠出 LATEX 表和 fixLatex，真跑一遍 —— 模板字符串里的转义
+  // 写错一层，正则就不认了，光看源码看不出来。
+  const src = AI_SCRIPT;
+  const start = src.indexOf("var LATEX");
+  const end = src.indexOf("function renderReply");
+  assert.ok(start > 0 && end > start, "脚本里要有 fixLatex");
+  const fixLatex = new Function(`${src.slice(start, end)}; return fixLatex;`)();
+  assert.equal(fixLatex("读 README $\\rightarrow$ 跑起来"), "读 README → 跑起来");
+  assert.equal(fixLatex("A $ \\Rightarrow $ B"), "A ⇒ B");
+  assert.equal(fixLatex("x \\times y"), "x × y");
+  assert.equal(fixLatex("价格 $5 和 $6"), "价格 $5 和 $6", "普通美元符号不动");
+  assert.equal(fixLatex("$\\unknown$"), "$\\unknown$", "不认识的命令原样保留");
 });
