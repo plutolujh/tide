@@ -685,6 +685,9 @@ details.toc-collapse {
   }
 
   .toc a {
+    /* 容器是 flex-direction: column 且限高滚动；加上 overflow: hidden 后，
+       flex 子项的 min-height: auto 会退化为 0，长目录会被压扁挤在一起而不滚。 */
+    flex-shrink: 0;
     color: var(--text-tertiary);
     font-family: var(--font-mono);
     font-size: 11px;

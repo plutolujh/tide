@@ -37,3 +37,10 @@ test("the left column scrolls when it outgrows the viewport", () => {
   assert.ok(/max-height:\s*calc\(100vh\s*-\s*48px\)/.test(rule[1]), "左栏不能高过视口");
   assert.ok(/overflow-y:\s*auto/.test(rule[1]), "超出的部分要能滚");
 });
+
+test("TOC links do not shrink vertically in long outlines", () => {
+  const wide = css.slice(css.indexOf("@media (min-width: 1100px)"));
+  const rule = wide.match(/\.toc\s+a\s*\{([^}]*)\}/);
+  assert.ok(rule, "缺少 .toc a 规则");
+  assert.ok(/flex-shrink:\s*0/.test(rule[1]), "长目录里的条目不能被 flex 压扁，超出高度时应滚动");
+});
