@@ -86,6 +86,22 @@ SYNC_TOKEN=你的同步触发口令
 配好之后 `/api/wechat/jsapi` 会返回签名；没配的时候它返回 404，页面自动
 降级，其它功能不受影响。
 
+### 文章页 AI 助手（可选，Gemini）
+
+文章页顶栏的「AI」按钮会调用 `POST /api/ai/ask`，由服务端从本地读取该文章正文并转发给 Gemini API，带按 IP 的每分钟 / 每日限流。
+
+在 GitHub Environment `tideenv`（或本地 `.env` / 服务器 `/etc/tide/tide.env`）里配置：
+
+```env
+GEMINI_API_KEY=你的Gemini_API_Key
+# 可选：默认 gemini-3.5-flash-lite
+GEMINI_MODEL=gemini-3.5-flash-lite
+# 可选：VPS 无法直连 Google 时可填自定义代理根地址
+GEMINI_BASE_URL=https://generativelanguage.googleapis.com
+```
+
+未配置 `GEMINI_API_KEY` 时 `/api/ai/ask` 返回 503 并给出友好提示，不影响正常阅读。
+
 ---
 
 ## 使用方法

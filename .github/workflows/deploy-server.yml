@@ -64,6 +64,11 @@ jobs:
       # /api/wechat/jsapi answers 404 and the page falls back to the QR code.
       WECHAT_APPID: ${{ secrets.WECHAT_APPID }}
       WECHAT_SECRET: ${{ secrets.WECHAT_SECRET }}
+      # Optional: Gemini API credentials for the article AI assistant. Absent ->
+      # /api/ai/ask answers 503 with a friendly message.
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+      GEMINI_BASE_URL: ${{ vars.GEMINI_BASE_URL }}
 
     steps:
       - name: Checkout
@@ -98,6 +103,9 @@ jobs:
             # and answers 404 -- the page falls back to the QR code.
             printf 'WECHAT_APPID=%s\n' "$WECHAT_APPID"
             printf 'WECHAT_SECRET=%s\n' "$WECHAT_SECRET"
+            printf 'GEMINI_API_KEY=%s\n' "$GEMINI_API_KEY"
+            printf 'GEMINI_MODEL=%s\n' "$GEMINI_MODEL"
+            printf 'GEMINI_BASE_URL=%s\n' "$GEMINI_BASE_URL"
           } > "$RUNNER_TEMP/tide.env"
           echo "assembled $RUNNER_TEMP/tide.env ($(wc -c < "$RUNNER_TEMP/tide.env") bytes)"
 
