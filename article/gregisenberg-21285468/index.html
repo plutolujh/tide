@@ -1605,8 +1605,21 @@
       .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
   }
 
+  // 模型偶尔会吐 LaTeX（$\rightarrow$ 之类），面板不渲染公式 —— 换成 Unicode 符号。
+  var LATEX = {
+    rightarrow: '→', to: '→', longrightarrow: '→', Rightarrow: '⇒', implies: '⇒',
+    leftarrow: '←', Leftarrow: '⇐', leftrightarrow: '↔', Leftrightarrow: '⇔',
+    times: '×', cdot: '·', le: '≤', leq: '≤', ge: '≥', geq: '≥',
+    neq: '≠', ne: '≠', approx: '≈', infty: '∞', pm: '±'
+  };
+  function fixLatex(s) {
+    return String(s || '')
+      .replace(/\$\s*\\([A-Za-z]+)\s*\$/g, function (m, n) { return LATEX[n] || m; })
+      .replace(/\\([A-Za-z]+)\b/g, function (m, n) { return LATEX[n] || m; });
+  }
+
   function renderReply(text) {
-    var lines = String(text || '').replace(/\r/g, '').split('\n');
+    var lines = fixLatex(text).replace(/\r/g, '').split('\n');
     var html = [];
     var inList = false;
     for (var i = 0; i < lines.length; i++) {
