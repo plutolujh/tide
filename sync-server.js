@@ -9,6 +9,7 @@ import { spawn } from 'child_process';
 import { createHash, timingSafeEqual } from 'crypto';
 import { loadEnv } from './lib/env.js';
 import { jsapiResponse } from './lib/wechat.js';
+import { aiAskResponse } from './lib/ai.js';
 
 const app = express();
 const PORT = 3001;
@@ -109,6 +110,26 @@ app.get('/api/wechat/jsapi', async (req, res) => {
   });
   if (out.status !== 200) {
     console.error(`[wechat] ${out.status} ${out.body.error}`);
+  }
+  res.status(out.status).json(out.body);
+});
+
+// 读者 AI 助手（Gemini）：按 slug 从本地读文章正文，仅回答本站文章相关问题，带 IP 限流。
+app.post('/api/ai/ask', async (req, res) => {
+  const forwarded = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+  const ip = String(req.headers['x-real-ip'] || forwarded || req.ip || 'unknown');
+  const { slug, question, history } = req.body || {};
+  const out = await aiAskResponse({
+    slug,
+    question,
+    history,
+    ip,
+    apiKey: env.GEMINI_API_KEY,
+    model: env.GEMINI_MODEL || undefined,
+    baseUrl: env.GEMINI_BASE_URL || undefined,
+  });
+  if (out.status >= 500) {
+    console.error(`[ai] ${out.status} ${out.body.error}`);
   }
   res.status(out.status).json(out.body);
 });

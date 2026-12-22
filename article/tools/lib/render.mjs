@@ -10,6 +10,7 @@ import { SHARE_STYLE, SHARE_SCRIPT, sharePanelHtml, cardUrl } from "./share.mjs"
 import { topbar as siteTopbar } from "./topbar.mjs";
 import { sectionFooter } from "./footer.mjs";
 import { DRAWER_BUTTON, DRAWER_PANEL, DRAWER_STYLE, DRAWER_SCRIPT } from "./drawer.mjs";
+import { AI_BUTTON, AI_PANEL, AI_STYLE, AI_SCRIPT } from "./ai.mjs";
 import { READING_SCRIPT } from "./reading.mjs";
 
 // 与潮汐主站同一份字体。
@@ -218,6 +219,7 @@ export function renderArticlePage({ html, meta, toc = null, neighbours = null })
     READER_STYLE,
     SHARE_STYLE,
     DRAWER_STYLE,
+    AI_STYLE,
     TOC_SPY_SCRIPT,
   ]
     .filter(Boolean)
@@ -265,7 +267,7 @@ export function renderArticlePage({ html, meta, toc = null, neighbours = null })
     // 这篇的 slug 写在 body 上 —— 阅读脚本靠它认出「现在读的是哪一篇」，
     // 抽屉靠它标出当前那一条。以前是从左栏里那条高亮的链接取的，
     // 左栏拆了就没了。
-    return `<body${withClass} data-slug="${escapeHtml(meta.slug || "")}">\n  ${topbar(DRAWER_BUTTON)}\n  <div class="tide-layout tide-article-layout">\n    <section class="tide-pane" id="tide-pane" aria-live="polite">\n      <div class="tide-pane-body">${details}`;
+    return `<body${withClass} data-slug="${escapeHtml(meta.slug || "")}">\n  ${topbar(`${DRAWER_BUTTON}\n      ${AI_BUTTON}`)}\n  <div class="tide-layout tide-article-layout">\n    <section class="tide-pane" id="tide-pane" aria-live="polite">\n      <div class="tide-pane-body">${details}`;
   });
 
   // 面板与它们的脚本放在页脚之后 —— 页脚之前那一段是安全闸的扫描区间，
@@ -288,7 +290,7 @@ export function renderArticlePage({ html, meta, toc = null, neighbours = null })
   out = out.replace(
     "</body>",
     () =>
-      `      ${footer(meta)}\n      ${next}\n      </div>\n    </section>\n  </div>\n  ${sectionFooter("article")}\n  ${onPage}\n  ${READER_PANEL}\n  ${READER_SCRIPT}\n  ${sharePanel}\n  ${SHARE_SCRIPT}\n  ${DRAWER_PANEL}\n  ${DRAWER_SCRIPT}\n  ${READING_SCRIPT}\n</body>`
+      `      ${footer(meta)}\n      ${next}\n      </div>\n    </section>\n  </div>\n  ${sectionFooter("article")}\n  ${onPage}\n  ${READER_PANEL}\n  ${READER_SCRIPT}\n  ${sharePanel}\n  ${SHARE_SCRIPT}\n  ${DRAWER_PANEL}\n  ${DRAWER_SCRIPT}\n  ${AI_PANEL}\n  ${AI_SCRIPT}\n  ${READING_SCRIPT}\n</body>`
   );
 
   out = out.replace(/<html\b([^>]*)>/, (m, attrs) =>
