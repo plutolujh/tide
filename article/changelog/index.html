@@ -233,6 +233,13 @@
   </header>
   <ol class="tide-changelog-entries">
     <li class="tide-changelog-entry">
+      <h2><time class="tide-changelog-date" datetime="2026-12-23">2026-12-23</time>文章里的代码块不再被裁掉，也不再冒出「plain」标签</h2>
+      <ul>
+      <li>长命令以前在文章页上被裁到看不见：代码块被钉成单行、超出页面宽度的部分直接切掉（<code>git remote add origin …</code> 这类命令只剩前半截）。现在长行自己折行，命令完整可读。</li>
+      <li>代码块顶上偶尔多出一个「plain」标签 —— 那是因为原文的代码围栏写的是「plain text」（带空格的多词语言名），被当成了不合法的类名。现在统一归一成合法语言名，标签不再出现。</li>
+      </ul>
+    </li>
+    <li class="tide-changelog-entry">
       <h2><time class="tide-changelog-date" datetime="2026-12-22">2026-12-22</time>文章页加入 Gemini AI 阅读助手</h2>
       <ul>
       <li>文章页顶栏新增「AI」按钮，点开右侧对话抽屉，支持一键「总结本文 / 核心观点 / 行动建议」以及针对当前文章自由提问。</li>
