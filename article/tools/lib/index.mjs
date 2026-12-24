@@ -256,7 +256,13 @@ export const INDEX_SCRIPT = `<script>
         var shown = 0;
         Array.prototype.slice.call(g.querySelectorAll('a[data-slug]')).forEach(function (a) {
           var text = (a.textContent || '').toLowerCase();
-          var ok = q === '' || authorHit || text.indexOf(q) !== -1;
+          // 作者名要按**每条链接自己**的 data-author 找，不能只看组名 ——
+          // 组名按排列来：按作者排列时组名是作者名，按来源/时间/标题
+          // 排列时整个左栏就一个组、组名是空的。只看组名的话，换了排列
+          // 搜作者名就一个都搜不到。
+          var own = (a.getAttribute('data-author') || '').toLowerCase();
+          var ownHit = q !== '' && own.indexOf(q) !== -1;
+          var ok = q === '' || authorHit || ownHit || text.indexOf(q) !== -1;
           a.hidden = !ok;
           if (ok) shown++;
         });
