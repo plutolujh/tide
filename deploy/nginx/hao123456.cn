@@ -82,6 +82,38 @@ server {
         return 404;
     }
 
+    # 文章区：每次都要回源校验。
+    #
+    # nginx 对静态文件只发 Last-Modified，不发 Cache-Control，浏览器就按
+    # 「文件年龄的 10%」启发式缓存。文章区两次发布之间常常只隔二十来
+    # 小时，于是部署完的头几个小时里，老访客的浏览器直接拿缓存副本，
+    # 不回源 —— 新文章上线了，搜索标题和作者都搜不到（目录里根本没有
+    # 那一条）。实测：带 <meta http-equiv="Cache-Control" content="no-cache">
+    # 也救不了，浏览器在发请求之前就决定用不用缓存副本，那时 meta 还没
+    # 被读到。只能靠 HTTP 头。
+    #
+    # must-revalidate：缓存副本过期后必须回源，不能直接拿旧的用。
+    #
+    # 这里**不能**用 ^~：带 ^~ 的前缀会短路正则 location，服务器级的
+    # 两条正则拒绝规则（dotfile、日志文件）就管不到 /article/ 底下了
+    # —— article/.DS_Store、article/debug.log 会被直接发出去（实测 200）。
+    # 普通前缀 location 不短路，正则拒绝规则照样拦得住。
+    #
+    # 两个 host 指的是同一个 web 根（/var/www/tide），文章区在两边都能
+    # 访问到 —— 所以这条规则两边都要写。
+    location /article/ {
+        add_header Cache-Control "public, max-age=0, must-revalidate" always;
+        try_files $uri $uri/ =404;
+    }
+
+    # 共享样式表：引用带 ?v=<内容哈希>（样式改了就换哈希），所以可以
+    # 放心缓存很久。文章配图不在这个目录下（它们在每篇文章自己的
+    # imgs/ 里，文件名不带哈希），跟着上面的规则走。
+    location /article/assets/ {
+        add_header Cache-Control "public, max-age=604800, immutable" always;
+        try_files $uri =404;
+    }
+
     location / {
         try_files $uri $uri/ =404;
     }
@@ -168,6 +200,38 @@ server {
     location ~ ^/(package(-lock)?\.json|sources\.json|anthropicApi\.md|start(-server)?\.sh|PROJECT_SUMMARY\.md|README\.md|page-screenshot\.png|sync-(all|server)\.js)$ {
         deny all;
         return 404;
+    }
+
+    # 文章区：每次都要回源校验。
+    #
+    # nginx 对静态文件只发 Last-Modified，不发 Cache-Control，浏览器就按
+    # 「文件年龄的 10%」启发式缓存。文章区两次发布之间常常只隔二十来
+    # 小时，于是部署完的头几个小时里，老访客的浏览器直接拿缓存副本，
+    # 不回源 —— 新文章上线了，搜索标题和作者都搜不到（目录里根本没有
+    # 那一条）。实测：带 <meta http-equiv="Cache-Control" content="no-cache">
+    # 也救不了，浏览器在发请求之前就决定用不用缓存副本，那时 meta 还没
+    # 被读到。只能靠 HTTP 头。
+    #
+    # must-revalidate：缓存副本过期后必须回源，不能直接拿旧的用。
+    #
+    # 这里**不能**用 ^~：带 ^~ 的前缀会短路正则 location，服务器级的
+    # 两条正则拒绝规则（dotfile、日志文件）就管不到 /article/ 底下了
+    # —— article/.DS_Store、article/debug.log 会被直接发出去（实测 200）。
+    # 普通前缀 location 不短路，正则拒绝规则照样拦得住。
+    #
+    # 两个 host 指的是同一个 web 根（/var/www/tide），文章区在两边都能
+    # 访问到 —— 所以这条规则两边都要写。
+    location /article/ {
+        add_header Cache-Control "public, max-age=0, must-revalidate" always;
+        try_files $uri $uri/ =404;
+    }
+
+    # 共享样式表：引用带 ?v=<内容哈希>（样式改了就换哈希），所以可以
+    # 放心缓存很久。文章配图不在这个目录下（它们在每篇文章自己的
+    # imgs/ 里，文件名不带哈希），跟着上面的规则走。
+    location /article/assets/ {
+        add_header Cache-Control "public, max-age=604800, immutable" always;
+        try_files $uri =404;
     }
 
     location / {

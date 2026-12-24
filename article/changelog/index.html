@@ -233,6 +233,14 @@
   </header>
   <ol class="tide-changelog-entries">
     <li class="tide-changelog-entry">
+      <h2><time class="tide-changelog-date" datetime="2026-12-24">2026-12-24</time>搜不到刚发的文章 —— 修掉了浏览器缓存</h2>
+      <ul>
+      <li>新文章上线后，老访客在文章列表里搜标题、搜作者都搜不到，明明文章就在页面上。原因是 nginx 只发了 <code>Last-Modified</code>、没发 <code>Cache-Control</code>，浏览器就按「文件年龄的 10%」自己判定缓存还新鲜，直接拿旧副本不回源 —— 页面里根本没有新文章那一条，自然搜不出来。</li>
+      <li>现在文章区每次都回源校验（<code>max-age=0, must-revalidate</code>）。样式和图片照旧可以缓存很久（文件名带内容哈希，变了就换名）。</li>
+      <li>之前页面上那个 <code>&lt;meta http-equiv=&quot;Cache-Control&quot; content=&quot;no-cache&quot;&gt;</code> 其实没用：浏览器在读页面内容之前就决定了要不要用缓存，那时候还没读到它。现在改成靠 HTTP 头说了算。</li>
+      </ul>
+    </li>
+    <li class="tide-changelog-entry">
       <h2><time class="tide-changelog-date" datetime="2026-12-24">2026-12-24</time>新文章：AI 时代里的职业建议</h2>
       <ul>
       <li>Phil Chen 写了六条给年轻人的建议：把力气花在真正稀缺的东西上（时间、人脉、口碑），学会找问题而不只是解问题，选最有野心的问题去做，先跑通最后一段路（xG 和效率），以及现在就能进研究型岗位。</li>
