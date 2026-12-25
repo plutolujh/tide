@@ -1,6 +1,97 @@
 {
-  "generated_at": "2026-12-25T14:00:28.870200+00:00",
-  "run_id": null,
+  "generated_at": "2026-12-25T16:19:41.827950+00:00",
+  "run_id": "run-20261225T161244Z-204df1cd",
   "stage": "enriched",
-  "items": []
+  "items": [
+    {
+      "title_en": "Researchers Chain TLS Flaw into Zero-Click AirDrop Attack",
+      "title_zh": "TLS 缺陷串联零点击 AirDrop 与 PDF 利用链",
+      "content_en": "What Changed: Researchers presented a technical exploit chain that escalates an iOS TLS certificate-validation flaw into a zero-click AirDrop path involving PDF delivery and rendering. The work describes a security-research attack rather than a newly shipped iOS feature, and the supplied evidence does not establish that the complete chain was used in the wild.\n\nHow the Attack Works: The underlying prerequisite was improper certificate validation: secondary coverage says the flaw could make an iPhone configured for “Contacts Only” accept and open an attacker-supplied PDF through AirDrop without a tap. Calif’s project page presents this full chain separately from a second attack that uses stolen device credentials, while another report says the researchers also demonstrated attacks against the latest iOS version.\n\nPractical Risk and Mitigation: The reported demonstration used an iPhone 18 Pro running iOS 27.3 with AirDrop set to “Contacts Only,” yet the device accepted and opened the delivered PDF. Apple reportedly fixed the certificate-validation issue, tracked as CVE-2026-114015, in iOS 27.3.1; however, that rating and patch cover the certificate flaw itself, while an AirDrop exploit built on it may require additional vulnerabilities. Users should install iOS 27.3.1 or later, and developers should not assume that updating alone eliminates risk from the demonstrated exploit chain.\n\nCommunity Reactions: Commenters questioned why iOS’s PDF rendering appears insufficiently isolated and argued that combining the PDF exploit with the AirDrop flaw creates a particularly severe attack surface. One commenter speculated about rapid, worm-like propagation, but that scenario was hypothetical and is not established by the supplied evidence.",
+      "content_zh": "研究公布零点击利用链: Calif 研究人员公布了一条从 TLS 证书验证缺陷出发的 iOS 零点击利用链：攻击者可让 AirDrop 在无需用户点击的情况下接收并打开附近设备发送的 PDF，再结合 PDF 渲染漏洞推进利用。报告还描述了第二种利用被盗设备凭据的攻击路径。现有材料证明的是研究人员展示的攻击链，并不能证明它已被用于大规模部署或形成可自行传播的蠕虫。\n\n证书缺陷与 AirDrop 组合: 这条研究把已修复的 TLS 证书验证缺陷与 AirDrop 的文件投递行为组合起来。Calif 的演示中，即使 iPhone 将 AirDrop 设置为“仅限联系人”，一台冒充设备所有者的笔记本仍能让手机接受并无交互打开 PDF。\n\n应升级至 iOS 27.3.1: Apple 已在 iOS 27.3.1 中修复证书验证缺陷 CVE-2026-114015；研究此前在运行 iOS 27.3 的 iPhone 18 Pro 上成功演示攻击，因此用户应尽快升级到包含修复的版本。证书问题的评分并不代表完整 AirDrop 攻击链，而实现设备接管还需要另外三个漏洞；修复还涉及旧版 coreTLS 胶水代码中的 boringssl_helper_copy_certificates_from_CRYPTO_BUFFERs 函数。\n\n评论者质疑补丁与沙箱防护: 一名评论者指出，27.3.1 的补丁似乎只让首个证书索引 i == 0 触发致命错误，仍可能跳过索引大于零时的畸形证书；其他人则质疑 iOS 为何反复暴露于 PDF 渲染攻击，并认为 AirDrop 与 PDF 漏洞的组合尤其危险。这些属于评论者对补丁实现和潜在后果的判断，现有材料没有提供独立验证。",
+      "original_url": "https://calif.io/research/airdrop",
+      "score": 8.0,
+      "profile": "tech-news",
+      "source": "hackernews",
+      "tags": [
+        "iOS security",
+        "AirDrop",
+        "TLS vulnerabilities",
+        "zero-click exploits",
+        "vulnerability research"
+      ],
+      "published_at": "2026-12-24T21:42:31Z"
+    },
+    {
+      "title_en": "Anacron 2.3-46 to 2.3-53 Backdoor",
+      "title_zh": "anacron 2.3-46至2.3-53版本被植入root后门",
+      "content_en": "What Changed: Google’s security team discovered a backdoor in Debian-maintained anacron versions 2.3-46 through 2.3-53 that can execute a selected 4 KB payload with root privileges. The malicious code was reportedly introduced in an erroneous fix in December 2025; the payload’s contents remain unknown, although researchers believe it could load additional code. The researchers locally confirmed that the backdoor worked and notified Debian on December 23, while some unstable distributions—including Ubuntu 26.10 and Kali Linux—shipped affected versions.\n\nHow Anacron Is Used: Anacron is a time-based job scheduler that runs periodic jobs missed while a Linux system was powered off, rather than relying exclusively on a continuously running scheduler. The disclosed modification affects upstream versions newer than those in current Debian stable releases, so the exposure is concentrated in testing, unstable, and downstream development environments rather than Debian stable systems.\n\nAffected Systems Need Version Checks: Administrators should inventory anacron versions and treat 2.3-46 through 2.3-53 as exposed, particularly on Ubuntu 26.10, Kali Linux, Debian testing or sid, and related development images. Because the malicious code can read a payload from /tmp and execute it as root, incident responders may need to inspect that directory and the installed package source for signs of compromise rather than assuming the original payload file will still be present.\n\nCommunity Scrutiny: Commenters questioned why such a large and risky change to an established package was merged without stronger review, describing that concern as troubling rather than establishing who introduced the backdoor or why. One commenter reported that a harmless test payload became slightly larger after anacron added mail headers, illustrating why a search based only on an exact 4 KB file size may miss evidence.",
+      "content_zh": "后门影响范围: Google安全团队披露，Debian的anacron软件包在2.3-46至2.3-53版本中被植入后门，能够以root权限执行一个特定的4 KB载荷；载荷具体内容仍未知，研究人员推测其用于加载更多代码。该恶意修改据称自2025年12月起存在于一项错误修复中，Google团队已在本地验证其可用性，并于2026年12月23日向Debian通报。\n\nanacron的作用与披露背景: anacron是Linux上用于执行因关机、休眠等原因错过预定时间的周期性任务工具。此次披露涉及Debian维护的anacron代码及其发行版本；公开报道将其描述为Google在审计软件包时发现的后门，而不是对所有anacron上游代码的普遍影响。\n\n受影响发行版与检查建议: 受影响范围主要是使用anacron 2.3-46至2.3-53版本的较新或不稳定发行版，包括据报道已提供该包的Ubuntu 26.10和Kali Linux；Debian stable目前据报告不受影响，trixie包含的是2.3-43。用户应核对软件包版本，并按照社区提供的排查思路检查相关临时文件；一位评论者称，在虚拟机中测试无害载荷时，anacron会为文件添加邮件头，因此仅按4 KB大小搜索可能遗漏已被处理的文件。\n\n社区对维护流程的质疑: 评论者对这样一个大型改动为何能进入稳定软件包提出质疑，认为代码审查和合并流程可能未能充分把关。另一些评论指出，后门需要攻击者能够向/tmp写入文件，并包含多个相互配合的步骤，因此实际利用仍取决于目标系统的文件写入权限和运行条件。",
+      "original_url": "https://www.openwall.com/lists/oss-security/2026/12/24/12",
+      "score": 8.0,
+      "profile": "tech-news",
+      "source": "hackernews",
+      "tags": [
+        "supply-chain-security",
+        "backdoor",
+        "Linux",
+        "open-source",
+        "anacron"
+      ],
+      "published_at": "2026-12-24T19:48:05Z"
+    },
+    {
+      "title_en": "ZeroTier Says Users Must Recreate Networks After Unauthorized Access",
+      "title_zh": "ZeroTier安全事件要求用户重建网络",
+      "content_en": "What Changed: ZeroTier said it discovered unauthorized system access on December 21, 2026, with the suspected intrusion window spanning December 18–22 and potentially involving internal networks, databases, limited billing data, and the code repository. The company warned that hosted controller keys may have been exposed, which could allow an attacker to alter customer network configurations, although it has not confirmed that the keys were accessed or that any tampering occurred. ZeroTier recommends creating new networks, migrating all devices, resetting multi-factor authentication, and monitoring accounts for suspicious activity.\n\nWhy Controller Keys Matter: ZeroTier controllers hold the configuration used to manage network membership and connectivity. Exposure of a hosted controller key therefore creates a risk that network settings could be modified even if the company cannot yet establish that the key was actually viewed or abused.\n\nRequired Migration Work: Administrators must recreate their ZeroTier networks and move every enrolled device to the new network definitions; this is not merely a password-reset response. They must also reset multi-factor authentication and review accounts for unusual activity because potential controller-key exposure could have enabled unauthorized configuration changes.\n\nAlternatives Raised by Users: Several commenters suggested using a self-hosted ZeroTier controller, with one reporting favorable experience operating ZTNet as an SD-WAN, while others proposed migrating to router-native WireGuard. Another commenter noted that ZeroTier's free plan permits only one network, forcing users to delete the existing network before creating its replacement, and asked whether ZeroTier offers a device-approval mechanism comparable to Tailscale Tailnet Lock.",
+      "content_zh": "事件摘要: ZeroTier表示，公司于2026年12月21日发现系统遭到未授权访问，攻击活动可能发生在12月18日至22日，涉及内部网络、数据库和有限的账单数据，代码仓库也可能受影响。公司称攻击者可能接触过托管控制器密钥，理论上能够篡改用户网络配置，但目前无法确认密钥是否被访问，也没有证据显示配置实际遭到篡改。作为预防措施，ZeroTier建议用户新建网络并迁移全部设备、重置多因素认证，并检查账户是否存在异常活动。\n\n此前的安全处置: ZeroTier的系统状态记录显示，公司早在2026年12月11日就已因第三方提供商发生安全事件而重置ZeroTier New Central组织的全部API密钥；这属于此前采取的预防措施，而本次建议重建网络则针对随后发现的未授权访问。\n\n社区反馈: 多名评论者建议利用此次迁移评估自建ZTNet控制器或路由器内置的WireGuard；其中一位用户称自建控制器能保留ZeroTier客户端的使用体验，另一位认为这正是改用WireGuard的时机。免费计划用户则指出该计划只允许一个网络，必须先删除原网络才能创建新网络；也有人询问ZeroTier是否提供类似Tailscale Tailnet Lock的设备准入机制。",
+      "original_url": "https://status.zerotier.com/posts/details/PEAUZTB",
+      "score": 8.0,
+      "profile": "tech-news",
+      "source": "hackernews",
+      "tags": [
+        "security-incident",
+        "ZeroTier",
+        "virtual-networking",
+        "self-hosting",
+        "WireGuard"
+      ],
+      "published_at": "2026-12-25T02:49:27Z"
+    },
+    {
+      "title_en": "vLLM v0.36.0 expands models, quantization, and hardware backends",
+      "title_zh": "vLLM v0.36.0 扩展推理与硬件支持",
+      "content_en": "Release overview: vLLM v0.36.0 adds Qwen4 MoE, Molmo3, Cohere Transcribe 2.0, SigLIP2 NaFlex, and other model support across NVIDIA, AMD ROCm, Intel XPU, and CPU. Its inference-stack additions include native FP8-KV attention on Hopper SM90, NVFP4 KV caching, the CAKE and XPU_ATTN backends, and several speculative-decoding paths; the release also adds Anthropic and OpenAI-style frontend APIs. The release notes report gains such as 11.8–12.0% end-to-end throughput for specialized GLM-5.3-Flash decoding and roughly 3× faster exact Triton top-k/top-p sampling, but these are project-reported results rather than independent benchmarks.\n\nRelease context: vLLM’s release work spans model implementations, quantization formats, attention and KV-cache mechanisms, scheduling, and serving APIs, so compatibility can depend on the accelerator, kernel backend, and model format. The particularly version-sensitive components in v0.36.0 include Hopper-specific FlashAttention 4 support, NVFP4 and FP8 KV-cache paths, XPU-specific backends, and platform-specific CUDA, ROCm, XPU, and CPU distributions.\n\nDeployment impact: Operators can install the standard build with pip install vllm for CUDA 13.2, while dedicated ROCm 10.1 and XPU wheel indexes are also provided; matching Docker images are tagged v0.36.0, with a CPU image included. Upgrades should account for artifact-specific details such as the ROCm wheel’s Python 3.14 target and the default Docker image’s Python 3.14 environment, while inference teams can selectively enable newer formats or backends such as FP8/NVFP4 KV caching and --attention-backend CAKE rather than adopting them universally.",
+      "content_zh": "发布内容: vLLM v0.36.0 是一次包含 1,055 次提交、427 位贡献者参与的推理引擎版本更新。新增 Qwen4 MoE、Molmo3、Cohere Transcribe 2.0、Sirocco-ASR-v1 等模型和多模态支持，并加入原生 FP8-KV 注意力、NVFP4 KV 缓存、CAKE 注意力后端以及多种推测解码路径。版本同时覆盖 NVIDIA CUDA、AMD ROCm、Intel XPU 和 CPU，提供 PyPI wheel 与 Docker 镜像；其中 CUDA 构建默认使用 CUDA 13.2、Python 3.14，ROCm 构建对应 ROCm 10.1。\n\n技术背景: vLLM 面向大语言模型推理部署，模型架构、量化格式、KV 缓存和 GPU 后端的支持范围会直接影响服务兼容性及吞吐量。此次更新延续了这一扩展方向，加入新的 MoE、视觉、语音和嵌入模型，并同时适配 NVIDIA、AMD 和 Intel 的硬件路径。\n\n部署影响: 使用 vLLM 的推理团队现在可以选择 CUDA 13.2、ROCm 10.1、XPU 或 CPU 版本的 wheel 和镜像，并按目标硬件启用 FP8、NVFP4、推测解码或厂商专用内核。不过，升级时需要注意 CUDA 构建的 CUDA/Python 组合、ROCm 的 Python 3.14 要求以及不同后端对具体模型和量化格式的支持范围；这些性能数字和兼容性仍需按实际工作负载验证。vLLM 官方站点也确认 v0.36.0 已发布，并列出 1,055 次提交和 427 位贡献者。",
+      "original_url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+      "score": 7.0,
+      "profile": "tech-news",
+      "source": "github",
+      "tags": [
+        "vLLM",
+        "LLM inference",
+        "quantization",
+        "multimodal models",
+        "GPU backends"
+      ],
+      "published_at": "2026-12-25T10:21:27Z"
+    },
+    {
+      "title_en": "Japan Digital Agency Reports Possible Data Exposure from Mynaportal Systems",
+      "title_zh": "日本数字厅系统遭非法访问，30万人资料可能外泄",
+      "content_en": "What Changed: Japan’s Digital Agency said that external unauthorized access affected the Mynaportal electronic application system and the One-Stop Service for Incorporation and Other Procedures, with personal information potentially exposed for approximately 300,000 people. The reported data includes names and addresses, while around 9,000 individuals’ Individual Numbers and 11,000 users’ account numbers may also have been exposed. The agency has not confirmed any secondary damage, and the figures may change as the investigation continues.\n\nHow the Incident Was Detected: The Digital Agency detected the unauthorized access on December 19 and blocked it the same day, according to its incident FAQ. The affected services are the electronic application system available through Mynaportal and the corporate incorporation and related one-stop service.\n\nService Disruption and Restoration: Users of the affected systems may be unable to submit applications or corporate-establishment procedures while the services remain suspended. The Digital Agency is aiming to restore them as early as possible in January, although restoration timing and the scope of any data exposure remain subject to the investigation.",
+      "content_zh": "事件概况: 日本数字厅称，My Number Portal（的网络版“个人编号门户”）所支持的电子申请系统及法人设立一站式服务遭外部非法访问，约30万人的姓名、住址等资料可能外泄。涉及数据包括约9000人的个人编号和约1.1万人的账户号码；数字厅强调泄露规模仍可能随调查调整，相关服务已暂停。\n\n受影响服务: 此次事件涉及可经 My Number Portal 使用的电子申请系统，以及法人设立等一站式服务。数字厅的FAQ称，异常于12月19日被发现后，当局即在当天阻断非法访问。\n\n服务中断与恢复安排: 由于相关服务已经停用，依赖这些渠道办理申请或法人设立手续的个人和机构目前无法继续通过线上系统办理业务。数字厅争取在次年1月尽早恢复服务，但截至公告时尚未确认已经发生二次损害。",
+      "original_url": "https://www.digital.go.jp/press/20261225_01",
+      "score": 7.0,
+      "profile": "tech-news",
+      "source": "telegram",
+      "tags": [
+        "数据安全",
+        "网络攻击",
+        "隐私泄露",
+        "公共数字服务",
+        "日本"
+      ],
+      "published_at": "2026-12-25T09:10:39Z"
+    }
+  ]
 }
