@@ -17,3 +17,6 @@ node_modules/
 /start-server.sh
 /sync-hn.js
 /sync-hn.mjs
+
+# Horizon export artifacts (generated at runtime)
+/horizon/__pycache__/

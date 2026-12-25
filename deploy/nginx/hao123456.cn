@@ -72,6 +72,11 @@ server {
         return 404;
     }
 
+    location ^~ /horizon/ {
+        deny all;
+        return 404;
+    }
+
     # Logs and development artifacts.
     location ~* \.(log|out)$ {
         deny all;
@@ -189,6 +194,11 @@ server {
         return 404;
     }
     location ^~ /deploy/ {
+        deny all;
+        return 404;
+    }
+
+    location ^~ /horizon/ {
         deny all;
         return 404;
     }

@@ -13,7 +13,7 @@
 
 import { createProvider } from './providers/index.js';
 import { loadEnv } from './lib/env.js';
-import { appendFileSync, existsSync, mkdirSync, writeFileSync } from 'fs';
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs';
 import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
 const sourcesConfig = require('./sources.json');
@@ -280,16 +280,16 @@ async function upsertBlogPost(story, {
   const minContentLen = usingFallback ? 80 : 200;
   if (!contentEn || contentEn.length < minContentLen) {
     log(`  [SKIP] content_en too short (${contentEn?.length || 0}), need ${minContentLen}+`);
-    return;
+    return false;
   }
   const minZhLen = usingFallback ? 50 : 200;
   if (!contentZh || contentZh.length < minZhLen) {
     log(`  [SKIP] content_zh too short (${contentZh?.length || 0}), need ${minZhLen}+`);
-    return;
+    return false;
   }
   if (!titleZh || titleZh === 'null' || titleZh === 'undefined') {
     log(`  [SKIP] title_zh is null/invalid`);
-    return;
+    return false;
   }
 
   const payload = {
@@ -321,7 +321,7 @@ async function upsertBlogPost(story, {
 
   if (existing.length > 0) {
     log(`  [SKIP] Duplicate: "${titleEn}"`);
-    return;
+    return false;
   }
 
   const insertRes = await fetch(`${SUPABASE_URL}/rest/v1/blog_posts`, {
@@ -334,6 +334,7 @@ async function upsertBlogPost(story, {
     log(`    Title winner: ${titleWinner} (score: ${titleTranslationScore})`);
     log(`    Content winner: ${contentWinner} (score: ${contentTranslationScore})`);
   }
+  return true;
 }
 
 // ---------- Check if text is primarily Chinese ----------
@@ -492,6 +493,81 @@ async function processStory(story, source, { summarizer, translator, minimaxTran
   await new Promise(r => setTimeout(r, 500));
 }
 
+// ---------- Horizon daily digest feed ----------
+// Reads the JSON exported by horizon/export_tide_feed.py and inserts each item
+// directly via upsertBlogPost, skipping tide's own Jina/minimax pipeline since
+// Horizon already produced bilingual titles and summaries.
+async function syncHorizonFeed(count) {
+  const feedPath = env.HORIZON_FEED_FILE || 'horizon/feed.json';
+  if (!existsSync(feedPath)) {
+    log(`  [SKIP] Horizon feed not found: ${feedPath}`);
+    return 0;
+  }
+
+  let feed;
+  try {
+    feed = JSON.parse(readFileSync(feedPath, 'utf8'));
+  } catch (err) {
+    log(`  [ERROR] Invalid Horizon feed JSON: ${err.message}`);
+    return 0;
+  }
+
+  // If the feed is stale (older than HORIZON_FEED_MAX_AGE_HOURS), skip it to
+  // avoid republishing yesterday's digest on a failed Horizon CI run.
+  const maxAgeHours = parseFloat(env.HORIZON_FEED_MAX_AGE_HOURS || '48');
+  if (maxAgeHours > 0 && feed.generated_at) {
+    const ageHours = (Date.now() - new Date(feed.generated_at).getTime()) / 3600000;
+    if (Number.isFinite(ageHours) && ageHours > maxAgeHours) {
+      log(`  [SKIP] Horizon feed is stale (${ageHours.toFixed(1)}h old)`);
+      return 0;
+    }
+  }
+
+  const items = Array.isArray(feed.items) ? feed.items : [];
+  log(`  Horizon feed: ${items.length} items (run=${feed.run_id || 'unknown'})`);
+
+  const categoryId = SOURCES.horizon?.category_id || 'd4e5f6a7-b8c9-4012-9abc-def012345678';
+  let added = 0;
+  for (const item of items.slice(0, count)) {
+    if (!item || !item.original_url || !item.title_en || !item.title_zh ||
+        !item.content_en || !item.content_zh) {
+      log(`  [SKIP] Incomplete Horizon item: ${item?.original_url || '(no url)'}`);
+      continue;
+    }
+
+    // Append Horizon's editorial score when available.
+    const scoreLine = item.score !== null && item.score !== undefined
+      ? `\n\nHorizon 评分：${item.score}/10${item.profile ? ` · 分类：${item.profile}` : ''}`
+      : '';
+    const contentEn = `${item.content_en.trim()}${scoreLine ? `\n\nHorizon score: ${item.score}/10${item.profile ? ` (${item.profile})` : ''}` : ''}`;
+    const contentZh = `${item.content_zh.trim()}${scoreLine}`;
+
+    const inserted = await upsertBlogPost(
+      { url: item.original_url, title: item.title_en, desc: contentEn },
+      {
+        titleEn: item.title_en.trim(),
+        titleZh: item.title_zh.trim(),
+        contentEn,
+        contentZh,
+        // The zh text is Horizon's own translation, so it is what belongs in
+        // the *_minimax columns. The winner columns stay null: they record
+        // which translation provider won a race, and no race happened here.
+        titleZhMinimax: item.title_zh.trim(),
+        contentZhMinimax: item.content_zh.trim(),
+        titleWinner: null,
+        contentWinner: null,
+        source: 'horizon',
+        categoryId,
+        usingFallback: true
+      }
+    );
+    if (inserted) added++;
+    await new Promise(r => setTimeout(r, 300));
+  }
+  log(`  Horizon sync done: ${added} added, ${items.slice(0, count).length - added} skipped`);
+  return added;
+}
+
 // ---------- Main ----------
 async function main() {
   const args = process.argv.slice(2);
@@ -529,7 +605,10 @@ async function main() {
 
       let stories = [];
       try {
-        if (source === 'hn') {
+        if (cfg.parseFn === 'horizon') {
+          await syncHorizonFeed(count);
+          stories = [];
+        } else if (source === 'hn') {
           stories = await fetchHNStories(count);
         } else if (cfg.parseFn === 'scrape') {
           stories = await fetchScrape(source, count);
