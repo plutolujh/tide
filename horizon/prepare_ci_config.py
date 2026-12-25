@@ -45,6 +45,12 @@ def build_ai_config() -> dict:
     model = os.environ.get("HORIZON_MINIMAX_MODEL", DEFAULT_MODEL).strip()
     fallback = os.environ.get("HORIZON_FALLBACK_PROVIDER", "gemini").strip()
 
+    # Low-concurrency mode for MiniMax token plans: the 429 we hit at
+    # concurrency 5 was "已达到 Token Plan 速率限制". One request in flight
+    # plus a 2s pause keeps us under the per-minute limit at the cost of a
+    # slower run (tens of minutes instead of minutes). Overridable per run:
+    #     HORIZON_ANALYSIS_CONCURRENCY=1 HORIZON_ENRICHMENT_CONCURRENCY=1
+    #     HORIZON_THROTTLE_SEC=2
     ai = {
         "provider": "minimax",
         "model": model,
@@ -52,10 +58,16 @@ def build_ai_config() -> dict:
         "api_key_env": "MINIMAX_API_KEY",
         "temperature": 0.3,
         "max_tokens": 8192,
-        "throttle_sec": 1,
+        "throttle_sec": float(
+            os.environ.get("HORIZON_THROTTLE_SEC", "2").strip() or "2"
+        ),
         "languages": ["zh", "en"],
-        "analysis_concurrency": 5,
-        "enrichment_concurrency": 5,
+        "analysis_concurrency": int(
+            os.environ.get("HORIZON_ANALYSIS_CONCURRENCY", "1").strip() or "1"
+        ),
+        "enrichment_concurrency": int(
+            os.environ.get("HORIZON_ENRICHMENT_CONCURRENCY", "1").strip() or "1"
+        ),
     }
     if fallback:
         # Horizon falls back on 401/402/403/429/5xx and on empty responses.
