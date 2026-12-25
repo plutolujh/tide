@@ -31,6 +31,9 @@ jobs:
     name: Export Horizon digest
     runs-on: ubuntu-latest
     environment: tideenv
+    # The auto-commit step needs to push the feed file back to the repo.
+    permissions:
+      contents: write
 
     env:
       HORIZON_REPO: Thysrael/Horizon
