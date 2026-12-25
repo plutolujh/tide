@@ -1,0 +1,117 @@
+name: Horizon Digest Feed
+
+# Runs the Horizon pipeline once a day and publishes the enriched items as
+# horizon/feed.json, which the tide site consumes. The workflow lives in the
+# tide repo so a single place owns the integration; the Horizon source is
+# checked out as a dependency.
+#
+# Secrets live in the `tideenv` environment: the same environment that
+# already holds SUPABASE_URL / SUPABASE_KEY / MINIMAX_API_KEY / SYNC_TOKEN.
+# Nothing is written to disk in this workspace.
+
+on:
+  schedule:
+    # 22:30 UTC = 06:30 Asia/Shanghai. Deliberately before tide's own
+    # three-hourly sync cron (17 */3 * * *) so the feed is usually fresh
+    # by the time tide reads it.
+    - cron: '30 22 * * *'
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: 'Collection window in hours'
+        required: false
+        default: '24'
+
+concurrency:
+  group: horizon-digest-feed
+  cancel-in-progress: false
+
+jobs:
+  export:
+    name: Export Horizon digest
+    runs-on: ubuntu-latest
+    environment: tideenv
+
+    env:
+      HORIZON_REPO: Thysrael/Horizon
+      HORIZON_REF: main
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+      MINIMAX_API_KEY: ${{ secrets.MINIMAX_API_KEY }}
+      # Horizon's Gemini provider reads GOOGLE_API_KEY; tideenv stores the
+      # secret under GEMINI_API_KEY, so map it across.
+      GOOGLE_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      LWN_KEY: ${{ secrets.LWN_KEY }}
+
+    steps:
+      - name: Checkout tide
+        uses: actions/checkout@v4
+
+      - name: Checkout Horizon
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.HORIZON_REPO }}
+          ref: ${{ env.HORIZON_REF }}
+          path: horizon-src
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.11.26"
+
+      - name: Install Horizon
+        working-directory: horizon-src
+        run: uv sync --locked
+
+      # The template config asks for DEEPSEEK_API_KEY, which tideenv does not
+      # hold. prepare_ci_config.py keeps the source list and profile settings
+      # and rewrites the ai section to MiniMax (with Gemini as fallback).
+      - name: Prepare Horizon config
+        run: python3 horizon/prepare_ci_config.py horizon-src
+
+      - name: Export feed
+        env:
+          HORIZON_PATH: ${{ github.workspace }}/horizon-src
+        run: |
+          uv run --project horizon-src --no-dev python horizon/export_tide_feed.py \
+            --hours "${{ github.event.inputs.hours || '24' }}" \
+            --output horizon/feed.json
+
+      - name: Sanity check the feed
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, sys
+          p = pathlib.Path('horizon/feed.json')
+          if not p.exists():
+              sys.exit('feed.json was not produced')
+          feed = json.loads(p.read_text())
+          items = feed.get('items') or []
+          print(f"run={feed.get('run_id')} items={len(items)}")
+          if not items:
+              sys.exit('feed contains no items')
+          for item in items[:3]:
+              print(f"  - {item.get('title_en')} -> {item.get('title_zh')}")
+          PY
+
+      - name: Upload feed artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: horizon-feed
+          path: horizon/feed.json
+          retention-days: 7
+
+      # The feed file is a runtime artifact, but committing it keeps the VPS
+      # deploy (deploy-server.yml) able to ship it with the rest of the
+      # runtime source.
+      - name: Commit feed
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: 'chore(feed): update Horizon digest feed'
+          file_pattern: 'horizon/feed.json'
+          commit_user_name: 'github-actions[bot]'
+          commit_user_email: 'github-actions[bot]@users.noreply.github.com'

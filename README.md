@@ -298,3 +298,106 @@ node --test article/tests/*.test.mjs
 右栏换页前后会发两个事件 —— `tide:leaving`（要走的那篇）和 `tide:shown`
 （已经打开的那篇）。阅读脚本靠这两个事件知道该把位置存给谁：点开下一篇之前，
 左栏的高亮已经换成新文章了，存位置得用开着的那篇。
+
+## Horizon 每日精选
+
+Horizon（AI 资讯聚合管线）每天跑完一轮后，把当天选中的条目推到这个站点的
+**「Horizon 精选」** 分类下。跟其他来源不同，Horizon 的条目不再走 Jina 抓正文 +
+minimax 翻译那一套 —— Horizon 自己已经产出了中英双语的标题和正文摘要，这里直接落库。
+
+### 数据怎么流
+
+```
+Horizon 管线                    tide 仓库                       Supabase
+────────────                    ────────                       ────────
+collect → analyze               .github/workflows/              blog_posts
+  → select → enrich             horizon-feed.yml                (category_id =
+    ↓                             ↓                               d4e5f6a7-…「Horizon 精选」)
+enriched_items.json  ────────→  horizon/feed.json  ────────→  upsertBlogPost()
+  (MCP run store)                 (CI 提交进仓库)                  ↓
+                                                                    posts.json
+                                                              → VPS → 站点
+```
+
+### 组成部分
+
+| 文件 | 管什么 |
+| --- | --- |
+| `horizon/export_tide_feed.py` | 跑 Horizon 管线，把 `enriched_items.json` 转成 tide 能吃的 JSON |
+| `horizon/prepare_ci_config.py` | 基于 Horizon 的 `config.github.json` 生成 CI 用的 `config.json`，把 AI 换成 minimax |
+| `.github/workflows/horizon-feed.yml` | 每天 22:30 UTC 跑一次 Horizon，产出并提交 `horizon/feed.json` |
+| `sync-all.js` 的 `syncHorizonFeed()` | 读 `horizon/feed.json`，逐条写进 Supabase |
+| `sources.json` 的 `horizon` 分组 | 新分类的 categoryId 和来源定义 |
+
+### 用哪个模型
+
+Horizon 用 **minimax**（`MiniMax-M2.7`，走 OpenAI 兼容接口
+`https://api.minimaxi.com/v1`），跟 tide 自己的同步是同一个模型、同一个密钥。
+兜底是 **gemini**（`gemini-3.6-flash`）—— Horizon 在 401/402/403/429/5xx 或者
+返回空的时候会自己切到下一个。
+
+`tideenv` 里存的是 `GEMINI_API_KEY`，但 Horizon 的 gemini provider 读的是
+`GOOGLE_API_KEY`，所以 workflow 里做了一次改名映射。
+
+Horizon 自带的 `data/config.github.json` 里写的是 deepseek，而 `tideenv`
+根本没有 `DEEPSEEK_API_KEY` —— 直接拿来用会在第一次 AI 调用就挂掉。
+`prepare_ci_config.py` 就是干这个的：保留上游的来源列表、profile 设置和阈值，
+只把 `ai` 那一段换掉。
+
+```
+ai.provider          minimax
+ai.model             MiniMax-M2.7
+ai.base_url          https://api.minimaxi.com/v1
+ai.api_key_env       MINIMAX_API_KEY
+ai.provider_chain    minimax,gemini
+ai.languages         ["zh", "en"]
+```
+
+想换地区端点或模型：
+
+```bash
+HORIZON_MINIMAX_BASE_URL=https://api.minimax.io/v1 \
+HORIZON_MINIMAX_MODEL=MiniMax-M3.1-Flash \
+  python3 horizon/prepare_ci_config.py /path/to/Horizon
+```
+
+### 关键约定
+
+- **逐条推送，不推整篇日报**。Horizon 的 Markdown 日报是一天一份，而 tide 的
+  `blog_posts` 是一行一篇。走逐条，每条精选在站点上就是一篇独立文章。
+- **中英双语**。导出时固定请求 `en` + `zh` 两种语言，两侧的标题和正文分别落到
+  `title_en`/`title_zh`、`content_en`/`content_zh`，站点现有的语言切换直接生效。
+- **幂等**。`upsertBlogPost()` 按 `title_en` 或 `original_url` 去重，同一天重复跑
+  不会插重复条目。
+- **过期保护**。`HORIZON_FEED_MAX_AGE_HOURS`（默认 48 小时）以内才算数。Horizon
+  某天 CI 挂了，站点不会把前天的精选再推一遍。
+- **不重复消耗 AI 额度**。Horizon 的正文已经是 AI 摘要，tide 这边跳过 Jina 抓取和
+  minimax 翻译，只在文末补一行 Horizon 的评分。
+
+### 本地试跑
+
+```bash
+# 只看导出结果（需要 Horizon 的 data/config.json）
+HORIZON_PATH=/path/to/Horizon \
+  uv run --project /path/to/Horizon python horizon/export_tide_feed.py \
+    --hours 24 --output horizon/feed.json
+
+# 单独重跑某一次已有的 run（不重新跑管线）
+HORIZON_PATH=/path/to/Horizon \
+  uv run --project /path/to/Horizon python horizon/export_tide_feed.py \
+    --run-id run-20261225T135304Z-53b75cd6 --output horizon/feed.json
+
+# 把 feed 写进 Supabase
+node sync-all.js 5 --source=horizon
+```
+
+### 环境变量
+
+| 变量 | 默认 | 说明 |
+| --- | --- | --- |
+| `HORIZON_FEED_FILE` | `horizon/feed.json` | feed 文件路径 |
+| `HORIZON_FEED_MAX_AGE_HOURS` | `48` | feed 超过这个小时数就跳过 |
+
+密钥没有新增：Horizon 用的还是 `tideenv` 里已有的那几个，tide 侧也只读
+`SUPABASE_URL` / `SUPABASE_KEY`。`horizon/feed.json` 由 CI 生成后提交进仓库，
+`/horizon/` 目录在 nginx 里是 `deny all`，不会被公开访问。

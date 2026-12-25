@@ -35,6 +35,17 @@
       "sources": {
         "bbc": { "name": "BBC News", "rssUrl": "https://feeds.bbci.co.uk/news/rss.xml", "parseFn": "rss" }
       }
+    },
+    "horizon": {
+      "name": "Horizon 精选",
+      "nameEn": "Horizon",
+      "categoryId": "d4e5f6a7-b8c9-4012-9abc-def012345678",
+      "sortOrder": 4,
+      "syncIntervalHours": 24,
+      "enabled": true,
+      "sources": {
+        "horizon": { "name": "Horizon Daily Digest", "rssUrl": null, "parseFn": "horizon" }
+      }
     }
   }
 }
