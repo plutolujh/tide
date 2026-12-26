@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-26T00:39:12.668630+00:00",
-  "run_id": "run-20261226T003302Z-f540dfa3",
+  "generated_at": "2026-12-26T02:35:18.214176+00:00",
+  "run_id": "run-20261226T022858Z-97e1960e",
   "stage": "enriched",
   "items": [
     {
-      "title_en": "vLLM v0.36.0 Expands Model and Hardware Support",
-      "title_zh": "vLLM v0.36.0 发布：新增模型支持与 FP8/NVFP4 KV 缓存等推理优化",
-      "content_en": "Release Highlights: vLLM v0.36.0 expands model and hardware support while adding optimizations across attention, KV caching, speculative decoding, and model-serving APIs. The release includes 1,055 commits from 427 contributors and adds support for Qwen4 MoE, Molmo3, Cohere Transcribe 2.0, Sirocco-ASR-v1, SigLIP2 NaFlex, Alpamayo 2 Edge, Nemotron 3 Nano Omni, and other models on NVIDIA, AMD ROCm, Intel XPU, and CPU. Key engine additions include Hopper SM90 FP8-KV attention, NVFP4 KV cache, the CAKE attention backend, Intel XPU_ATTN and Extensible KV Cache, and new speculative-decoding paths. NVIDIA-specific changes include reported end-to-end throughput gains of 11.8–12.0% for specialized GLM-5.3-Flash decoding and 4.2% for grouped CuTeDSL MoE, while the exact Triton top-k/top-p sampler is reported as approximately three times faster.\n\nWhat Changed: vLLM is an open-source inference engine for serving language and multimodal models, and this release broadens both the available model architectures and the specialized hardware paths used during inference. The new capabilities span text, MoE, vision, audio, embedding, and decision models, alongside lower-level changes to attention, cache management, sampling, and speculative decoding.\n\nPractical Impact: Operators can install the release with CUDA 13.2, ROCm 10.1, XPU, or CPU artifacts, so the relevant backend and model support must be checked against the deployment hardware rather than assumed to be universal. The release also adds Anthropic /v1/messages and /v1/responses/render endpoints and beam search, but users should verify endpoint-specific behavior and compatibility with their existing clients and serving configuration.",
-      "content_zh": "v0.36.0 带来 1055 次提交与多项内核级优化: vLLM v0.36.0 包含 1,055 次提交，来自 427 位贡献者（其中 107 位为新贡献者）。模型支持方面新增 Qwen4 MoE（覆盖 NVIDIA、AMD ROCm、Intel XPU，附带 RedHat NVFP4 与 DGX Spark 配方）、Amazon-FMR Ergo（NVIDIA 与 AMD MI350X/MI355X）、Molmo3 多模态、Cohere Transcribe 2.0 与 Sirocco-ASR-v1、SigLIP2 NaFlex 嵌入模型、Alpamayo 2 Edge、OmniEVIE-4B、Inkling 2 Small（ROCm）以及 Nemotron 3 Nano Omni（CPU）等。推理内核方面引入基于 FlashAttention 4 的 Hopper SM90 原生 FP8-KV 注意力、全注意力配 NVFP4 而滑动窗口层配 FP8 的 KV 缓存方案、--attention-backend CAKE（FlashInfer Cake FMHA）、Intel XPU 的 XPU_ATTN 后端与可扩展 KV 缓存，并新增 ZAYA1.5-8B-Diffusion 自投机解码、Cohere DSpark 独立草稿模型与分层 LM 头等投机解码路径。官方报告的性能数据包括 GLM-5.3-Flash 在 Hopper 上专用解码带来 11.8%–12.0% 端到端吞吐提升、grouped CuTeDSL MoE 提升 4.2%、Humming WNA16 线性层替代逐前向反量化带来 1.1–3.4 倍端到端吞吐，以及约 3 倍更快的精确 Triton top-k/top-p 采样器；ROCm 侧则包含 ROCm 10.1 镜像升级至 PyTorch 2.14、AITER v0.1.31.post1 与 amd-kernels v20261201.00。前端层面新增 Rust 前端对 Anthropic /v1/messages、/v1/messages/render、/v1/responses/render 的支持，以及 gpt-oss Harmony 渲染器、beam search 等能力。\n\nvLLM 的版本化发布节奏: vLLM 是以 Python 包与 Docker 镜像形式分发的开源大模型推理引擎，其版本号按发布节奏递增，官方在每个版本页面同时提供模型支持、引擎内核、API 与打包信息。本次 v0.36.0 延续了这一结构，并明确给出各平台的安装方式：PyPI 默认提供 CUDA 13.2 版本（pip install vllm），另有 ROCm 10.1（Python 3.14）与 XPU 的额外索引安装，以及 CUDA 13.2、CUDA 13.2+AWS EFA、ROCm 10.1、CPU、XPU 五类 Docker 镜像。\n\n对部署与升级的具体影响: 使用 vLLM 的团队在升级时需要同步核对构建环境：默认 wheel 已是 CUDA 13.2 与 cp311-abi3 标签，ROCm 走 ROCm 10.1 索引（镜像内 PyTorch 升级到 2.14），而 XPU 需要额外的 --index-strategy unsafe-best-match 参数；另有 CUDA 13 下 nvidia-cublas 13.8.2.12 覆盖与 NCCL 2.32.3 多段 VMM IPC 修复等打包变更。同时，多项新增为可选项而非默认行为，例如 --attention-backend CAKE、--release-weight-page-cache、--enable-return-routed-experts 与 --monokernel，需要显式开启。此外，官方注明 LoRA 与 EPLB 同时启用时会快速失败，属于升级后可能出现的兼容性限制。",
+      "title_en": "vLLM v0.36.0 expands models, hardware, and inference optimizations",
+      "title_zh": "vLLM v0.36.0 扩展模型与硬件支持",
+      "content_en": "Release overview: vLLM v0.36.0 has been released with 1,055 commits from 427 contributors, including 107 first-time contributors. The release adds Qwen4 MoE, Molmo3, Cohere Transcribe 2.0, Sirocco-ASR-v1, SigLIP2 NaFlex, and other model support across NVIDIA, AMD ROCm, Intel XPU, and CPU, alongside native FP8-KV attention, NVFP4 KV-cache options, new speculative-decoding paths, and an expanded Rust frontend. Prebuilt CUDA 13.2, ROCm 10.1, XPU, and CPU wheels and Docker images are available; however, figures such as the reported 1.1–3.4x throughput improvement are release-note measurements for specific models and configurations rather than universal benchmarks.\n\nWhat the changes affect: These updates target three core parts of LLM serving: model execution, attention and KV-cache management, and token generation. Lower-precision KV caches and specialized attention backends can affect memory and throughput, while speculative decoding uses draft tokens or alternative model structures to accelerate accepted output. The Rust frontend and new API routes extend how applications can call and configure the serving engine.\n\nDeployment and compatibility: Operators can install the release with platform-specific commands or use tagged containers such as vllm/vllm-openai:v0.36.0, vllm/vllm-openai-rocm:v0.36.0, and vllm/vllm-openai-xpu:v0.36.0. Users should verify the selected attention backend, KV-cache precision, and model-specific configuration before relying on the reported gains—for example, native FP8-KV attention targets Hopper SM90, while the NVFP4 full-attention path pairs with FP8 for sliding-window layers.",
+      "content_zh": "版本更新: vLLM v0.36.0 已发布，包含来自 427 位贡献者的 1,055 次提交，新增 Qwen4 MoE、Molmo3、Cohere Transcribe 2.0、Sirocco-ASR-v1 等模型支持，并扩展至 NVIDIA、AMD ROCm、Intel XPU 和 CPU。核心更新包括 Hopper SM90 的原生 FP8-KV 注意力、NVFP4 与 FP8 混合 KV 缓存、CAKE 注意力后端，以及自推测解码和独立草稿模型支持。发布说明还报告了多项 NVIDIA 优化，其中 Humming WNA16 线性层带来 1.1–3.4 倍端到端吞吐提升，GLM-5.3-Flash 专用解码提升 11.8%–12.0%；这些数字是特定模型与硬件上的项目方测试结果，并非所有工作负载的通用提升。发布物包括 CUDA 13.2 的 cp311-abi3 Python wheel、ROCm 10.1 与 XPU 安装源，以及 CUDA、ROCm、CPU 和 XPU 的 Docker 镜像。\n\n技术背景: KV 缓存用于复用已处理令牌的注意力键和值，其精度与计算路径会直接影响长上下文推理的显存占用和吞吐量。推测解码则由较小的草稿模型或模型自身提前生成候选令牌，再由目标模型批量验证；vLLM 本次新增的多个草稿器、分层语言模型头和融合 KV 写入均建立在这一机制之上。\n\n部署影响: 运维人员可按现有平台选择对应产物：默认 PyPI wheel 面向 CUDA 13.2，ROCm 10.1 构建使用 Python 3.14，另有 XPU 工具链及对应 Docker 镜像，避免直接用错硬件后端。需要低精度 KV 缓存或更高吞吐的部署方可评估新增路径，但原生 FP8-KV 注意力明确面向 Hopper SM90，而性能增幅也绑定具体模型、量化和并行配置，升级前应按实际工作负载复测。",
       "original_url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
       "score": 8.0,
       "profile": "tech-news",
@@ -15,69 +15,35 @@
       "tags": [
         "vLLM",
         "LLM inference",
-        "model support",
+        "multimodal AI",
         "GPU optimization",
         "open source"
       ],
       "published_at": "2026-12-25T10:21:27Z"
     },
     {
-      "title_en": "Mynaportal Intrusion May Have Exposed 300,000 Records",
-      "title_zh": "日本数字厅称 Mynaportal 等系统遭非法访问",
-      "content_en": "Summary: Japan’s Digital Agency said external actors illegally accessed the Mynaportal electronic-application system and a one-stop corporate-establishment service, potentially exposing the names and addresses of about 300,000 people. The potentially affected data includes My Number identifiers for roughly 9,000 people and account numbers for about 11,000; the estimated scope may change as the investigation continues. The agency detected the anomaly on December 19, suspended the affected services, and said it had not confirmed any secondary damage.\n\nBackground: Mynaportal is Japan’s personal online administrative portal, where users authenticate with a My Number Card to access procedures such as address changes, passport applications, and medical-cost information.\n\nImpact: The affected services are unavailable following the December 19 suspension, with the Digital Agency targeting restoration in early January 2027. SBOM Security reported that the exposed dataset may include information from applications that users abandoned before completing, meaning some affected people may not have finalized a transaction through the service.",
-      "content_zh": "约30万人的数据可能外泄: 日本数字厅称，Mynaportal 电子申请系统和法人设立一站式服务遭外部非法访问，约30万人的姓名、住址等信息可能外泄，其中涉及约9,000人的个人编号和1.1万人的账户号码。该厅于12月19日发现异常并停用相关服务，12月25日公布调查情况；目前尚未确认已发生二次损害，受影响数据范围仍可能随调查调整。数字厅争取于次年1月尽早恢复服务。\n\nMynaportal 的功能: Mynaportal 是日本面向个人提供行政服务的在线窗口，用户可通过个人编号卡办理搬家、护照及医疗费用等行政手续，并查询个人信息。\n\n潜在影响范围: 此次事件不仅可能覆盖已完成申请的用户，安全报道还称，未完成申请而中途保留的数据也包含在约30万人的统计范围内，因此不能仅按最终成功提交申请的人数判断暴露规模。数字厅尚未公布攻击技术细节或确认二次损害，最终范围及服务恢复时间仍有待调查。",
-      "original_url": "https://www.digital.go.jp/press/20261225_01",
-      "score": 8.0,
-      "profile": "tech-news",
-      "source": "telegram",
-      "tags": [
-        "网络安全",
-        "数据泄露",
-        "数字政府",
-        "个人信息保护"
-      ],
-      "published_at": "2026-12-25T09:10:39Z"
-    },
-    {
-      "title_en": "Freenet 1.0 debuts a WebAssembly-based rewrite",
-      "title_zh": "Freenet 1.0：基于 WebAssembly 与 Rust 的去中心化匿名网络重写",
-      "content_en": "What changed: Freenet 1.0 introduces a WebAssembly-based rewrite of the decentralized publishing and anonymity-focused network, with its implementation written in Rust. The release positions the project as a serverless alternative to conventional web applications, but discussion raises practical concerns about privacy guarantees, service removal, and intrusive installation.\n\nProject context: Freenet describes itself as a decentralized replacement for the World Wide Web that lets developers build real-time applications without servers or inherent control over users. Its stated goal is to shift authority away from conventional web hosts and application creators.\n\nCompatibility consideration: Developers evaluating the Rust and WebAssembly foundation should verify their host-integration requirements rather than assume universal compatibility. Rust's WebAssembly tooling can generate bindings to JavaScript APIs, but platform-specific interfaces may still require additional integration work.\n\nCommunity reaction: Commenters argued that strong anonymity is central to Freenet's distinction from the conventional internet, while noting that anonymity can also enable harmful content and is therefore closely tied to free-speech tradeoffs. One macOS user reported that uninstalling the peer-serving application required manually removing root-owned symlinks, and another commenter warned that fragmented WebAssembly host interfaces could complicate tooling.",
-      "content_zh": "Freenet 发布 1.0 版本: Freenet 项目发布了 1.0 版本，这是一个用 Rust 重写并以 WebAssembly 为运行基础的匿名、去中心化网络项目，面向希望摆脱中心化服务器控制的开发者与使用者。该版本消息在 Hacker News 上引发大量讨论，关注点集中在它是否真能提供强匿名性，以及安装过程会创建 root 属主文件、卸载后仍有残留进程与符号链接等运维负担。需要说明的是，发布信息来自项目方与社区转述，其匿名强度与实际可用性尚无独立测量结果佐证。\n\nFreenet 的定位: 项目官方把 Freenet 描述为「万维网的去中心化替代品」，允许开发者在没有服务器的情况下构建实时应用，且不给任何人（包括应用创建者本身）留下对用户的固有控制权。1.0 是在这一既有定位上的一次大范围技术重写，而不是一个新出现的项目名称。\n\n安装与卸载的运维代价: 据一位用户在 Hacker News 报告的实际使用经历，运行 freenet service uninstall 并退出 macOS 客户端后后台进程仍在运行，最终借助 Claude Code 清理时，还需手工删除 Freenet 安装的 root 属主符号链接。对打算试用或退出的用户而言，这意味着当前版本的安装侵入性与清理流程尚不完善。\n\n社区的质疑与观察: 一位提交者认为，如果 Freenet 不能提供强匿名性，它相对「真实互联网」就没有独特卖点，因为现有互联网本身在某种程度上也是去中心化的；另一位用户则指出该匿名性同时也是自由表达的代价，二者无法分开。另有评论者补充项目沿革：早期 Java 时代的 Freenet 后来改名为 Hyphanet，Locutus 也改用 Freenet 实现，此次 1.0 是 Ian Clarke 主导的 Rust 重写版本；还有评论者从前端设计推测其界面可能由 Claude 生成。",
+      "title_en": "Freenet 1.0 Introduces Rust and WebAssembly",
+      "title_zh": "Freenet 1.0 发布：Rust 架构与 WebAssembly 支持",
+      "content_en": "What Changed: Freenet 1.0 is presented as a Rust rewrite of the decentralized, anonymity-focused network, with WebAssembly support and peer-serving deployment as major implementation details. The linked material provides no independent performance or anonymity measurements, so the release announcement should not be treated as verification of either property.\n\nA Rebranded Project: The project now called Freenet began as Locutus and was renamed in 2023, while the earlier Java implementation was spun off as Hyphanet after more than a year of debate about where to focus development resources. The broader Freenet Project originated in 1999 under architect Ian Clarke.\n\nInstallation and Shutdown Concerns: Users evaluating deployment need to account for potentially intrusive installation: one Mac user reported that freenet service uninstall and closing the app did not stop peer serving, while root-owned symlinks eventually required manual removal.\n\nCommunity Reactions: Commenters questioned whether Freenet offers enough anonymity to distinguish itself from the conventional internet, while also arguing that anonymity can protect both harmful material and free speech. Technical participants welcomed the WebAssembly approach but noted that platform-specific WebAssembly ABIs make automatic, well-typed host integration difficult.",
+      "content_zh": "Freenet 1.0 的主要变化: Freenet 1.0 是这项去中心化、注重匿名性的网络的重要版本发布，重点包括 Rust 实现、WebAssembly 支持以及向对等节点提供服务的能力。现有信息显示，该版本引发了对其技术实现和实际部署方式的兴趣，但社区也担心安装过程可能过于侵入系统，尤其是在停止对等服务和卸载方面。\n\n与早期 Freenet 项目的区别: Ian Clarke 在 2023 年将 Locutus 更名为 Freenet，并将原 Freenet 项目改称 Hyphanet，以便将资源集中到新的架构上；官方历史称，Hyphanet 仍延续了 Clarke 早期提出的“分布式、去中心化信息存储与检索系统”这一项目方向。因此，今天的 Freenet 1.0 并不是对 2000 年代早期 Freenet 的简单延续，而是其后续架构演进后的版本。\n\n部署与卸载的实际影响: 对准备试用该网络的用户而言，安装和卸载流程是当前最直接的操作风险：一名评论者称，关闭 macOS 应用后服务仍在运行，最终还需要手动清理由 root 所有的符号链接。用户在使用前应确认服务停止、后台进程和系统级文件是否都已正确移除，而不能仅依赖图形界面退出。\n\n社区对匿名性、架构和 Wasm 的看法: 评论者认为，如果 Freenet 不能提供较强的匿名性，它相对于现有互联网的独特优势就会减弱，但也有观点强调匿名性同时可能支持更广泛的表达空间。技术讨论集中在 Rust 重写、WebAssembly 集成及其跨平台 ABI 不统一的问题；支持 Wasm 的评论者同时指出，不同平台采用各自定制的接口，会增加工具链自动适配主机平台的难度。",
       "original_url": "https://freenet.org/about/news/freenet-1-0/",
       "score": 7.0,
       "profile": "tech-news",
       "source": "hackernews",
       "tags": [
-        "open-source",
-        "decentralized-networks",
+        "decentralized web",
         "anonymity",
+        "Rust",
         "WebAssembly",
-        "Rust"
+        "peer-to-peer networking"
       ],
       "published_at": "2026-12-25T18:01:56Z"
     },
     {
-      "title_en": "ZeroTier Warns Users to Rebuild Networks After Unauthorized Access",
-      "title_zh": "ZeroTier 披露未授权访问并建议重建网络",
-      "content_en": "What Happened: ZeroTier says it detected unauthorized access to its systems on December 21, 2026, with preliminary findings placing the suspected activity between December 18 and 22. The company says the incident involved its internal network, databases, limited billing data, and potentially code repositories. Hosted controller keys may have been exposed, creating a risk that network configurations could have been altered, although the company said it could not confirm access to the keys and found no evidence of tampering.\n\nWhy Controller Keys Matter: ZeroTier-hosted controller keys can authorize changes to customer network configurations, so suspected exposure of those keys creates a more serious risk than a typical account credential leak. The company’s preliminary assessment reported that the keys could have been accessed but did not establish whether attackers actually obtained or used them.\n\nAction Required: Users should create new ZeroTier networks and migrate devices to them, reset or re-enroll multi-factor authentication, and review accounts for suspicious activity. ZeroTier also said it rotated credentials and security keys, patched vulnerabilities, deployed new servers, and increased monitoring, but rebuilding networks remains the company’s stated customer precaution because it cannot rule out prior configuration tampering.",
-      "content_zh": "事件范围与结论: ZeroTier 称，公司于 2026 年 12 月 21 日发现系统遭未授权访问，初步调查将访问窗口定为 12 月 18 日至 22 日，受影响范围包括内部网络、数据库、有限账单数据，代码仓库也可能被波及。攻击者可能接触过托管控制器密钥，从而具备篡改用户网络配置的能力，但公司目前无法确认密钥是否被访问，也没有证据显示网络配置实际遭到篡改。公司建议用户新建网络并迁移设备、重置多因素认证，同时检查账户是否存在异常活动。\n\n托管控制器密钥为何关键: 此次风险的核心是 ZeroTier Central 的托管控制器密钥，而不只是用户账户密码；若这些密钥被取得，攻击者理论上可能修改托管网络的配置。因此，公司提出的重建网络并迁移设备，是针对控制面完整性的处置措施，而不只是常规的凭据重置。\n\n用户需要采取的措施: ZeroTier 用户需要将网络控制器视为可能受影响的组件，按公司指引创建新网络、迁移成员设备、重新注册多因素认证并排查异常账户活动；ZeroTier 则表示已轮换凭据和安全密钥、修补漏洞、部署新服务器并加强监控。",
-      "original_url": "https://status.zerotier.com/posts/details/PEAUZTB",
-      "score": 7.0,
-      "profile": "tech-news",
-      "source": "telegram",
-      "tags": [
-        "网络安全",
-        "ZeroTier",
-        "供应链风险",
-        "身份与访问管理"
-      ],
-      "published_at": "2026-12-25T04:13:56Z"
-    },
-    {
       "title_en": "Debian anacron Backdoor Enables Root Code Execution",
-      "title_zh": "Debian anacron 后门可执行 root 载荷",
-      "content_en": "What Was Discovered: Google’s security team reportedly found a backdoor in Debian’s anacron package that could execute a specific 4 KB payload with root privileges. The affected versions are 2.3-46 through 2.3-53, with the malicious code reportedly introduced in December 2025 inside an erroneous fix; Google said it verified the backdoor locally and notified Debian on December 23.\n\nWhat anacron Does: Anacron is a Linux time-based scheduler that runs recurring jobs that would otherwise be missed because the system was powered off when they were scheduled. Following the disclosure, a Debian Security team member reportedly removed the malicious change by releasing anacron 2.3-53.1.\n\nAffected Systems and Response: The flaw, tracked as CVE-2026-159651, could allow an attacker with limited system access to run the designated payload as root. Affected builds reached Debian testing, Kali Linux, and Ubuntu 26.10 Desktop, while Debian stable and Ubuntu LTS releases were reported as unaffected; administrators should therefore inventory anacron versions against the affected range and apply their distribution’s remediation guidance.",
-      "content_zh": "事件概述: 据 Google 安全团队披露，Debian 的 anacron 软件包版本 2.3-46 至 2.3-53 被植入后门，攻击者可触发一段特定哈希值对应的 4 KB 载荷，并以 root 权限运行。后门据称自 2025 年 12 月起藏在一项错误修复代码中；Google 已在本地验证其可用性，并于 12 月 23 日私下通报 Debian 安全团队。载荷的具体内容仍未知，现有转述也未附上 Google 原始报告或 Debian 官方公告，受影响范围及修复状态仍需结合一手资料确认。\n\nanacron 的作用: anacron 是一种基于时间的任务调度器，即使 Linux 系统错过了预定执行时间，也会补跑周期性任务，因此属于发行版基础系统软件包。\n\n受影响范围与处置: 该漏洞已编号为 CVE-2026-159651，后门只能运行一个匹配的特定载荷，而不是直接执行任意代码；获得有限系统访问权限的攻击者可借此提升至 root。Tenable 指出，受影响版本进入了 Debian testing、Kali Linux 和 Ubuntu 26.10 Desktop，但 Debian 稳定版与 Ubuntu LTS 未受影响；Debian 安全人员已在 anacron 2.3-53.1 中移除恶意提交，管理员应核对安装版本并升级至该修复版本或发行版提供的更新。",
+      "title_zh": "谷歌披露 Debian anacron 包内 root 级后门，影响 2.3-46 至 2.3-53",
+      "content_en": "Backdoor Found in anacron: Google security researchers reportedly discovered a backdoor in Debian’s anacron package, affecting versions 2.3-46 through 2.3-53. The hidden code can execute a specifically selected 4 KB payload as root; according to the report, it entered through a bug-fix change in December 2025 and was reported to Debian on December 23.\n\nDisclosure Context: The oss-security disclosure describes the finding as the result of an audit of Debian packages and says the backdoor accepts only a 4 KB payload matching a designated SHA-256 hash. The payload itself was not identified, so its precise behavior and intended uses remain unclear.\n\nPrivilege Escalation Risk: Systems running an affected anacron revision could allow an attacker with limited access to the host to execute code as root, creating a serious privilege-escalation risk. Secondary reporting also identifies affected Ubuntu revisions, including 2.3-50ubuntu1 in Ubuntu 26.10 and the 27.04 development release, so operators should inventory deployed versions and monitor for Debian’s remediation guidance.",
+      "content_zh": "包内后门可按需以 root 运行 4 KB 载荷: 谷歌安全团队在审计 Debian 软件包时发现 anacron 被植入后门，影响 2.3-46 至 2.3-53 版本：攻击者可借此以 root 权限运行一段与特定 sha256 哈希匹配的 4 KB 载荷。团队称后门自 2025 年 12 月起就存在，藏在一处“错误修复”代码中，载荷实际内容仍未知，被推测用于加载更多代码。他们在本地验证了该后门可用，随后于 12 月 23 日向 Debian 安全团队（security@debian.org）通报。\n\n以 root 身份运行的周期任务调度器: anacron 是一款用于在系统不连续运行的机器上补跑错过的周期任务的调度程序，其守护进程与所执行的任务通常以 root 身份运行，因此包内代码被篡改的影响面直接落在系统最高权限上。这一发现源自 oss-security 邮件列表上 Google 安全研究员 Charlie Schaezlein 的报告，其中说明受影响版本区间为 2.3-46 至 2.3-53，并给出了按哈希匹配的 4 KB 载荷这一细节。\n\nDebian unstable/testing 与 Ubuntu 26.10、27.04 受影响: 据外媒报道，Debian unstable 与 testing 分支携带 2.3-46 至 2.3-53 这一受影响的修订版本，Ubuntu 26.10 及 27.04 开发版所带的 2.3-50ubuntu1 也包含同一补丁，因此这些系统上的 anacron 包需要被检查并升级到厂商提供的修复版本；在 Debian 官方公告与补丁细节公布之前，使用上述版本的用户应自行核对已安装 anacron 版本号与源码。",
       "original_url": "https://www.openwall.com/lists/oss-security/2026/12/24/12",
       "score": 7.0,
       "profile": "tech-news",
@@ -85,11 +51,28 @@
       "tags": [
         "Debian",
         "供应链安全",
-        "软件后门",
-        "root 权限",
-        "安全漏洞"
+        "软件包后门",
+        "root权限",
+        "漏洞披露"
       ],
       "published_at": "2026-12-25T04:40:30Z"
+    },
+    {
+      "title_en": "Japan's Digital Agency halts Mynaportal and business-registration services after unauthorized access",
+      "title_zh": "日本数字厅因非法访问停用两项数字服务",
+      "content_en": "About 300,000 people's data may have leaked: Japan's Digital Agency said on December 25 that its Mynaportal e-application system and one-stop corporate establishment service were accessed without authorization, and that personal information on roughly 300,000 people — including names and addresses — may have been exposed. The agency reported that the affected data includes the personal numbers of about 9,000 people and account numbers of roughly 11,000 individuals. The services were suspended on December 19, the day the agency detected the abnormality, with restoration targeted as early as January next year. The agency has not yet confirmed any secondary damage and noted the figures may change as the investigation continues; no details on the intrusion method or root cause have been disclosed.\n\nThe affected public digital services: Mynaportal is the Digital Agency's e-application system for individual users, while the corporate establishment service lets companies register and obtain credentials online through a single procedure. Because both handle identity-linked government data for residents and businesses, an intrusion affecting them puts high-volume personal records in scope. The Digital Agency itself operates these services, and the December 19 suspension was its own detection-triggered response rather than a third-party shutdown.\n\nUsers must wait for services and watch for identity misuse: Anyone who applied for or used Mynaportal, or registered businesses through the corporate establishment service, cannot rely on those channels until they resume, and the roughly 300,000 people whose names, addresses, personal numbers and account numbers may be exposed may need to treat identifiers such as personal and account numbers as at risk. Because the agency states the affected counts can still change and no secondary damage has been confirmed, the practical exposure cannot be pinned down until the investigation concludes.",
+      "content_zh": "约30万人数据可能外泄: 日本数字厅12月25日表示，其运营的Mynaportal电子申请系统和法人设立一站式服务遭外部非法访问，约30万人的姓名、住址等信息可能外泄，其中涉及约9000人的个人编号和1.1万人的账户号码。该厅于12月19日发现异常并停用相关服务，目前尚未确认发生二次损害；泄露规模和受影响人数仍可能随调查调整。\n\n发现异常后暂停服务: Mynaportal电子申请系统和法人设立一站式服务均由日本数字厅运营，并承载个人及法人办理事项。数字厅在12月19日检测到异常后暂停了这两项服务，并于12月25日公布潜在数据外泄情况。\n\n申请服务预计延至2027年1月恢复: 依赖Mynaportal或法人设立一站式服务的用户目前无法使用相关办理功能；数字厅争取在2027年1月尽早恢复服务。在调查结论公布前，个人编号和账户号码持有人应关注数字厅后续公告，以核实风险范围及官方采取的措施。",
+      "original_url": "https://www.digital.go.jp/press/20261225_01",
+      "score": 7.0,
+      "profile": "tech-news",
+      "source": "telegram",
+      "tags": [
+        "网络安全",
+        "数据泄露",
+        "政府系统",
+        "日本数字厅"
+      ],
+      "published_at": "2026-12-25T09:10:39Z"
     }
   ]
 }
