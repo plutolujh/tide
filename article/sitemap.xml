@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
+      <loc>https://blog.hao123456.cn/article/hamburgerai-21364057/</loc>
+      <lastmod>2026-12-25</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.7</priority>
+    </url>
+    <url>
+      <loc>https://blog.hao123456.cn/article/drrabbitai-21363892/</loc>
+      <lastmod>2026-12-25</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.7</priority>
+    </url>
+    <url>
       <loc>https://blog.hao123456.cn/article/densancar-21350435/</loc>
       <lastmod>2026-12-22</lastmod>
       <changefreq>monthly</changefreq>
@@ -302,7 +314,7 @@
     </url>
     <url>
       <loc>https://blog.hao123456.cn/article/changelog/</loc>
-      <lastmod>2026-12-24</lastmod>
+      <lastmod>2026-12-26</lastmod>
       <changefreq>weekly</changefreq>
       <priority>0.5</priority>
     </url>
