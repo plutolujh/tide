@@ -528,9 +528,7 @@ async function syncHorizonFeed(count) {
 
   const categoryId = SOURCES.horizon?.category_id || 'd4e5f6a7-b8c9-4012-9abc-def012345678';
   let added = 0;
-  // The whole curated feed is published -- `count` is a page size for story
-  // feeds, but the Horizon feed is a small hand-picked file, not paginated.
-  for (const item of items) {
+  for (const item of items.slice(0, count)) {
     if (!item || !item.original_url || !item.title_en || !item.title_zh ||
         !item.content_en || !item.content_zh) {
       log(`  [SKIP] Incomplete Horizon item: ${item?.original_url || '(no url)'}`);
@@ -566,7 +564,7 @@ async function syncHorizonFeed(count) {
     if (inserted) added++;
     await new Promise(r => setTimeout(r, 300));
   }
-  log(`  Horizon sync done: ${added} added, ${items.length - added} skipped`);
+  log(`  Horizon sync done: ${added} added, ${items.slice(0, count).length - added} skipped`);
   return added;
 }
 
