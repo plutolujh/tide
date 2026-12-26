@@ -233,6 +233,13 @@
   </header>
   <ol class="tide-changelog-entries">
     <li class="tide-changelog-entry">
+      <h2><time class="tide-changelog-date" datetime="2026-12-24">2026-12-24</time>换了排列之后，搜作者名就搜不到了</h2>
+      <ul>
+      <li>搜索框上写着「搜索标题或作者」，可左栏只有按「作者」排列时才搜得到作者名 —— 换成按来源、时间或标题排列，左栏就变成一个大组、组名是空的，搜作者名一个都搜不到，直接说「没有匹配的文章」。</li>
+      <li>现在每篇文章链接都带着自己的作者名，搜的时候按每条链接找，不管左栏怎么排都搜得到。</li>
+      </ul>
+    </li>
+    <li class="tide-changelog-entry">
       <h2><time class="tide-changelog-date" datetime="2026-12-24">2026-12-24</time>搜不到刚发的文章 —— 修掉了浏览器缓存</h2>
       <ul>
       <li>新文章上线后，老访客在文章列表里搜标题、搜作者都搜不到，明明文章就在页面上。原因是 nginx 只发了 <code>Last-Modified</code>、没发 <code>Cache-Control</code>，浏览器就按「文件年龄的 10%」自己判定缓存还新鲜，直接拿旧副本不回源 —— 页面里根本没有新文章那一条，自然搜不出来。</li>
