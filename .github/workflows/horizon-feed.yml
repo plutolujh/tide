@@ -111,10 +111,24 @@ jobs:
       # The feed file is a runtime artifact, but committing it keeps the VPS
       # deploy (deploy-server.yml) able to ship it with the rest of the
       # runtime source.
+      #
+      # Explicit git steps instead of git-auto-commit-action: that action does
+      # a plain `git push`, which is rejected (non-fast-forward) whenever main
+      # has moved ahead -- e.g. someone committed the feed by hand. `git
+      # reset --soft origin/main` re-bases the commit onto the remote head
+      # without touching the staged feed, so the push always succeeds.
       - name: Commit feed
-        uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          commit_message: 'chore(feed): update Horizon digest feed'
-          file_pattern: 'horizon/feed.json'
-          commit_user_name: 'github-actions[bot]'
-          commit_user_email: 'github-actions[bot]@users.noreply.github.com'
+        run: |
+          set -e
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git fetch origin main
+          git reset --soft origin/main
+          git add horizon/feed.json
+          if git diff --cached --quiet; then
+            echo "feed unchanged -- nothing to commit"
+            exit 0
+          fi
+          git commit -m "chore(feed): update Horizon digest feed (run $(python3 -c "import json;print(json.load(open('horizon/feed.json'))['run_id'] or 'unknown')"))"
+          git push origin main
+          echo "feed committed"
