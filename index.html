@@ -320,7 +320,14 @@
           posts: displayedPosts,
           offset: currentOffset,
           more: hasMore,
-          scrollY: window.scrollY
+          scrollY: window.scrollY,
+          // Which list these posts belong to. If any of the three filters has
+          // changed since the save, the saved posts describe a different list
+          // -- restoring them would show stale rows and make a tab click look
+          // like it did nothing.
+          groupFilter,
+          titleLang,
+          contentLang
         }));
       } catch (_) {}
     }
@@ -330,6 +337,12 @@
         if (!raw) return false;
         const s = JSON.parse(raw);
         if (Array.isArray(s.posts) && s.posts.length > 0) {
+          // The saved posts belong to one particular filter state. If any of
+          // the filters moved since (a tab or language click), the saved rows
+          // are the wrong list -- fall through and fetch the right one.
+          if (s.groupFilter !== groupFilter || s.titleLang !== titleLang || s.contentLang !== contentLang) {
+            return false;
+          }
           displayedPosts = s.posts;
           currentOffset = s.offset;
           hasMore = s.more;
@@ -720,14 +733,14 @@
               currentOffset = 30;
             } else {
               // posts.json was unavailable: fall back to the Supabase API.
+              // reloadPosts() fills displayedPosts/hasMore itself -- don't wipe
+              // them here, or a single slow posts.json leaves an empty list.
               await reloadPosts();
-              displayedPosts = [];
-              hasMore = false;
             }
           }
           renderPosts();
         } catch (err) {
-          app.innerHTML = '<div class="site-header"><div class="site-meta">潮汐 Tides</div><h1 class="site-title">潮汐 <span>·</span> Tides</h1><p class="site-tagline">Stories &amp; Ideas · 故事与思想</p><nav class="site-nav"><a href="/article/">文章</a><a href="/article/feed.xml">RSS</a></nav></div><div class="controls">' + langToggleHtml(titleLang, 'setTitleLang') + '<button class="tide-reader-btn" type="button" data-reader-toggle>阅读</button></div><div class="error-msg">Unable to load posts. Please refresh.</div>';
+          app.innerHTML = '<div class="site-header"><div class="site-meta">潮汐 Tides</div><h1 class="site-title">潮汐 <span>·</span> Tides</h1><p class="site-tagline">Stories &amp; Ideas · 故事与思想</p><nav class="site-nav"><a href="/article/">文章</a><a href="/article/feed.xml">RSS</a></nav></div><div class="controls"><div class="toggles-row">' + groupToggleHtml(groupFilter, categories) + langToggleHtml(titleLang, 'setTitleLang') + '</div><button class="tide-reader-btn" type="button" data-reader-toggle>阅读</button></div><div class="error-msg">Unable to load posts. Please refresh.</div>';
         }
       }
     }
