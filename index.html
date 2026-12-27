@@ -41,7 +41,7 @@
       --bg-tertiary: #242220;
       --text-primary: #e8e2d8;
       --text-secondary: #9a9288;
-      --text-tertiary: #5a5650;
+      --text-tertiary: #807c63;
       --accent: #d4a055;
       --accent-dim: rgba(212, 160, 85, 0.12);
       --border: #2a2724;
@@ -60,7 +60,7 @@
       --bg-tertiary: #e0d9cc;
       --text-primary: #1e1a16;
       --text-secondary: #5c5650;
-      --text-tertiary: #9a9590;
+      --text-tertiary: #706b7b;
       --accent: #9b6238;
       --accent-dim: rgba(155, 98, 56, 0.1);
       --border: #d4cdc2;
@@ -74,7 +74,7 @@
       --bg-tertiary: #e1d4b8;
       --text-primary: #3b3125;
       --text-secondary: #6d5f4b;
-      --text-tertiary: #9c8b70;
+      --text-tertiary: #78675e;
       --accent: #8a5a2b;
       --accent-dim: rgba(138, 90, 43, 0.12);
       --border: #d8c9a9;
@@ -122,7 +122,7 @@
     }
     ::selection { background: var(--accent); color: var(--bg-primary); }
     a { color: inherit; text-decoration: none; }
-    .container { max-width: 680px; margin: 0 auto; padding: 48px 32px 80px; }
+    .container { max-width: 720px; margin: 0 auto; padding: 48px 32px 80px; }
     body::before {
       content: '';
       position: fixed;
@@ -161,19 +161,19 @@
     .post-item-meta { font-family: var(--font-mono); font-size: 10px; color: var(--text-tertiary); display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 6px; }
     .post-item-meta span { display: flex; align-items: center; gap: 5px; }
     .post-item-meta .dot { width: 3px; height: 3px; background: var(--border-light); border-radius: 50%; }
-    .post-item-excerpt { font-size: calc(14px * var(--font-size-base)); color: var(--text-secondary); line-height: 1.7; font-style: italic; display: -webkit-box; -webkit-line-clamp: 8; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-line; }
+    .post-item-excerpt { font-size: calc(14px * var(--font-size-base)); color: var(--text-secondary); line-height: 1.7; font-style: italic; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-line; }
     .post-detail { animation: fadeIn 0.5s ease; }
-    .back-link { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 10px; color: var(--text-tertiary); margin-bottom: 56px; cursor: pointer; transition: color var(--transition-fast); letter-spacing: 0.05em; }
+    .back-link { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 10px; color: var(--text-tertiary); margin-bottom: 20px; cursor: pointer; transition: color var(--transition-fast); letter-spacing: 0.05em; }
     .back-link:hover { color: var(--accent); }
     .back-link svg { transition: transform var(--transition-fast); }
     .back-link:hover svg { transform: translateX(-4px); }
-    .post-header { margin-bottom: 48px; }
+    .post-header { margin-bottom: 16px; }
     .post-category { font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 20px; }
     .post-title { font-size: clamp(28px, 5vw, 44px); font-weight: 400; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 24px; }
-    .post-meta { font-family: var(--font-mono); font-size: 10px; color: var(--text-tertiary); display: flex; gap: 16px; flex-wrap: wrap; padding-bottom: 32px; border-bottom: 1px solid var(--border); margin-bottom: 40px; }
+    .post-meta { font-family: var(--font-mono); font-size: 10px; color: var(--text-tertiary); display: flex; gap: 16px; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
     .post-meta span { display: flex; align-items: center; gap: 6px; }
-    .post-body { font-family: var(--font-body); font-size: calc(18px * var(--font-size-base)); line-height: 1.85; color: var(--text-secondary); }
-    .post-body p { margin-bottom: 28px; }
+    .post-body { font-family: var(--font-body); font-size: calc(18px * var(--font-size-base)); line-height: 1.85; color: var(--text-secondary); hyphens: auto; -webkit-hyphens: auto; }
+    .post-body p { margin-bottom: 20px; }
     .post-body p:last-child { margin-bottom: 0; }
     .content-divider { border: none; border-top: 1px solid var(--border); margin: 48px 0; }
     .post-url { display: inline-flex; align-items: center; gap: 8px; margin-top: 48px; padding: 14px 28px; background: var(--accent); color: var(--bg-primary); font-family: var(--font-mono); font-size: 11px; border-radius: 3px; transition: opacity var(--transition-fast), transform var(--transition-fast); }
