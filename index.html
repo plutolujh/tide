@@ -368,6 +368,22 @@
       return null;
     }
 
+    // Per-category list files (posts-tech.json, posts-新闻.json, …) written by
+    // sync-all.js. Lets a tab click load a local file instead of waiting ~2s
+    // for the Supabase API response.
+    async function loadCategoryFromFile(catTitle) {
+      try {
+        const res = await fetch('/posts-' + encodeURIComponent(catTitle) + '.json');
+        if (res.ok) {
+          const data = await res.json();
+          return data.posts || [];
+        }
+      } catch (e) {
+        // Fall through to the API in the caller
+      }
+      return null;
+    }
+
     // One static file per post, written by sync-all.js next to posts.json.
     // Opening a post downloads only that post, not the whole bundle.
     async function fetchPostFile(id) {
@@ -715,15 +731,23 @@
           }
           // Use embedded data only for "all" filter, otherwise fetch from API
           if (groupFilter !== 'all') {
-            // Find category id by title, then filter by category_id
-            const cat = categories.find(c => c.title === groupFilter);
-            if (!cat) { displayedPosts = []; hasMore = false; renderPosts(); return; }
-            const filterUrl = SUPABASE_URL + '/rest/v1/blog_posts?select=*,categories(id,title,sort_order)&category_id=eq.' + cat.id + '&order=created_at.desc&limit=30';
-            const res = await fetch(filterUrl, { headers: { 'apikey': ANON_KEY, 'Authorization': 'Bearer ' + ANON_KEY } });
-            const data = await res.json();
-            displayedPosts = data;
-            hasMore = data.length === 30;
-            currentOffset = 30;
+            // Try the per-category static file first (written by sync-all.js),
+            // fall back to the API if it is missing.
+            const filePosts = await loadCategoryFromFile(groupFilter);
+            if (filePosts && filePosts.length > 0) {
+              displayedPosts = filePosts;
+              hasMore = filePosts.length === 30;
+              currentOffset = 30;
+            } else {
+              const cat = categories.find(c => c.title === groupFilter);
+              if (!cat) { displayedPosts = []; hasMore = false; renderPosts(); return; }
+              const filterUrl = SUPABASE_URL + '/rest/v1/blog_posts?select=*,categories(id,title,sort_order)&category_id=eq.' + cat.id + '&order=created_at.desc&limit=30';
+              const res = await fetch(filterUrl, { headers: { 'apikey': ANON_KEY, 'Authorization': 'Bearer ' + ANON_KEY } });
+              const data = await res.json();
+              displayedPosts = data;
+              hasMore = data.length === 30;
+              currentOffset = 30;
+            }
           } else {
             // Try posts.json first, then API fallback
             const filePosts = await loadPostsFromFile();

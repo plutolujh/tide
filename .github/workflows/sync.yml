@@ -77,6 +77,10 @@ jobs:
           rsync -az --checksum \
             -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts" \
             posts.json "$VPS_USER@$VPS_HOST:$VPS_DEPLOY_PATH/posts.json"
+          # Per-category static files (posts-tech.json, posts-新闻.json, …)
+          shopt -s nullglob
+          rsync -az --checksum -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts" \
+            posts-*.json "$VPS_USER@$VPS_HOST:$VPS_DEPLOY_PATH/"
 
       - name: Upload posts.json artifact
         uses: actions/upload-artifact@v4

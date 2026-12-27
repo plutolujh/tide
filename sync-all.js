@@ -737,6 +737,42 @@ async function generateStaticIndex() {
     writeFileSync(`posts/${p.id}.json`, JSON.stringify(post));
   }
   log('[STATIC] Written ' + posts.length + ' post files to posts/');
+
+  // Per-category static files: so a tab click loads a local file instead of
+  // waiting ~2s for the Supabase API. The "all" tab already uses posts.json;
+  // this extends the same speed to every other tab.
+  //
+  // Filter by category_id (not categories.title): filtering on a joined
+  // table's column leaves the joined data null in the response.
+  const catMap = {};
+  for (const p of posts) {
+    if (p.categories?.title && p.categories?.id) {
+      catMap[p.categories.title] = p.categories.id;
+    }
+  }
+  for (const [catTitle, catId] of Object.entries(catMap)) {
+    const catRes = await fetchWithRetry(
+      `${SUPABASE_URL}/rest/v1/blog_posts?select=*,categories(id,title,sort_order)&category_id=eq.${catId}&order=created_at.desc&limit=30`,
+      { headers: { 'apikey': ANON_KEY, 'Authorization': `Bearer ${ANON_KEY}` } }
+    );
+    const catPosts = await catRes.json();
+    const catList = catPosts.map(p => ({
+      id: p.id,
+      title: sanitizeString(p.title),
+      title_en: sanitizeString(p.title_en),
+      title_zh: sanitizeString(p.title_zh),
+      excerpt_en: sanitizeString(p.content_en || '').substring(0, EXCERPT_EN),
+      excerpt_zh: sanitizeString(p.content_zh || '').substring(0, EXCERPT_ZH),
+      source: p.source,
+      created_at: p.created_at,
+      categories: categoryTitle(p.categories)
+    }));
+    writeFileSync(`posts-${catTitle}.json`, JSON.stringify({
+      updated: new Date().toISOString(),
+      posts: catList
+    }));
+    log(`[STATIC] Written posts-${catTitle}.json with ${catList.length} posts`);
+  }
 }
 
 main();
