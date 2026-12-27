@@ -13,7 +13,7 @@
 
 import { createProvider } from './providers/index.js';
 import { loadEnv } from './lib/env.js';
-import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs';
+import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from 'fs';
 import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
 const sourcesConfig = require('./sources.json');
@@ -570,6 +570,13 @@ async function syncHorizonFeed(count) {
 
 // ---------- Main ----------
 async function main() {
+  // Rebuild the static artifacts without running a sync and without touching
+  // the database: TIDE_STATIC_ONLY=1 node sync-all.js
+  if (process.env.TIDE_STATIC_ONLY === '1') {
+    await generateStaticIndex();
+    return;
+  }
+
   const args = process.argv.slice(2);
   const countArg = args.find(a => !a.startsWith('--'));
   const count = countArg ? parseInt(countArg, 10) : 5;
@@ -680,10 +687,42 @@ async function generateStaticIndex() {
   });
   const posts = await res.json();
 
-  // Write posts.json
-  const postsData = {
+  // The list view only needs a title, a category and a short excerpt. The
+  // bodies go into one file per post under posts/, so opening a post
+  // downloads that post alone instead of the whole bundle. Every page load
+  // stays small.
+  // The longest excerpt each language mode can ask for: 200 characters of
+  // English ("all" mode) and 150 of Chinese (the default view).
+  const EXCERPT_EN = 200;
+  const EXCERPT_ZH = 150;
+  const categoryTitle = c => (c ? { title: c.title } : null);
+
+  const listPosts = posts.map(p => ({
+    id: p.id,
+    title: sanitizeString(p.title),
+    title_en: sanitizeString(p.title_en),
+    title_zh: sanitizeString(p.title_zh),
+    excerpt_en: sanitizeString(p.content_en || '').substring(0, EXCERPT_EN),
+    excerpt_zh: sanitizeString(p.content_zh || '').substring(0, EXCERPT_ZH),
+    source: p.source,
+    created_at: p.created_at,
+    categories: categoryTitle(p.categories)
+  }));
+
+  writeFileSync('posts.json', JSON.stringify({
     updated: new Date().toISOString(),
-    posts: posts.map(p => ({
+    posts: listPosts
+  }));
+  log('[STATIC] Written posts.json with ' + listPosts.length + ' posts');
+
+  // One file per post. Stale files are pruned here and by the deploy rsync.
+  if (!existsSync('posts')) mkdirSync('posts');
+  const keep = new Set(posts.map(p => `${p.id}.json`));
+  for (const f of readdirSync('posts')) {
+    if (!keep.has(f)) unlinkSync(`posts/${f}`);
+  }
+  for (const p of posts) {
+    const post = {
       id: p.id,
       title: sanitizeString(p.title),
       title_en: sanitizeString(p.title_en),
@@ -693,12 +732,11 @@ async function generateStaticIndex() {
       source: p.source,
       created_at: p.created_at,
       original_url: p.original_url,
-      categories: p.categories
-    }))
-  };
-
-  writeFileSync('posts.json', JSON.stringify(postsData));
-  log('[STATIC] Written posts.json with ' + posts.length + ' posts');
+      categories: categoryTitle(p.categories)
+    };
+    writeFileSync(`posts/${p.id}.json`, JSON.stringify(post));
+  }
+  log('[STATIC] Written ' + posts.length + ' post files to posts/');
 }
 
 main();

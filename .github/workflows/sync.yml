@@ -61,11 +61,19 @@ jobs:
           printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
           chmod 644 ~/.ssh/known_hosts
 
-      # posts.json is the only generated artifact nginx serves.
-      # Source code is authoritative in GitHub and reaches the VPS through
-      # deploy-server.yml -- the VPS never pushes back.
+      # posts.json (the list payload) and posts/ (one file per post body)
+      # are the only generated artifacts nginx serves. Source code is
+      # authoritative in GitHub and reaches the VPS through deploy-server.yml
+      # -- the VPS never pushes back.
+      #
+      # posts/ goes first: index.html falls back to the Supabase API when a
+      # post file is missing, while posts.json must never be newer than the
+      # post files it points at.
       - name: Deploy posts.json to VPS
         run: |
+          rsync -az --checksum --delete \
+            -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts" \
+            posts/ "$VPS_USER@$VPS_HOST:$VPS_DEPLOY_PATH/posts/"
           rsync -az --checksum \
             -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts" \
             posts.json "$VPS_USER@$VPS_HOST:$VPS_DEPLOY_PATH/posts.json"
@@ -74,5 +82,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: posts.json
-          path: posts.json
+          path: |
+            posts.json
+            posts/
           retention-days: 7
