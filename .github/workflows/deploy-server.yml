@@ -28,6 +28,7 @@ on:
       - 'index.html'
       - 'lib/**'
       - 'providers/**'
+      - 'fonts/**'
       - 'sync-all.js'
       - 'sync-server.js'
       - 'package.json'
@@ -221,6 +222,9 @@ jobs:
           RSYNC_RSH="ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts"
           rsync -az --checksum --delete -e "$RSYNC_RSH" lib/ "$VPS_USER@$VPS_HOST:$VPS_DEPLOY_PATH/lib/"
           rsync -az --checksum --delete -e "$RSYNC_RSH" providers/ "$VPS_USER@$VPS_HOST:$VPS_DEPLOY_PATH/providers/"
+          # The self-hosted web fonts. Their names carry a content hash, so
+          # --delete is safe: a changed font lands under a new name.
+          rsync -az --checksum --delete -e "$RSYNC_RSH" fonts/ "$VPS_USER@$VPS_HOST:$VPS_DEPLOY_PATH/fonts/"
           rsync -az --checksum -e "$RSYNC_RSH" \
             package.json package-lock.json sources.json sync-all.js sync-server.js index.html \
             "$VPS_USER@$VPS_HOST:$VPS_DEPLOY_PATH/"

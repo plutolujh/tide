@@ -119,6 +119,14 @@ server {
         try_files $uri =404;
     }
 
+    # Web fonts. The file names carry a content hash, so a browser can keep
+    # them for a year -- a changed font gets a new name and a new URL.
+    location /fonts/ {
+        add_header Cache-Control "public, max-age=31536000, immutable" always;
+        add_header Access-Control-Allow-Origin "*" always;
+        try_files $uri =404;
+    }
+
     # The news list and the shell that hosts it.
     #
     # Same reasoning as /article/ below: nginx sends only Last-Modified for
@@ -127,9 +135,8 @@ server {
     # visitor's browser can keep serving its own copy without ever asking
     # the server -- the new posts never show up.
     #
-    # index.html carries the embedded __POSTS_DATA__ fallback, which is only
-    # rewritten when the shell itself changes, so a cached copy also pins
-    # that fallback to whatever was embedded at that moment.
+    # index.html is the shell only -- the post list lives in posts.json and
+    # the post bodies in posts/<id>.json -- so revalidating it is cheap.
     #
     # max-age=0 + must-revalidate makes the browser re-check on every load.
     # The revalidation is a 304, not a full body.
@@ -263,6 +270,14 @@ server {
         try_files $uri =404;
     }
 
+    # Web fonts. The file names carry a content hash, so a browser can keep
+    # them for a year -- a changed font gets a new name and a new URL.
+    location /fonts/ {
+        add_header Cache-Control "public, max-age=31536000, immutable" always;
+        add_header Access-Control-Allow-Origin "*" always;
+        try_files $uri =404;
+    }
+
     # The news list and the shell that hosts it.
     #
     # Same reasoning as /article/ below: nginx sends only Last-Modified for
@@ -271,9 +286,8 @@ server {
     # visitor's browser can keep serving its own copy without ever asking
     # the server -- the new posts never show up.
     #
-    # index.html carries the embedded __POSTS_DATA__ fallback, which is only
-    # rewritten when the shell itself changes, so a cached copy also pins
-    # that fallback to whatever was embedded at that moment.
+    # index.html is the shell only -- the post list lives in posts.json and
+    # the post bodies in posts/<id>.json -- so revalidating it is cheap.
     #
     # max-age=0 + must-revalidate makes the browser re-check on every load.
     # The revalidation is a 304, not a full body.

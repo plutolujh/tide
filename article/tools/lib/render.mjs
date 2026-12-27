@@ -14,8 +14,7 @@ import { AI_BUTTON, AI_PANEL, AI_STYLE, AI_SCRIPT } from "./ai.mjs";
 import { READING_SCRIPT } from "./reading.mjs";
 
 // 与潮汐主站同一份字体。
-const FONTS = `<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" media="print" onload="this.media='all'">`;
+const FONTS = '';
 
 // 主题脚本必须内联在 <head> 里、正文渲染之前 —— 否则浅色模式会先闪一下深色。
 // 与主站用同一个 localStorage key，所以两个站的主题是联动的。
