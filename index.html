@@ -122,7 +122,7 @@
     }
     ::selection { background: var(--accent); color: var(--bg-primary); }
     a { color: inherit; text-decoration: none; }
-    .container { max-width: 680px; margin: 0 auto; padding: 100px 32px 140px; }
+    .container { max-width: 680px; margin: 0 auto; padding: 48px 32px 80px; }
     body::before {
       content: '';
       position: fixed;
@@ -136,13 +136,13 @@
 .site-nav { margin-top: 18px; display: flex; gap: 20px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; }
 .site-nav a { color: var(--text-tertiary); transition: color var(--transition-fast); }
 .site-nav a:hover { color: var(--accent); }
-    .site-header { margin-bottom: 80px; position: relative; }
-    .site-meta { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-tertiary); margin-bottom: 24px; display: flex; align-items: center; gap: 16px; }
+    .site-header { margin-bottom: 28px; position: relative; }
+    .site-meta { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-tertiary); margin-bottom: 12px; display: flex; align-items: center; gap: 16px; }
     .site-meta::after { content: ''; display: block; width: 40px; height: 1px; background: var(--border); }
     .site-title { font-size: clamp(36px, 6vw, 56px); font-weight: 300; letter-spacing: -0.02em; line-height: 1.05; color: var(--text-primary); margin-bottom: 8px; }
     .site-title span { color: var(--accent); font-style: italic; }
     .site-tagline { font-family: var(--font-mono); font-size: 11px; color: var(--text-tertiary); letter-spacing: 0.08em; }
-    .controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 56px; padding-bottom: 32px; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 12px; }
+    .controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 12px; }
     .toggles-row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
     .lang-toggle, .source-toggle { display: flex; gap: 0; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
     .lang-toggle button, .source-toggle button { font-family: var(--font-mono); font-size: 10px; padding: 6px 12px; border: none; background: transparent; color: var(--text-tertiary); cursor: pointer; transition: all var(--transition-fast); letter-spacing: 0.05em; }
@@ -153,12 +153,12 @@
     .theme-toggle:hover, .font-size-toggle:hover { color: var(--text-primary); border-color: var(--text-tertiary); }
     .posts-list { list-style: none; }
     .post-item { border-bottom: 1px solid var(--border); }
-    .post-link { display: block; padding: 40px 0; cursor: pointer; transition: padding-left var(--transition-fast); }
+    .post-link { display: block; padding: 20px 0; cursor: pointer; transition: padding-left var(--transition-fast); }
     .post-link:hover { padding-left: 16px; }
     .post-link:hover .post-item-title { color: var(--accent); }
     .post-item-title.is-read { opacity: 0.45; }
-    .post-item-title { font-size: clamp(20px, 3.5vw, 26px); font-weight: 400; line-height: 1.25; letter-spacing: -0.01em; margin-bottom: 10px; transition: color var(--transition-fast); }
-    .post-item-meta { font-family: var(--font-mono); font-size: 10px; color: var(--text-tertiary); display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 10px; }
+    .post-item-title { font-size: clamp(20px, 3.5vw, 26px); font-weight: 400; line-height: 1.25; letter-spacing: -0.01em; margin-bottom: 6px; transition: color var(--transition-fast); }
+    .post-item-meta { font-family: var(--font-mono); font-size: 10px; color: var(--text-tertiary); display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 6px; }
     .post-item-meta span { display: flex; align-items: center; gap: 5px; }
     .post-item-meta .dot { width: 3px; height: 3px; background: var(--border-light); border-radius: 50%; }
     .post-item-excerpt { font-size: calc(14px * var(--font-size-base)); color: var(--text-secondary); line-height: 1.7; font-style: italic; display: -webkit-box; -webkit-line-clamp: 8; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-line; }
@@ -181,17 +181,17 @@
     .loading { text-align: center; padding: 100px 0; font-family: var(--font-mono); font-size: 11px; color: var(--text-tertiary); letter-spacing: 0.1em; }
     .loading::after { content: ''; display: inline-block; width: 4px; height: 4px; background: var(--accent); border-radius: 50%; margin-left: 10px; animation: blink 1.2s ease infinite; }
     .error-msg { text-align: center; padding: 60px 40px; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 4px; font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary); }
-    .more-btn { display: block; width: 100%; margin: 64px 0; padding: 18px 0; background: transparent; border: 1px solid var(--border); border-radius: 4px; color: var(--text-tertiary); font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; position: relative; overflow: hidden; transition: all var(--transition-slow); }
+    .more-btn { display: block; width: 100%; margin: 32px 0; padding: 18px 0; background: transparent; border: 1px solid var(--border); border-radius: 4px; color: var(--text-tertiary); font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; position: relative; overflow: hidden; transition: all var(--transition-slow); }
     .more-btn::before { content: ''; position: absolute; inset: 0; background: var(--accent-dim); transform: scaleX(0); transform-origin: left; transition: transform var(--transition-slow); }
     .more-btn:hover { border-color: var(--accent); color: var(--accent); }
     .more-btn:hover::before { transform: scaleX(1); }
     .more-btn.loading { color: var(--text-tertiary); border-color: var(--border); cursor: default; pointer-events: none; }
     .more-btn.loading::before { display: none; }
     .more-btn.loading::after { content: ''; display: inline-block; width: 4px; height: 4px; background: var(--accent); border-radius: 50%; margin-left: 10px; animation: blink 1.2s ease infinite; }
-    footer { margin-top: 100px; padding-top: 32px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 10px; color: var(--text-tertiary); letter-spacing: 0.05em; }
+    footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 10px; color: var(--text-tertiary); letter-spacing: 0.05em; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
-    @media (max-width: 600px) { .container { padding: 60px 20px 80px; } .post-link { padding: 28px 0; } .post-link:hover { padding-left: 0; } .controls { flex-direction: column; gap: 12px; align-items: flex-start; } .post-url { display: block; text-align: center; } }
+    @media (max-width: 600px) { .container { padding: 60px 20px 80px; } .post-link { padding: 16px 0; } .post-link:hover { padding-left: 0; } .controls { flex-direction: column; gap: 12px; align-items: flex-start; } .post-url { display: block; text-align: center; } }
   </style>
   <link rel="alternate" type="application/rss+xml" title="潮汐 · 文章" href="/article/feed.xml">
   <style id="tide-reader-style">
