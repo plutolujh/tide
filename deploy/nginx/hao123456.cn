@@ -122,6 +122,10 @@ server {
     # Web fonts. The file names carry a content hash, so a browser can keep
     # them for a year -- a changed font gets a new name and a new URL.
     location /fonts/ {
+        # nginx's default mime.types has no woff2 entry; send it explicitly so
+        # the header matches the format the @font-face declares.
+        types { font/woff2 woff2; }
+        default_type font/woff2;
         add_header Cache-Control "public, max-age=31536000, immutable" always;
         add_header Access-Control-Allow-Origin "*" always;
         try_files $uri =404;
@@ -273,6 +277,10 @@ server {
     # Web fonts. The file names carry a content hash, so a browser can keep
     # them for a year -- a changed font gets a new name and a new URL.
     location /fonts/ {
+        # nginx's default mime.types has no woff2 entry; send it explicitly so
+        # the header matches the format the @font-face declares.
+        types { font/woff2 woff2; }
+        default_type font/woff2;
         add_header Cache-Control "public, max-age=31536000, immutable" always;
         add_header Access-Control-Allow-Origin "*" always;
         try_files $uri =404;
