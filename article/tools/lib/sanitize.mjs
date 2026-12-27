@@ -22,6 +22,10 @@ const ALLOWED_TAGS = new Set([
   "h1", "h2", "h3", "h4", "h5", "h6",
   "ul", "ol", "li", "dl", "dt", "dd",
   "a", "img", "figure", "figcaption", "picture", "source",
+  // 动图改成 <video> 之后（GIF 太大）：video 和 audio 都执行不了任何东西 ——
+  // 没有 on* 事件属性（另有一道闸）、src 只能指向站内路径（URL_ATTRS 查协议）。
+  // 它的 src 写死在我们自己的发布目录里，不是第三方的地址。
+  "video", "audio",
   "blockquote", "table", "caption", "thead", "tbody", "tfoot", "tr", "th", "td",
   "details", "summary", "time", "wbr", "ruby", "rt", "rp",
   // input 是左栏那个搜索框（我们自己生成的，不是第三方的）。它本身执行不了
