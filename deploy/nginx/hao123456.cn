@@ -119,7 +119,26 @@ server {
         try_files $uri =404;
     }
 
+    # The news list and the shell that hosts it.
+    #
+    # Same reasoning as /article/ below: nginx sends only Last-Modified for
+    # static files, so browsers apply heuristic caching (10% of the file's
+    # age). posts.json is rewritten every three hours, but a returning
+    # visitor's browser can keep serving its own copy without ever asking
+    # the server -- the new posts never show up.
+    #
+    # index.html carries the embedded __POSTS_DATA__ fallback, which is only
+    # rewritten when the shell itself changes, so a cached copy also pins
+    # that fallback to whatever was embedded at that moment.
+    #
+    # max-age=0 + must-revalidate makes the browser re-check on every load.
+    # The revalidation is a 304, not a full body.
+    #
+    # This block is the catch-all: the more specific locations above
+    # (posts.json, /article/, /article/assets/ and the deny rules) still win
+    # for their own paths.
     location / {
+        add_header Cache-Control "public, max-age=0, must-revalidate" always;
         try_files $uri $uri/ =404;
     }
 
@@ -244,7 +263,26 @@ server {
         try_files $uri =404;
     }
 
+    # The news list and the shell that hosts it.
+    #
+    # Same reasoning as /article/ below: nginx sends only Last-Modified for
+    # static files, so browsers apply heuristic caching (10% of the file's
+    # age). posts.json is rewritten every three hours, but a returning
+    # visitor's browser can keep serving its own copy without ever asking
+    # the server -- the new posts never show up.
+    #
+    # index.html carries the embedded __POSTS_DATA__ fallback, which is only
+    # rewritten when the shell itself changes, so a cached copy also pins
+    # that fallback to whatever was embedded at that moment.
+    #
+    # max-age=0 + must-revalidate makes the browser re-check on every load.
+    # The revalidation is a 304, not a full body.
+    #
+    # This block is the catch-all: the more specific locations above
+    # (posts.json, /article/, /article/assets/ and the deny rules) still win
+    # for their own paths.
     location / {
+        add_header Cache-Control "public, max-age=0, must-revalidate" always;
         try_files $uri $uri/ =404;
     }
 
