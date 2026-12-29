@@ -1,167 +1,202 @@
 {
-  "generated_at": "2026-12-28T02:28:08.080856+00:00",
-  "run_id": "run-20261228T021606Z-ca528d6c",
+  "generated_at": "2026-12-29T04:27:37.413229+00:00",
+  "run_id": "run-20261229T041818Z-37d48a63",
   "stage": "enriched",
   "items": [
     {
-      "title_en": "Trump Lets 2026 Chip Export Controls Law Take Effect Without Signature",
-      "title_zh": "芯片出口管制法将于2027年自动生效",
-      "content_en": "What Changed: President Donald Trump said he would neither sign nor veto the Export Controls Modernization Act of 2026, allowing the reported legislation to take effect automatically on January 1, 2027. The bill would turn restrictions on advanced AI-chip exports to China into federal law, covering performance thresholds, chip tracking, remote access to controlled computing resources, foundry capacity, and certain semiconductor-equipment services. It also adds model-extraction measures, raises civil penalties to as much as $1.2 million or four times the transaction value, and requires advance congressional notice for export licenses. These are statutory requirements and forthcoming rulemaking rather than already-completed implementation; the source headline omits the year, while its body specifies January 1, 2027.\n\nEarlier Decision: A December 14 report found that Trump was still weighing whether to sign the legislation because of concerns about disrupting the US-China trade truce, with allowing it to take effect or withholding his veto among the options under consideration. His latest position resolves that uncertainty differently from a veto: he has declined to sign but also said he will not block the measure.\n\nCompliance Implications: Chip exporters, cloud providers, foundries, and semiconductor-equipment companies would need to reassess China-facing transactions against the new statutory thresholds, licensing requirements, remote-computing controls, and enforcement limits before implementation begins. AI developers should also review supplier and customer relationships for potential model-extraction and restricted-computing risks, because the continuing remote-access regime is expected to require providers offering controlled AI hardware through cloud services to assess those relationships.",
-      "content_zh": "特朗普不签字也不否决: 特朗普表示不会签署《2026年出口管制现代化法案》，理由是法案没有必要、会损害美中关系并可能危及美国国家安全，但他同时表示不会行使否决权，因此法案仍将于2027年1月1日自动生效。法案拟把先进AI芯片出口限制写入联邦法律，并覆盖芯片追踪、境外云算力、晶圆代工、盟友设备服务以及未经授权的模型提取行为。\n\n总统面临签署与否决选择: 该法案此前已获国会通过并送交特朗普，媒体报道显示，他一度在签署、否决或任由法案自动生效之间权衡，担心签署会影响美中贸易关系。特朗普最终选择既不签字也不否决，法案因此不会立即生效。\n\n企业需提前调整合规与供应链: 对涉及中国业务的AI芯片供应商、云服务商、晶圆代工厂和半导体设备企业而言，2027年生效后需要重新检查直接出口、第三国转运、远程算力访问及已售设备维护等环节的许可要求。国会12月21日通过法案时，已将先进AI芯片出口和云端远程访问纳入联邦监管范围；开发者和云服务商还需评估模型提取风险及其客户、供应商关系。",
-      "original_url": "https://apnews.com/article/trump-china-chips-nvidia-controls-c71d4ef00d5decd2a4ab04734edd265d",
+      "title_en": "OpenSSH 10.7 Adds Security Fixes and Post-Quantum Cryptography",
+      "title_zh": "OpenSSH 10.7：安全修复与密码学调整",
+      "content_en": "Security and Cryptography Update: OpenSSH 10.7 is a major maintenance release that includes an unusually large set of bug fixes, some with security impact, and removes compression from the SSH implementation. According to the release notes, the project committed more changes in the 2.5 months since OpenSSH 10.6 than it did throughout 2025. The release is also the project's initial response to uncertainty surrounding classical finite-field and 256-bit prime-field elliptic-curve cryptography.\n\nOpenSSH Cryptographic Context: OpenSSH implements SSH protocol 2.0 and includes both SFTP client and server support. Coverage of the 10.7 release identifies changes to default key types, post-quantum composite signatures, and support for ML-DSA-87 and P-384, extending the project's cryptography work as classical algorithms come under greater scrutiny.\n\nDeployment and Compatibility Considerations: The post-quantum additions are designed to complement conventional cryptography rather than replace it entirely: hybrid key exchange can preserve protection if one component is later weakened, and it remains distinct from host authentication. Operators upgrading from 10.6 should therefore check key-type and client compatibility before changing deployed defaults, while the removal of compression may affect workflows that previously relied on compressed SSH sessions.\n\nCommunity Concerns: Participants welcomed the end of compression at the SSH layer, with one commenter calling it a violation of separation of concerns and citing its cryptographic drawbacks. Others raised operational questions about nonce reuse and boot-time randomness for ECDSA, and asked whether a smaller, modern-only SSH implementation would offer a more practical alternative for constrained deployments.",
+      "content_zh": "OpenSSH 10.7 发布: OpenSSH 10.7 已发布，项目称这是一个包含异常数量漏洞修复的版本，其中部分修复具有安全影响；在 OpenSSH 10.6 发布后的约 2.5 个月内提交的变更数量超过了 2025 年全年。该版本也是项目针对有限域密码学和 256 位素域椭圆曲线密码学未来不确定性作出的初步回应，并移除了压缩支持；但现有材料不足以确认具体默认算法、密钥协商兼容性或后量子方案的部署细节。\n\nOpenSSH 的安全背景: OpenSSH 是完整实现 SSH 2.0 协议的开源软件，同时提供 SFTP 客户端和服务端功能。项目发布说明还指出，近期收到的大量安全漏洞报告中，有不少来自 AI 模型或 AI 辅助的漏洞发现。\n\n升级与兼容性注意事项: 使用 OpenSSH 的组织应将 10.7 的安全修复纳入升级计划，并检查依赖压缩功能的自动化流程、脚本和互操作配置。涉及密码学或后量子密钥交换的部署还应在测试环境中验证客户端与服务器之间的协商行为，而不能仅依据“后量子增强”的概括性描述假设所有旧客户端都兼容。\n\n社区关注点: 评论者对移除压缩表示欢迎，认为它既改善了分层，也避免了潜在的密码学问题；另一名评论者则围绕 ECDSA nonce 复用、虚拟机随机数源和启动时的 urandom 初始化询问仍需遵循的运维指南。还有人希望找到只支持现代密码和认证协议、且尽量缩小攻击面的 OpenSSH 替代方案。",
+      "original_url": "https://www.openssh.org/releasenotes.html",
+      "score": 8.0,
+      "profile": "tech-news",
+      "source": "hackernews",
+      "tags": [
+        "OpenSSH",
+        "Security",
+        "Cryptography",
+        "Post-quantum cryptography",
+        "Infrastructure"
+      ],
+      "published_at": "2026-12-28T13:41:43Z"
+    },
+    {
+      "title_en": "Ansible Galaxy Registry Compromise Requires Integrity Checks",
+      "title_zh": "Ansible Galaxy 官方注册表遭入侵",
+      "content_en": "Registry Compromised: Ansible’s official Galaxy package registry was compromised in an incident dated December 7, 2026, prompting users and organizations that downloaded collections or roles during the exposure window to verify their installed artifacts. The supplied report does not identify the initial access method or provide a complete list of malicious versions, so a download from the affected period should not automatically be treated as confirmed compromise. Organizations using Galaxy mirrors or caches are included in the recommended verification scope.\n\nRegistry Trust Boundary: This is a software supply-chain incident at the package-distribution layer rather than a disclosed vulnerability in a particular Ansible module. Because the affected trust boundary extends from Galaxy to mirrors, caches, and installed environments, verification must consider both an artifact’s integrity and its provenance.\n\nAudit Affected Collections: Organizations that downloaded collections from Galaxy since December 7, directly or through a mirror or cache, should inventory installed collection versions, paths, sources, and installation dates, then check them against trusted upstream releases. StepSecurity reports that it recovered attacker uploads targeting Galaxy credentials and users’ GitHub OAuth tokens, making credential and token exposure an additional concern requiring review.\n\nCommunity Reaction: One commenter highlighted the practical difficulty of determining which collections and roles are installed, at which versions and paths, and where they came from, and cross-posted a verification procedure to the Ansible forum. Another commenter characterized package-manager repositories as currently among the highest-risk targets, an opinion rather than an independently established conclusion.",
+      "content_zh": "官方注册表遭到入侵: Ansible Galaxy 官方软件包注册表遭到入侵，攻击活动至少可追溯至 12 月 7 日，因此在此之后下载过集合或角色的用户与组织需要检查本地安装包的完整性。现有信息确认的是分发渠道受到影响，具体哪些集合和角色被篡改仍需逐一核验，不能仅凭“已从 Galaxy 下载”认定系统一定遭到入侵。\n\n风险位于软件分发环节: Ansible Galaxy 是 Ansible 生态的官方包注册表，集合和角色通过该渠道分发给自动化环境与基础设施系统。因此，一旦注册表或其中的发布内容被操纵，风险会沿着镜像、缓存和安装流程传播到下游系统，而不只是影响一台服务器。\n\n应排查自 12 月 7 日以来的安装记录: 组织应核对自 2026 年 12 月 7 日以来直接或经镜像、缓存下载的 Ansible 集合与角色，包括已安装版本、来源、路径和安装日期，并重新获取或验证可信副本。外部核查显示，StepSecurity 验证了窗口期内的 1,026 个集合版本，并发现攻击者上传内容试图针对 Galaxy 凭据和用户的 GitHub OAuth 令牌；在完成本地排查前，不应假定相关凭据和令牌仍然安全。\n\n评论者讨论暴露面与自托管: 部分评论者将 AI 带来的新攻击维度类比为飞机突破既有二维防御边界；这是观点性类比，并非对本次事件的独立技术结论。也有评论者借此反思自托管服务是否应减少公网暴露面，反映出用户对软件供应链及服务隔离策略的担忧。",
+      "original_url": "https://lava.security/blog/ansible-galaxy-compromise",
+      "score": 8.0,
+      "profile": "tech-news",
+      "source": "hackernews",
+      "tags": [
+        "Ansible",
+        "Supply Chain Security",
+        "Package Registry",
+        "Open Source"
+      ],
+      "published_at": "2026-12-28T17:00:54Z"
+    },
+    {
+      "title_en": "vime v0.4.0 scales distributed RL training",
+      "title_zh": "vime v0.4.0：跨硬件高性能 RL 训练",
+      "content_en": "Background: Distributed reinforcement-learning training becomes increasingly constrained as rollout clusters, policy models, and generated responses grow: request scheduling can bottleneck, policy-weight transfers consume substantial time, and numerical mismatches or hardware failures can waste long-running jobs. vime v0.4.0 targets these bottlenecks through asynchronous rollout, faster generation, sparse synchronization, diagnostics, and recovery.\n\nSolution: Distributed fully asynchronous rollout spreads scheduling, scoring, and filtering across Ray nodes, while a global scheduler assembles batches from completed sample groups; with PipelineRL retaining request state and KV caches across weight updates, the authors report a 15.15% rollout-time reduction and 19.22% higher end-to-end throughput against a single-worker baseline on Qwen3.5-35B-A3B. Weight-update coordination is separated from transport through vLLM’s Weight Transfer framework, and a bitwise sparse-delta mechanism sends only changed weights and indices; in the authors’ three-update benchmark, average payload fell 99.33% and synchronization time fell 60.2%, although transfers were not packed and sparse/full checkpoints produced identical outputs only in the tested setup. Online training of DSpark and EAGLE3 draft models lets speculation adapt to policy changes, with DSpark reducing mean rollout time from 93.1 to 46.0 seconds and full step time by 1.21× in a 30-round Qwen3-30B-A3B test, while a separate comparison suggests online-updated EAGLE3 drafts generally outperform frozen ones. Weight Checker and fixed-context Trace Replay help locate train–rollout probability mismatches, alongside score centering, request-level abort and resumption, engine restart, and checkpoint rollback. The release also adds native Ascend NPU support, ROCm CI and build support, and fixes for colocated IPC and NIXL loading.\n\nTakeaway: The authors’ central claim is that reliable large-scale RL training depends on coordinating rollout, weight synchronization, speculative decoding, and fault recovery as one system, rather than optimizing each component independently.",
+      "content_zh": "背景: 强化学习训练要求推理引擎持续使用最新策略权重，模型与集群扩大后，请求调度、权重传输和长序列生成逐渐成为端到端瓶颈。vime v0.4.0 因此不只优化吞吐量，还针对训练与推理不一致、节点故障及异构硬件兼容性补强可靠性。\n\n方案: 多节点全异步 rollout 将请求调度、评分和样本过滤分散到 Ray 节点，由全局调度器动态组批，并在 PipelineRL 权重同步期间保留请求状态与 KV cache；在 2×16 Ascend NPU、Qwen3.5-35B-A3B 和 16K token 上限下，作者报告单步 rollout 时间下降 15.15%，有效吞吐提升 19.22%。同步机制接入 vLLM 原生 Weight Transfer，并逐位比较权重分片以仅传输稀疏增量；在 Qwen3-30B-A3B 的三次更新中，平均载荷由 56.87 GiB 降至 0.38 GiB，耗时下降 60.2%，且与完整检查点产生了相同 token、逐 token 概率和结束原因，但稀疏数据目前尚未打包。DSpark 与 EAGLE3 草稿模型可随 RL 策略在线训练；8×GPU、30 轮 GRPO 测试中，DSpark 将 rollout 加速 2.02 倍、完整训练步加速 1.21 倍，EAGLE3 分别达到 1.83 倍和 1.13 倍。系统还加入权重校验、轨迹重放、请求级续跑、引擎重启与检查点回滚，并以统一加速器接口支持 CUDA、Ascend NPU 和 ROCm。\n\n启示: 作者的核心结论是，高效 RL 训练需要把异步执行、低开销权重更新和在线推测解码协同设计，同时用一致性检查与恢复机制守住长时间分布式训练的可靠性。",
+      "original_url": "https://vllm.ai/blog/2026-12-29-vime-v0-4-0",
+      "score": 8.0,
+      "profile": "tech-blog",
+      "source": "rss",
+      "tags": [
+        "reinforcement learning",
+        "distributed training",
+        "speculative decoding",
+        "weight synchronization",
+        "vLLM"
+      ],
+      "published_at": "2026-12-29T00:00:00Z"
+    },
+    {
+      "title_en": "How AI, oil shocks and Fed tightening shaped 2026 markets",
+      "title_zh": "2026年金融市场主要变化",
+      "content_en": "Year-end market review: The S&P 500 rose more than 20% from its March low to a record close before a November correction as investors reassessed AI valuations, oil supply risks and higher interest rates. The Federal Reserve raised rates twice to a 4.00%-4.25% range, while CNBC estimated that Strait of Hormuz shipping traffic fell nearly 96% after the Iran war began.\n\nWhat drove the shift: The Iran war began in late February, and Kevin Warsh became Fed chair in May as inflation remained above the central bank's 2% target, setting the stage for September and December rate hikes.\n\nEffects on markets and consumers: The oil disruption pushed U.S. gasoline from $2.98 a gallon in late February to $3.98 by late March, while Nvidia ended 2026 down 24% and Oracle down more than 38% through Dec. 24.",
+      "content_zh": "摘要: CNBC年末图表回顾显示，标普500指数从3月低点反弹逾20%，于10月6日创下7,818.93点的收盘新高，随后在11月进入修正区间。AI巨头2026年预计合计资本开支约8,000亿美元，霍尔木兹海峡航运量较战争开始时下降近96%，美联储两次加息后将隔夜利率区间升至4.00%—4.25%。\n\n背景: 2026年的市场波动主要源于投资者重新评估AI高投入与估值、伊朗战争造成的能源供应风险，以及通胀持续高于美联储2%目标后政策转向收紧。\n\n影响: 能源供应中断推高美国汽油价格，使其从2月底的每加仑2.98美元升至3月底的3.98美元，圣诞节前虽回落至3.35美元，仍比一年前高50美分；AI企业的债务与支出规模也加剧了投资者对部分科技股估值的担忧。",
+      "original_url": "https://www.cnbc.com/2026/12/28/2026-markets-in-six-charts-sp-500-nvidia-oil-and-the-fed.html",
+      "score": 8.0,
+      "profile": "finance-news",
+      "source": "rss",
+      "tags": [
+        "Federal Reserve policy",
+        "Artificial intelligence investment",
+        "Oil and energy markets",
+        "Stock market review"
+      ],
+      "published_at": "2026-12-28T17:31:11Z"
+    },
+    {
+      "title_en": "Cacti flaw permits unauthenticated admin creation under specific nginx setups",
+      "title_zh": "Cacti nginx 配置漏洞可未授权创建管理员",
+      "content_en": "What Changed: Cacti 1.2.0 through 1.2.31 are listed as vulnerable to a critical flaw that may allow unauthenticated attackers to create permanent administrator accounts when nginx forwards requests to PHP-FPM without first checking whether the requested file exists. The issue has a CVSS 3.1 score of 9.8, and proof-of-concept code is public, but exploitation has been reproduced only in a laboratory and no confirmed attacks have been reported. No formal fix is currently available; the advisory is tracked as GHSA-qpc4-4j9q-wc9g and does not yet have a CVE identifier.\n\nConfiguration Prerequisite: The vulnerable path depends on a specific nginx and PHP-FPM routing arrangement in which nginx does not verify that the requested PHP file exists. This prerequisite limits the issue to deployments with that configuration rather than every Cacti installation.\n\nAction for Operators: Administrators running the affected Cacti versions should inspect their nginx location configuration, restrict access to the relevant PHP paths, add a file-existence check, and set cgi.fix_pathinfo=0 as temporary safeguards. They should also review existing Cacti accounts and SNMP strings for signs of unauthorized access while a formal fix is unavailable.",
+      "content_zh": "漏洞影响与当前状态: Cacti 网络监控工具存在一个高危未授权管理账户创建漏洞：在 nginx 未先确认请求文件是否存在、就直接将请求交给 PHP-FPM 的配置下，未认证攻击者可能创建永久管理员账户。公告称受影响版本为 Cacti 1.2.0 至 1.2.31，CVSS 评分为 9.8，概念验证代码已公开；目前尚无正式修复版本。该问题已在实验室环境中复现，但目前没有确认的攻击事件，也尚未分配 CVE 编号，问题由 GHSA-qpc4-4j9q-wc9g 跟踪。\n\n触发条件: 漏洞利用依赖于 nginx 与 PHP-FPM 的特定请求处理方式：如果 nginx 不先检查目标文件是否存在，便将请求转交 PHP-FPM，攻击者便可能绕过正常的访问控制流程。\n\n管理员应采取的措施: 使用受影响 Cacti 版本且采用相关 nginx/PHP-FPM 配置的组织，应立即限制管理接口的外部访问，在 PHP 位置加入文件存在性检查，或设置 cgi.fix_pathinfo=0，并审查现有管理员账户及 SNMP 字符串。该漏洞仅在特定配置下触发，公告称有三种配置可以阻止攻击，但目前尚无正式补丁；外部资料也将该问题描述为可在无登录状态下创建永久管理员账户的 critical 漏洞。",
+      "original_url": "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html",
       "score": 8.0,
       "profile": "tech-news",
       "source": "telegram",
       "tags": [
-        "AI芯片",
-        "出口管制",
-        "半导体供应链",
-        "云算力",
-        "美国科技政策"
+        "Cacti",
+        "漏洞利用",
+        "nginx",
+        "网络安全",
+        "网络监控"
       ],
-      "published_at": "2026-12-28T01:01:12Z"
+      "published_at": "2026-12-28T13:57:05Z"
     },
     {
-      "title_en": "Agent Sprite Forge Adds Playable Browser Game Generation",
-      "title_zh": "Agent Sprite Forge 扩展至可玩浏览器游戏生成",
-      "content_en": "What Changed: Agent Sprite Forge is a Python-based agent workflow that turns natural-language requests into 2D game assets, including characters, movement effects, and maps, as well as playable browser games. The GitHub repository listed 9,150 total stars and 770 stars gained on the day of the report, but the supplied description does not provide implementation-quality benchmarks, limitations, or evidence of originality.\n\nEarlier Development: The project’s earlier releases focused on generating 2D sprite sheets and maps, including transparent PNG frames and animated GIFs; these releases also described shared collision models and exports for Tiled, Godot, and LDtk. The repository’s showcase says earlier skills were used with Codex to assemble generated assets, structured scene data, and playable prototype wiring, providing the basis for the newer whole-game workflow.\n\nPractical Impact: Users can work from individual sprite assets toward a browser-playable prototype, while external project listings describe the skill as usable with Claude Code, Codex, and Grok and as supporting exports for Godot, Aseprite, or web games. Developers adopting it should verify the required agent runtime and inspect the generated assets, collision data, and game code before relying on the output in a production project.",
-      "content_zh": "概要: 开源 Python 项目 Agent Sprite Forge 新增了从自然语言请求生成完整、可在浏览器中游玩的 2D 游戏工作流，覆盖角色、动作、地图以及原型接线。其定位是一组供编程智能体使用的技能，而非独立的游戏引擎；GitHub 趋势榜快照记录该项目共有 9,150 个 Star，当日新增 770 个。现有说明尚未交代生成质量、实现限制或相较其他游戏美术智能体工具的原创程度。\n\n背景: Agent Sprite Forge 的早期版本侧重生成 2D 精灵表和地图，包括透明 PNG 帧与动画 GIF；项目说明称，早期作品已演示资产生成、结构化场景数据和可玩原型接线。当前描述所称的“完整浏览器游戏”因此是在既有美术生成能力之上扩展出的端到端流程。\n\n影响: 第三方项目页和插件目录显示，Agent Sprite Forge 可用于 Claude Code、Codex 与 Grok，并将精灵集、瓦片地图和像素美术导出到 Godot、Aseprite 或 Web 游戏。开发者因而可以把同一套生成流程接入现有引擎，但这些第三方信息不能证明所有智能体、导出格式或生成结果都经过完整验证，实际接入前仍需检查兼容性与素材质量。",
-      "original_url": "https://github.com/0x0funky/agent-sprite-forge",
+      "title_en": "Moltskin-Browser Targets AI Agents with Isolated Chromium Profiles",
+      "title_zh": "Moltskin-Browser：面向 AI 代理的反检测浏览器",
+      "content_en": "Open-Source Anti-Detect Browser Trending: Moltskin-Browser is an open-source, Python-based anti-detect browser built on patched Chromium, with isolated profiles, proxy support, and a local runtime designed for AI agents such as Claude, GPT/Codex, Antigravity, and MCP. The repository had 1,801 stars at publication, including 532 stars that day, but the supplied listing does not establish a specific release version or provide enough technical evidence to confirm production readiness.\n\nPurpose of Anti-Detect Browsing: An anti-detect browser gives separate browser windows distinct fingerprints, cookies, and proxies so that activity from multiple accounts is less readily linked. The project’s GitHub releases page lists a release dated December 1, 2026, although the available result does not expose its version number or release notes.\n\nIsolated Agent Browser Environments: Developers can give AI-agent workflows separate browser identities and proxy settings instead of relying on a shared browser session; the repository also provides an AI quickstart. Teams considering production use still need to evaluate the Chromium patches, fingerprint behavior, and operational compatibility because the source listing does not provide independent performance or reliability results.",
+      "content_zh": "项目概览: Moltskin-Browser 是一个开源反检测 Chromium 浏览器，目标是为 AI 代理提供隔离的浏览环境。项目基于修补版 Chromium，提供独立浏览器配置文件、代理支持和本地运行时，并宣称支持 Claude、GPT/Codex、Antigravity 与 MCP。GitHub 日榜显示其总星标数为 1,801、当日新增 532，但这些热度数据不能证明项目已经达到生产就绪状态。\n\n技术背景: 反检测浏览器通过为不同窗口分配独立的浏览器指纹、Cookie 和代理，减少网站将多个账号关联到同一用户的可能；Moltskin-Browser 将这一机制与 AI 代理运行时结合。GitHub release 页面显示该项目已有日期为 2026 年 12 月 1 日的发布记录，第三方介绍则将其描述为采用 MIT 许可证的付费反检测浏览器替代方案。\n\n对开发者的影响: 开发者可以让不同 AI 代理任务使用相互隔离的 Chromium 环境，并分别配置代理，从而为 Claude、GPT/Codex、Antigravity 或 MCP 工作流提供独立入口。不过，现有项目资料未给出完整的版本兼容矩阵、性能基准或安全审计结果，因此不能仅凭其热门程度将其视为经过验证的生产级浏览器。",
+      "original_url": "https://github.com/yushui2022/Moltskin-Browser",
       "score": 7.0,
       "profile": "tech-news",
       "source": "github",
       "tags": [
         "AI agents",
-        "game development",
-        "generative art",
-        "Python",
-        "open source"
+        "Chromium",
+        "browser automation",
+        "open source",
+        "fingerprinting"
       ],
-      "published_at": "2026-12-28T02:16:09.104701Z"
+      "published_at": "2026-12-29T04:18:21.151500Z"
     },
     {
-      "title_en": "MinerU trends as a document-to-structure parser",
-      "title_zh": "MinerU 登上 GitHub 日趋势榜：PDF/Office 转 Markdown 解析库",
-      "content_en": "Overview: The GitHub daily trending list included opendatalab/MinerU, a Python library for converting complex PDFs and Office documents into LLM-ready Markdown and JSON. The project had 87,287 stars overall and gained 963 stars that day, indicating strong developer interest. However, the supplied trending-list snapshot does not identify a new release or provide parsing-accuracy benchmarks, architecture details, or compatibility guarantees.\n\nContext: Agentic document pipelines need a bridge between heterogeneous files and machine-readable records rather than relying on raw document text alone. MinerU addresses that conversion layer by producing Markdown or structured JSON suitable for downstream language-model workflows.\n\nPractical Impact: Teams can use MinerU to OCR scanned documents and document images, extract text, tables, formulas, and figures, and retain references to original pages or blocks. MinerU 4.x supports Markdown, structured content, and Middle JSON outputs, while export availability varies by interface, including HTML, DOCX, LaTeX, EPUB, and PDF in selected interfaces; developers should therefore verify format support for their chosen workflow rather than assume every output is universally available.",
-      "content_zh": "概览: Python 开源库 opendatalab/MinerU 出现在 GitHub 日趋势榜，累计 star 数达 87,287，当日新增 963 个。该项目定位为把 PDF 与 Office 文档转换为面向 LLM 与 agentic 工作流的 markdown/JSON。当前证据仅包含星标计数与一句话项目描述，未说明本次上榜是否对应新版本发布，也没有给出解析准确率、架构、基准测试或发布历史，因此其意义主要是关注度上升，而非可验证的能力更新。\n\n背景: MinerU 属于 opendatalab 出品的文档解析工具，面向的是把复杂版式文档转成结构化文本后交给模型处理的流水线环节，即把“文档转 markdown/JSON”作为 RAG 与 agent 流程的前置步骤。与许多同类工具一样，它需要处理扫描件、表格和公式这类并非纯文本流的内容，这正是其描述中强调“complex documents”的原因。\n\n影响: 对需要文档解析的开发者而言，MinerU 4.x 提供 Markdown、结构化内容（Structured Content）或 Middle JSON 等输出，并可按所选接口导出 HTML、DOCX、LaTeX、EPUB 与 PDF；其能力还包括对扫描件和文档图像做 OCR，以及提取文本、表格、公式和图形，长文档可分段读取并回溯引用原始页或内容块。因此实际接入时应核对所选接口对应的输出格式，避免下游管线与导出格式不匹配；同时本次上榜的证据并未提供准确率或基准数据，不能仅凭星标热度判断其相对现有方案的优劣。",
+      "title_en": "MinerU draws attention for LLM-ready document conversion",
+      "title_zh": "MinerU 登上 GitHub 日趋势榜",
+      "content_en": "What changed: MinerU appeared on GitHub's daily trending repository list as an open-source Python tool that converts complex PDFs and Office documents into Markdown or JSON for agentic workflows. The repository had 88,514 stars overall and gained 1,071 stars that day, although the supplied source does not provide detailed release information or independently measured adoption data.\n\nWhy document conversion matters: LLM-oriented document workflows often require source files to be normalized into structured text before retrieval or processing. MinerU targets this preprocessing step by producing Markdown and JSON rather than requiring agents to work directly with complex document layouts.\n\nSupported document capabilities: According to the project documentation and an external project record, MinerU can parse PDF, image, DOCX, PPTX, and XLSX files; run OCR on scans; and extract text, tables, formulas, and figures into Markdown or structured JSON. Developers can therefore place a dedicated parsing and OCR layer ahead of downstream retrieval or agent workflows, with outputs that retain citations to the original page or document block.",
+      "content_zh": "文档解析工具获得大量关注: 在 2026 年 12 月 29 日的 GitHub 日趋势榜中，OpenDataLab 的 Python 仓库 MinerU 累计获得 88,514 个 stars，当日新增 1,071 个。该项目面向智能体工作流，将 PDF、Office 文档等复杂内容转换为适合大模型处理的 Markdown 或 JSON。此次上榜反映的是仓库热度，未涉及具体版本发布或新增功能。\n\n面向智能体的文档预处理: 检索增强生成和文档智能体通常需要先从非结构化文件中提取文本及版面信息，再转换为结构化表示。MinerU 所处的环节就是这一预处理层，处理结果可供后续检索、推理或工具调用使用。\n\n扩展文档解析与引用能力: MinerU 可处理 PDF、图片、DOCX、PPTX 和 XLSX，并通过 OCR 识别扫描件与文档图像，输出 Markdown 或结构化 JSON，同时提取文本、表格、公式和图形并保留原页或内容块引用。开发团队可据此将复杂文档接入检索或智能体流程，但实际采用前仍应针对目标文档类型验证解析与引用准确性。",
       "original_url": "https://github.com/opendatalab/MinerU",
       "score": 7.0,
       "profile": "tech-news",
       "source": "github",
       "tags": [
         "document-parsing",
-        "llm-tooling",
+        "LLM",
+        "agentic-workflows",
         "open-source",
-        "python",
-        "pdf-to-markdown"
+        "python"
       ],
-      "published_at": "2026-12-28T02:16:09.105919Z"
+      "published_at": "2026-12-29T04:18:21.152055Z"
     },
     {
-      "title_en": "NVIDIA Warp Gains 230 GitHub Stars in a Day",
-      "title_zh": "NVIDIA Warp 登上 GitHub 日趋势榜",
-      "content_en": "Strong Daily Repository Interest: NVIDIA/warp was listed as a trending GitHub repository with 230 stars gained in the day and 8,123 stars in total. The source reports repository popularity rather than a new release, feature, benchmark, or independently measured performance improvement.\n\nHow NVIDIA Warp Works: Warp takes regular Python functions and just-in-time compiles them into kernel code that can execute on either a CPU or GPU. It also provides primitives for physics simulation, robotics, geometry processing, and related workloads.\n\nOne Python Workflow for CPU or GPU: Developers can target either CPUs or GPUs from a regular Python-function workflow and use Warp's built-in primitives for simulation workloads. The supplied material does not establish specific hardware compatibility, measured speedups, or details of a newly shipped capability.",
-      "content_zh": "趋势榜表现: GitHub 日趋势榜显示，NVIDIA/warp 当日新增 230 个星标，累计达到 8,123 个星标。该条目反映的是项目热度，并非新版本发布或性能突破；现有信息没有提供版本号、功能变更或兼容性数据。\n\n项目定位: Warp 是 NVIDIA 面向 GPU 加速模拟、机器人和机器学习的 Python 框架。它使用即时编译将常规 Python 函数转换为可在 CPU 或 GPU 上运行的核代码，并提供物理模拟、机器人和几何处理等基础组件。\n\n对开发者的意义: 开发者可以将常规 Python 函数接入 CPU 或 GPU 执行路径，而不必先改写为其他内核开发语言。由于本次上榜信息没有附带基准测试或兼容性说明，实际加速幅度及目标平台支持情况仍需结合项目文档和本地测试确认。",
-      "original_url": "https://github.com/NVIDIA/warp",
-      "score": 7.0,
-      "profile": "tech-news",
-      "source": "github",
-      "tags": [
-        "GPU Computing",
-        "Machine Learning",
-        "Robotics",
-        "Simulation",
-        "Python"
-      ],
-      "published_at": "2026-12-28T02:16:09.108001Z"
-    },
-    {
-      "title_en": "Reduced-Round SHA-512 Collision Attacks Reach 38 Rounds at 2^53.58 Cost",
-      "title_zh": "SHA-512 约简轮碰撞攻击新进展：达到 38 轮",
-      "content_en": "What the paper claims: A preprint posted on IACR's ePrint archive (2026/3595) presents improved collision attacks on heavily reduced-round SHA-512, reaching 38 rounds of the function's 80 rounds at a reported cost of 2^53.58 operations, roughly 1,479 V100 GPU-hours, according to discussion of the work. One commenter summarizing the results states that the reachable round count rose from 28 rounds in 2024 to 38 rounds, and that the cost of a 38-round collision fell from 2^99 to 2^53.58 within the past year. The paper does not break full SHA-512, and a commenter reporting the paper's conclusion says the same methods extend to SHA-256 at 38–39 rounds, which is only about half of SHA-256's 64 rounds. Terminology is also unsettled in the discussion: the source material refers to 38 \"steps\" while commenters note that the full SHA-512 compression function has 80 rounds, leaving open whether the counts are directly comparable.\n\nContext on SHA-2 cryptanalysis: SHA-256 and SHA-512 are the SHA-2 family of hash functions, designed around 2000 and unbroken in full form to date, unlike MD5 and SHA-1, which were broken within roughly a decade of their publication, as one commenter in the discussion notes. Collision resistance for SHA-2 has therefore been attacked only in weakened, reduced-round variants, and this work continues that line rather than introducing a full attack.\n\nPractical implications: The result affects only reduced-round SHA-512 and SHA-256 variants; deployments using the standard 80-round SHA-512 or 64-round SHA-512/256 are not directly threatened by this work. The practical reading is that the security margin of SHA-2 continues to narrow at the low end — collision-finding for weakened versions has moved from 28 to 38 rounds at a cost drop of roughly 2^45 in work — so protocols or constructions that deliberately use truncated-round SHA-2 variants should be re-checked against the latest round counts before relying on them.\n\nReaction in the comments: Commenters largely caution against reading the title as a new full break of a fundamental hash function, one noting that SHA-512 has 80 rounds and that this is an attack on a very weakened version of SHA-2. The discussion is not unanimous on how far reduced-round attacks already reach: one commenter asserts that known collision attacks for SHA-512 already extend to 57 rounds, which would place the 38-round result well short of the best prior state of the art, while another argues that the steady two-year improvement in round count and cost shows cryptanalysis accelerating and favors larger security margins over outdated 40-year-old assumptions. A commenter also asks why the paper uses \"steps\" rather than the \"rounds\" used elsewhere in cryptography, an ambiguity that was not resolved in the thread.",
-      "content_zh": "约简轮碰撞攻击推进至 38 轮: 一篇新的密码分析论文（IACR eprint 2026/3595）改进了针对 SHA-512 约简轮版本的碰撞攻击，把可达轮数推进到 38 步，并显著降低了计算代价。需要说明的是，SHA-512 完整版本共 80 轮，该工作并未给出针对完整哈希函数的实际攻击，因此不能视为 SHA-512 被攻破。论文还声称其方法可延伸到约简轮数的 SHA-256（约 38–39 轮）。\n\n背景：约简轮攻击衡量的是 SHA-2 的安全余量: 在哈希函数的密码分析中，攻击者通常只针对削减了轮数的“约简版本”寻找碰撞，以此评估完整算法距离可被攻破还有多远，这已成为评估 SHA-2 安全余量的常用做法。SHA-512 自 2001 年发布以来，其完整版本尚未出现实用的碰撞攻击，此前针对约简轮版本的结果包括 2024 年可达的 28 轮量级攻击。\n\n影响：对现有 SHA-512 部署无直接影响: 由于该结果只覆盖 80 轮中的 38 轮，使用 SHA-512 签名与证书链的现有部署没有可操作的迁移或兼容性需求；其现实价值主要在于为新哈希函数与协议设计提供约简轮攻击的评估基线，以及提示 SHA-2 的安全余量正在被逐年压缩。\n\n社区讨论：进展速度与“是否被攻破”的区分: 有评论者认为这一进展主要体现在速度上：其称约简轮碰撞攻击在两年内从 28 步推进到 38 步，找到 38 步碰撞的代价在一年内从 2^99 降至 2^53.58（约 1,479 V100 小时），并据此认为“AI 正在明显加快攻击改进”，主张选择内部状态与安全参数更大的方案。也有评论者强调，SHA-512 共 80 轮，这些攻击与实用攻击相距甚远，不能等同于“AI 又攻破了一个基础算法”；另有评论者指出此前已有可达 57 轮的 SHA-512 攻击结果，因而 38 轮并非记录本身（这些说法属于评论者观点，未在本文中得到独立验证）。还有评论者对“step”与密码学中更常用的“round”术语差异提出疑问。",
-      "original_url": "https://eprint.iacr.org/2026/3595",
+      "title_en": "Starlink User-Terminal Research and Same-Day Patch",
+      "title_zh": "Starlink 用户终端黑客研究：漏洞据称当日修复",
+      "content_en": "What Changed: A 40c3 presentation presents research into vulnerabilities in the Starlink User Terminal, including one vulnerability that SpaceX reportedly patched on the same calendar day it was reported. The supplied abstract does not identify the affected firmware versions, provide technical vulnerability details, or establish independent validation of the researchers’ findings.\n\nStarlink’s Ground-Level Entry Point: The Starlink User Terminal, commonly called the Dish, serves as the entry point between a customer’s local network and SpaceX’s satellite constellation. The terminal uses protections including Secure Boot with signed firmware to prevent unauthorized software from loading, making its embedded software and update mechanisms important security boundaries.\n\nExploitation Requires Local Access: The reported exploitation path required direct network access to the terminal through Ethernet or a supplied router operating in bypass mode. For defenders, router bypass-mode configuration and network isolation are therefore relevant when assessing exposure, although the supplied material does not identify vulnerable firmware versions or whether deployed terminals remain affected.\n\nDisclosure and Vendor Response: Commenters praised SpaceX’s reported same-day remediation and described additional work involving PAC, MDWE, and seccomp, while another commenter questioned why the researchers informed SpaceX rather than Ukrainian defenders. These are community reports and opinions rather than independently verified details in the supplied source.",
+      "content_zh": "研究与修复: 2026 年 40c3 大会的一场演讲介绍了针对 Starlink 用户终端的安全研究，其中包括一个据称在报告当天就由 SpaceX 修复的漏洞。现有摘要没有披露漏洞编号、具体技术细节或受影响版本，因此目前无法判断其影响范围，也不能据此确认该研究是否已导致终端安全机制发生可验证的改变。\n\n用户终端的安全背景: Starlink 用户终端通常被称为 Dish，是卫星互联网接入的入口设备。相关大会资料显示，SpaceX 为其部署了包括签名固件安全启动在内的多层防护，用于阻止未经授权的软件加载；本次研究正是在这一嵌入式设备安全背景下展开。\n\n利用条件与实际影响: 据相关技术简报，攻击利用需要直接接入 Starlink 用户终端的网络，例如通过以太网连接，或让随附路由器进入 bypass 模式，因此并非所有远程互联网用户都能直接利用。利用所需的网络接入条件限制了其现实影响范围，但研究人员仍可通过物理或本地网络访问评估终端固件和通信安全。\n\n社区对响应速度的评价: 多位评论者强调 SpaceX 在收到报告的同一天修复了 TFTP 守护进程，并提到公司支付了 10 万美元奖励、将两名学生带到 Redmond 以协助加强包括 PAC、MDWE 和 seccomp 在内的防护机制；他们据此认为其响应速度和投入优于许多物联网及路由器厂商。另有评论者质疑研究者为何向 SpaceX 而非乌克兰方面通报，这属于社区观点，不能由现有资料独立证实。",
+      "original_url": "https://events.ccc.de/congress/2026/hub/en/event/40c3-3336-a-spacex-odyssey-hacking-the-starlink-user-terminal/",
       "score": 7.0,
       "profile": "tech-news",
       "source": "hackernews",
       "tags": [
-        "cryptography",
-        "SHA-512",
-        "collision attacks",
-        "hash functions",
-        "cryptanalysis"
+        "cybersecurity",
+        "embedded-systems",
+        "satellite-networking",
+        "responsible-disclosure",
+        "SpaceX"
       ],
-      "published_at": "2026-12-27T11:10:56Z"
+      "published_at": "2026-12-28T13:07:00Z"
     },
     {
-      "title_en": "Nvidia AI chips now use an estimated 6–9% of global EUV capacity",
-      "title_zh": "英伟达AI芯片占用全球EUV产能6%–9%",
-      "content_en": "AI chips take a growing share of EUV output: Epoch AI estimates that Nvidia AI chips consumed 6–9% of global extreme-ultraviolet lithography capacity in 2026, compared with about 1% in 2023. This is an estimate rather than a disclosed production figure, and the supplied material does not include enough methodology to assess the precision of the range.\n\nHow the estimate was produced: EUV lithography is the advanced process used to print very small features on leading-edge semiconductor dies. Epoch AI’s published analysis describes a 20,000-draw Monte Carlo model combining estimated per-chip exposure with sales estimates, explaining how it produced the 6–9% range from about 1% in 2023.\n\nCapacity planning faces additional bottlenecks: Organizations scaling AI hardware should account for constrained leading-edge manufacturing rather than treating available Nvidia chip supply as unlimited. Epoch AI’s earlier component analysis documented advanced-packaging constraints in late 2024 followed by HBM bottlenecks through 2025, while the new estimate indicates that EUV capacity has also become a material constraint.\n\nReaders focus on concentration and HBM: Commenters described reliance on Dutch EUV manufacturing as a concentrated vulnerability and questioned how much of the remaining capacity supports CPUs, GPUs, and other uses. One commenter also argued that HBM production dominated roughly half of EUV capacity, but that figure was not independently established in the supplied discussion.",
-      "content_zh": "EUV产能占比快速上升: Epoch AI估算，英伟达的AI芯片在2026年消耗了全球EUV光刻产能的6%–9%，而2023年约为1%。这一区间来自结合芯片EUV曝光量与估算销量的2万次蒙特卡洛抽样，具体结果为5.8%–8.9%；由于所给材料未展示底层方法，这些数字应视为模型估计，而非经独立核实的产能测量。\n\nEUV是先进制程关键环节: 极紫外（EUV）光刻是制造先进逻辑芯片和HBM等器件的关键工艺，其可用产能因设备数量有限而成为供应链约束。Epoch AI此前估计英伟达相关芯片占全球EUV产能约1%，本次最新估算将2026年的占比提高至6%–9%。\n\n采购方需同时关注多重瓶颈: AI芯片需求正在直接占用有限的EUV产能，而Epoch AI此前还记录了先进封装在2024年末、HBM在2025年对AI芯片生产的约束。采购方和云服务商评估供应能力时，除芯片本身外，还应同时核查EUV晶圆产能、HBM供应和先进封装进度。\n\n评论者质疑供应集中与用途: 有评论者将EUV供应的高度集中视为脆弱点，认为单一荷兰设备企业可能成为影响AI芯片供给的瓶颈；另有人估计HBM已占EUV产能约50%。其他评论者则追问剩余约91%的产能用途，并猜测其主要流向CPU、GPU和比特币矿机，但这些用途判断属于讨论中的推测。",
-      "original_url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
+      "title_en": "Day-0 MAGI-2 Support in vLLM-Omni",
+      "title_zh": "MAGI-2 在 vLLM-Omni 的首日支持",
+      "content_en": "Background: Sand.ai's MAGI-2 is a 482.26B-parameter diffusion transformer (36 MoE layers between dense layers) that denoises video and stereo audio jointly in one 40-layer sequence, with 16 routing heads each choosing top-8 of 256 experts per token. Serving it at 720p/25fps means ~226,800 video tokens per request, so the authors needed multi-GPU MoE sharding, quantized routed experts, and attention that does not score every video-token pair.\n\nSolution: The team shards experts by routing head: under eight-way Ulysses each worker owns two heads and all 512 of their experts, selecting and reducing outputs locally, while activations are exchanged as one 512-wide vector per head per token ([T/8,16,512] to [T,2,512] and back). FlashInfer groups rows by expert to reuse weights; NVFP4 routed experts cut peak memory from 173.42 to 89.41 GiB on eight B300s with generation time essentially unchanged (113.36 to 111.58 s), at the cost of higher RGB MAE (7.23 vs 1.44) — though each config was timed only once. Sol-Attn approximates distant key blocks with mean keys and value sums, keeping audio/text/reference blocks dense, giving 3.3–3.55× over dense FlashAttention-2 at ~94k–227k tokens, but it also caused 6.25% of layer-offload prefetches to miss their deadline on H100, cutting 10-second server time from 263.30 to 141.90 s while 22 resident layers instead of 8 reduced per-step weight traffic 43.6%. The authors also describe DLO offload, HSDP, Cache-DiT, LoRA, editing masks, and an Ascend 950 path via MindIE-SD's RainFusion/EagleQBSA and fused multi-head MoE.\n\nTakeaway: The post argues that head-sharded MoE routing plus quantized experts and block-sparse attention make a 482B joint video-audio diffusion model servable on multi-GPU stacks, but it is candid that most numbers come from single timed runs, pre-release weights, no audio or lip-sync scoring, and GPU-count changes that confound the latency comparisons.",
+      "content_zh": "背景: MAGI-2 是一款 482.26B 参数的联合视频与立体声音频扩散模型，其中 36 层采用 MHL MoE；每层有 16 个路由头、每头 256 个专家且每 token 激活 8 个，使多卡部署同时面临专家放置、海量通信、显存占用和稠密注意力成本。\n\n方案: vLLM-Omni 按路由头切分专家，并复用 Ulysses 通信组：八卡下每卡拥有两个头及其 512 个专家，在专家选择前交换激活、归约后再交换结果，从而将每个头的双向载荷限制为每 token 一个 512 维向量。其 FlashInfer 路径支持 BF16、MXFP8 和 NVFP4 路由专家；作者的单次 B300 测试中，NVFP4 将峰值显存从 173.42 GiB 降至 89.41 GiB，生成时间仅从 113.36 秒变为 111.58 秒，但 RGB 平均绝对误差升至 7.23，且未评估音质或唇同步。Sol-Attn 用块摘要近似大部分视频注意力，同时保留音频、文本和参考块为稠密计算，RTX 算子测试随序列增长达到约 3.3–3.55 倍加速；不过 B300 端到端视频测试仍使用稠密注意力。分层卸载则通过预取把传输与计算重叠：H100 上 Sol-Attn 将四秒和十秒请求的服务时间分别从 62.16 秒降至 39.81 秒、从 263.30 秒降至 141.90 秒，但四秒场景仍有 6.25% 的预取未及时完成。\n\n启示: 作者的结论是，面向超大 MoE 扩散模型的服务优化必须联合路由布局、低精度专家、稀疏注意力与权重驻留，而不能只优化某一个内核。证据仍偏初步：部分配置只计时一次、部分轨迹仅剖析三步，使用的是预发布权重，四卡与八卡比较也未隔离 GPU 数量变化，因此这些结果更接近工程可行性与权衡说明，而非稳定的端到端收益结论。",
+      "original_url": "https://vllm.ai/blog/2026-12-29-magi2-day0",
+      "score": 7.0,
+      "profile": "tech-blog",
+      "source": "rss",
+      "tags": [
+        "MoE inference serving",
+        "diffusion transformers",
+        "GPU quantization",
+        "multi-GPU parallelism",
+        "vLLM-Omni"
+      ],
+      "published_at": "2026-12-29T00:00:00Z"
+    },
+    {
+      "title_en": "Windows Trojan Targets AI Development Environments",
+      "title_zh": "Windows木马窃取AI凭据并盗用算力",
+      "content_en": "Malware Steals Credentials and Hijacks Computing Resources: Researchers in China reported identifying a Windows trojan that targets AI development environments, persisting as a disguised system service and using delayed sleep and anti-debugging techniques to evade detection. The malware can run seven mining programs for more than 30 cryptocurrencies while stealing saved credentials from Claude Code, Cursor IDE, Telegram, Discord, and 18 browsers, potentially exposing both AI-tool access and other sensitive sessions.\n\nWhy AI Development Machines Are Valuable Targets: AI development workstations commonly combine reusable API credentials with CPU and GPU capacity, so malware that targets both can create two distinct risks: account compromise and unauthorized computation. Technical coverage of the reported malware says it adjusts its mining load according to GPU temperature and available computing resources, with cited programs supporting coins including Kaspa, Conflux, Ergo, Flux, and Ravencoin.\n\nDevelopers May Need to Revoke Exposed Credentials: Windows users who develop with tools such as Claude Code or Cursor should assume that credentials stored by the affected applications may be compromised and revoke or rotate them, particularly after using an infected machine; organizations should also check for unauthorized mining processes and abnormal CPU or GPU usage.",
+      "content_zh": "恶意程序针对AI开发环境: 中国国家计算机病毒应急处理中心等机构称，境内发现一款针对 Windows 人工智能开发环境的木马，可伪装成系统服务长期驻留，并利用延时休眠、反调试等手段规避检测。该程序能够运行7款挖矿程序、挖掘30余种加密货币，盗用受害者CPU和GPU算力；同时窃取Claude Code、Cursor IDE、Telegram、Discord及18款浏览器保存的登录凭据。\n\n挖矿范围与资源控制: 外部报道援引技术报告称，该木马支持的加密货币包括Kaspa（KAS）、Conflux（CFX）、Ergo（ERG）、Flux（FLUX）和Ravencoin（RVN），并可依据GPU温度及可用计算资源调节负载，以兼顾挖矿收益与隐蔽性。\n\n开发环境面临多重风险: 使用受感染Windows设备开发AI应用的开发者可能同时面临凭据泄露、账户遭盗用和算力被非法占用的问题，源代码、商业数据及聊天记录也可能因保存的密码被窃而暴露。开发者应检查AI编程助手、即时通信软件和浏览器中的登录凭据，并在确认清除恶意程序后更换可能已泄露的密码。",
+      "original_url": "https://www.chinanews.com.cn/gn/2026/12-28/10755870.shtml",
       "score": 7.0,
       "profile": "tech-news",
-      "source": "hackernews",
-      "tags": [
-        "AI hardware",
-        "semiconductor supply chains",
-        "EUV lithography",
-        "Nvidia",
-        "high-bandwidth memory"
-      ],
-      "published_at": "2026-12-27T13:29:24Z"
-    },
-    {
-      "title_en": "Asahi Linux Progress Report 7.4",
-      "title_zh": "Asahi Linux 发布 Linux 7.4 进度报告",
-      "content_en": "Hardware Support Progress: The Asahi Linux project published Progress Report 7.4, documenting continued work on supporting Apple hardware. The report included detailed reverse-engineering notes about Apple trackpad hardware and the Taptic Engine, although the supplied excerpt does not establish the report’s full scope or identify specific newly shipped milestones.\n\nApple Silicon Hardware Support: Asahi Linux is an effort to run Linux on Apple Silicon Macs, where support depends on drivers and reverse engineering of device-specific hardware behavior. Progress Report 7.4 continues this hardware-focused documentation, including work on trackpad mechanisms and sample-rate handling.\n\nCommunity Reactions: Commenters praised the project’s technical depth, particularly the sections covering the Taptic Engine, trackpad internals, and sample-rate behavior. One user preferred Asahi Linux to Aurora OS for NixOS on an M1 Pro, while another said they would delay installation until Touch ID is supported; broader comparisons with other Linux-on-Apple-Silicon projects remained an open question.",
-      "content_zh": "摘要: Asahi Linux 发布题为“Progress Linux 7.4”的进度报告，继续记录其对 Apple 硬件，尤其是 Apple Silicon 设备的 Linux 支持工作。现有材料显示，报告深入拆解了触控板与 Taptic Engine 等硬件，包括通过电磁感应驱动微型配重以及精确控制振动波前的工作原理，但未提供足以确认具体内核功能、目标设备或完成状态的信息。因此，这是一份持续开发的技术进展报告，不能据此视为 Linux 7.4 适配已经完成或面向所有受支持机型发布。\n\n背景: Asahi Linux 的核心工作是让 Linux 原生支持 Apple Silicon Mac，这通常需要逆向分析触控板、振动引擎及其他缺少公开规范或现成驱动支持的硬件组件。报告中的硬件原理与采样率分析，体现了这类支持工作的主要难点：既要理解设备内部机制，也要将其转化为可用的 Linux 驱动。\n\n社区讨论: 多名评论者特别赞赏报告对触控板和 Taptic Engine 的技术拆解，认为其信息密度和逆向分析深度罕见；一位使用 NixOS 和 M1 Pro 的用户偏好 Asahi Linux，但表示会等到 Touch ID 得到支持后再安装。讨论中也有人询问其他 Linux on ARM Mac 项目的现状，不过现有评论没有给出足以判断这些方案优劣的完整证据。",
-      "original_url": "https://asahilinux.org/2026/12/progress-report-7-4/",
-      "score": 7.0,
-      "profile": "tech-news",
-      "source": "hackernews",
-      "tags": [
-        "Asahi Linux",
-        "Apple Silicon",
-        "Linux hardware support",
-        "Taptic Engine"
-      ],
-      "published_at": "2026-12-27T10:13:54Z"
-    },
-    {
-      "title_en": "dav1d 1.6.0 Concorde improves multithreaded AV1 decoding",
-      "title_zh": "dav1d 1.6.0 Concorde：优化多线程 AV1 解码调度",
-      "content_en": "What changed: dav1d 1.6.0, codenamed “Concorde,” is an open-source AV1 decoder release centered on performance improvements to multithreaded task scheduling. It is an incremental optimization of existing AV1 decoding rather than an announcement of a new codec or major feature set.\n\nDecoder scheduling context: The release redesigns dav1d’s task scheduler to reduce lock contention and thread-synchronization overhead, including mostly lock-free coordination and explicit memory ordering for progress tracking. A contemporaneous report claims up to 40% faster AV1 decoding with 64 threads and 6–17% lower memory use, although those figures are not independently verified by the available material.\n\nIntegration impact: FFmpeg-linked applications must include dav1d 1.6.0 to receive the new scheduler; MPlayer had already enabled dav1d for AV1 decoding through an FFmpeg snapshot in 2019, illustrating an established integration path.\n\nCommunity discussion: JoelJacobson said dav1d 1.5.5 awakened another thread whenever a worker took a task, often leaving that thread to find no available work and return to sleep. They compared the wasted context switching to problems around PostgreSQL’s pre-19 LISTEN/NOTIFY implementation, focusing attention on the practical value of reducing unnecessary wakeups.",
-      "content_zh": "dav1d 1.6.0 聚焦解码性能: 开源 AV1 解码器 dav1d 发布 1.6.0“Concorde”，主要改进集中在性能优化和多线程任务调度。其技术说明重点介绍了降低解码器并发处理开销的新调度机制。\n\n调度器重设计是核心变化: dav1d 1.6.0“Concorde”重新设计了任务调度器，以减少线程同步开销和锁竞争，并通过显式内存顺序安全地更新和读取解码进度信息。相关资料称，在64线程场景下，AV1 解码速度最高可提升约40%，同时内存使用降低约6%至17%；这些数字属于发布方或相关报道中的性能数据，实际效果取决于硬件和测试条件。\n\n集成方可通过更新获得调度收益: 对使用 dav1d 的播放器、媒体应用和发行版而言，集成 1.6.0 后可能减少多线程 AV1 解码中的线程唤醒、锁竞争与额外内存开销；实际收益需要结合目标硬件进行验证。FFmpeg 的 AV1 解码路径此前已使用 dav1d，因此采用该解码器的构建通常需要随 FFmpeg 或系统组件更新，才能获得新版本改进。\n\n社区关注唤醒开销与极限优化: 评论者 JoelJacobson 将旧版调度器频繁唤醒线程、随后发现没有任务可做的现象，与 PostgreSQL 19 之前 LISTEN/NOTIFY 的上下文切换问题作类比；另一位评论者则询问，距离“理论最高”解码速度还有多远。也有观点认为，dav1d 的持续优化体现了 FFmpeg 生态对高质量 AV1 解码的重视，但这些属于社区看法，不能替代独立性能测量。",
-      "original_url": "https://jbkempf.com/blog/2026/dav1d-1.6.0/",
-      "score": 7.0,
-      "profile": "tech-news",
-      "source": "hackernews",
-      "tags": [
-        "AV1",
-        "dav1d",
-        "video codecs",
-        "performance optimization",
-        "open source"
-      ],
-      "published_at": "2026-12-27T06:48:48Z"
-    },
-    {
-      "title_en": "China’s industrial profits rose 14.8% in the first 11 months of 2026",
-      "title_zh": "中国前11月规上工业企业利润增长14.8%，电子行业利润翻倍",
-      "content_en": "Summary: China’s industrial enterprises recorded a 14.8% year-on-year increase in profits in the first 11 months of 2026, with total profits reaching 7.45 trillion yuan; electronics manufacturers’ profits more than doubled, rising 103.1%, while growth slowed to 4.9% in November alone.\n\nBackground: The statistics cover industrial enterprises above designated size, defined as businesses with annual main-business revenue of at least 20 million yuan.\n\nImpact: Electronics was a major contributor: the National Bureau of Statistics said the industry pulled overall industrial profit growth up by 10.0 percentage points as demand for AI-related chips, smart terminals and automated manufacturing increased.",
-      "content_zh": "核心数据: 国家统计局12月27日发布数据：2026年前11个月，全国规模以上工业企业利润总额约7.45万亿元，同比增长14.8%，其中电子设备制造商利润同比激增103.1%；11月单月工业企业利润同比增速则降至4.9%。\n\n背景: 此前1—7月规上工业企业利润同比增长17.6%，11月规模以上工业增加值同比增长4.6%（统计范围为年主营业务收入2000万元及以上的工业企业），说明年内整体增速呈回落态势。\n\n影响: 国家统计局工业司解读称，1—11月电子行业利润同比增长约1倍，拉动全部规模以上工业企业利润增长10.0个百分点，是整体利润较快增长的主要来源。",
-      "original_url": "https://www.peopleapp.com/column/30053859878-500007847075",
-      "score": 7.0,
-      "profile": "finance-news",
       "source": "telegram",
       "tags": [
-        "中国工业企业",
-        "企业利润",
-        "电子设备",
-        "国家统计局"
+        "AI security",
+        "malware",
+        "credential theft",
+        "cryptomining",
+        "developer tools"
       ],
-      "published_at": "2026-12-27T04:27:59Z"
+      "published_at": "2026-12-28T06:00:04Z"
+    },
+    {
+      "title_en": "China’s First AI Law Draft Receives Initial Review",
+      "title_zh": "中国首部人工智能法草案首次审议",
+      "content_en": "Draft AI Law Enters Initial Review: China’s first comprehensive Artificial Intelligence Law draft was submitted for initial review by the 26th meeting of the 14th National People’s Congress Standing Committee on December 28, 2026. The 81-article, six-chapter proposal covers AI development, governance, and international cooperation while leaving room for sector-specific application rules. It calls for coordinated development and safety management, lifecycle-wide risk controls, graded and categorized oversight, and legal liability for failure to meet safety obligations; the draft has not yet been enacted.\n\nA Framework Rather Than Final Rules: The proposal is at the initial-review stage, so its broad governance framework does not yet constitute a final, operational legal regime. Although it introduces risk-prevention duties and potential penalties, detailed implementation requirements would need to be established before organizations can determine their precise compliance obligations.\n\nCompliance Planning Will Need to Adapt: AI developers, deployers, and sector regulators may need to prepare for risk classification, lifecycle safety controls, and potentially differentiated oversight under the draft framework. However, the proposal’s allowance for dynamic regulation and sector-specific rules means that its practical compliance burden and implementation timing cannot yet be determined from the draft alone.",
+      "content_zh": "草案进入初次审议: 《中华人民共和国人工智能法（草案）》于12月28日提请十四届全国人大常委会第二十六次会议初次审议，共6章81条，覆盖人工智能发展、治理和国际合作，并为行业应用预留制度空间。草案提出统筹发展与安全，要求建立协调机制、覆盖全生命周期的安全风险防治体系，以及分级分类、动态适应的监管机制，同时规定未履行安全义务并造成安全风险或严重后果等行为的法律责任；目前该草案尚未正式通过。\n\n从治理原则转向专门立法: 此次草案把人工智能发展、安全治理、行业应用和国际合作纳入统一法律框架，并以分级分类监管应对不同技术及应用的风险。草案提出的法律责任和全生命周期风险防治机制，是后续研发、部署和行业监管需要衔接的核心制度安排。\n\n企业需关注配套规则与合规要求: AI研发和部署主体目前尚不需依据该草案直接履行已生效的法定义务，但应跟踪后续审议文本及行业配套规则，尤其是安全义务、分级分类标准和责任认定。相关审议信息也显示，草案确为6章81条，现阶段仍处于初次审议阶段。",
+      "original_url": "https://www.news.cn/politics/20261228/cecb266678354c819fd48d442d3c0a62/c.html",
+      "score": 7.0,
+      "profile": "tech-news",
+      "source": "telegram",
+      "tags": [
+        "人工智能立法",
+        "AI治理",
+        "监管政策",
+        "中国科技政策"
+      ],
+      "published_at": "2026-12-28T08:18:10Z"
     }
   ]
 }
