@@ -1,223 +1,275 @@
 {
-  "generated_at": "2026-12-30T03:03:55.501783+00:00",
-  "run_id": "run-20261230T025152Z-10a2e087",
+  "generated_at": "2026-12-31T03:07:47.838946+00:00",
+  "run_id": "run-20261231T025217Z-fc7ff59c",
   "stage": "enriched",
   "items": [
     {
-      "title_en": "26-Year-Old glibc Flaw Reportedly Enables Local Root Escalation",
-      "title_zh": "glibc 26 年本地提权漏洞可获 root 权限",
-      "content_en": "What Changed: Wakefield reports a 26-year-old glibc vulnerability that could allow a local attacker to escalate privileges to root without a password. The published material does not establish which glibc versions are affected, whether a patch is available, or whether the exploit works across real-world deployments.\n\nWhy It Matters: Local privilege escalation is relevant when an unprivileged user can turn access to an already-running program into higher operating-system privileges. In this case, the reported behavior involves the foundational C library used across Linux systems, but the supplied material does not provide enough technical detail to independently assess the exploit’s scope.\n\nSecurity Impact: The supporting research identifies the issue as CVE-2026-136270 and describes a format-string injection dating to around 2000, reportedly exploitable through setuid programs on Ubuntu and Debian. It cites a reproduction involving Debian 12 with LANGUAGE=de and OUTPUT_CHARSET=UTF-7, and recommends that security teams determine whether their systems are exposed and apply any available glibc updates promptly.\n\nCommunity Discussion: Commenters focused on the underlying string-handling design, arguing that charset parsing, unknown-option handling, embedded NULs, and other string operations created the conditions for the flaw. One reader could not test the issue because the article did not include exploit.py, while another described the finding as evidence of weaknesses in the desktop Linux stack; that broader claim was presented as an opinion.",
-      "content_zh": "漏洞概述: 据报道，glibc 中一个存在约 26 年的本地权限提升漏洞可能让普通本地用户通过 setuid 程序获得 root 权限，且不需要密码。该问题涉及字符集与字符串处理流程；外部威胁研究称其对应 CVE-2026-136270，并描述了通过 LANGUAGE=de 和 OUTPUT_CHARSET=UTF-7 等环境变量触发利用的测试方式。现有材料未完整确认受影响版本、补丁状态或实际利用成功率。\n\n理解本地提权: 本地权限提升不同于远程入侵：攻击者通常已经拥有目标系统上的普通账户，但需要借助权限更高的程序或错误配置取得更高权限。报道所说的“无需密码获得 root”，重点在于现有 setuid 程序在处理字符集、选项和环境变量时可能把攻击者输入带入特权执行路径。\n\n影响与应对: 如果漏洞利用成立，影响对象是运行受影响 glibc、并允许本地用户调用相关 setuid 程序的 Linux 系统；公开威胁研究将其描述为 Ubuntu 和 Debian 上的 root 提权问题，并给出了 CVE-2026-136270 编号（tool-2-1、tool-2-2）。安全团队应尽快核对发行版的 glibc 安全公告和更新，在修复可用前限制不必要的本地账户访问与 setuid 程序执行；目前不能仅凭所给材料认定所有 glibc 版本都受影响。\n\n社区讨论: 评论者 BoppreH 认为核心问题在于大量字符串操作，包括环境变量黑名单遗漏、可编程字符集替换规则、未知选项被忽略，以及包含 NUL 分隔符的列表；这些观点属于对利用机制的个人分析，而不是独立验证。还有评论者将其与 AI 漏洞发现及 GrapheneOS 对桌面 Linux 栈安全性的批评联系起来；另一位读者则表示文章没有提供 exploit.py，因此无法自行测试。",
-      "original_url": "https://wakefield.co/research/glibc-local-privilege-escalation",
+      "title_en": "US agencies set post-quantum algorithm deprecation milestones",
+      "title_zh": "美五机构更新后量子密码迁移期限",
+      "content_en": "What Changed: Five U.S. government agencies issued a follow-up joint statement urging organizations to accelerate migration to post-quantum cryptography, while NIST updated its guidance with algorithm-specific deadlines. NIST deprecated elliptic-curve algorithms below 384 bits and set a ban for them after December 31, 2027; it also identified DSA, deprecated Diffie-Hellman groups, pairing-based cryptography, P-256, and Ed25519 as especially vulnerable classes or algorithms requiring immediate mitigation. RSA is slated for deprecation by the end of 2028 and full disabling by the end of 2032.\n\nMigration Context: A post-quantum migration requires organizations not only to select newer algorithms, but also to determine which existing public-key algorithms must be replaced and when each transition deadline applies. This statement adds more specific direction about vulnerable algorithm classes and named algorithms, including DSA, Diffie-Hellman, pairing-based schemes, P-256, Ed25519, and RSA.\n\nPlanning Impact: Security teams can use the stated 2027, 2028, and 2032 milestones to prioritize inventory and replacement work. The immediate-mitigation designation for DSA, deprecated Diffie-Hellman groups, pairing-based cryptography, P-256, and Ed25519 means those systems should be among the first dependencies examined in cryptographic transition plans.\n\nCommunity Reactions: One commenter argued that the statement is more than a rehash because it provides official, algorithm-specific guidance, while another characterized it as a reiteration with greater urgency. Other discussion focused on unresolved effects for FIPS-related requirements and speculated that the named weaknesses might already be exploited; neither the practical impact on FIPS nor active exploitation was established by the supplied source.",
+      "content_zh": "迁移期限与算法方向更明确: 美国国家安全局等五个政府机构于12月30日发布联合声明，敦促组织加速迁往后量子密码；NIST同日更新指南，明确弃用与禁用时间表。小于384位的椭圆曲线算法现已弃用，并将在2027年12月31日后禁用；RSA等算法拟在2028年底后弃用、2032年底后全面禁用。声明还将DSA、已弃用的Diffie-Hellman组和配对密码列为最脆弱类别，要求立即采取缓解措施，并点名P-256、Ed25519等椭圆曲线算法。\n\n从原则性呼吁转向具体淘汰安排: 此次文件在既有后量子密码迁移方向上补充了具体算法类别及淘汰期限，涵盖DSA、Diffie-Hellman组、配对密码和椭圆曲线等。组织可据此区分需要立即缓解的算法与已有明确禁用日期的算法，但这些指南并不等同于所有既有系统会按同一日期自动停止运行。\n\n加密迁移需按期限排定优先级: 仍使用P-256、Ed25519、RSA或相关密钥交换与签名机制的机构，需要盘点密码资产，并为2027年至2032年的分阶段替换制定时间表。负责FIPS 800-171或CMMC 2.0合规的组织还应单独核对这些淘汰期限与现行合规要求如何衔接；现有材料未说明二者会自动形成统一的强制义务。\n\n评论者对信息增量存在分歧: 部分评论者认为这与此前公告没有本质区别，只是语气更紧迫；另一些人则强调，新文件首次以官方形式明确了算法类别和具体算法，因而更具操作价值。讨论中还提出了该时间表将如何影响FIPS 800-171与CMMC 2.0的问题，但现有材料没有给出确定结论。",
+      "original_url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/",
       "score": 8.0,
       "profile": "tech-news",
       "source": "hackernews",
       "tags": [
-        "glibc",
-        "privilege escalation",
-        "Linux security",
-        "vulnerability research",
-        "string handling"
+        "post-quantum cryptography",
+        "cryptography",
+        "government guidance",
+        "security migration"
       ],
-      "published_at": "2026-12-29T20:01:30Z"
+      "published_at": "2026-12-30T22:10:02Z"
     },
     {
-      "title_en": "ConfusedTCP Disclosed as Remote Linux Kernel Memory-Corruption Flaw",
-      "title_zh": "ConfusedTCP：Linux 默认配置下的远程内核内存破坏漏洞",
-      "content_en": "What Changed: The disclosure identifies CVE-2026-157840, “ConfusedTCP,” as a remote Linux kernel memory-corruption vulnerability affecting the TCP/IP stack under its default configuration. The supplied material does not establish the complete affected-version range, patch status, or whether attackers can achieve more than a crash, so the vulnerability should not be described as universally affecting all Linux versions or as proven arbitrary-code execution.\n\nTechnical Context: Type confusion occurs when software handles data as the wrong kind of object, undermining assumptions about representation, bounds, or ownership. ConfusedTCP is described as a type-confusion flaw in the Linux TCP/IP stack that can be reached remotely on default configurations.\n\nOperational Impact: The oss-security disclosure says an unauthenticated remote attacker can trigger an out-of-bounds read of a value that Linux subsequently uses as a pointer for an increment, allowing reachable servers to be crashed. The discussion provides this temporary iptables mitigation, which should be treated as a workaround rather than a permanent kernel fix: sudo iptables -I INPUT ! -i lo -p icmp --icmp-type destination-unreachable -m u32 --u32 \"0>>22&0x3C@20=0x7f000006\" -j DROP. The available evidence establishes denial of service, not arbitrary code execution.\n\nCommunity Debate: One commenter argued that sufficiently large codebases may become impossible to keep secure, describing successive fixes that can leave new gaps; that was an opinion rather than a demonstrated property of Linux. Other participants pointed to OpenBSD’s removal of IPv4 use from IPv6 sockets as a preventive simplification and questioned whether such disclosures follow release monitoring by researchers or deliberate reporter-controlled patch timing.",
-      "content_zh": "漏洞披露: Linux 安全披露报告了名为 ConfusedTCP 的远程内核内存破坏漏洞，称其在默认配置下即可被利用。公开说明将其描述为 TCP/IP 栈中的类型混淆问题，但当前材料未列出完整的受影响版本、利用前提或补丁状态，因此不能据此断言所有 Linux 系统均受影响。\n\n技术背景: ConfusedTCP（CVE-2026-157840）被公开技术说明描述为 Linux TCP/IP 栈中的类型混淆漏洞，可在默认配置下远程破坏内核内存，而且不需要竞态条件。相关说明给出了漏洞编号，但这条检索摘要未进一步列出受影响版本、补丁状态或具体利用条件。\n\n实际影响与缓解: 未认证的远程攻击者可触发越界读取，内核随后会把读取到的值当作指针并递增，可能造成内核内存破坏和服务器崩溃。邮件列表评论者提供的临时缓解规则是丢弃非 loopback 接口上匹配特定 u32 条件的 ICMP destination-unreachable 流量：sudo iptables -I INPUT ! -i lo -p icmp --icmp-type destination-unreachable -m u32 --u32 \"0>>22&0x3C@20=0x7f000006\" -j DROP；部署前仍应核对官方公告、受影响版本及发行版补丁状态。\n\n社区讨论: 一名评论者认为，代码规模超过某个程度后，修复漏洞本身可能继续引入缺口；这属于个人经验和对大型代码库可维护性的担忧，而非已证实的技术结论。另有评论者指出“影响所有版本”的说法不准确，因为 7.4 并未受影响，并质疑漏洞是在上游修复后由研究人员整理披露，还是由报告者等待补丁发布后再公开。",
-      "original_url": "https://www.openwall.com/lists/oss-security/2026/12/29/9",
+      "title_en": "Fed Minutes Point to More Rate Hikes",
+      "title_zh": "美联储会议纪要：官员倾向继续加息，部分支持更大幅度调整",
+      "content_en": "More Rate Hikes Likely: Federal Reserve minutes showed that almost all participants viewed further rate increases as likely appropriate, while some said a larger 50-basis-point move could be warranted if inflation failed to make convincing progress toward 2%.\n\nFed Policy at a Glance: At the Dec. 8-9 meeting, the Fed unanimously raised its federal funds target range by 25 basis points to 4%-4.25%; officials said inflation had remained above the 2% goal for nearly six years and progress toward that goal had stalled.\n\nImplications for Markets: A potentially more restrictive rate path could keep borrowing costs higher for households and businesses and pressure rate-sensitive technology stocks and bonds as investors price additional Fed hikes.",
+      "content_zh": "政策信号: 美联储12月8日至9日会议纪要显示，几乎所有官员认为基准情景下可能需要继续上调联邦基金利率目标区间；部分官员认为若通胀未能明显改善，50个基点的加息幅度也可能合适。\n\n背景: 美联储已在12月会议中将隔夜利率目标区间上调至4%至4.25%，最新点阵图预计2027年至少还会加息两次；会议纪要通常在政策决定约三周后公布。\n\n市场影响: 偏鹰派的政策预期已对债券收益率和科技股造成压力；Vantage称，会议纪要公布后科技股出现下跌、债券收益率升至10月以来的高位，但具体加息幅度和时点仍未确定。",
+      "original_url": "https://www.cnbc.com/2026/12/30/fed-officials-see-more-rate-hikes-ahead-with-some-open-to-bigger-moves-minutes-show.html",
       "score": 8.0,
-      "profile": "tech-news",
-      "source": "hackernews",
+      "profile": "finance-news",
+      "source": "rss",
       "tags": [
-        "Linux",
-        "kernel security",
-        "memory corruption",
-        "vulnerability disclosure",
-        "networking"
+        "Federal Reserve",
+        "interest rates",
+        "monetary policy",
+        "inflation",
+        "financial markets"
       ],
-      "published_at": "2026-12-29T20:17:47Z"
+      "published_at": "2026-12-30T19:43:41Z"
     },
     {
-      "title_en": "China sets 2030 urban infrastructure modernization target",
-      "title_zh": "全国城市基础设施建设“十五五”规划发布",
-      "content_en": "Plan sets nationwide infrastructure goals: Six government departments issued the national 15th Five-Year Plan for urban infrastructure, targeting a modern, safe and efficient system by 2030, including 770,000 kilometers of underground pipeline construction and renovation.\n\nUrban development shifts toward upgrading existing systems: China’s urbanization is moving from rapid expansion toward stable development, making upgrades to existing infrastructure rather than large-scale expansion the main focus.",
-      "content_zh": "规划摘要: 住房城乡建设部等六部门印发《全国城市基础设施建设“十五五”规划》，提出到2030年基本建成现代化城市基础设施体系，并在规划期内建设改造地下管网77万公里。\n\n背景: 我国城镇化正从快速增长转向稳定发展，城市建设重点也由大规模扩张转向存量设施的提质增效和更新改造。",
-      "original_url": "https://www.bjnews.com.cn/detail/1798547765129904.html",
+      "title_en": "China's regulator sets ten rules on food-delivery platform subsidies",
+      "title_zh": "市场监管总局发布外卖补贴规范十条，禁止向商家骑手转嫁补贴成本",
+      "content_en": "Summary: China's State Administration for Market Regulation (SAMR) published the Ten Rules on Food-Delivery Platform Subsidy Conduct on December 30, 2026, barring platforms from forcing or effectively forcing merchants or delivery riders to take on subsidy costs and requiring them to disclose subsidy rules — amount, type, and start and end dates — at least 7 days in advance. The rules also prohibit platforms from using long-term, large-scale subsidies to exclude or restrict competitors, and from abusing their capital advantage to engage in monopolistic or unfair competition.\n\nBackground: The rules follow a public consultation on the draft, which SAMR opened in June 2026, saying that platforms' \"subsidy wars, price wars and control of traffic\" harm merchants, riders and consumers, squeeze the real economy, and intensify irrational competition.\n\nImpact: Restaurants and riders covered by the platforms gain protection from having to fund promotional discounts themselves, while platforms face limits on how they structure subsidy campaigns (red packets, order-level discounts, price cuts and rebates that lower the actual transaction price) and must give merchants seven days' notice of promotional terms.",
+      "content_zh": "监管新规落地: 市场监管总局12月30日发布《外卖平台补贴行为规范十条》，规定平台不得强制或变相强制平台内经营者参加补贴活动，也不得要求商家、外卖骑手承担补贴成本；开展补贴须至少提前7日公开交易规则信息，包括补贴金额、类型和起止时间。\n\n背景: 该规范此前已于2026年6月公开征求意见，监管部门称平台“拼补贴、拼价格、控流量”损害经营者、骑手和消费者利益，加剧行业非理性竞争。\n\n影响: 外卖平台、平台内商家和外卖骑手将直接受影响：监管明确补贴指红包、满减、价款减免、返现等降低实际交易价格的行为，平台需自行承担补贴成本并提前7日披露规则，靠强制商家出资或压缩骑手收入维持价格竞争的做法将受限制。",
+      "original_url": "https://telegram.me/zaihuapd/46108",
       "score": 8.0,
       "profile": "finance-news",
       "source": "telegram",
       "tags": [
-        "城市基础设施",
-        "“十五五”规划",
-        "地下管网",
-        "基建投资",
-        "公共政策"
+        "外卖平台监管",
+        "补贴规范",
+        "反垄断",
+        "平台经济",
+        "劳动者权益"
       ],
-      "published_at": "2026-12-29T15:00:00Z"
+      "published_at": "2026-12-30T12:53:44Z"
     },
     {
-      "title_en": "Agent Sprite Forge turns prompts into playable browser games",
-      "title_zh": "Agent Sprite Forge 用代理技能生成可玩 2D 游戏",
-      "content_en": "What changed: The open-source Python repository Agent Sprite Forge expands its agent skills from generating 2D characters, animations, and maps to turning natural-language requests into complete games playable in a browser. The repository had 13,287 GitHub stars, including 2,086 earned on the reported day, but the supplied description does not provide an independent assessment of the games’ technical quality.\n\nEarlier capability: Agent Sprite Forge’s earlier focus was prompt-based production of 2D sprite sheets and maps, transparent PNG frames, and animated GIFs. A third-party skills index lists five skills, including generate2dsprite, generate2dmap, and video2dsprite, illustrating the asset-generation foundation on which the browser-game workflow builds.\n\nLicense boundary: The repository’s code and documentation are covered by the MIT license, but generated pictures and videos are explicitly excluded from that coverage and remain subject to their AI provider’s terms. Users should therefore check the applicable provider license separately before distributing generated game assets.",
-      "content_zh": "从请求生成游戏内容: 开源 Python 仓库 0x0funky/agent-sprite-forge 扩展了基于 AI 代理技能的工作流：除角色、动作和地图外，仓库现在宣称可把自然语言请求转换为可在浏览器中游玩的完整 2D 游戏。该项目获得了 13,287 个 GitHub 总星标，其中 2,086 个来自当天；不过当前材料没有提供生成质量、运行兼容性或性能方面的实测结果。\n\n代理驱动的游戏美术生成: Agent Sprite Forge 的基础思路是让 Claude Code、Codex 等代理调用一组专用技能，把文本提示转换为游戏素材；外部技能目录列出的较早能力包括 2D 精灵表、地图、透明 PNG 帧和动画 GIF。此次变化的重点是从单个素材扩展到可玩的浏览器游戏，而非最初就具备完整游戏生成能力。\n\n生成内容的许可需单独确认: 开发者可以采用该仓库及其 MIT 许可证来构建游戏生成流程，但许可证仅覆盖项目代码和文档，不覆盖模型生成的图片或视频；用于商业项目时仍需核对相应 AI 服务商的条款与素材授权。",
+      "title_en": "Agent Sprite Forge Extends AI Workflows to Playable Games",
+      "title_zh": "Agent Sprite Forge 加入可玩浏览器游戏生成",
+      "content_en": "What Changed: The Python repository Agent Sprite Forge expands its AI-agent workflow from generating 2D characters, animations, and maps to producing complete browser-playable games from natural-language requests. In the supplied GitHub Trending snapshot, it had 14,920 total stars and gained 2,326 stars that day. The repository listing does not provide enough technical detail to assess the quality, limitations, or reproducibility of the generated games and assets.\n\nHow the Agent Workflow Works: The project provides agent skills such as $generate2dsprite, which guide compatible coding agents through asset-generation tasks using prompt templates. Its playable-game documentation describes an HD-2D boss battle, a side-scrolling level, and a top-down living map, each delivered as a single HTML file that can be opened and played in a browser; the same page can also record a video of the result.\n\nPractical Effect for Developers: For game developers, the documented workflow can turn one approved master image into a six-action sprite set and export it for Godot, Aseprite, or web use, with deterministic Python tooling handling registration, loops, timing, and finishing. Reviews describe review sheets used to identify sprite drift and foot sliding, so adopters should inspect those intermediate outputs and verify browser-game behavior rather than treating generated assets as production-ready without validation.",
+      "content_zh": "概述: GitHub 日趋势榜收录了 Python 仓库 0x0funky/agent-sprite-forge，累计获得 14,920 个 Star，当日新增 2,326 个。该项目通过可由 AI 代理调用的技能，把自然语言请求转换为 2D 角色、动作、地图等游戏素材，并进一步生成可在浏览器中游玩的完整游戏。仓库自述支持 Antigravity、Claude Code、Codex、Gemini 和 Grok 等代理工具，但现有说明尚未提供系统依赖、模型要求或生成质量基准。\n\n背景: 项目文档称，代理现在能够构建三种完整示例：HD-2D 首领战、带纵深感的横版关卡，以及俯视角动态地图；每个示例都是单个 HTML 文件，下载后可直接在浏览器中打开并游玩，也能从同一页面录制演示视频。其提示词示例还要求生成带有初始怪物选择、战斗界面和基本玩法功能的赛博朋克怪物收集 RPG，说明“完整游戏”不仅是静态展示页。\n\n影响: 对使用编码代理的开发者而言，这套工作流可从一张获批的主视觉继续生成待机、奔跑、攻击和受伤动画，并导出至 Godot；外部评测还报告其确定性 Python 工具会检查图像漂移、选择动画循环并修正脚步滑动，同时支持 Godot、Aseprite 和 Web 输出。接入时仍应针对目标引擎验证导出兼容性，而不应仅依据仓库趋势排名判断成品质量。",
       "original_url": "https://github.com/0x0funky/agent-sprite-forge",
       "score": 7.0,
       "profile": "tech-news",
       "source": "github",
       "tags": [
         "AI agents",
-        "game generation",
+        "game development",
         "generative art",
         "Python",
         "open source"
       ],
-      "published_at": "2026-12-30T02:51:56.426323Z"
+      "published_at": "2026-12-31T02:52:22.046728Z"
     },
     {
-      "title_en": "Decepticon Autonomous Red-Team Agent Gains GitHub Attention",
-      "title_zh": "Decepticon 自主红队代理登上 GitHub 趋势榜",
-      "content_en": "Decepticon Attracts 30,563 GitHub Stars: BitterSecurity’s Decepticon is a Python-based autonomous hacking agent marketed for red-team operations. The GitHub repository listed 30,563 total stars and 2,508 stars for the day, indicating substantial attention, while the supplied description does not document its architecture, safety controls, or independently demonstrated effectiveness.\n\nCurrent Release and Deployment Context: The repository’s latest final open-source release is v2.2.2, which provides a terminal CLI and a Docker Compose stack. Its published Compose configuration uses the decepticon-langgraph image and langgraph dev, identifying LangGraph as part of the project’s current deployment setup.\n\nRed Teams Get a Deployable CLI and Stack: For red-team operators, the concrete benefit is a documented installation path through the v2.2.2 terminal CLI and Docker Compose deployment. The project’s own documentation positions Decepticon as a way to execute reconnaissance, exploitation, privilege escalation, lateral movement, and command-and-control chains at machine speed, but the supplied material provides no independent effectiveness evaluation or safety assessment.",
-      "content_zh": "自主红队代理获得大量关注: BitterSecurity 的 Python 项目 Decepticon 登上 GitHub 日趋势榜，累计获得 30,563 个 Star，单日新增 2,508 个。仓库将其定位为面向红队的自主黑客代理，但当前来源没有提供其架构、安全控制措施或实际攻击效果的技术证据。\n\n项目定位与公开版本: Decepticon 的项目页面称其面向专业红队操作，可执行从侦察、漏洞利用、权限提升、横向移动到命令与控制等攻击链。公开的最终开源版本提供终端 CLI 和 Docker Compose 部署方式，其中 v2.2.2 的 Compose 配置使用 decepticon-langgraph 与 langgraph dev。\n\n提供 CLI 与容器化部署选项: 红队团队可以通过终端 CLI 安装使用，也可采用 Docker Compose 运行 v2.2.2；选择容器部署时，需要其 Compose 配置所列的 LangGraph 相关组件。仓库列出的功能范围表明该项目面向完整攻击链执行，而不仅是单点扫描，但现有来源不足以验证其成功率和安全边界。",
-      "original_url": "https://github.com/BitterSecurity/Decepticon",
+      "title_en": "OpenBMB’s VoxCPM2 Gains Traction as Tokenizer-Free Multilingual TTS",
+      "title_zh": "VoxCPM 2 登上 GitHub 日榜",
+      "content_en": "What Changed: OpenBMB’s VoxCPM repository gained 495 stars on the day it appeared on GitHub’s daily trending list, bringing its total to 46,797 stars. The project introduces VoxCPM2, an open-source Python implementation for tokenizer-free multilingual speech generation, creative voice design, and voice cloning. The listing itself provides no architecture, benchmark, licensing, or reproducibility details sufficient to assess those claims independently.\n\nProject Context: The project positions VoxCPM2 as a tokenizer-free TTS system, meaning it generates speech without requiring the usual discrete speech-token representation. Its published usage example loads the model through Hugging Face with the VoxCPM.from_pretrained API and accepts text, a configuration value, and an inference-timestep setting for generation.\n\nTechnical Impact: Project materials describe VoxCPM2 as a 2-billion-parameter model trained on more than 2 million hours of multilingual speech, supporting 30 languages, controllable voice cloning, creative voice design, and 48 kHz output. Its technical report claims state-of-the-art or competitive results on public zero-shot and instruction-following TTS benchmarks, although those performance claims remain project-reported rather than independently established by the supplied listing.",
+      "content_zh": "项目概况: OpenBMB 的 Python 项目 VoxCPM 因 VoxCPM 2 登上 GitHub 日榜，定位为无 tokenizer 的多语言语音生成方案，支持创意声音设计和语音克隆。该仓库累计获得 46,797 个 Star，单日新增 495 个。不过，给出的榜单信息没有提供模型架构、基准测试、许可证或复现条件，因而无法据此判断其实际技术优势及商用条件。\n\n开发背景: 官方仓库将架构设计、模型对比和性能说明放在专门章节中；Hugging Face 的使用示例则显示，开发者可通过 VoxCPM.from_pretrained(\"openbmb/VoxCPM2\", load_denoiser=False) 加载模型，并用文本、cfg_value 和推理步数等参数生成语音。\n\n技术影响: 官方资料称 VoxCPM 2 是一个基于 MiniCPM-4 的 20 亿参数模型，使用超过 200 万小时的多语言语音数据训练，可生成 30 种语言并输出 48 kHz 音频；其技术报告宣称在公开零样本和指令跟随 TTS 基准上达到领先或具有竞争力的表现，但这些属于项目方结论而非本次榜单信息提供的独立验证。开发者因此可获得更直接的多语言、声音设计与可控克隆方案，但在投入生产前仍需确认许可证、硬件需求和实际推理表现。",
+      "original_url": "https://github.com/OpenBMB/VoxCPM",
+      "score": 7.0,
+      "profile": "tech-news",
+      "source": "github",
+      "tags": [
+        "text-to-speech",
+        "voice cloning",
+        "multilingual AI",
+        "generative models",
+        "open source"
+      ],
+      "published_at": "2026-12-31T02:52:22.047453Z"
+    },
+    {
+      "title_en": "Impeccable Adds a Design Vocabulary for Coding Agents",
+      "title_zh": "Impeccable 为编程代理引入设计审查词汇表",
+      "content_en": "Summary: The Rust project pbakaus/impeccable was listed in GitHub's daily trending repositories, providing coding agents with design-related vocabulary and workflows such as critique, audit, and polish. The repository had 134,103 stars and gained 1,065 stars that day, although the supplied material does not provide independent evidence of its technical effectiveness or the meaning of the stars.\n\nBackground: Impeccable is installed from a project root with npx impeccable install, which adds its skills to compatible coding tools. The available project descriptions characterize the commands as a workflow for removing generic or unfinished interface work, reviewing existing designs, and creating or improving new ones.\n\nImpact: Developers can adopt Impeccable through the documented npx impeccable install command, but organizations should verify repository conventions, required runtime details, and supported coding agents before deployment. Third-party listings identify Claude Code, Cursor, and Codex among the agents it can target, while the primary repository summary describes compatibility more generally as coding tools.",
+      "content_zh": "概要: Rust 项目 Impeccable 进入 GitHub 日度趋势榜，累计获得 134,103 个 Star，其中一天增加 1,065 个。该项目为编程代理提供 critique、audit、polish、bolder 等设计词汇与审查流程，目标是减少所谓“AI slop”并改善生成的界面。当前资料证明其获得了显著关注，但未提供这些流程对代码质量或交付效率的独立测量结果。\n\n背景: Impeccable 以代理技能和 CLI 的形式扩展编码工具，使代理能够执行设计批评、审查和润色等任务；其安装方式是在项目根目录运行 npx impeccable install。资料称其可用于 Claude Code、Cursor、Codex 等工具，并会围绕项目需求组织这些设计命令。\n\n影响: 开发者可以安装 Impeccable，把一套可重复调用的设计审查词汇加入现有编码代理工作流，而不是仅依赖自然语言提示。不过，在团队中扩大使用前，应先根据仓库 README 或源码确认目标代理的兼容性、项目约定及运行时要求。",
+      "original_url": "https://github.com/pbakaus/impeccable",
       "score": 7.0,
       "profile": "tech-news",
       "source": "github",
       "tags": [
         "AI agents",
-        "cybersecurity",
-        "red teaming",
-        "Python",
-        "security automation"
-      ],
-      "published_at": "2026-12-30T02:51:56.426656Z"
-    },
-    {
-      "title_en": "Agent WeChat Adds Rust Client for Desktop, CLI, API, and Agents",
-      "title_zh": "Agent WeChat：Rust 编写的多入口微信客户端",
-      "content_en": "Rust-Based WeChat Client: The thisnick/agent-wechat repository is an open-source WeChat client alternative written in Rust, with interfaces for desktop use, the command line, an API, and AI-agent workflows including OpenClaw. It was listed as a GitHub daily trending repository with 5,253 total stars and 1,877 stars added that day, although the supplied description provides no benchmarks or other evidence of production readiness.\n\nShared Rust Backend: Agent WeChat is presented as more than a desktop client: its desktop UI, CLI or HTTP API, and OpenClaw integration share a Rust backend and protocol libraries. The project documentation also describes a server mode that communicates with WeChat directly without running the WeChat desktop application and can use an existing Linux profile's history.\n\nMultiple Integration Options: Developers can choose between a graphical client, command-line access, an HTTP API, or OpenClaw-based agent integration instead of relying on a single WeChat interface. The available project information does not establish deployment reliability, protocol compatibility, or suitability for production environments.",
-      "content_zh": "项目概览: thisnick/agent-wechat 登上 GitHub 日榜，是一个用 Rust 编写的开源微信客户端替代方案，定位覆盖桌面端、命令行、HTTP API 和 OpenClaw AI 智能体场景。该仓库目前获得 5,253 个 Star，其中 1,877 个在当天新增。现有项目说明尚未提供足够的协议实现、稳定性或生产环境验证信息，因此其成熟度仍难仅凭热度判断。\n\n架构与运行方式: 项目文档介绍，桌面界面、CLI/HTTP API 与 OpenClaw 共用 Rust 后端和协议库；其中的 wx serve 可直接连接微信服务器，无需运行微信客户端或桌面程序。项目还支持服务器部署，并采用微信自身的数据格式，可读取 Linux 版微信的现有本地资料及聊天记录。\n\n适用价值与评估重点: 该定位为需要命令行、API 或 AI 智能体接入微信的开发者提供了统一客户端方案；不过，在投入自动化或生产部署前，仍应核查账号安全、协议稳定性、消息可靠性以及现有微信资料迁移方面的文档和实测结果。",
-      "original_url": "https://github.com/thisnick/agent-wechat",
-      "score": 7.0,
-      "profile": "tech-news",
-      "source": "github",
-      "tags": [
+        "software development",
         "Rust",
-        "AI agents",
-        "WeChat",
+        "code review",
+        "developer tools"
+      ],
+      "published_at": "2026-12-31T02:52:22.047775Z"
+    },
+    {
+      "title_en": "nv-uefi-unlocker Opens NVIDIA Firmware Locks Before Driver Load",
+      "title_zh": "nv-uefi-unlocker 用 UEFI 预驱动解锁 NVIDIA GPU",
+      "content_en": "What Changed: The Rust-based nv-uefi-unlocker project applies a UEFI pre-driver before the operating-system graphics driver loads, using a sequence described as SEC2 scrubbing, FWSEC/WPR2 handling, a signed booter, and a general-purpose PLM-attack payload. Its repository claims support for Windows, Linux, Hackintosh, and other EFI-bootable systems, with verification on most RTX 20-, 30-, and 40-series and GTX 16-series cards. A circulated Telegram report additionally claims that an RTX 4050 Laptop GPU can expose 3,072 cores and gain about 13% in performance, but those individual results are not independently confirmed in the supplied material.\n\nHow It Works: A UEFI pre-driver executes during firmware initialization, before the normal display driver can configure the GPU, allowing the tool to work around multiple firmware-protection mechanisms. The reported approach modifies temporary GPU state rather than requiring a hardware modification or permanent VBIOS flash, so the changes revert when the system loses power.\n\nPractical Impact and Constraints: Independent reporting says nv-uefi-unlocker boots from USB and can remove NVIDIA's half-speed FP16 limitation on RTX 20-, 30-, and 40-series desktop and laptop GPUs, with reported gains of up to 65% in tensor performance. Users would still need a compatible EFI/UEFI setup and may have to adjust Secure Boot settings; the repository's “most” rather than universal compatibility claim, together with the inability to defeat physically fused limitations, makes model-by-model testing important.",
+      "content_zh": "项目概述: Rust 编写的 nv-uefi-unlocker 是一种 UEFI 预驱动工具，通过 SEC2 清理、FWSEC/WPR2 处理和签名引导器等阶段，在操作系统显卡驱动加载前尝试解除 NVIDIA GPU 的核心数量等固件限制。项目支持 Windows、Linux、Hackintosh 及其他可从 EFI 启动的系统，并称已在多数 RTX 20、30、40 系列和 GTX 16 系列显卡上验证。转载材料称，移动版 RTX 4050 可由 2432 个核心增至 3072 个，RTX 4080 和 4090 也有解锁实例，但这些社区实测数据尚未得到项目方独立验证。\n\n技术背景: 部分 NVIDIA 显卡会在固件中限制可用的计算核心，而常规驱动无法直接解除这类限制。nv-uefi-unlocker 将操作提前到 UEFI 阶段，通过临时寄存器修改唤醒被软屏蔽的计算单元；据项目介绍和转载材料，此方法无需修改硬件或刷写 VBIOS，断电后即可恢复原厂状态。\n\n兼容性风险: 该工具不能绕过硬件物理熔断，也不会改变显存容量；用户通常还需调整安全启动设置，因此更适合熟悉 UEFI 和驱动排查的高级用户。Tom's Hardware 报道称该工具可从 USB 启动，并覆盖 RTX 20、30、40 系列的桌面与笔记本型号，但具体显卡、固件和系统组合仍应先行核对项目兼容性说明。",
+      "original_url": "https://github.com/physicsdolphin/nv-uefi-unlocker",
+      "score": 7.0,
+      "profile": "tech-news",
+      "source": "github",
+      "tags": [
+        "GPU firmware",
+        "UEFI security",
+        "Rust",
+        "NVIDIA",
+        "firmware modding"
+      ],
+      "published_at": "2026-12-31T02:52:22.050476Z"
+    },
+    {
+      "title_en": "NIST Sets Post-Quantum Cryptography Transition Timelines",
+      "title_zh": "NIST 公布后量子密码迁移时间表",
+      "content_en": "NIST Updates Cryptographic Transition Timelines: NIST’s Cryptographic Algorithm Transitions project sets migration deadlines for organizations moving away from quantum-vulnerable cryptography, including RSA and elliptic-curve cryptography on P-384 and larger curves. The supplied item characterizes the change as a shift toward post-quantum algorithms rather than only toward larger classical curves, but the primary-source project content was not provided for independent inspection.\n\nNIST’s Algorithm-Status Framework: NIST maintains a project page that records approved cryptographic algorithms, key sizes, parameters, and the dates when approvals end. NIST IR 8547, published in October 2026, adds the transition framework for quantum-vulnerable algorithms: the search results describe RSA, ECDSA, EdDSA, and Diffie-Hellman as deprecated after 2030 and disallowed after 2035, with earlier federal dates and hybrid rules also discussed.\n\nMigration Planning Becomes More Concrete: The NIST report provides federal agencies with transition timelines and migration activities, and NIST says it can also guide technology providers and organizations building quantum-readiness roadmaps. Organizations therefore need to account for algorithm deprecation and post-quantum adoption when selecting cryptographic libraries, designing protocols, and planning compatibility work.\n\nCommenters Debate the Transition Pace: Commenters disagreed about whether the deadlines are appropriately urgent: one described the new schedules as aggressive and focused on moving to post-quantum cryptography, while another argued that a transition lasting beyond 2028 may be too slow. A practical question also highlighted the uncertainty for developers asking which algorithms to use for SSH keys and JWTs; one commenter’s suggestion that the change is primarily a classical attack rather than a quantum-computer event was explicitly speculation.",
+      "content_zh": "更新内容: NIST 已更新其“密码算法迁移”项目，公布从量子脆弱算法转向后量子算法的标准化时间表；社区转录的项目条目称，2028 年 12 月 31 日后，P-384 及更大曲线上的 RSA 和椭圆曲线密码将被弃用。这是迁移与弃用计划，并不表示量子计算机已经能够实际破解这些算法，也不代表相关部署已经完成迁移。\n\n时间表背景: NIST 的项目页按算法、密钥尺寸和用途跟踪批准状态何时结束或改变；2026 年 10 月发布的最终版 NIST IR 8547 则描述了从量子脆弱算法转向后量子数字签名和密钥建立方案的总体框架。二手资料对 IR 8547 的概括称 RSA 和椭圆曲线密码将在 2030 年后弃用、2035 年后禁用，这与社区转录的 P-384 及以上曲线条目表述不同，因此应按具体算法和用途核对状态，而不能把两类日期视为同一规则。\n\n对组织的影响: NIST 表示，IR 8547 可供技术提供方和组织制定量子就绪路线图使用。组织因此需要盘点当前使用的量子脆弱算法，并结合具体状态变化日期安排替换，而不能仅依靠增大密钥或曲线参数来满足长期迁移要求。\n\n社区讨论: 评论者认为此次较明确的变化是更积极地转向完整的后量子方案，而不只是迁移到更大的曲线；另一位评论者则质疑两年多后的固定期限在技术快速变化时是否仍然合理。也有用户直接询问目前生成 SSH 密钥和签发 JWT 应采用什么算法，反映出项目时间表之外仍缺少面向具体应用的选择指导。",
+      "original_url": "https://csrc.nist.gov/projects/crypto-transitions",
+      "score": 7.0,
+      "profile": "tech-news",
+      "source": "hackernews",
+      "tags": [
+        "cryptography",
+        "post-quantum security",
+        "standards",
+        "security engineering"
+      ],
+      "published_at": "2026-12-30T22:47:32Z"
+    },
+    {
+      "title_en": "A Visual Introduction to How LLMs Process Prompts",
+      "title_zh": "直观图解大语言模型的工作原理",
+      "content_en": "What the Guide Covers: Jonathan Huang published an illustrated, intuitive guide to how large language models process prompts and generate responses. It offers an accessible technical entry point, but it gives limited attention to why LLMs use their current architectures or how their parameters are learned.\n\nHow LLM Inference Works: The guide frames LLM generation as next-token prediction: the model computes probabilities across its vocabulary using weights learned during training. Its explanations connect token embeddings, transformer attention, queries and keys, rotary position embeddings, causal masking, softmax normalization, and multilayer perceptrons through visual examples and pseudocode.\n\nBest Used as an Introductory Guide: Readers can use the guide to build an intuitive understanding of LLM inference, but should supplement it with material on gradient-based training if they want to understand how the model's numerical parameters are actually acquired.\n\nReaders Praise the Visuals but Want Training Context: Commenters praised the presentation as clearer and more visual than conventional textbook explanations, with one pointing to Stephen Wolfram's 2023 article as another useful resource. Others said the guide emphasizes the sequence of operations without explaining why LLMs are built that way, and requested follow-up coverage of gradient learning, tool calls, and reasoning models.",
+      "content_zh": "内容概述: Jonathan Huang 发布了一篇面向初学者的图解指南，介绍大语言模型如何处理提示词并生成响应。文章以直观的视觉解释为主，适合作为理解 LLM 内部机制的入门材料，但对其训练方式、参数如何学习以及为何采用 Transformer 等问题覆盖有限。\n\n背景: 要理解这篇指南，需要先掌握几个核心概念：模型会把文本转换为词元嵌入，经过 Transformer 层处理，其中注意力机制用于让不同词元交换信息，位置编码则帮助表示词序；随后，模型通过 softmax 在词表中为下一个词元分配概率。指南还涉及因果掩码、MLP 以及伪代码等环节，说明生成过程本质上是逐步预测后续词元。\n\n社区讨论: 评论者普遍称赞文章的可视化呈现和教学价值，但也认为它主要解释“模型做了什么”，较少说明“为什么这样设计”，尤其是权重等“魔法数字”如何通过梯度训练得到。有人建议将工具调用与推理模型作为后续主题，并质疑在推理模型时代，重复指令是否仍然能像文章所述那样提高准确性。",
+      "original_url": "https://www.jonathanlhuang.com/llms/",
+      "score": 7.0,
+      "profile": "tech-news",
+      "source": "hackernews",
+      "tags": [
+        "large-language-models",
+        "machine-learning",
+        "technical-education",
+        "transformers",
+        "AI-explainers"
+      ],
+      "published_at": "2026-12-30T16:38:29Z"
+    },
+    {
+      "title_en": "USB-C's Hidden Compatibility Traps and Cable Inspection Tools",
+      "title_zh": "深入 USB-C 线缆兼容性与调试",
+      "content_en": "What the piece argues: The article takes a technical deep dive into the complexity hidden behind the single USB-C connector shape, focusing on how USB Power Delivery negotiation and resistor-based charging advertisement make apparently identical cables and ports behave differently in practice. Alongside that analysis it points readers to tools that inspect the capabilities of a connected cable rather than leaving users to guess by trial and error. The article body was not available for this digest, so the specific tool references were surfaced in the accompanying discussion, where commenters named the macOS project whatcable and the Linux/Rust project usbeehive, which also ships a GNOME extension called usbee.\n\nWhy cables that look alike behave differently: USB-C standardized the physical connector but not the electrical features behind it: cables sold with the same exterior can differ in charging power, data-transfer speed, and display support, and Thunderbolt certification is one of the few guarantees of specific capabilities. Tools such as WhatCable were built to answer exactly this gap, reporting on Apple silicon Macs what each attached cable supports for charging, data, and display.\n\nPractical consequences for buyers and builders: Devices whose USB-C port omits the required pull-down resistors will not charge from a USB-PD compliant charger, and the documented workaround is to fall back to a USB-A to USB-C connection; charger projects also need USB Battery Charging 1.2 port detection tested separately from USB Power Delivery. The downside of the same resistor-based scheme is that a defective cable or power source can make a device see a declared voltage different from what is actually delivered, risking overvoltage on the VBUS pin, so users who consolidate on USB-C should verify what their ports and cables actually support instead of assuming connector shape implies capability.\n\nReader experiences and recommended tools: One commenter attributed the widespread failure of cheap USB-C devices to charge from compliant chargers to the same missing resistors, arguing that such devices were likely only ever tested against other non-compliant chargers. Readers recommended whatcable for macOS and the Rust-based usbeehive plus its GNOME extension for Linux as ways to inspect cable capabilities, while others described USB-C's silent failures as trading visible physical incompatibility for confusing troubleshooting; one reader reported that a UGREEN USB-A to USB-C female adapter works in both orientations, which they suspected means a switching chip is present.",
+      "content_zh": "统一接口不等于统一能力: 文章从 USB Power Delivery 协商、充电线电阻配置及故障定位入手，说明外观相同的 USB-C 线缆和设备仍可能在充电功率、数据传输或显示能力上不兼容。现有摘要还推荐了 macOS 工具 WhatCable 和基于 Rust 的 Linux 工具 usbeehive，分别用于检查已连接线缆及设备的能力。不过条目未附文章正文，具体测试过程和结论目前无法独立核验。\n\nUSB-C 能力取决于线缆与端口协商: USB-C 插头采用相同的物理外形，并不代表线缆支持相同的充电、传输和显示功能；线缆能力仍需结合端口规范和 USB-PD 协商确认。WhatCable 等工具会读取充电器、线缆和 Mac 的能力信息并解释结果，从而减少反复更换配件来定位问题。\n\n兼容性测试需覆盖电阻与协商差异: 开发者不能只按 USB-C 外形或标称规格组合测试充电器和设备；USB-C 端缺少正确的 CC 下拉电阻时，即使充电器符合 PD 规范也可能无法建立可用的充电连接。排查 C-to-C 不充电问题时，应分别验证线缆、端口和电源，并纳入符合规范及不合规的充电器组合。\n\n标准化便利与兼容成本之争: 部分评论者认为 USB-C 把早期明显的接口不兼容转化成了更难诊断的静默失败，并指出廉价设备可能因端部电阻配置而无法使用合规 PD 充电器；也有人认为统一接口仍带来了“一个充电器覆盖多台设备”的实际价值。评论者还推荐 WhatCable、usbeehive 等开源检查工具，其中 usbeehive 配有 GNOME 扩展 usbee。",
+      "original_url": "https://chuck.is/usb-c/",
+      "score": 7.0,
+      "profile": "tech-news",
+      "source": "hackernews",
+      "tags": [
+        "USB-C",
+        "USB Power Delivery",
+        "hardware",
+        "open-source tools",
+        "debugging"
+      ],
+      "published_at": "2026-12-30T17:21:28Z"
+    },
+    {
+      "title_en": "Ladybird launches native Windows alpha",
+      "title_zh": "Ladybird 发布 Windows Alpha 版本",
+      "content_en": "What changed: Ladybird has released an alpha build for Windows, extending its independently developed browser engine to its third major desktop platform. The release is intended for testing rather than everyday deployment: users may encounter compatibility failures and crashes, while early reports show memory use rising substantially with demanding websites.\n\nEarlier platform support: Ladybird first made public alpha builds available for macOS and Linux on October 31, 2026. The Windows alpha uses the same engine, draws pages with Direct3D, decodes video on the GPU and runs web content in a sandbox.\n\nWindows availability and limitations: Windows x64 users can now download Ladybird 2026.53.0 and install its own updates, but the project explicitly warns that some websites may not work and that the browser may crash; users are encouraged to report broken sites through the browser.\n\nDeveloper and tester reactions: Developer Rezo praised Ladybird's small runtime, APIs, performance and suitable license for embedding and predicted an Electron- or Tauri-like ecosystem. Other testers reported slower canvas and WebAssembly workloads than Chrome, while one measurement ranged from 112 MB for an empty session to about 1.5 GB after opening several heavy sites.",
+      "content_zh": "Windows Alpha 发布: Ladybird 发布面向 Windows 的 Alpha 构建，将其独立开发的浏览器引擎扩展到又一个主要桌面平台。该版本仍处于早期测试阶段，已知的网站兼容性、崩溃以及性能和资源占用问题，意味着它目前更适合尝鲜者和测试者，而非作为稳定的日常浏览器替代品。\n\n项目背景: Ladybird 由专注于浏览器开发的非营利组织 Ladybird Browser Initiative 推进，资金来自捐赠及 Cloudflare、FUTO、Shopify、Proton 和 37signals 等赞助方。此前该项目已于 2026 年 10 月 31 日推出 macOS 和 Linux Alpha 构建，因此此次更新是在既有跨平台基础上加入 Windows。\n\n对 Windows 用户的影响: Windows x64 用户现在可以下载 Ladybird 2026.53.0，使用与 macOS 和 Linux 版本相同的引擎；该原生构建会自动安装更新。不过官方明确将其定位为 Alpha，部分网站可能无法正常工作，浏览器也可能发生崩溃，因此开发者需要重点验证目标站点的兼容性。\n\n社区反馈: 评论者普遍认可 Ladybird 作为独立引擎在嵌入和终端渲染方面的潜力，并赞赏其不依赖 Chromium 的路线；一位用户称其在 tgk.dev 中作为渲染后端运行。实际体验仍有差异：有人报告部分高负载 Canvas 和 WebAssembly 页面比 Chrome 更慢，另有人测得打开多个重型网站时内存占用约达 1.5GB，但关闭这些标签页后内存明显下降。",
+      "original_url": "https://ladybird.org/posts/windows-alpha/",
+      "score": 7.0,
+      "profile": "tech-news",
+      "source": "hackernews",
+      "tags": [
+        "Ladybird",
+        "browser engines",
         "open source",
-        "API"
+        "Windows",
+        "web technology"
       ],
-      "published_at": "2026-12-30T02:51:56.427155Z"
+      "published_at": "2026-12-30T16:50:14Z"
     },
     {
-      "title_en": "Lean Release Claims Langlands Reciprocity and Grand Riemann Progress",
-      "title_zh": "GL_n互反性与大黎曼猜想证明主张",
-      "content_en": "What Changed: A GitHub release presents a claimed proof package addressing Langlands reciprocity for GL_n over number fields, generalized Ramanujan-type conjectures, and the Grand Riemann Hypothesis. The release is not an established result: the supplied evidence does not include a peer-reviewed assessment, a complete proof review, or confirmation that all claimed advances have been independently validated.\n\nContext: The Langlands program generalizes the Taniyama–Shimura conjecture, a special case of which was proved by Andrew Wiles and helped establish Fermat’s Last Theorem. The repository presents its claims through Lean, making the proposed results potentially suitable for machine-assisted verification; an independent verification page reported that five of eight checks had passed, one was still running, and two had produced no verdict, with none rejected.\n\nVerification Matters: If the remaining checks succeed and the formalized theorems correspond to the intended mathematical claims, the release could provide machine-checkable evidence for results that currently have no generally accepted proof. The reported verification method builds the library on a network-isolated machine and checks an export on a fresh machine without access to the original sources, so users should await completed checks and assess the theorem assumptions and formalization rather than treating the repository’s claims as settled mathematics.\n\nCommunity Reaction: Participants suggested that the repository may be an unredacted version of an earlier release by Alpoge or collaborators and argued that, if correct, the package could settle several listed open problems. One commenter also proposed broader implications for research organization, but these remain speculative opinions rather than independent verification of the claims.",
-      "content_zh": "摘要: GitHub 仓库 constantterm/gln 发布了一套声称覆盖所有数域上 GL_n 的朗兰茨互反性、广义拉马努金型猜想及大黎曼猜想的证明包。现阶段可见材料并未提供完整证明、明确的独立验证结论或同行评议，因此这些内容仍应被视为有待核验的主张，而不是已经确立的数学成果。\n\n背景与验证状态: 朗兰茨纲领把模形式与数域上的表示论联系起来，推广了谷山—志村猜想，其相关特例也是费马大定理证明的重要基础。该仓库以 Lean 形式化代码陈述并声称证明数域上 GL_n 的朗兰茨纲领及大黎曼猜想。MIT 发布的独立验证页面当时显示，8 项检查中有 5 项通过、1 项仍在运行、2 项因导出文件过大而未给出结论，尚未有检查被否定。\n\n对研究者的影响: 独立验证采用隔离流程：证明库先在断网构建机上编译并导出，再由从未获得源码的全新检查机验证，因此代码仓库本身并不等同于验证已经完成。研究者在剩余检查结束并接受同行评议前，不宜把这些主张写入教材、定理清单或据此调整研究议程。\n\n社区讨论: MostlyStable 强调证明包中的两部分都极难，而 QuesnayJr 认为它若经得住检验，可能解决 ProofAtlas 榜单中的多项开放问题；这些属于评论者的条件性判断，并非验证结论。xcodevn 还根据 100 列换行格式推测，该仓库可能是 Alpoge 团队此前删减版本的未删减公开版，但这只是对作者来源的推断。",
-      "original_url": "https://github.com/constantterm/gln",
+      "title_en": "Fingerprinting Terminal Emulators Through Escape Sequences",
+      "title_zh": "终端模拟器指纹识别泄露隐私",
+      "content_en": "What the talk demonstrates: The talk demonstrates that terminal-emulator quirks can expose enough information for a service to fingerprint the software a user is running. Its methods include crafted escape sequences, Unicode-width measurements, and response-latency signals such as the timing of automatic Cursor Position Report replies; the presentation also discusses the privacy implications and provides implementation links.\n\nWhy terminals can be distinctive: Terminal emulators such as xterm interpret escape sequences for operations including cursor positioning and color control. Because different emulators may implement these behaviors, Unicode-width handling, and automatic responses differently, some observable behavior can function as a software fingerprint.\n\nPractical consequence: Remote applications that probe a connected terminal may be able to distinguish emulator implementations or infer client characteristics, so developers should account for terminal-fingerprinting risks when designing services that interact with terminals over SSH or other remote connections.\n\nCommunity reactions: Hacker News commenter jquast said terminals can be identified through unique Unicode-width measurements and by timing automatic Cursor Position Report responses, linking implementations of both techniques. Other commenters questioned whether automatic detection of 24- or 256-bit ANSI support is reliable or desirable, arguing that heuristic detection can itself become a privacy invasion.",
+      "content_zh": "会议演讲展示终端指纹识别: 40C3 会议演讲《Fingerprinting the Terminally Online: Lies, Damned Lies, and Term=Xterm-256color》展示了一个终端模拟器如何通过精心构造的转义序列、Unicode 字符宽度行为，以及光标位置报告等交互的响应延迟被识别。演讲还讨论了这种识别能力对终端用户隐私和跨环境追踪的影响，并提供了相关演示与实现链接；现有材料没有给出其在真实用户中的普及率或独立的检测效果评估。\n\n终端协议差异可成为识别信号: 终端模拟器通常通过转义序列控制颜色、光标位置等行为，因此不同实现对序列的解析和响应可能存在差异。即使终端本身不主动报告软件名称，这些协议层行为也可能被用于环境指纹识别。\n\n面向终端的服务需考虑隐私边界: 对 SSH、远程 shell 或网页终端等功能而言，如果服务端或客户端主动发送探测序列并分析响应，就可能区分终端模拟器、操作系统或用户环境；实现相关功能时应评估是否需要这些探测、如何限制其使用，并向用户说明可能暴露的信息。\n\n评论者关注可识别信号与实现方式: 评论者指出，Unicode 宽度测量和 Cursor Position Report 的自动响应延迟都可能成为识别终端模拟器的信号，其中一项评论还称延迟特征具有很高的区分度；另一位评论者则质疑自动检测终端能力的必要性，认为在某些情况下询问用户偏好比采用启发式探测更合适。",
+      "original_url": "https://media.ccc.de/v/40c3-3767-fingerprinting-the-terminally-online-lies-damned-lies-and-term-xterm-256color",
       "score": 7.0,
       "profile": "tech-news",
       "source": "hackernews",
       "tags": [
-        "mathematics",
-        "number-theory",
-        "Langlands-program",
-        "Grand-Riemann-Hypothesis",
-        "open-source-proof"
+        "terminal-emulators",
+        "fingerprinting",
+        "privacy",
+        "escape-sequences",
+        "systems-security"
       ],
-      "published_at": "2026-12-29T11:58:22Z"
+      "published_at": "2026-12-30T13:37:33Z"
     },
     {
-      "title_en": "Google Says Gemini Model Code Stolen from Testing Environment",
-      "title_zh": "谷歌测试环境被入侵，两款Gemini模型代码遭窃取",
-      "content_en": "What Happened: Google says an attacker exploited a vulnerability involving an employee credential on December 24–25, 2026, gaining access to a standalone cloud testing environment and copying code from versions of two widely available models, Gemini 4 Hydrogen and Gemini 4 Carbon. Google blocked the attacker’s access and said it found no indication that models were altered, customer or user data or training data was accessed, unpublished next-generation models were affected, or an insider participated. The disclosed loss is model-related code, but the available account does not establish whether the copied material included model weights, training code, inference infrastructure, or another component.\n\nTesting Environment Context: The compromised system was a standalone cloud testing environment that hosted Gemini models, not Google’s production environment. That distinction narrows the confirmed impact to unauthorized access to copied code, rather than proving that model weights, training data, or deployed Gemini services were compromised.\n\nSecurity Implication: Teams operating similar model-testing environments should review whether a single employee credential could provide broad access to proprietary model artifacts, and should verify that test environments are appropriately isolated, logged, and restricted. The breach shows that protecting production systems alone would not have prevented this incident.\n\nCommunity Reaction: Commenters questioned whether the stolen code was an inference engine, training-related code, or effectively model weights, noting that Google’s disclosure does not make the technical scope easy to parse. Others viewed the public disclosure itself as notable because Google reported no user-data impact and said it promptly blocked the attacker.",
-      "content_zh": "事件概况: 据谷歌披露，2026年12月24日至25日，攻击者利用与员工凭据有关的漏洞入侵一个托管Gemini模型的独立云测试环境，窃取了Gemini 4 Hydrogen和Gemini 4 Carbon两个广泛提供模型的代码副本。谷歌称已阻断攻击者访问，目前没有迹象显示模型被篡改、内部人员参与，或客户、用户及训练数据遭到未授权访问，尚未发布的下一代模型也未受影响。谷歌正在配合执法部门调查，并表示针对AI公司模型代码的窃取和蒸馏尝试正在增加。\n\n背景: 此次事件针对的是独立云测试环境，而非已公开的Gemini服务本身；谷歌公开确认被取得的是两个模型版本的代码副本。模型代码、推理代码和模型权重是不同的技术资产，现有材料不足以确定被窃取代码的具体内容，也不能据此断定攻击者获得了权重或训练数据。\n\n影响: 对谷歌而言，目前已确认的后果是专有模型代码暴露并可能削弱其在模型实现方面的知识产权保护，而用户数据泄露和模型篡改尚无迹象。攻击路径与员工凭据有关，说明持有模型代码的测试环境及凭据访问链路需要作为独立的代码资产和访问控制面进行审查。\n\n社区讨论: 一些评论者对“窃取模型代码”与“未访问其他模型”之间的区别感到困惑，并推测被复制的内容可能是推理实现或在谷歌基础设施上运行的组件，但这些说法并未被材料证实。另有评论者认为，在没有用户数据泄露的情况下仍主动披露此事本身值得关注。",
-      "original_url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "title_en": "Sri Lanka plans pilotless tourist air-taxi launch",
+      "title_zh": "斯里兰卡将率先开通自动驾驶空中出租车观光",
+      "content_en": "Sri Lanka approves Ehang air-taxi operations: Sri Lanka granted Ehang an air operator certificate, which the aviation authority and the company described as the first such approval outside China, and plans to begin sightseeing flights in around six autonomous electric air taxis near Sigiriya by the end of June.\n\nCommercial launch follows testing and delays: Ehang received an airworthiness certificate in China last year and had planned tourist operations by the end of June 2025, but those flights had not begun; a separate human-piloted crash in Beijing this year has also raised safety concerns.\n\nInitial service targets a major tourist area: The initial deployment would give visitors to the Sigiriya region access to pilotless aerial sightseeing, with expansion to two other tourist areas considered only if the first phase succeeds.",
+      "content_zh": "摘要: 斯里兰卡已向中国Ehang颁发中国境外的首张空中出租车运营合格证，计划最迟于6月底在狮子岩旅游区投入约6架电动垂直起降航空器（eVTOL）载游客观光；这是目标安排，运营尚未开始。\n\n背景: eVTOL是采用电力、能够垂直起降的无人驾驶飞行器。斯里兰卡此前已测试相关车辆，并在上月完成了搭载政府官员的无飞行员飞行；Ehang虽然计划于2025年6月底在中国开展载客业务，但运营时间已经推迟。",
+      "original_url": "https://www.cnbc.com/2026/12/31/sri-lanka-tourism-air-taxis-ehang-china.html",
       "score": 7.0,
-      "profile": "tech-news",
-      "source": "hackernews",
-      "tags": [
-        "AI security",
-        "model exfiltration",
-        "credential compromise",
-        "access control",
-        "Google"
-      ],
-      "published_at": "2026-12-29T14:16:35Z"
-    },
-    {
-      "title_en": "Telegram Releases TinyASR Multilingual Speech Recognition Models",
-      "title_zh": "Telegram 开源 TinyASR 多语言端侧语音识别模型",
-      "content_en": "What Changed: Telegram published the open-source TinyASR speech-recognition library and INT4-quantized Zipformer models on GitHub and Hugging Face. The models cover 75 languages and are approximately 30–38 MiB each, with runtimes for mobile devices, desktops, and browsers through WebAssembly. Pavel Durov described TinyASR as the top-ranked model on Hugging Face and the best on-device speech-to-text model for those languages, but the source provides no independent benchmark to substantiate those rankings.\n\nModel and Runtime Context: TinyASR provides quantized INT4 Zipformer models alongside float32 checkpoints, combining multilingual speech recognition with a small download footprint. Its supported deployment paths include mobile and desktop platforms as well as browser execution through WebAssembly.\n\nPractical Implication: Developers can use the models and library for free in their own projects, including applications that need local or browser-based transcription across multiple languages. The small model size may reduce deployment and download overhead, although the project's superiority claims should be evaluated with independent accuracy and performance benchmarks.",
-      "content_zh": "75 种语言的轻量级端侧 ASR: Telegram 在 GitHub 和 Hugging Face 上开源了 TinyASR 语音识别库及模型资源。其 INT4 量化 Zipformer 模型单个约 30–38 MiB，覆盖 75 种语言，可运行于手机、桌面端和浏览器中的 WebAssembly 环境。Pavel Durov 宣称 TinyASR 位列 Hugging Face 全类别第一，并且是这 75 种语言中最好的端侧语音转文字模型，但这些排名和“最好”评价属于项目方主张，尚无独立基准佐证。\n\n项目定位与技术范围: TinyASR 是一个轻量级语音识别库，提供 INT4 量化模型以及对应的 float32 检查点。项目页面称其目标是在较小下载体积下，为移动端、桌面端和浏览器 WebAssembly 提供具有竞争力的多语言识别能力。\n\n开发者可本地部署多语言识别: 开发者可将约 30–38 MiB 的量化模型集成到移动、桌面或 Web 应用，在用户设备上完成 75 种语言的语音转文字，而不必依赖持续联网的云端识别服务；项目同时开放免费使用和开源资源，便于自行验证准确率及构建应用。",
-      "original_url": "https://github.com/dkaraush/tinyasr",
-      "score": 7.0,
-      "profile": "tech-news",
-      "source": "telegram",
-      "tags": [
-        "语音识别",
-        "端侧AI",
-        "开源模型",
-        "多语言",
-        "WebAssembly"
-      ],
-      "published_at": "2026-12-29T16:11:00Z"
-    },
-    {
-      "title_en": "SpaceX Files for 605-Satellite Lunarlink Moon Network",
-      "title_zh": "SpaceX申请部署605颗Lunarlink月球通信卫星",
-      "content_en": "FCC Filing Proposes Lunarlink: SpaceX has applied to the US Federal Communications Commission for permission to deploy the proposed 605-satellite Lunarlink system. The filing describes 288 satellites in lunar orbit to cover the surface and 317 in cislunar space to relay communications for spacecraft such as Starship, with optical backhaul, Starlink interconnection, navigation support, and surface imaging proposed as part of the architecture. This remains an application rather than an approved or operational network.\n\nLunarlink’s Proposed Architecture: Lunarlink is presented as a communications, navigation, and lunar-imaging backbone spanning lunar orbit and cislunar space, rather than as an extension of Starlink’s existing consumer service. Bloomberg independently reported that SpaceX filed with the FCC for the previously undisclosed 605-spacecraft network, while other coverage describes the system as a high-speed lunar connectivity proposal.\n\nPotential Backbone for Lunar Missions: If FCC approval is granted and the proposed system is built, Lunarlink could give lunar landers, rovers, crews, and returning spacecraft a dedicated communications and navigation backbone instead of requiring mission-specific relay arrangements. Until approval, deployment, and commissioning occur, operators cannot treat Lunarlink connectivity or navigation services as available.",
-      "content_zh": "605颗卫星组成地月通信网络: SpaceX已向美国联邦通信委员会（FCC）提交“Lunarlink”系统申请，拟部署605颗卫星，其中288颗位于月球轨道、317颗位于地月空间，为月面设备、月球车及星舰等航天器提供通信和导航支持。方案采用最多10层、距月约300至1800公里的轨道，并在300公里以下设置高分辨率月面成像层；单星约重2500公斤、设计寿命5年，由星舰发射，主要通过光学链路回传并与星链网络互联。目前这只是监管申请，并不代表FCC已经批准部署或相关服务已经可用。\n\n从星链延伸至地月空间: Lunarlink是在星链地球卫星互联网体系之外，向月球轨道和地月空间扩展通信、导航与成像能力的提案。其目标不仅是让月面设施连接地球，也包括为往返地月航段中的航天器提供连续中继。\n\n月球通信仍取决于FCC审批: 若获批并完成部署，SpaceX将把服务范围从地球轨道卫星扩展到月面和地月航天器，使月球车遥控、月面导航及载人航天器数据回传不再只能依赖单一直接链路；不过，规划中的卫星数量、轨道层次和星舰发射安排均须经过FCC许可程序，技术方案仍可能调整。",
-      "original_url": "https://x.com/SpaceX/status/2137941292189372851/photo/1",
-      "score": 7.0,
-      "profile": "tech-news",
-      "source": "telegram",
-      "tags": [
-        "SpaceX",
-        "卫星通信",
-        "地月网络",
-        "FCC",
-        "航天基础设施"
-      ],
-      "published_at": "2026-12-29T16:39:00Z"
-    },
-    {
-      "title_en": "Nvidia Customers Consider Google TPU and AMD Alternatives",
-      "title_zh": "英伟达客户探索TPU与AMD替代方案",
-      "content_en": "What Changed: According to Reuters, Nvidia customers are increasingly willing to discuss switching to Google TPUs or AMD accelerators, while Google expects its 2027 chip production to roughly match Nvidia's. Meta has agreed to lease most of 2027 TPU capacity from the Google–Blackstone joint venture, providing a concrete commitment for the alternative platform. Nvidia says its chips remain in short supply and projects 75% revenue growth in its next fiscal year, so the report does not establish that Google has already matched Nvidia's output or displaced it in current deployments.\n\nEarlier Adoption Challenges: Reuters reported in December 2025 that enterprise customers considered TPUs harder to adopt because their use historically required developers to move to JAX, highlighting the software-portability obstacle behind Nvidia's entrenched position. The same earlier reporting said Meta was discussing spending billions on Google chips, making its new capacity lease a follow-up to concrete but not yet finalized purchasing discussions.\n\nImplication for AI Infrastructure Buyers: Organizations planning 2027 AI infrastructure should evaluate multiple accelerator suppliers rather than assume Nvidia-only availability, although this report provides no shipment totals, pricing, workload-performance comparisons, or detailed customer commitments. A separate forecast projects that shipments of custom AI accelerators will surpass AI GPU shipments in 2027, but that is a market projection rather than a measured result and does not mean AMD has gained materially in the near term.",
-      "content_zh": "客户开始讨论替代芯片: 据这份路透社报道转述，部分英伟达客户正讨论改用谷歌 TPU、AMD 等替代芯片，谷歌预计其 2027 年芯片产量将接近英伟达。报道还称，Meta 已同意向谷歌与黑石的合资公司租用 2027 年大部分 TPU 产能，显示 TPU 正从谷歌内部使用扩展至外部客户。英伟达则表示芯片仍然供不应求，并预计下一财年营收增长 75%；不过现有材料未提供产量、产能及客户采购的具体数据，尚不足以量化这些变化的影响。\n\nTPU走向外部市场的既有阻力: 2025 年 12 月的报道显示，企业采用 TPU 的主要障碍之一是开发框架迁移，谷歌当时要求部分工作负载使用 JAX，而非直接沿用英伟达生态中的工具；此前 Meta 也被曝正洽谈购买谷歌芯片。由此看，本次 Meta 租赁 TPU 产能的变化，是 TPU 外部商业化从洽谈走向长期容量安排的一步。\n\n多供应商采购空间扩大: 如果 Meta 的租用量及客户对替代芯片的讨论转化为实际部署，英伟达面对的将不只是价格竞争，还包括云厂商以 TPU、AMD 和自研芯片分散单一供应商依赖的采购策略；行业预测也认为，定制 AI 加速器在 2027 年的出货量可能首次超过通用 AI GPU。对采购方而言，选择替代方案仍需同时评估软件栈迁移、模型适配和现有英伟达硬件兼容性。",
-      "original_url": "https://www.reuters.com/world/nvidias-grip-ai-market-loosens-huangs-troubles-persist-2026-12-29/",
-      "score": 7.0,
-      "profile": "tech-news",
-      "source": "telegram",
-      "tags": [
-        "AI芯片",
-        "英伟达",
-        "Google TPU",
-        "AMD",
-        "AI基础设施"
-      ],
-      "published_at": "2026-12-30T02:09:07Z"
-    },
-    {
-      "title_en": "Cloud TPU Backend for vLLM-Omni",
-      "title_zh": "vLLM-Omni 云端 TPU 后端发布",
-      "content_en": "Background: vLLM-Omni extends vLLM to serving multimodal models across text, image, video, and audio, but its diffusion pipelines had not previously been supported on Cloud TPU. The Google and Inferact teams describe the new backend as the foundation for bringing vLLM-Omni’s existing pipeline and scheduler architecture to TPU v7x (Ironwood) without modifying model code.\n\nSolution: Released as the vllm-omni-torchtpu 0.34.0 package, the backend is an out-of-tree plugin layered over vllm-torchtpu-core; vLLM-Omni detects it automatically while its diffusion engine, workers, runners, schedulers, and OpenAI-compatible API server continue to run unmodified. Initial validation covers FLUX, Qwen-Image, Wan, and LTX-2 for image generation, image editing, text-to-video, image-to-video, and VACE workflows, with some checkpoints covered by both pull-request CI and nightly tests while others receive nightly coverage only. Acceleration relies on custom Pallas kernels, including Pallas flash attention with PyTorch scaled-dot-product attention as a fallback and a fused QK-normalization/RoPE kernel for Wan; FLUX, Qwen-Image, and Wan can optionally be compiled with torch.compile, whereas LTX-2 compilation remains on the roadmap. Serving can split model weights, classifier-free guidance passes, and sequence attention across up to eight devices on one TPU v7x host through tensor, CFG, Ulysses, and ring parallelism, although multihost serving is not yet supported. Since TPU compiles the model on the first request for each new resolution, frame count, or step count, the authors advise sending a warm-up request before measuring latency, while the reported validation compares outputs against diffusers references rather than presenting performance benchmarks. Future work includes broader model support, TPU v6e recipes, LTX-2 compilation, shape bucketing and caching after quality checks, FP8, and speech models.\n\nTakeaway: The authors present Cloud TPU support as a practical first release that lets existing vLLM-Omni diffusion pipelines run on TPU v7x with specialized kernels, optional compilation, and several single-host parallelism strategies. Its significance is architectural portability and test coverage, but performance benefits, multihost scaling, and several optimization features remain unestablished or unfinished.",
-      "content_zh": "背景: vLLM-Omni 将 vLLM 的服务能力扩展到文本、图像、视频和音频等多模态模型，但此前 Cloud TPU 缺少对应的多模态扩散推理后端。此次发布的 vllm-omni-torchtpu 0.34.0 旨在让现有 vLLM-Omni 管线直接运行于 TPU v7x，而无需修改模型代码。\n\n方案: 该后端采用树外平台插件架构：vLLM-Omni 自动检测插件，而扩散引擎、调度器、模型运行器和兼容 OpenAI 的 API 服务保持不变，由插件提供 TPU 注意力、Pallas 内核及分布式环境。其自定义 Pallas Flash Attention 默认替代 PyTorch SDPA，并为 Wan 提供融合 QK-Norm 与 RoPE 内核；FLUX、Qwen-Image 和 Wan 还可选择 torch.compile，但首次遇到新分辨率、帧数或步数时仍需即时编译，因此测量延迟前应先发送预热请求。首个版本覆盖 FLUX、Qwen-Image、Wan 和 LTX-2 的图像与视频生成或编辑，可通过张量并行、CFG 并行、Ulysses 序列并行和 Ring Attention 扩展至单机 8 个 TPU v7x 设备，但暂不支持多主机。插件要求 Python 3.12，且 vllm-torchtpu 与 vllm-omni-torchtpu 必须使用相同版本并匹配相应的 vLLM 发行版，因为两者都会在运行时修补 vLLM。测试覆盖每次拉取请求及夜间单芯片、多芯片任务，并以 diffusers 参考输出进行校验，不过发布说明没有提供实测性能数据；多主机、v6e 配方、LTX-2 编译、缓存优化、FP8 和语音模型仍在后续路线图中。\n\n启示: 这一发布为 vLLM-Omni 在 TPU v7x 上部署扩散模型建立了可用基础，并以插件化方式尽量复用原有服务栈，但其实际性能收益与跨主机扩展能力仍待进一步验证。",
-      "original_url": "https://vllm.ai/blog/2026-12-30-vllm-omni-torchtpu",
-      "score": 5.0,
-      "profile": "tech-blog",
+      "profile": "finance-news",
       "source": "rss",
       "tags": [
-        "vLLM-Omni",
-        "Cloud TPU",
-        "diffusion inference",
-        "Pallas kernels",
-        "parallel serving"
+        "eVTOL",
+        "aviation regulation",
+        "tourism",
+        "Ehang",
+        "Sri Lanka"
       ],
-      "published_at": "2026-12-30T00:00:00Z"
+      "published_at": "2026-12-30T23:13:14Z"
+    },
+    {
+      "title_en": "Xiaomi-Robotics-2 Claims 20-Hour Factory Operation",
+      "title_zh": "小米发布Xiaomi-Robotics-2具身模型",
+      "content_en": "Release and Evaluation Results: Xiaomi released Xiaomi-Robotics-2, an embodied model for industrial robots, and claimed that it achieved 78.1% average task progress and a 54.2% success rate across 48 open-task evaluations. In a deployment at Xiaomi’s automobile factory, the model reportedly drove two robots to fold 3,294 material boxes through 20 hours of continuous autonomous operation. These results are company-reported claims, while open-source weights and API access remain planned rather than confirmed as available.\n\nPrevious-Generation Data Comparison: The relevant baseline is Xiaomi’s previous-generation model: the company says Xiaomi-Robotics-2 matched the prior model’s performance using full fine-tuning data with only one-fifth as much fine-tuning data. The source does not disclose the model architecture, evaluation protocol, or dataset composition needed to reproduce that comparison.\n\nAccess and Verification Considerations: If the announced open-source release and API service proceed, developers could inspect the model and integrate it into robot workflows, but neither is currently confirmed as shipped. One external report characterizes the model as supporting more than 200 open tasks with zero-shot generalization, which does not match the source’s narrower description of 48 evaluation tasks and suggests that prospective users should clarify the distinction and benchmark conditions before deployment.",
+      "content_zh": "连续作业与评测结果: 小米发布面向真实工业场景的具身模型 Xiaomi-Robotics-2，称其在国内首次实现“真实场景开箱即用”，并在48项开放任务评测中取得78.1%的平均任务进度和54.2%的成功率。小米还披露，在汽车工厂拆料箱工位，该模型驱动两台机器人连续自主作业20小时，折叠3,294个料箱；这些性能数据主要来自小米披露，尚缺少模型架构、评测细节和独立验证。小米称使用五分之一微调数据即可达到上一代使用全量数据的表现，并计划开源模型、提供API服务，但当前信息显示这些仍属于发布计划。\n\n具身模型与工业任务: 具身模型的核心是让机器人能够理解任务并在现实环境中持续执行操作，而不是仅完成预设动作。Xiaomi-Robotics-2此次将评测覆盖到开放任务和汽车工厂中的拆料箱工位，并报告了连续20小时运行的案例；相比上一代，其重点变化包括更低的数据需求和面向实际产线的长时作业验证。\n\n开发者接入与工业落地: 如果小米按计划开放模型权重并提供API，开发者将有机会基于同一具身模型适配机器人任务，而不必仅依赖封闭的专用控制系统；但开源范围、许可条件和API开放时间在现有报道中尚未明确。外部报道还提到该模型支持200多个开放任务和零样本泛化，这进一步指向跨任务使用，但具体评测口径仍需等待官方技术材料确认。",
+      "original_url": "https://telegram.me/zaihuapd/46106",
+      "score": 7.0,
+      "profile": "tech-news",
+      "source": "telegram",
+      "tags": [
+        "具身智能",
+        "机器人",
+        "小米",
+        "人工智能评测",
+        "开源模型"
+      ],
+      "published_at": "2026-12-30T11:40:17Z"
+    },
+    {
+      "title_en": "China’s First Mandatory L2 Driving-Assistance Standard Takes Effect in 2027",
+      "title_zh": "L2组合驾驶辅助强制性国标发布",
+      "content_en": "Mandatory L2 Requirements Begin in 2027: China’s first mandatory national standard for L2 combined driving-assistance systems, GB 47955—2026, takes effect on January 1, 2027. It divides systems into basic single-lane, basic multi-lane, and navigation driving assistance, with requirements covering driver-state monitoring, human-machine interaction, construction-zone recognition, roundabout navigation, and data recording. The standard also aims to clarify the respective responsibilities of drivers and driving-assistance systems.\n\nStandard Published Ahead of Implementation: The standard was approved and published on June 27, 2026, before its planned January 2027 implementation, according to the Ministry of Industry and Information Technology’s July 2 announcement. It establishes category-specific safety requirements and a baseline covering system functions, data recording, manufacturer safeguards, driver interaction, user instructions and training, and evaluation through facility tests, road tests, and document inspection.\n\nManufacturers Must Map Systems to Categories: Vehicle manufacturers and suppliers will need to determine which of the standard’s three system categories applies to each L2 product and align the product’s safety design, driver-facing operation, recorded data, and compliance evidence accordingly. The standard’s multi-level evaluation framework means implementation should affect both system engineering and the documentation and testing used to demonstrate compliance.",
+      "content_zh": "三类L2系统纳入强制规范: 市场监管总局12月30日宣布，《智能网联汽车 组合驾驶辅助系统安全要求》（GB 47955—2026）将于2027年1月1日起实施。这是我国首个针对L2级组合驾驶辅助的强制性国家标准，按功能分为基础单车道、基础多车道和领航驾驶辅助三类。标准同时规定驾驶员状态检测、人机交互和数据记录要求，并引入施工区域识别与响应、环岛通行等国内典型道路试验场景，以明确驾驶员与辅助驾驶系统的责任边界。\n\n标准审批与实施时间: 据工业和信息化部7月2日发布的信息，GB 47955—2026于6月27日经国家市场监督管理总局、国家标准化管理委员会批准发布，并计划于2027年1月1日正式实施。标准针对三类组合驾驶辅助产品分别设置适用要求，同时从功能、数据记录、车辆制造商安全保障、使用说明和用户培训等方面建立基线，并采用场地试验、道路试验和文件检验组成的多层级评价方法。\n\n车企需调整系统与测试: 组合驾驶辅助系统的整车企业及相关供应商需要按照三类产品划分，对功能安全、数据记录、人机交互和用户培训进行适配，并准备场地、道路及文件检验等评价要求；仅提供具备相应功能的L2系统，并不意味着系统可以在标准实施后免除这些合规工作。",
+      "original_url": "https://telegram.me/zaihuapd/46109",
+      "score": 7.0,
+      "profile": "tech-news",
+      "source": "telegram",
+      "tags": [
+        "自动驾驶",
+        "L2辅助驾驶",
+        "强制性国标",
+        "智能网联汽车",
+        "软件合规"
+      ],
+      "published_at": "2026-12-30T13:38:44Z"
     }
   ]
 }
