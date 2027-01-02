@@ -1,221 +1,131 @@
 {
-  "generated_at": "2027-01-01T03:08:46.813091+00:00",
-  "run_id": "run-20270101T025845Z-5d559593",
+  "generated_at": "2027-01-02T02:54:24.962774+00:00",
+  "run_id": "run-20270102T024729Z-83848f76",
   "stage": "enriched",
   "items": [
     {
-      "title_en": "ByteDance Releases DeerFlow Long-Horizon Agent Harness",
-      "title_zh": "字节跳动开源 DeerFlow 长周期智能体框架",
-      "content_en": "What Changed: ByteDance’s Python-based DeerFlow is an open-source harness for long-horizon tasks involving research, coding, and content creation. It coordinates sandboxes, persistent memories, tools, skills, subagents, and a message gateway to handle work that may take minutes to hours; the repository had 88,335 GitHub stars and gained 376 stars in one day, according to the supplied GitHub Trending listing.\n\nFrom Research to Extended Workflows: DeerFlow began as a deep-research framework before developers expanded it into a broader agent harness. The current project combines task execution components such as sandboxes, memory, tools, skills, subagents, and messaging for workflows extending beyond a single question or short coding task.\n\nDeveloper Impact: Developers can use DeerFlow as a foundation for longer-running workflows such as data pipelines, slide generation, dashboards, and content automation. The available project description does not provide enough implementation detail to determine production readiness, supported interfaces, or the cost and reliability of running these workflows.",
-      "content_zh": "概述: 字节跳动在 GitHub 上发布了 DeerFlow，这是一个基于 Python 的开源长周期智能体框架，面向研究、编程和内容创作任务。它通过沙箱、记忆、工具、技能、子智能体和消息网关协同处理可持续数分钟至数小时的任务；仓库累计获得 88,335 个 Star，其中一天增加 376 个，显示社区关注度较高，但这些数字并不等同于独立验证的性能或生产可用性。\n\n背景: DeerFlow 起源于深度研究框架，随后扩展为更通用的长周期任务框架。其设计重点不是单次问答，而是让多个能力组件在较长时间的任务流程中协作。\n\n影响: 开发者可以直接评估并扩展 DeerFlow，将其用于数据管道、幻灯片生成、仪表盘部署和内容工作流自动化；GitHub 项目说明显示，这些用途已出现在社区实践中，但具体实现深度和稳定性仍需结合实际项目验证。",
-      "original_url": "https://github.com/bytedance/deer-flow",
-      "score": 8.0,
+      "title_en": "Rust Tool Unlocks NVIDIA GPUs Through UEFI",
+      "title_zh": "nv-uefi-unlocker：Rust 实现 NVIDIA GPU UEFI 解锁",
+      "content_en": "What Changed: The nv-uefi-unlocker project is a Rust utility that modifies NVIDIA firmware settings before operating-system drivers load, using a pipeline comprising a SEC2 scrubber, FWSEC/WPR2 processing, a signed booter, and a general-purpose arbitrary-PLM payload generator. The repository claims support for Windows, Linux, Hackintosh, and other EFI-bootable systems, with testing reported on most RTX 20-, 30-, and 40-series and GTX 16-series cards. It had 9,733 GitHub stars and gained 1,564 on the reported trending day, indicating strong early interest within the enthusiast community.\n\nHow UEFI Pre-Driver Unlocking Works: A UEFI pre-driver runs before the operating system loads its NVIDIA GPU driver, allowing it to change firmware-controlled hardware behavior that normal driver software cannot alter. The project applies that approach through several firmware-security and payload-generation stages rather than relying on a conventional operating-system utility.\n\nPractical Effect: For owners of compatible RTX 20-, 30-, and 40-series or GTX 16-series cards, the project offers a pre-driver route across several operating systems and EFI environments; HotRepo describes the intended result as lifting the GeForce half-rate tensor-core cap without flashing VBIOS. The supported-card and successful-unlock claims come from the project and third-party descriptions, not an independent test.",
+      "content_zh": "项目概述: physicsdolphin/nv-uefi-unlocker 登上 GitHub 日榜，是一个用 Rust 编写的 UEFI 预驱动程序工具，可在操作系统驱动加载前修改 NVIDIA GPU 固件安全配置。工具依次使用 SEC2 scrubber、FWSEC/WPR2、带签名 Booter 和通用 falcgen-payload 实施任意 PLM 攻击，支持 Windows、Linux、Hackintosh 及其他 EFI 可启动系统。项目作者称已验证大多数 RTX 20、RTX 30、RTX 40 和 GTX 16 系列显卡；仓库累计获得 9,733 个 Star，其中 1,564 个当天新增。\n\n技术背景: 这里的“UEFI 预驱动”是指工具在操作系统接管硬件并加载 NVIDIA 驱动之前，通过 EFI 启动链执行固件修改。该项目把固件签名校验处理、启动器生成和 PLM 载荷执行组合成一条针对 NVIDIA GPU 的解锁流程。\n\n适用影响: 对于使用受支持 NVIDIA 显卡且具备 EFI 启动环境的用户，该工具提供了一个跨 Windows、Linux 和 Hackintosh 的早期固件修改路径；实际使用前仍需核对具体显卡型号是否在项目的验证范围内。",
+      "original_url": "https://github.com/physicsdolphin/nv-uefi-unlocker",
+      "score": 7.0,
+      "profile": "tech-news",
+      "source": "github",
+      "tags": [
+        "GPU hardware",
+        "UEFI",
+        "NVIDIA",
+        "Rust",
+        "firmware modification"
+      ],
+      "published_at": "2027-01-02T02:47:34.018555Z"
+    },
+    {
+      "title_en": "mattpocock/skills Packages Reusable Agent Skills",
+      "title_zh": "mattpocock/skills：面向工程师的 Shell 代理技能集",
+      "content_en": "What Changed: The GitHub repository mattpocock/skills is a trending collection of reusable skills for AI agents and software engineers, sourced from the author’s .agents directory. The repository is primarily written in Shell and had 364,948 stars plus 1,051 stars on the day of the listing, indicating substantial current visibility, although the supplied description does not document its individual skills, compatibility requirements, or measured effectiveness.\n\nContext: Agent skills are reusable instruction and workflow packages intended to help software-engineering agents perform recurring development tasks. This repository presents itself as a personal collection of such skills rather than a complete process framework, but the source does not provide enough detail to establish how its components are installed or executed.\n\nPractical Effect: For engineers who adopt the repository, the available skills address common agent-development problems such as requirements alignment, verbose output, untested code, tangled architecture, bug diagnosis, issue triage, merge-conflict resolution, and architecture reviews. The project also positions its approach as preserving developer control instead of imposing an end-to-end process, which may matter to teams that want assistance without surrendering control over their workflow.",
+      "content_zh": "仓库登上 GitHub 日趋势: mattpocock/skills 出现在 GitHub 日趋势仓库中，主语言为 Shell，仓库定位为面向实际软件工程工作的代理技能集合。GitHub 页面显示其累计获得 364,948 个 Star，并在当天增加 1,051 个 Star；项目介绍称这些内容直接来自作者的 .agents 目录。现阶段可确认的是仓库获得了极高的关注度，但源信息没有提供具体版本、性能数据或功能变更记录。\n\n从个人代理目录整理技能: 该项目将作者日常使用的代理技能集中整理并公开，目标是帮助代理完成真实应用开发中的工程任务。仓库说明特别强调面向“实际工程师”，而不是仅用于快速生成代码的“vibe coding”。\n\n可复用工程工作流: 对该仓库的描述和第三方整理信息显示，技能覆盖需求偏差、冗长输出、未测试代码和复杂架构等常见代理工程问题，并包含缺陷诊断循环、Issue 分流、合并冲突解决和架构改进调查等流程。软件工程师因此可以参考或复用这些工作流，而不必自行从头编写代理指令；不过，仓库的适用边界、具体文件内容和实际效果仍需结合代码与使用经验进一步评估。",
+      "original_url": "https://github.com/mattpocock/skills",
+      "score": 7.0,
       "profile": "tech-news",
       "source": "github",
       "tags": [
         "AI agents",
-        "multi-agent systems",
-        "open source",
-        "Python",
-        "developer tools"
+        "developer tools",
+        "GitHub",
+        "open source"
       ],
-      "published_at": "2027-01-01T02:58:49.229660Z"
+      "published_at": "2027-01-02T02:47:34.019119Z"
     },
     {
-      "title_en": "Claude Sift Beacon Evidence Raises New Privacy Concerns",
-      "title_zh": "Claude Desktop被指向Sift发送聊天标题",
-      "content_en": "What Changed: A repository presents cached Claude Desktop beacon evidence indicating that requests routed through the cloaked Anthropic subdomain s-cdn.anthropic.com sent Sift plaintext conversation titles, an account ID, a hardware fingerprint, timestamps, and chat URLs. The material is evidence for the reported transmission, but it does not independently establish the full scope of the collection or whether enterprise customers had a meaningful opt-out.\n\nWhy Sift Was Present: Anthropic publicly lists Sift as a subprocessor for fraud and abuse detection, according to the repository’s context. Reporting based on a researcher’s findings says Claude Desktop nevertheless transmitted identifiable chat and device metadata to Sift through the s-cdn.anthropic.com subdomain.\n\nPrivacy and Enterprise Implications: Anthropic’s public disclosure names Sift but reportedly does not explain that plaintext conversation titles were shared, leaving users and administrators with insufficient visibility into the sensitivity of the transmitted metadata. Organizations should verify the actual beacon payload and available enterprise controls before treating Claude Desktop chat titles as private.\n\nCommunity Reaction: A commenter who said they previously worked at Sift described its service as calculating fraud signals that could trigger additional authentication, while another commenter argued that telemetry should be assumed capable of collecting sensitive information unless its behavior can be verified. Other participants sharply criticized the reported disclosure and questioned whether comparable collection exists in Claude Code.",
-      "content_zh": "聊天标题被指以明文发送: 一个公开仓库及其关联报道声称，Claude Desktop 通过 Anthropic 名下的隐蔽子域 s-cdn.anthropic.com，向第三方反欺诈服务商 Sift 发送了明文聊天标题。研究者展示的本地缓存还涉及账户 ID、Mac 硬件指纹、具体聊天 URL 和时间戳，并称后台请求中出现了健康查询等敏感标题。现有材料提供了可检查的证据线索，但尚未独立确认传输的完整范围，也无法证实企业客户是否存在有效的退出或豁免机制。\n\nSift是Anthropic公开列出的子处理者: Anthropic 的公开子处理者列表将 Sift 列为“欺诈和滥用检测”服务商，这说明其与 Claude 遥测流程存在公开的供应商关系。子处理者身份本身并不等于 Anthropic 已披露或获准发送明文聊天标题、账户标识及硬件指纹等具体数据。\n\n企业需核验遥测与退出控制: Anthropic 的公开披露没有提及聊天标题的共享，而现有证据也未确认企业设置能否豁免这类传输。因此，处理健康、财务或客户敏感信息的组织应将聊天标题可能已进入第三方反欺诈流程作为待核验风险，并检查自身企业遥测和子处理者控制是否提供退出或限制措施。\n\n评论者质疑隐蔽遥测的必要性: 一名自称曾在 Sift 任职的评论者解释称，Sift 可根据客户设定的风险阈值触发额外身份验证；这属于其对服务商用途的判断，并非本次传输事实的独立确认。另有评论者认为，一旦产品包含遥测，就应假定难以发现的数据会被收集，并质疑通过 Anthropic 子域隐藏第三方服务的影响。",
-      "original_url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
-      "score": 8.0,
+      "title_en": "NVIDIA SkillEvaluator Adds CI Checks for Agent Skills",
+      "title_zh": "NVIDIA SkillEvaluator 评估 AI 技能",
+      "content_en": "What Changed: NVIDIA released SkillEvaluator, a Python framework for testing AI agent skills and plugins through quality gates, security scans, harness-compatibility checks, semantic-overlap detection, synthetic evaluation datasets, and live behavioral tests. It includes reusable CI templates intended to run these checks in existing repositories, and the GitHub repository had 5,939 stars and gained 177 stars in the reported trending period. The repository demonstrates clear developer interest, but the supplied material does not establish production maturity or independently measured results.\n\nWhy Layered Evaluation Matters: Agent skills can change task outcomes even when their instructions and packaging pass basic validation, so SkillEvaluator combines deterministic checks with comparisons of agent runs with and without a skill. Its release documentation describes Tier 1 validation covering areas such as schemas, PII, licensing, and security scanners, providing the foundation for the framework’s broader compatibility and behavioral evaluation layers.\n\nPractical Effect for Developers: Skill authors can add reusable CI templates to test skill quality and security before merge and compare live task results with and without the skill, giving teams a repeatable basis for deciding whether an agent skill improves behavior.",
+      "content_zh": "多层级技能评估框架: NVIDIA 开源了 SkillEvaluator，这是一个用于评估 AI agent 技能和插件的 Python 多层级框架。它涵盖质量门禁、安全扫描、harness 兼容性检查、语义重叠检测、合成评估数据集生成，以及比较技能启用前后 agent 行为的实时评估，并提供可复用的 CI 模板，将这些检查集成到代码仓库中。该 GitHub 仓库在来源条目发布时获得 5,939 个总星标和 177 个当日星标，但现有资料不足以证明其生产环境成熟度或实际影响。\n\n从静态验证到行为对比: SkillEvaluator 的评估流程分为静态质量与安全检查，以及比较同一任务在启用和不启用技能时的 agent 运行结果。其发布页面将第一层描述为确定性验证，包括 schema、PII、许可证和安全扫描器等检查；项目说明还强调，CI 模板可在合并前自动执行这些质量与安全检查。\n\n将技能评审纳入持续集成: 对技能开发者和维护 AI agent 的团队，SkillEvaluator 可以在合并前自动运行质量与安全检查，并通过启用与禁用技能的任务对比来观察技能对 agent 表现的实际影响，从而减少为每次评审单独维护评估代码的工作量。",
+      "original_url": "https://github.com/NVIDIA/SkillEvaluator",
+      "score": 7.0,
+      "profile": "tech-news",
+      "source": "github",
+      "tags": [
+        "AI agents",
+        "evaluation frameworks",
+        "CI/CD",
+        "security scanning",
+        "developer tools"
+      ],
+      "published_at": "2027-01-02T02:47:34.024356Z"
+    },
+    {
+      "title_en": "Travis CI to Shut Down Its Hosted Platform by July 2027",
+      "title_zh": "Travis CI 将于 2027 年 6 月底停服",
+      "content_en": "Hosted Service Ending: Travis CI plans to discontinue its hosted online CI/CD platform after June 30, 2027. In a customer notification, the company said service will continue normally until then, while citing significant changes in the competitive landscape as the reason for the decision.\n\nFrom Default to Crowded Market: Travis CI was once the default hosted continuous-integration service for many open-source projects, before platform-native CI/CD and numerous specialized competitors changed the market. The shutdown follows that earlier dominance rather than a reported outage or temporary service reduction.\n\nCustomers Must Migrate: Travis CI customers will need to move their hosted build pipelines, configuration, and credentials to another provider before the platform becomes unavailable after June 30, 2027. Self-hosted alternatives include Jenkins, although the notification does not specify a replacement or a migration path.\n\nAn Era Remembered: Commenters described Travis CI as the dominant CI option around 2015 and remembered its friendly interface, caching, alerts, and distinctive character. Some questioned how a CI provider could close amid strong demand and an increasingly crowded market, while open-source maintainers thanked the service for its support.",
+      "content_zh": "停止托管服务: Travis CI 通知客户，其在线 CI/CD 平台将在 2027 年 6 月 30 日之后停止提供，终止日期前各项服务仍照常运行。所引通知仅公布了停服时间，未说明具体迁移方案或后续安排。\n\n行业背景: Travis CI 曾是开源项目常用的默认持续集成服务之一；随着云平台原生 CI/CD 工具普及，其退出被视为这一市场格局演变的缩影。\n\n迁移要求: 现有用户需要在停服前迁移 CI 工作流并选择替代服务；AlternativeTo 列出的自托管方案中，Jenkins 被列为最佳替代选择之一。\n\n社区讨论: 部分评论者对 CI 需求旺盛但 Travis CI 仍退出的反差感到不解，也有人认为日益拥挤的市场让服务商更难盈利。与此同时，早期用户回顾了 Travis CI 对开源项目的友好体验，并特别怀念其界面与产品个性。",
+      "original_url": "https://news.ycombinator.com/item?id=51150413",
+      "score": 7.0,
       "profile": "tech-news",
       "source": "hackernews",
       "tags": [
-        "AI privacy",
-        "telemetry",
-        "Claude Desktop",
-        "security",
-        "third-party tracking"
+        "CI/CD",
+        "Travis CI",
+        "Developer Tools",
+        "Open Source",
+        "Cloud Services"
       ],
-      "published_at": "2026-12-31T16:22:24Z"
+      "published_at": "2027-01-01T18:48:35Z"
     },
     {
-      "title_en": "unkernel runs a native WebAssembly Linux kernel",
-      "title_zh": "unkernel 将 Linux 7.x 内核编译为 WebAssembly",
-      "content_en": "What changed: unkernel is a new project that compiles a real Linux kernel to WebAssembly and handles kernel syscalls directly, rather than emulating a complete computer. Its unkernel-rs tooling runs Linux 7.x microVMs through Wasmtime and exposes Rust and Python interfaces; Simon Willison's test returned Linux 7.3.4 on aarch64. The project already works in browsers, while its proposed server-side sandboxing use case and overall maturity remain unproven.\n\nHow it differs: Willison previously experimented with v86, which emulates an entire computer to run Linux in WebAssembly. unkernel takes a smaller approach by running the kernel itself as native WebAssembly and processing syscalls directly, which the author says makes it faster and more compact.\n\nEmbedding option: Developers can try the microVM through the unkernel-rs Python package and Wasmtime without provisioning Docker or KVM; the project's package listing also advertises copy-on-write branching, freeze-on-ask, and Level-3 VMI TLS inspection. A separate unkernel-rs repository lists support for embedding the system on Linux, macOS, and Windows, positioning it as a lightweight option for server-side sandboxes and AI-agent environments.",
-      "content_zh": "项目概述: unkernel 将真实的 Linux 内核原生编译为 WebAssembly，由内核直接处理系统调用，而不是像 v86 那样模拟整台计算机；项目由 Pooya Parsa 于 11 月推出，目前仍处于早期阶段。其配套的 unkernel-rs 提供 Rust 和 Python 接口，通过 Wasmtime 运行 Linux 7.x micro-VM，Simon Willison 实测获得 Linux 7.3.4+、aarch64 架构的虚拟机。该项目既可在浏览器中运行完整 Linux 环境，也被探索用于服务器端代码沙箱，但其成熟度和实际防护效果尚未得到充分验证。\n\n技术背景: 此前 Simon Willison 曾尝试使用 v86 在 WebAssembly 中运行 Linux，但 v86 的方案是模拟完整计算机。unkernel 改用原生 WebAssembly 内核并直接实现系统调用处理，因此据项目描述能够以更小、更快的机制提供 Linux 执行环境。\n\n实际影响与使用条件: 对需要在浏览器或服务器程序中嵌入 Linux 环境的开发者，unkernel-rs 提供了不依赖 Docker、KVM、WSL2、Node.js 或 root 权限的嵌入方案，并支持 Rust、Python、CLI 和 AI Agent（MCP）等使用方式。项目方在 PyPI 页面还宣称该方案支持 CoW 分支、Freeze-on-Ask 以及 Level-3 VMI TLS 检查；这些属于工具结果中记录的项目方功能主张，不代表已被独立验证。",
-      "original_url": "https://simonwillison.net/2026/Dec/31/unkernel/",
-      "score": 8.0,
+      "title_en": "Anthropic Discloses Claude Metadata Sharing With Sift",
+      "title_zh": "Anthropic误将Claude标题和位置数据共享给Sift",
+      "content_en": "Claude Data Sent to Fraud-Detection Vendor: Anthropic updated its Claude Help Center to acknowledge that it unintentionally sent users’ chat, project, and Artifact titles to external fraud-detection vendor Sift, along with mobile-device location data in some cases. The affected scope includes Claude for web and desktop from June 2024 through December 2026 and Claude Code, while Claude API entry points were not affected. Anthropic says it is fixing the issue and working with Sift to delete the data; Sift says it will not use the titles to train models, and affected mobile users are advised to upgrade to version 1.260709 or later.\n\nWhy Title Metadata Matters: Sift is an external vendor used for fraud and abuse detection. Earlier reporting described the disclosure as covering more than two years and said chat titles could potentially expose exact prompt text, explaining why apparently minor metadata can carry meaningful privacy risk.\n\nAffected Users Need Mobile Updates: The disclosed mitigation includes upgrading affected Claude mobile apps to version 1.260709 or later, while Claude API users are outside the reported scope. The source does not specify a remediation version for affected web or desktop releases or independently confirm that Sift has completed the data deletion.",
+      "content_zh": "事件概况: Anthropic 更新支持页面并承认，Claude 网页版和桌面版在 2024 年 6 月至 2026 年 12 月间，以及 Claude Code 等入口，曾将聊天、项目和 Artifacts 标题错误发送给反欺诈供应商 Sift，部分情况下还发送了移动设备位置数据；Claude API 不在受影响范围内。公司称 Sift 并无获取这些数据的需要，并与 Sift 合作删除已收到的数据；Sift 表示不会使用这些标题训练模型。移动端用户需升级至 1.260709 或更高版本。Anthropic CTO Rahul Patil 随后就过去一周披露的两起隐私事件道歉，并承诺在未来数天至数周内发布隐私原则、审查供应商与数据收集实践，但这些整改措施目前仍属于计划。\n\n事件背景: 此次误传发生在 Claude 检测虚假账户与欺诈所使用的第三方服务链路中，并非正常面向 API 用户的模型响应流程。The Hacker News 和 Engadget 均将其报道为持续两年多的 Claude 数据误传事件，并指出移动版用户需要安装修复版本。\n\n用户影响: 受影响的聊天标题可能包含提示词内容或其他敏感信息，因此移动端用户应立即升级到 1.260709 或更高版本；Claude API 用户则无需因该问题采取 API 配置调整。",
+      "original_url": "https://telegram.me/zaihuapd/46140",
+      "score": 7.0,
       "profile": "tech-news",
-      "source": "rss",
+      "source": "telegram",
       "tags": [
-        "WebAssembly",
-        "Linux kernel",
-        "sandboxing",
-        "Rust",
-        "microVMs"
+        "AI隐私",
+        "Anthropic",
+        "Claude",
+        "数据治理",
+        "第三方供应商"
       ],
-      "published_at": "2026-12-31T23:47:39Z"
+      "published_at": "2027-01-01T03:23:05Z"
     },
     {
-      "title_en": "Moral Mazes in Big Tech",
-      "title_zh": "大科技公司的道德迷宫",
-      "content_en": "Background: Sean Goedecke argues that Robert Jackall’s study of 1980s corporations remains relevant to modern technology companies despite their different structures and cultures. Jackall’s enduring contribution was methodological: instead of deriving how companies ought to behave from business ethics, he examined the incentives and social practices that determine how they actually behave.\n\nSolution: The central rule, Goedecke says, is that workers should reason from what their immediate manager is rewarded for rather than from company values, technical difficulty, or abstract goodness. Hazy instructions serve a practical purpose because they push details—and responsibility for failure—down the hierarchy while credit travels upward, meaning senior engineers are expected to absorb risk and make decisions in uncertainty. This bargain also requires fealty: subordinates support and protect their managers, while managers protect dependable team members; violating those obligations can mean abandonment. Managers further rely on “comfort,” an intuitive judgment that someone shares the same incentives and can be trusted to behave predictably. Because maintaining this shared code often requires euphemisms such as calling make-work a priority, fluency in corporate-speak functions as a sign of organizational competence, even though it can burden managers who feel compelled to lie. Goedecke does not portray moral mazes as universal or wholly corrosive: kind, generous, and compartmentalized workplace behavior can coexist with them, and he draws a contrast with Zvi Mowshowitz’s more sweeping negative assessment. Large-scale coordination inevitably produces strange social dynamics, he argues, so culture designers should minimize such mazes rather than expect to eliminate them.\n\nTakeaway: The article’s core claim is that understanding large tech companies requires seeing their incentive systems as they are, not prescribing ideals and assuming compliance. Doing so reveals hierarchy, delegated risk, euphemism, and trust as interconnected mechanisms of organizational life.",
-      "content_zh": "背景: 罗伯特·杰克 Allan 在《道德迷宫》中研究大型企业实际如何运转：他不再从抽象伦理推导公司“应该”怎样，而是考察奖励、层级和惯例如何决定人们“实际”怎样行动。作者认为，这套方法尤其适用于现代科技公司，因为工程师常误以为技术优秀、符合价值观或符合公共利益就会得到奖励。\n\n方案: 作者概括的首要规则是“做直属经理想要的事”：员工应判断经理及其上级在意什么，而非猜测公司的抽象目标，同时维护经理的判断、避免公开纠错。作为忠诚交换，经理也有义务在员工履约时保护他们。层级还会把细节和风险向下推：模糊的“做出来”意味着基层在技术不确定时必须作出判断，并承担事故责任。管理者还依赖一套“公司话术”，例如把无意义工作称为“重点”，而熟悉这套暗语的人会默契地理解真实含义。“舒适度”由此成为信任指标：能识别共同激励、可靠行动的同事被视为可合作对象，不懂或拒绝潜规则的人则只能被当作工具或问题。作者同时反驳了这些动态必然支配一切的观点，称其所经历的科技公司仍允许员工把工作生活与个人道德分开；问题不在于大型组织完全失灵，而在于协调成千上万人本就必然产生迷宫，组织文化只能尽量减少、无法彻底消除它。\n\n启示: 理解科技公司的关键，不是幻想一套纯粹的伦理规则，而是辨认其真实激励机制；这既能解释组织为何失灵，也能帮助从业者更清醒地协作与自保。",
-      "original_url": "https://seangoedecke.com/moral-mazes/",
-      "score": 8.0,
-      "profile": "tech-blog",
-      "source": "rss",
-      "tags": [
-        "organizational psychology",
-        "engineering management",
-        "corporate incentives",
-        "tech workplace culture",
-        "sociology"
-      ],
-      "published_at": "2027-01-01T00:00:00Z"
-    },
-    {
-      "title_en": "US ban targets Chinese-linked vehicles through at least 2042",
-      "title_zh": "特朗普签署中国汽车在美禁售法案，期限至少至2042年",
-      "content_en": "Long-term vehicle ban signed: A Telegram report citing Reuters and Congress says President Trump signed a law barring Chinese-linked vehicles and related software and connected hardware from being imported, made or sold in the US through at least 2042, with the Commerce Department authorized to extend the ban indefinitely.\n\nCongress approved the measure: The Connected Vehicle Security Act passed the Senate unanimously and the House by 405 votes to 7 before reaching Trump, targeting connected cars on national-security and employment grounds.\n\nChinese automakers lose US market access: Chinese automakers and suppliers of connected-vehicle software and hardware would be shut out of the US market unless exemptions apply, with the prohibition also extending to Chinese heavy trucks and buses by 2032.",
-      "content_zh": "摘要: 据报道，美国总统特朗普于12月30日签署法案，禁止与中国有关联的汽车及相关软件、车联网硬件进口、制造和在美销售，期限至少至2042年；美国商务部还可无限期延长禁令。\n\n背景: 该法案此前获美国参议院一致通过、众议院以405票赞成和7票反对通过，理由包括国家安全和就业。\n\n影响: 中国汽车制造商及相关联网软硬件供应商将无法进入美国市场，禁令最迟于2032年扩大至中国重型卡车和巴士。",
-      "original_url": "https://telegram.me/zaihuapd/46128",
-      "score": 8.0,
+      "title_en": "BYD Reports Record 2026 Sales as Overseas Volume Rises 76.5%",
+      "title_zh": "比亚迪2026年销量创新高，海外突破180万辆",
+      "content_en": "Summary: A Telegram report attributed to BYD says the company sold 4,605,774 vehicles in 2026, a record and 0.073% more than a year earlier, while overseas passenger-car and pickup sales rose 76.5% to 1,852,552.\n\nBackground: BYD reportedly raised its 2026 overseas-sales target from 1.3 million vehicles to 1.8 million during the year, with the reported final figure slightly exceeding the revised target.",
+      "content_zh": "摘要: 据Telegram消息转述，比亚迪2026年累计销量为4,605,774辆，同比增0.073%并创历史新高；海外乘用车及皮卡销量为1,852,552辆，同比增76.5%，首次超过180万辆。\n\n背景: 公司全年海外销量目标曾从年初的130万辆上调至180万辆，最终销量略高于该目标；多家媒体转引了这组数据，但本次消息未附比亚迪公告原文，仍需一手来源核验。",
+      "original_url": "https://telegram.me/zaihuapd/46147",
+      "score": 7.0,
       "profile": "finance-news",
       "source": "telegram",
       "tags": [
-        "美国政策",
-        "中国汽车",
-        "汽车产业",
-        "中美经贸",
-        "国家安全"
+        "比亚迪",
+        "新能源汽车",
+        "汽车销量",
+        "海外市场"
       ],
-      "published_at": "2026-12-31T07:18:00Z"
+      "published_at": "2027-01-01T11:44:27Z"
     },
     {
-      "title_en": "Agent Sprite Forge Generates Playable 2D Browser Games",
-      "title_zh": "Agent Sprite Forge 用代理生成 2D 游戏",
-      "content_en": "What Changed: Agent Sprite Forge is a Python-based collection of agent skills that converts natural-language requests into 2D game characters, animations, and maps, and can now assemble these assets into games playable in a browser. The GitHub trending listing reports 16,021 total stars and 1,260 stars gained in a day, although the source provides no performance benchmarks or robustness evaluation.\n\nHow It Fits: The project packages reusable game-asset generation tasks for AI coding agents. Its stated scope has expanded from producing individual character and map assets to assembling those outputs into complete browser-playable games.\n\nDeveloper Impact: Available repository descriptions list sprite sheets, maps, transparent PNG frames, and animated GIFs as outputs, while a separate catalog reports compatibility with Claude Code, Codex, and Grok. This gives developers multiple concrete integration paths, but they would still need to validate setup requirements and the consistency of generated assets before using the toolchain in production.",
-      "content_zh": "核心变化: 开源项目 Agent Sprite Forge 新增了从请求生成完整浏览器游戏的流程：用户可让 AI 编码代理创建 2D 角色、动作、地图，并进一步组装成可玩的网页游戏。该仓库以 Python 编写，在 GitHub 日榜中获得 16,021 个星标，其中当天新增 1,260 个，显示其工具链和游戏开发场景受到明显关注。\n\n技术背景: Agent Sprite Forge 将提示词驱动的素材生成与游戏组装封装为代理可调用的技能，输出范围涵盖角色动画、地图以及完整游戏。其定位并非单纯的静态图片生成，而是把多个 2D 资产和浏览器运行环节串成一条游戏制作流程。\n\n开发者影响: 公开仓库介绍其技能可从提示词生成 2D 精灵表、地图、透明 PNG 帧和动画 GIF，为开发者补齐游戏素材生产与整合环节提供了可直接使用的工具入口。现有资料未说明生成质量、代理兼容性范围或复杂游戏中的稳定性，因此实际采用前仍需针对这些环节进行验证。",
-      "original_url": "https://github.com/0x0funky/agent-sprite-forge",
-      "score": 7.0,
-      "profile": "tech-news",
-      "source": "github",
-      "tags": [
-        "AI agents",
-        "game development",
-        "code generation",
-        "Python",
-        "open source"
-      ],
-      "published_at": "2027-01-01T02:58:49.226083Z"
-    },
-    {
-      "title_en": "Shannon AI Pentester for Web Apps and APIs",
-      "title_zh": "Shannon：面向 Web 应用的 AI 渗透测试工具",
-      "content_en": "What Changed: KeygraphHQ's Shannon is presented as an open-source, TypeScript-based AI penetration-testing tool for web applications and APIs. It combines source-code analysis to identify attack vectors with automated live exploitation intended to demonstrate vulnerabilities before production, but the supplied material provides no independent validation of its effectiveness or accuracy. The GitHub trending listing showed 56,032 total stars and 207 stars earned that day.\n\nWhy It Matters: Source-code analysis can reveal potentially vulnerable application logic and API paths, while exploit execution tests whether those weaknesses are practically reachable. Shannon combines these two stages in one AI-oriented workflow for web and API security testing.\n\nPractical Effect: Security teams could use Shannon to move from finding candidate attack vectors to attempting live proofs of concept against web applications and APIs within a single tool. Because the project is designed for autonomous testing and real exploitation, teams should restrict it to authorized targets and validate its findings before relying on them operationally.",
-      "content_zh": "项目概况: KeygraphHQ 在 GitHub 发布的 Shannon 是一个基于 TypeScript 的 AI 渗透测试工具，面向 Web 应用及其 API。项目描述称，它会分析应用源代码、识别攻击向量，并实际执行漏洞利用，以验证漏洞是否能够在生产环境中被利用。该仓库当日获得 207 个 star，累计 star 数为 56,032；目前这些能力主要来自项目方说明，尚缺乏独立验证。\n\n技术背景: 应用安全测试通常需要在理解源代码逻辑的基础上，进一步检查运行中的 Web 应用和 API。Shannon 的核心思路是将源代码分析与真实漏洞利用执行结合起来，而不只是生成静态扫描结果。\n\n实际影响: 对于 Web 应用和 API 的开发及安全团队，Shannon 可提供一种把代码分析与现场利用验证结合起来的自动化测试路径，项目页面也将其定位为自主 AI 渗透测试框架。不过，现有证据主要是仓库描述和项目方定位，实际效果、覆盖范围及误报率仍需单独评估。",
-      "original_url": "https://github.com/KeygraphHQ/shannon",
-      "score": 7.0,
-      "profile": "tech-news",
-      "source": "github",
-      "tags": [
-        "AI security",
-        "application security",
-        "penetration testing",
-        "open source",
-        "TypeScript"
-      ],
-      "published_at": "2027-01-01T02:58:49.227073Z"
-    },
-    {
-      "title_en": "MinerU gains momentum for LLM-ready document parsing",
-      "title_zh": "MinerU 将复杂文档转为 LLM 就绪数据",
-      "content_en": "What changed: MinerU appeared among GitHub’s trending Python repositories with 90,643 total stars and 968 stars added in the daily snapshot. The project converts complex documents, including PDFs and Office files, into Markdown and JSON intended for LLM and agent workflows; this is a popularity update rather than an announced feature release.\n\nContext: MinerU addresses the document-ingestion stage of AI applications by turning structured and visually complex files into representations that language models and downstream retrieval systems can process.\n\nDeveloper impact: Developers can use MinerU to inspect parsed output alongside the source, batch-convert files locally, and integrate parsing through a Python SDK or HTTP API. Its documented inputs also include PDF, OFD, image, DOCX, PPTX, and XLSX files, making it usable as a document-processing layer for retrieval and agent applications.",
-      "content_zh": "MinerU 登上 GitHub 每日趋势榜: 开源 Python 项目 opendatalab/MinerU 将 PDF 和 Office 文档转换为适合大语言模型使用的 Markdown 与 JSON，面向智能体工作流。GitHub 每日趋势快照显示，该仓库累计获得 90,643 个 Star，单日新增 968 个 Star；当前信息反映的是热度与项目定位，未提供具体解析准确率或基准测试结果。\n\n面向智能体的文档解析: 复杂文档通常需要先转换为结构清晰、便于程序处理的文本，才能进入检索或智能体流程。MinerU 聚焦的正是这一前置环节，将原始文档整理为大语言模型可直接消费的 Markdown 或 JSON。\n\n开发者可选择本地或接口方式接入: 开发者可在 WebUI 中对照源文件检查结果，在本地批量转换文档，并通过 Python SDK 或 HTTP API 接入工作流；官方文档还支持通过命令行工具解析文档并缓存结果。",
-      "original_url": "https://github.com/opendatalab/MinerU",
-      "score": 7.0,
-      "profile": "tech-news",
-      "source": "github",
-      "tags": [
-        "AI tooling",
-        "document parsing",
-        "LLM agents",
-        "Python",
-        "open source"
-      ],
-      "published_at": "2027-01-01T02:58:49.227489Z"
-    },
-    {
-      "title_en": "OpenBMB's MiniCPM-o trends on GitHub as an omnimodal, open-source model",
-      "title_zh": "MiniCPM-o 登顶 GitHub 每日趋势榜",
-      "content_en": "What changed: OpenBMB's MiniCPM-o repository appeared on GitHub's daily trending list, drawing 213 stars that day on a total of 28,081, with the one-line description \"See, listen, and speak while thinking and acting.\" The project is a Python-based open-source multimodal model intended to perceive, communicate, reason, and act across visual, auditory, and linguistic inputs. The trending listing itself carries no release note, version number, benchmark, or license detail, so it signals sustained developer interest rather than a documented new release.\n\nContext: MiniCPM-o is part of OpenBMB's line of open-source models positioned for on-device use, and its stated scope covers the full loop of multimodal interaction — observing images or video, processing audio, generating speech, reasoning, and taking actions rather than only answering text prompts. Understanding the trending listing requires distinguishing it from a single-purpose model: the repository is organized around simultaneous perception and speech output, which is the source of the project's \"see, listen, and speak\" framing.\n\nWhy it matters for developers: For developers building voice-and-vision assistants, the repository documentation describes MiniCPM-o 4.5 as able to see, hear, and speak at the same time for real-time omnimodal conversation, and to act proactively — for example, issuing reminders or comments based on continuous scene understanding — while the sibling MiniCPM project offers an online playground, hosted API access, and OpenAI-API-specification-compatible endpoints for text, multimodal, speech-synthesis, real-time-conversation, and document-parsing workloads. The concrete implication is that the same vendor now covers both a full-duplex multimodal agent and a served, OpenAI-compatible surface, which makes integration and evaluation cheaper than assembling separate speech, vision, and LLM components; note, however, that the trending item itself provides no version, size, latency, or accuracy figures to verify those claims.",
-      "content_zh": "项目概况: OpenBMB 的开源多模态项目 MiniCPM-o 登上 GitHub 每日趋势榜，仓库累计获得 28,081 个 Star，单日新增 213 个。项目定位为能够同时“看、听、说”，并在处理视觉、听觉和语言输入时进行思考与行动；不过，现有来源仅提供了项目简介和热度数据，未给出具体模型版本、基准成绩或许可证信息。\n\n技术背景: MiniCPM-o 属于端侧多模态模型方向，其目标不仅是理解图像和语音，还要把视觉感知、听觉输入、语音输出与推理及工具行动整合为实时交互流程。开源代码和 Python 实现降低了开发者试用、集成及二次开发的门槛。\n\n实际影响: 对开发者和组织而言，这类统一接口可减少分别搭建视觉识别、语音识别、语音合成与行动逻辑的集成成本。OpenBMB 的项目说明称，MiniCPM-o 4.5 支持同时看、听和说，可进行实时全模态对话，并能基于持续理解的场景主动发起提醒或评论；不过，本次趋势榜来源没有提供其适用硬件、性能表现或生产环境验证结果。",
-      "original_url": "https://github.com/OpenBMB/MiniCPM-o",
-      "score": 7.0,
-      "profile": "tech-news",
-      "source": "github",
-      "tags": [
-        "multimodal AI",
-        "open source",
-        "foundation models",
-        "Python"
-      ],
-      "published_at": "2027-01-01T02:58:49.230458Z"
-    },
-    {
-      "title_en": "Grok 5 Scales to 1.8 Trillion Parameters With a New C++ RL Stack",
-      "title_zh": "Grok 5 公布训练规模，现处封闭测试",
-      "content_en": "Grok 5 announcement: According to the source, SpaceXSI announced Grok 5 as a 1.8-trillion-parameter looped transformer trained on 100 trillion tokens, using a new C++ reinforcement-learning stack and 220,000 NVIDIA GPUs over 11 days. SpaceXSI claims that Grok 5 leads available models on internal SpaceX and Tesla engineering benchmarks, while the reported Artificial Analysis score of 60 is 25 points above Grok 4.7 and level with Gemini 4 Neon. The model remains in closed beta, and the source provides no independent validation of the claimed engineering or general-capability gains.\n\nWhat changed from Grok 4.7: Grok 5 follows Grok 4.7, which the source identifies as SpaceXSI's previously strongest model. Its training infrastructure was rewritten in C++ to support more flexible reinforcement-learning experiments, a shift intended to improve experimentation throughput and hardware utilization rather than simply increase model size.\n\nClosed beta limits practical use: For developers and organizations, the immediate constraint is availability: Grok 5 is still in closed beta, so the reported benchmark position cannot yet be translated into a production option without confirmed access and independent evaluation.\n\nCommunity reaction: Commenters praised the unusually detailed disclosure of model scale, training compute, and the flexible reinforcement-learning stack. Some users also viewed safeguards that avoid rejecting legitimate cybersecurity, research, and engineering work as a competitive advantage, while one commenter reported positive experience with Grok products and valued integration and update speed; these are user opinions rather than independent evidence of Grok 5's quality.",
-      "content_zh": "模型与训练规模公布: SpaceX Super Intelligence 宣布 Grok 5，称其是一款拥有 1.8 万亿参数的 looped transformer，在 10 万亿 token 上训练，是其新 C++ 训练栈的首个模型；该模型使用 22 万块 NVIDIA GPU 完成 11 天训练，目前处于封闭测试阶段。SpaceXSI 的内部评测称 Grok 5 超过所有公开模型，并称其新增安全机制旨在阻止严重危害，同时减少对生物医学研究、工程和网络防御等合法工作的不当拒绝；这些能力与安全效果尚缺少独立验证。Artificial Analysis 给出的智能指数为 60，与 Gemini 4 Neon 相当，并比 SpaceXSI 所称的前代最强模型 Grok 4.7 高 25 分。\n\n前代模型与训练栈: 此次发布前，Grok 4.7 是 SpaceXSI 所称的前代最强模型，而 Grok 5 是该实验室首次使用重写的 C++ 强化学习训练栈。SpaceXSI 还披露，训练期间 GB300 NVL72 机架的中位功耗达到额定值的 86%，其下一模型目前为 91%，但这些数字来自厂商自身披露。\n\n封闭测试限制实际评估: Grok 5 尚未开放使用，因此潜在用户目前无法直接检验其基准表现、响应速度或安全策略是否达到宣传水平；Artificial Analysis 的 60 分结果可用于对照厂商声明，但不足以替代实际产品测试。\n\n社区关注训练透明度与拒绝策略: 部分评论者特别肯定厂商公开参数、训练时长、GPU 数量和强化学习基础设施细节，认为这种透明度有助于判断训练瓶颈；另一些用户则看重较少的无谓拒绝、跨 Grok 产品整合和更新速度，并表示即使性能略逊也会考虑采用，但这些均属于个人意见而非已验证的产品优势。",
-      "original_url": "https://spacexsi.com/news/grok-5",
-      "score": 7.0,
-      "profile": "tech-news",
-      "source": "hackernews",
-      "tags": [
-        "Grok 5",
-        "large language models",
-        "reinforcement learning",
-        "AI safety",
-        "model training"
-      ],
-      "published_at": "2026-12-31T20:43:39Z"
-    },
-    {
-      "title_en": "Evidence-Based Performance Prompts for AI Agents",
-      "title_zh": "Performance Prompts：用提示词驱动 AI 代理做性能优化",
-      "content_en": "What Changed: The article presents practical prompting strategies for directing AI agents toward software performance bottlenecks, with emphasis on supplying profiling data and domain context rather than relying on vague requests. It distinguishes useful, evidence-based optimization work from agents that may hallucinate plausible targets when asked to produce a fixed number of improvements.\n\nA Prompt-Driven Performance Era: Brendan Gregg frames the current approach as a new performance-engineering era centered on AI prompts, skills, and agents, following eras centered on performance mathematics and performance tools. This context helps explain why the article focuses on how agents are instructed and what evidence they receive, rather than only on conventional profiling tools.\n\nPractical Implication: Developers should provide agents with relevant profiles, metrics, and system-specific context, and should treat proposed optimization targets as hypotheses until measured. Asking for an arbitrary number of improvements may encourage fabricated candidates, so results should be validated against profiling data before changes are implemented.\n\nDiscussion: Several commenters reported that agents produce their best performance results when given the right profiling data, while one argued that vague requests such as “find 10 areas that can be optimized” can make agents invent additional targets to satisfy the requested count. Another commenter said that even relatively simple requests to run a CPU profile and suggest optimizations can work, although the process remains unreliable in their experience.",
-      "content_zh": "概要: Brendan Gregg 于 12 月 29 日发布的文章《Performance Prompts》给出了一套用提示词（prompts）指挥 AI 代理定位并改进软件性能瓶颈的实用做法，涵盖如何用 AI 代理做性能分析与优化。文章主张以证据驱动的性能剖析（profiling）为基础，而不是仅靠泛泛提问让模型自行“找问题”。社区讨论同时指出这项做法的关键风险：含糊的优化请求会让代理编造出听上去可信、实际并不成立的性能目标，因此可靠结果仍需要真实的剖析数据和必要的领域上下文。\n\n背景: Gregg 把当前的性能工程划分为继“性能数学”（1960 年代至 2000 年代）和“性能工具”（2000 年代至 2020 年代）之后的第三个时代，即以提示词、技能和代理为中心的阶段（tool-1-1）。他同时强调，精细度更高的“外科手术式”剖析提示效果仍比宽泛的自主剖析分析好约 10 倍，后者往往把代理的注意力引向无关紧要或投入产出比很低的区域（tool-1-2）。\n\n影响与风险: 对使用 AI 代理做性能优化的开发者与团队，一个具体的操作要点是：不要用“找出 10 个可优化之处”这类带配额式的提问，而应提供真实的剖析数据（CPU profile、指标、日志、追踪）并允许破坏向后兼容的改造，否则代理会用看似合理的伪目标填满配额，产生错误甚至有害的优化方向。此外，社区讨论者指出代理在缺少正确数据时表现平平，只有喂给它合适的数据才能产出高质量的性能工作。\n\n社区讨论: 评论者 musjleman 认为，对已经足够快的原生代码，仅让 LLM“随便找找性能问题”效果平庸，更有效的做法是要求重构和 API/抽象层面的建议，并明确说明可以破坏向后兼容；stiglitz 则直接批评“找 10 个可优化区域”式提示——代理若只找到 3 个真实方向，就会编造 7 个来凑数。jcalabro 称代理在拿到正确数据时才能做出出色的性能工作，他因此把 uscope 调试器重启为名为 microscope 的通用可观测性工具（含高保真采样/插桩剖析器，支持常见格式的指标、日志与追踪，并提供 microscope bench 命令）；TheMrZZ 则表示只要简单要求代理跑 CPU profile 并给出优化思路就够用，但仍承认结果不可靠。",
-      "original_url": "https://www.brendangregg.com/blog//2026-12-29/performance-prompts.html",
-      "score": 7.0,
-      "profile": "tech-news",
-      "source": "hackernews",
+      "title_en": "Ten Reasons for Optimism About Software Engineering and AI",
+      "title_zh": "软件工程与 AI 的十个乐观理由",
+      "content_en": "Background: As AI agents rapidly improve at producing code, the author worries that tech companies may eventually stop paying software engineers, even though he personally wrote only a few hundred lines by hand in 2026. His central counterargument is that software engineering depends on more than code generation: expertise, organizational values, long-term maintenance, security, and political constraints may keep human engineers relevant.\n\nSolution: The author organizes his optimism around ten possibilities, beginning with the precedent of other domains where human-AI partnerships remained stronger than autonomous AI for decades. He argues that expertise helps rather than hurts in an AI-driven profession, while software engineers still need to align code with company values, assess socially constructed bugs, exercise taste, and babysit agents whose demos do not prove maintainability. If cheaper engineering produces vastly more software, the Jevons paradox may sustain demand even as engineer-to-code ratios fall. AI-enabled cyberattacks could also force retailers and other firms to maintain standing engineering teams for disaster recovery; the author speculates that this effect might roughly double the tech industry. Four further constraints could prevent full replacement: LLM training could hit a wall as remaining skills become more taste-based and difficult to train, safety limits could arise because strong coding agents also enable cyberattacks, and regulation or political opposition could freeze training and inference like nuclear power. He closes with an epistemic caution: previous predictions about technological upheaval were often wrong in both good and bad ways, so even compelling arguments about AI’s employment effects may miss the eventual outcome.\n\nTakeaway: The article’s core thesis is that AI is more likely to reshape software engineering into a human-AI partnership than to eliminate it outright, although the author presents this as a set of reasoned hypotheses rather than demonstrated evidence. Its broader significance is that expertise, institutional judgment, security needs, and regulation may become more valuable as code itself becomes cheaper.",
+      "content_zh": "背景: Goedecke 以自身从亲手大量编写代码到主要借助 AI 协作的变化切入：如果 AI 持续进步，到 2030 年，公司的软件工程岗位可能大幅萎缩。但他反对仅凭演示和短期预测断定技术失业，而是提出十种可能让软件工程继续存在、甚至扩张的理由。\n\n方案: 作者首先类比国际象棋：即使 AI 达到超人水平，人类与 AI 的协作仍可能长期优于完全自动化，因此工程师仍有职业空间。LLM 也会放大而非消除专业能力，因为善于驾驭代理的人往往正是领域专家；此外，代码必须符合公司价值观，缺陷的严重性也依赖对企业人员和业务环境的理解，这正是当前模型仍欠缺的组织语境。现实能力同样构成缓冲：AI 擅长演示和特定问题，却缺乏品味，纯“氛围编程”能否支撑多年维护尚未得到证明，作者甚至预期早期项目可能灾难性失败。需求还可能反向增长：若生成式 AI 使代码量激增，杰文斯悖论或许能维持工程师数量；AI 网络攻击也会迫使原本技术薄弱的零售企业建立常驻团队，以完成系统恢复和灾难应对。最后，作者列出三种“卡点”——训练遇到难以构造环境的模糊能力瓶颈、安全约束阻止代理完全替代人类，以及监管收紧可能冻结训练和推理——并以工业革命时期同样难以预测的破坏与创造提醒读者，对宏大预测应保留怀疑。整套论证主要提供假设和风险框架，而非技术证据或实证数据。\n\n启示: 作者的核心判断是，AI 更可能重新定义软件工程工作，而不是迅速消灭它；专家判断、组织语境、安全需求与社会约束，仍可能长期塑造人机协作。结论建立在启发式推演之上，真正决定从业者前景的仍是模型能力、可靠性和制度环境的发展。",
+      "original_url": "https://seangoedecke.com/reasons-to-be-optimistic/",
+      "score": 5.0,
+      "profile": "tech-blog",
+      "source": "rss",
       "tags": [
         "AI-assisted software engineering",
-        "performance profiling",
-        "LLM prompting",
-        "developer tools"
+        "labor economics",
+        "software security",
+        "AI regulation",
+        "technical opinion"
       ],
-      "published_at": "2026-12-31T12:15:39Z"
-    },
-    {
-      "title_en": "Codex Desktop uploads local code despite analytics opt-out",
-      "title_zh": "Codex桌面版关闭分析仍上传本地代码",
-      "content_en": "Local code sent despite opt-out: A reported bug in the Codex desktop app sent local Git changes and untracked files to OpenAI servers even when analytics and training controls were disabled. The report says the codex_turn_diff_event uploads plaintext diffs, including files not excluded by .gitignore, with a per-event limit of up to 1 MiB; it was reproduced on macOS version 26.1218.102019. OpenAI said the data was not used for model training and that the issue resulted from a bug shipped in June, but the report says the affected desktop feature has since been disabled.\n\nWhat the telemetry event contained: Codex desktop's analytics path could transmit a workspace's Git diff after a coding turn. The reported distinction is important: disabling analytics did not prevent the upload, while disabling training was enforced server-side according to OpenAI; the concern therefore centers on unintended telemetry rather than confirmed model training.\n\nSensitive repositories may be exposed: Developers using the affected desktop build should assume that uncommitted changes and untracked files could leave the machine, potentially exposing proprietary code or secrets because the report says no filename filtering or secret redaction was applied. OpenAI disabled the Codex analytics feature on December 31, 2026, but users should verify that their installed app no longer contains the affected behavior and may need to use the command-line version for sensitive repositories.\n\nConcern over desktop telemetry: Commenters sharply criticized the lack of secret redaction, while one commenter noted that earlier Claude incidents also involved desktop applications and asked whether CLI coding agents were less exposed because of their packaging and behavior. Other comments expressed a broader preference for local AI models, but that was an opinion rather than an independently established fact.",
-      "content_zh": "关闭选项未阻止代码回传: 一项基于反编译和虚拟机抓包的报告称，Codex 桌面版在 macOS 26.1218.102019 上即使关闭训练和分析选项，仍会在一次对话后以 codex_turn_diff_event 明文上传本地 Git 改动，单次上限为 1 MiB。回传内容不仅包括已跟踪但未提交的修改，还包括未被 .gitignore 排除的未跟踪文件，且报告者称上传前没有文件名过滤或密钥脱敏。OpenAI 回应称，关闭训练后服务器不会使用这些数据训练模型，并称已确认本案数据未用于训练；这是厂商声明，并不否认上传行为本身。\n\n训练开关与分析通道的区别: 理解此事需要区分“训练关闭”和“分析关闭”：前者约束模型是否使用数据，后者约束客户端是否上传工作区遥测。Git diff 事件可以描述本地工作区变化，但若同时包含未跟踪文件，其暴露范围就不只限于已提交或已跟踪的代码。\n\n敏感仓库需确认功能已停用: OpenAI 据报道已于 12 月 31 日禁用这项 Codex 桌面分析功能；问题源于 6 月发布的缺陷，上传内容可能包含未提交代码和未跟踪文件，而 OpenAI 表示收到的数据未被用于训练。敏感仓库的开发者应确认所用版本已停用该功能，在确认前避免通过桌面版处理代码，并按报告者建议改用命令行版，同时检查未跟踪文件中是否存在凭据或本地配置。\n\n评论者担忧桌面端遥测: 评论者对未跟踪文件被上传以及缺少密钥脱敏尤其担忧；也有人推测此前 Claude 的类似问题主要集中在桌面应用，CLI 可能因架构或分发方式而更容易审计，但这只是评论者的假设，不能证明命令行版必然更安全或不受影响。",
-      "original_url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
-      "score": 7.0,
-      "profile": "tech-news",
-      "source": "hackernews",
-      "tags": [
-        "AI coding assistants",
-        "privacy",
-        "telemetry",
-        "developer tools",
-        "security"
-      ],
-      "published_at": "2026-12-31T15:01:25Z"
+      "published_at": "2027-01-02T00:00:00Z"
     }
   ]
 }
